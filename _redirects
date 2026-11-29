@@ -184,5 +184,5 @@
 # build/scripts/pack-bring-an-umbrella.py makes them. A new build is a new release and a new tag in both lines)
 /umbrella  /bring-an-umbrella/  302
 /bring-an-umbrella.html  /bring-an-umbrella/  301!
-/bring-an-umbrella/download  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.1/BRING-AN-UMBRELLA-windows-1-of-2.zip  302
-/bring-an-umbrella/download-2  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.1/BRING-AN-UMBRELLA-windows-2-of-2.zip  302
+/bring-an-umbrella/download  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.2/BRING-AN-UMBRELLA-windows-1-of-2.zip  302
+/bring-an-umbrella/download-2  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.2/BRING-AN-UMBRELLA-windows-2-of-2.zip  302
