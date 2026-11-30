@@ -146,6 +146,34 @@
       "actionLabel": "Go outside"
     },
     {
+      "slug": "the-fourth-sitter",
+      "title": "THE FOURTH SITTER",
+      "descriptor": "Third-person horror shooter",
+      "group": "horror",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/the-fourth-sitter-card-v20261130.jpg",
+      "alt": "Seen over a red-haired woman’s shoulder: a tall, blood-streaked creature with a gaping mouth and a camera lens in its chest comes at her through a brick porch doorway at night, one hand reaching out",
+      "summary": "Mara is looking for her sister in a terrifying, impossibly designed mansion, with the scariest thing in the world always chasing her. A third-person shooter.",
+      "metaDescription": "THE FOURTH SITTER is a third-person horror shooter for Windows by Alexander Duncan Guitar. Mara is looking for her sister in a terrifying, impossibly designed mansion, with the scariest thing in the world always chasing her.",
+      "controls": "Windows download · WASD and mouse · Shift run · right click aim · left click fire · R reload · Space cover or dodge · V knife · C crouch · Q swap shoulder · E interact · H field dressing · 1-3 weapons · Esc pause, and the keys",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "warpboard",
+      "title": "WARPBOARD: SOLAR OVERDRIVE",
+      "descriptor": "Warpspeed hoverboard racing",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/warpboard-card-v20261130.jpg",
+      "alt": "A hoverboarder in a white and blue jacket, pink ribbons streaming out behind, crouches to grab the board in mid-air with its jets firing, above a racetrack edged in pink stripes. Neon-lit towers stand on green hills all around, under a starry blue sky",
+      "summary": "Race hoverboards at light speed and fight while you do it. There’s a completely different course on every planet. Go off ramps in low gravity, do skateboard tricks, and grind plasma rails. Keyboard and mouse.",
+      "metaDescription": "WARPBOARD: SOLAR OVERDRIVE is a cel-shaded hoverboard racing game in the browser. Race and fight at light speed on a completely different course for every planet, with low-gravity jumps, skateboard tricks and plasma rails. Keyboard and mouse.",
+      "controls": "Desktop only · W throttle · A/D steer, and spin in the air · S brake · Space ollie · J K L I tricks · Shift warp · F or click fires · Q/E bash or parry · C slam · V camera · Esc pause",
+      "actionLabel": "Race",
+      "duration": "Eight planets"
+    },
+    {
       "slug": "nightlash",
       "title": "NIGHTLASH",
       "descriptor": "Gunwhip adventure",

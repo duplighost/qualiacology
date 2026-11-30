@@ -57,7 +57,7 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 // download from, not one you play on) also gets its picture, at `<!-- site:shot -->`.
 const dressedPages = [
   ...albums.map((album) => ({ file: join("music", album.slug, "index.html"), current: "music" })),
-  ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "everhouse"].map((slug) => ({
+  ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "everhouse", "the-fourth-sitter"].map((slug) => ({
     file: join(slug, "index.html"),
     current: "games",
     game: slug,

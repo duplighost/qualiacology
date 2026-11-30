@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WARPBOARD: SOLAR OVERDRIVE is a cel-shaded hoverboard racing game in the browser. Race and fight at light speed on a completely different course for every planet, with low-gravity jumps, skateboard tricks and plasma rails. Keyboard and mouse.">
+  <title>WARPBOARD: SOLAR OVERDRIVE | Qualiacology</title>
+  <link rel="canonical" href="https://qualiacology.com/warpboard/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#060813">
+  <meta property="og:site_name" content="Qualiacology"><meta property="og:type" content="website"><meta property="og:title" content="WARPBOARD: SOLAR OVERDRIVE | Qualiacology"><meta property="og:description" content="Race hoverboards at light speed and fight while you do it. A completely different course on every planet. Keyboard and mouse."><meta property="og:url" content="https://qualiacology.com/warpboard/"><meta property="og:image" content="https://qualiacology.com/assets/og/warpboard-og-v20261130.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A hoverboarder in a white and blue jacket, pink ribbons streaming out behind, crouches to grab the board in mid-air with its jets firing, above a racetrack edged in pink stripes. Neon-lit towers stand on green hills all around, under a starry blue sky">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WARPBOARD: SOLAR OVERDRIVE | Qualiacology"><meta name="twitter:description" content="Race hoverboards at light speed and fight while you do it. A completely different course on every planet. Keyboard and mouse."><meta name="twitter:image" content="https://qualiacology.com/assets/og/warpboard-og-v20261130.jpg"><meta name="twitter:image:alt" content="A hoverboarder in a white and blue jacket, pink ribbons streaming out behind, crouches to grab the board in mid-air with its jets firing, above a racetrack edged in pink stripes. Neon-lit towers stand on green hills all around, under a starry blue sky">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-Bvf-sb9o.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGJ3-8H9.css">
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- WORLD-SPACE FLOATING OVERLAYS (Lock-on reticles, rival tags, floating score popups) -->
+  <div id="world-overlay" class="world-overlay hidden">
+    <div id="lockon-reticle" class="lockon-reticle hidden">
+      <div class="reticle-ring outer"></div>
+      <div class="reticle-ring inner"></div>
+      <div class="reticle-label">
+        <span id="lockon-name">VEX // TITAN</span>
+        <span id="lockon-action">[F / CLICK] LANCE LOCK</span>
+      </div>
+    </div>
+    <div id="popup-layer" class="popup-layer"></div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- TITLE & SOLAR SYSTEM COURSE SELECTOR OVERLAY                             -->
+  <!-- ======================================================================== -->
+  <section id="menu-screen" class="screen active">
+    <header class="menu-topbar">
+      <div class="brand-lockup">
+        <div class="brand-kicker">SOLAR GRAND PRIX // RELATIVISTIC HOVER-LEAGUE</div>
+        <h1 class="brand-title">WARPBOARD<span>: SOLAR OVERDRIVE</span></h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-open-garage" class="nav-pill">
+          <span class="pill-label">BOARD LOADOUT:</span>
+          <strong id="current-board-pill">PHANTOM-IX</strong>
+        </button>
+        <button id="btn-open-controls" class="nav-pill">CONTROLS &amp; TRICKS</button>
+        <button id="btn-toggle-audio" class="nav-pill audio-pill" title="Toggle Synth Audio">
+          <span class="eq-bars" id="eq-bars"><i></i><i></i><i></i><i></i></span>
+          <span id="audio-label">SYNTH ON</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-main-grid">
+      <!-- Featured Course Telemetry Card -->
+      <div class="course-hero-panel">
+        <div class="course-stage-badge">
+          <span id="hero-stage-num">STAGE 01 // FLAGSHIP</span>
+          <span class="badge-sep">•</span>
+          <span id="hero-gravity">0.54g RING MICRO-GRAVITY</span>
+        </div>
+        <h2 id="hero-planet-name" class="hero-planet-name">SATURN</h2>
+        <div id="hero-course-title" class="hero-course-title">CASSINI RINGBREAKER</div>
+        <div id="hero-subtitle" class="hero-subtitle">B-RING ICE FIELD // NORTH POLAR HEXAGON</div>
+        <p id="hero-description" class="hero-description"></p>
+
+        <div class="hero-hazard-box">
+          <span class="hazard-tag">ENVIRONMENT SIGNATURE</span>
+          <span id="hero-hazard-text">CRYOGENIC ENCELADUS UPDRAFTS &amp; DRIFTING ICEBERGS</span>
+        </div>
+
+        <div class="mode-selector" role="radiogroup" aria-label="Game Mode">
+          <button class="mode-btn active" data-mode="grandprix">
+            <strong>GRAND PRIX</strong>
+            <span>8 Racers • Combat &amp; Tricks</span>
+          </button>
+          <button class="mode-btn" data-mode="blitz">
+            <strong>FREESTYLE BLITZ</strong>
+            <span>Score, Tricks &amp; KOs</span>
+          </button>
+          <button class="mode-btn" data-mode="timewarp">
+            <strong>TIME WARP</strong>
+            <span>Pure Lightspeed Solo</span>
+          </button>
+        </div>
+
+        <div class="launch-row">
+          <button id="btn-launch-race" class="btn-launch">
+            <span class="launch-main">ENGAGE WARP DRIVE</span>
+            <span class="launch-sub">DROP INTO <b id="launch-planet-tag">SATURN</b> COURSE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side Quick Showcase Info -->
+      <div class="menu-right-highlights">
+        <div class="feature-callout">
+          <div class="callout-header">RELATIVISTIC COMBAT + TRICK FLOW</div>
+          <ul class="callout-list">
+            <li><b>FULL HOVERBOARD CONTROL:</b> <kbd>W</kbd>/<kbd>↑</kbd> Throttle, <kbd>A/D</kbd> or <kbd>←/→</kbd> Carve &amp; Free 360° Air Spin (auto-swings forward on landing!)</li>
+            <li><b>LOW-G OLLIE &amp; HALF-PIPES:</b> <kbd>SPACE</kbd> to Ollie, ride up Half-Pipe walls, &amp; launch onto Upper Sky-Decks!</li>
+            <li><b>SKATEBOARD TRICKS &amp; RAILS:</b> <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>I</kbd> or <kbd>1-4</kbd> in air &amp; on Plasma Grind Rails</li>
+            <li><b>LIGHTSPEED COMBAT:</b> <kbd>F</kbd> / <kbd>CLICK</kbd> fires Homing Lances; <kbd>Q</kbd> / <kbd>E</kbd> Side-Shunts &amp; Parries!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Solar System Planet Tour Strip -->
+    <footer class="planet-strip-wrap">
+      <div class="strip-header">
+        <span>SELECT PLANETARY CIRCUIT (LIVE 3D PREVIEW)</span>
+        <span id="trophy-summary">SOLAR TOUR READY — 8 UNIQUE WORLDS</span>
+      </div>
+      <div id="planet-strip" class="planet-strip"></div>
+    </footer>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- HOVERBOARD GARAGE MODAL                                                  -->
+  <!-- ======================================================================== -->
+  <div id="garage-modal" class="modal-backdrop hidden">
+    <div class="modal-panel garage-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">ANTI-GRAV HOVERBOARD FOUNDRY</div>
+          <h3>SELECT YOUR WARPBOARD</h3>
+        </div>
+        <button id="btn-close-garage" class="btn-close">✕ ESC</button>
+      </div>
+      <div id="board-grid" class="board-grid"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- CONTROLS & MECHANICS BRIEFING MODAL                                      -->
+  <!-- ======================================================================== -->
+  <div id="controls-modal" class="modal-backdrop hidden">
+    <div class="modal-panel controls-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">FLIGHT, TRICK &amp; COMBAT MANUAL</div>
+          <h3>HOW TO DOMINATE AT LIGHTSPEED</h3>
+        </div>
+        <button id="btn-close-controls" class="btn-close">✕ ESC</button>
+      </div>
+      <div class="controls-columns">
+        <div class="ctrl-card">
+          <h4>01 // FLIGHT &amp; CARVING</h4>
+          <div class="ctrl-row"><kbd>W</kbd> / <kbd>↑</kbd> <span>Warp Ion Throttle (Release to Coast)</span></div>
+          <div class="ctrl-row"><kbd>A/D</kbd> / <kbd>←/→</kbd> <span>Carve Left / Right &amp; 360° Mid-Air Spin</span></div>
+          <div class="ctrl-row"><kbd>S</kbd> / <kbd>↓</kbd> <span>Air-Brake • <kbd>S+A/D</kbd> Power-Slide Drift</span></div>
+          <div class="ctrl-row"><kbd>SHIFT</kbd> <span>Engage WARP OVERDRIVE / Lightspeed Breaker</span></div>
+          <div class="ctrl-row"><kbd>V</kbd> <span>Cycle Chase Camera Angle</span></div>
+        </div>
+        <div class="ctrl-card">
+          <h4>02 // SKATEBOARD TRICKS &amp; RAILS</h4>
+          <div class="ctrl-row"><kbd>SPACE</kbd> <span>Ollie Jump / Half-Pipe Vert / Rail Lock</span></div>
+          <div class="ctrl-row"><kbd>J</kbd> / <kbd>1</kbd> <span>Kickflip / 360 Laser Flip • Rail Boardslide</span></div>
+          <div class="ctrl-row"><kbd>L</kbd> / <kbd>2</kbd> <span>Heelflip / 360 Impossible • Rail Lipslide</span></div>
+          <div class="ctrl-row"><kbd>I</kbd> / <kbd>3</kbd> <span>Indy Backflip / Misty 540 • Rail Nosegrind</span></div>
+          <div class="ctrl-row"><kbd>K</kbd> / <kbd>4</kbd> <span>Supernova Method / Christ Air • Darkslide</span></div>
+          <div class="ctrl-row"><kbd>A/D</kbd>+<kbd>SPACE</kbd> <span>Lateral Rail-to-Rail Plasma Transfer</span></div>
+        </div>
+        <div class="ctrl-card">
+          <h4>03 // RELATIVISTIC COMBAT</h4>
+          <div class="ctrl-row"><kbd>F</kbd> / <kbd>L-CLICK</kbd> <span>Fire Locked Tachyon Lance / Rail Shockwave</span></div>
+          <div class="ctrl-row"><kbd>Q</kbd> / <kbd>E</kbd> <span>Kinetic Side-Shunt Bash &amp; Missile Spin-Parry</span></div>
+          <div class="ctrl-row"><kbd>C</kbd> / <kbd>R-CLICK</kbd> <span>Mid-Air Singularity Gravity Slam (AoE Blast)</span></div>
+          <p class="ctrl-tip">TIP: Landing clean tricks and grinding plasma rails simultaneously charges BOTH your Warp Drive and Tachyon Weapons!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP-LEVEL INTERACTIVE RACE CONTROLS BAR (No pointer-events:none ancestor) -->
+  <div id="hud-top-controls" class="hud-top-controls hidden">
+    <span id="hud-fps-pill" class="hud-fps-pill">60 FPS</span>
+    <button id="btn-hud-pause" class="hud-pause-btn" type="button" title="Pause (ESC)">❚❚ PAUSE [ESC]</button>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- IN-RACE AAA TELEMETRY HUD                                                -->
+  <!-- ======================================================================== -->
+  <section id="hud-screen" class="hud-screen hidden">
+    <!-- Top Left: Race Rank, Lap, Timer, Planet -->
+    <div class="hud-top-left">
+      <div class="rank-block">
+        <div class="rank-num" id="hud-rank">1<small>ST</small></div>
+        <div class="rank-total">/ 8</div>
+      </div>
+      <div class="race-meta">
+        <div class="meta-planet" id="hud-planet-label">SATURN // CASSINI RINGBREAKER</div>
+        <div class="meta-row">
+          <span class="lap-pill">LAP <b id="hud-lap">1</b>/<span id="hud-lap-max">3</span></span>
+          <span class="time-pill" id="hud-timer">00:00.00</span>
+          <span class="score-pill">SCORE <b id="hud-score">0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Center: Countdown, Sector Callout & Missile Warning -->
+    <div class="hud-top-center">
+      <div id="countdown-banner" class="countdown-banner hidden">3</div>
+      <div id="sector-banner" class="sector-banner hidden">CASSINI DIVISION ABYSS</div>
+      <div id="missile-warning" class="missile-warning hidden">
+        ⚠ INCOMING TACHYON LANCE — [Q / E] SPIN-PARRY OR JUMP!
+      </div>
+    </div>
+
+    <!-- Top Right: Live Spline Radar & Combat Killfeed -->
+    <div class="hud-top-right">
+      <div class="radar-frame">
+        <canvas id="radar-canvas" width="168" height="168"></canvas>
+      </div>
+      <div id="combat-feed" class="combat-feed"></div>
+    </div>
+
+    <!-- Center Lower-Upper: Skateboard Trick & Grind Combo Chain -->
+    <div id="trick-hud" class="trick-hud hidden">
+      <div class="trick-chain-row">
+        <div id="trick-multiplier" class="trick-multiplier">x1</div>
+        <div class="trick-text-col">
+          <div id="trick-current-name" class="trick-current-name">PLASMA KICKFLIP</div>
+          <div id="trick-chain-list" class="trick-chain-list"></div>
+        </div>
+        <div id="trick-pending-pts" class="trick-pending-pts">+450</div>
+      </div>
+      <!-- Rail Balance / Stance Indicator -->
+      <div id="rail-balance-wrap" class="rail-balance-wrap hidden">
+        <span class="rail-tag">⚡ PLASMA RAIL LOCK</span>
+        <div class="rail-meter-track">
+          <div id="rail-meter-needle" class="rail-meter-needle"></div>
+        </div>
+        <span id="rail-stance-tag" class="rail-stance-tag">50-50</span>
+      </div>
+    </div>
+
+    <!-- Center Big Award Flash (Clean Landing, KO, Lightspeed Breaker) -->
+    <div id="award-flash" class="award-flash hidden"></div>
+
+    <!-- Bottom Left: Sleek Keycap Quick-Controls Bar -->
+    <div id="hud-keyhints" class="hud-keyhints">
+      <span><kbd>WASD</kbd> Carve</span>
+      <span><kbd>SPACE</kbd> Ollie/Hop</span>
+      <span><kbd>J K L I</kbd> Tricks</span>
+      <span><kbd>Q/E</kbd> Shunt/Parry</span>
+      <span><kbd>F/Click</kbd> Fire</span>
+      <span><kbd>SHIFT</kbd> Warp</span>
+      <span><kbd>C</kbd> Slam</span>
+    </div>
+
+    <!-- Bottom Right: Relativistic Speedometer, Warp Meter, Combat Cells -->
+    <div class="hud-bottom-right">
+      <div class="speed-cluster">
+        <div class="warp-tier" id="hud-warp-tier">SUB-ORBITAL CRUISE</div>
+        <div class="speed-readout">
+          <span id="hud-speed">0</span>
+          <div class="speed-units">
+            <strong>KM/S</strong>
+            <small id="hud-c-fraction">0.00c</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="bars-cluster">
+        <div class="energy-bar-group">
+          <div class="bar-label">
+            <span>WARP OVERDRIVE <kbd>SHIFT</kbd></span>
+            <b id="hud-warp-pct">50%</b>
+          </div>
+          <div class="bar-track warp-track">
+            <div id="hud-warp-fill" class="bar-fill warp-fill"></div>
+          </div>
+        </div>
+
+        <div class="combat-bar-row">
+          <div class="ammo-group">
+            <span class="sub-label">TACHYON LANCES <kbd>F</kbd></span>
+            <div id="hud-ammo-cells" class="ammo-cells">
+              <i class="filled"></i><i class="filled"></i><i class="filled"></i>
+            </div>
+          </div>
+          <div class="shunt-group">
+            <span class="sub-label">SHUNT <kbd>Q/E</kbd></span>
+            <div id="hud-shunt-badge" class="shunt-badge ready">READY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================== -->
+  <!-- PAUSE OVERLAY                                                            -->
+  <!-- ======================================================================== -->
+  <div id="pause-modal" class="modal-backdrop hidden">
+    <div class="modal-panel pause-panel">
+      <div class="modal-kicker">RELATIVISTIC STASIS ENGAGED</div>
+      <h3>RACE PAUSED</h3>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn-primary-action">RESUME WARP</button>
+        <button id="btn-restart" class="btn-secondary-action">RESTART COURSE</button>
+        <button id="btn-camera-cycle" class="btn-secondary-action">CAMERA: <span id="pause-cam-label">DYNAMIC CHASE</span></button>
+        <button id="btn-quit-menu" class="btn-secondary-action">SOLAR SYSTEM MAP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- POST-RACE PODIUM & TELEMETRY RESULTS                                     -->
+  <!-- ======================================================================== -->
+  <div id="results-modal" class="modal-backdrop hidden">
+    <div class="modal-panel results-panel">
+      <div class="results-header">
+        <div>
+          <div id="results-kicker" class="modal-kicker">SATURN // CASSINI RINGBREAKER COMPLETE</div>
+          <h2 id="results-headline">1ST PLACE — SOLAR CHAMPION!</h2>
+        </div>
+        <div id="results-medal" class="results-medal">GOLD</div>
+      </div>
+
+      <div class="results-stats-grid">
+        <div class="stat-box"><span>TOTAL TIME</span><strong id="res-time">01:28.42</strong></div>
+        <div class="stat-box"><span>PEAK VELOCITY</span><strong id="res-topspeed">0.99c</strong></div>
+        <div class="stat-box"><span>TRICK &amp; RAIL SCORE</span><strong id="res-score">42,800</strong></div>
+        <div class="stat-box"><span>RIVAL KOs / HITS</span><strong id="res-kos">6</strong></div>
+      </div>
+
+      <div id="results-standings" class="results-standings"></div>
+
+      <div class="results-actions">
+        <button id="btn-next-planet" class="btn-launch small-launch">
+          <span class="launch-main" id="next-planet-label">NEXT PLANET: MARS →</span>
+        </button>
+        <button id="btn-replay-course" class="btn-secondary-action">RACE AGAIN</button>
+        <button id="btn-results-menu" class="btn-secondary-action">PLANET SELECT</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

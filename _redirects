@@ -132,6 +132,11 @@
 # --- EVERHOUSE ---
 /everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.0/EVERHOUSE-Windows.zip  302
 
+# --- THE FOURTH SITTER (a Windows download: its zip is on this repo's GitHub release, made by
+# build/scripts/pack-the-fourth-sitter.py. A new build is a new release and a new tag in the second line) ---
+/fourth-sitter  /the-fourth-sitter/  302
+/the-fourth-sitter/download  https://github.com/duplighost/qualiacology/releases/download/the-fourth-sitter-v1.0.0/THE-FOURTH-SITTER-windows.zip  302
+
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
 /murderpop-greatest-hits/download  https://github.com/duplighost/qualiacology/releases/download/murderpop-greatest-hits-v1.0.0/MURDERPOP-GREATEST-HITS-windows.zip  302
