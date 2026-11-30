@@ -747,6 +747,27 @@
       }
       const goal=e.nav||{x:tx,y:ty};let dx=goal.x-e.x,dy=goal.y-e.y,d=Math.max(1,Math.hypot(dx,dy));dx/=d;dy/=d;
       for(const other of s.enemies)if(other!==e&&!other.destroyed){const ox=e.x-other.x,oy=e.y-other.y,od=Math.hypot(ox,oy);if(od>0&&od<90){dx+=ox/od*(90-od)/45;dy+=oy/od*(90-od)/45;}}
+      // Props are solid for everyone. Steer to a tangent before contact so a
+      // pursuer cannot walk through a machine, or become stuck against its face.
+      const desiredLength=Math.max(1e-6,Math.hypot(dx,dy)),dirX=dx/desiredLength,dirY=dy/desiredLength;
+      let obstacle=null,nearest=Infinity;
+      for(const o of s.objects){
+        if(o.destroyed)continue;
+        const ox=o.x-e.x,oy=o.y-e.y,along=ox*dirX+oy*dirY,clearance=e.r+o.r+12;
+        if(along<0||along>190||Math.abs(ox*dirY-oy*dirX)>clearance||along>=nearest)continue;
+        obstacle=o;nearest=along;
+      }
+      if(obstacle){
+        const ox=obstacle.x-e.x,oy=obstacle.y-e.y,od=Math.max(1e-6,Math.hypot(ox,oy));
+        const ux=ox/od,uy=oy/od,clearance=e.r+obstacle.r+14;
+        if(e.avoidId!==obstacle.id){
+          const cross=ux*dirY-uy*dirX;
+          e.avoidId=obstacle.id;e.avoidSide=Math.abs(cross)>.05?Math.sign(cross):(Number(e.id.slice(-1))%2?-1:1);
+        }
+        const angle=Math.asin(Math.min(1,clearance/od))*e.avoidSide;
+        dx=ux*Math.cos(angle)-uy*Math.sin(angle);dy=ux*Math.sin(angle)+uy*Math.cos(angle);
+        if(od<clearance){dx-=ux*(clearance-od)/clearance;dy-=uy*(clearance-od)/clearance;}
+      }else e.avoidId=null;
       const mag=Math.max(1,Math.hypot(dx,dy));return{x:dx/mag,y:dy/mag};
     }
     updateEnemies(dt){
@@ -790,6 +811,13 @@
         e.x+=e.vx*dt;e.y+=e.vy*dt;
         let blocked=bounded(e,e.r,.1);for(const w of s.walls)blocked=rectContact(e,e.r,w,.1)||blocked;
         if(blocked&&e.phase==='rush'){e.phase='recover';e.timer=.9;e.vx=e.vy=0;}
+        if(e.phase!=='rush'){
+          for(let pass=0;pass<2;pass++){
+            for(const o of s.objects)if(!o.destroyed)circleContact(e,e.r,o);
+            for(const w of s.walls)rectContact(e,e.r,w);
+            bounded(e,e.r);
+          }
+        }
         if(e.phase==='rush'){
           for(const o of s.objects)if(!o.destroyed&&Math.hypot(e.x-o.x,e.y-o.y)<e.r+o.r){
             this.damageObject(o,1,.45,e.vx,e.vy);if(!o.destroyed){circleContact(e,e.r,o,.1);e.phase='recover';e.timer=.7;break;}

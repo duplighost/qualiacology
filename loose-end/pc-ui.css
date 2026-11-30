@@ -1,0 +1,46 @@
+/* PC interface scale: authored wording is retained. */
+/* The opaque scrim supplies contrast without a first-use GPU blur stall. */
+.modal{backdrop-filter:none}
+@media (min-width:1200px){
+  :root{--pc-space:clamp(22px,1.65vw,44px)}
+  .topbar{height:100px;padding:28px var(--pc-space);background:linear-gradient(#061115ed,transparent)}
+  .brand{font-size:28px;letter-spacing:-.8px}.brand span{font-size:11px;letter-spacing:4px;margin-top:10px}
+  .icon-button{width:44px;height:44px;border-radius:5px}.icon-button svg{width:23px;height:23px}.tools{gap:10px}
+  .room-heading{top:25px}.room-heading span{font-size:12px;letter-spacing:4px;margin-bottom:8px}.room-heading strong{font-size:26px}
+  .hud{top:105px;left:var(--pc-space);right:var(--pc-space)}
+  .health,.score{padding:14px 17px;background:#061419df;border-color:#c5ae7440;box-shadow:0 7px 25px #0002}
+  .health{min-width:170px}.health-pip{width:27px;height:13px}#health-pips{gap:8px}.health>span{font-size:12px;letter-spacing:1.3px;margin-top:12px}
+  .score{min-width:110px}.score>span{font-size:12px}.score>strong{font-size:32px}
+  .progress{width:300px;padding:14px 18px;top:0;background:#07161bdd}.progress-label>span{font-size:13px}.progress-label strong{font-size:18px}#enemy-status{font-size:12px;margin-top:10px}.progress-track{height:4px;margin-top:10px}
+  .boss-hud{bottom:60px;width:660px;padding:16px 23px 14px;box-shadow:0 8px 30px #0005}.boss-top>span{font-size:23px}.boss-top>strong{font-size:14px}.boss-track{height:7px;margin-top:12px}.boss-bottom{font-size:12px;margin-top:11px;letter-spacing:1.4px}.boss-hud p{font-size:15px;margin-top:9px}
+  .game-footer{padding:18px var(--pc-space);font-size:13px}.game-footer b,.game-footer>span:last-child{font-size:12px}.game-footer i{margin:0 12px}
+  .hint{bottom:80px;padding:14px 22px;font-size:16px;max-width:720px}.room-banner{padding:23px 40px}.room-banner>span{font-size:13px}.room-banner>strong{font-size:38px}.room-banner>small{font-size:16px;max-width:550px}
+  .combo{right:var(--pc-space);bottom:80px;min-width:150px}.combo>strong{font-size:60px}.combo>span{font-size:12px;letter-spacing:2px}
+  .menu-screen{padding:100px 9vw 50px;background:linear-gradient(90deg,#061013fa 0%,#071216e8 25%,#08151b87 49%,#07101305 78%),linear-gradient(0deg,#050e15b0,transparent 35%)}
+  .menu-card{width:490px}.menu-hero{width:min(51vw,850px);right:5%;filter:drop-shadow(28px 34px 22px #020b11b0)}
+  h1{font-size:clamp(126px,10vw,174px);letter-spacing:-8px}.eyebrow{font-size:12px;letter-spacing:3px}.edition{font-size:15px;letter-spacing:9px;margin:27px 0 32px}.intro{font-size:26px;max-width:460px}.description{font-size:18px;max-width:445px;line-height:1.65;margin-bottom:28px}
+  .primary-button{min-height:62px;font-size:19px}.secondary-button{min-height:56px;font-size:16px}.secondary-button small{font-size:14px}.text-button{font-size:16px}.howto{font-size:15px;gap:22px;margin-top:23px}.howto b{font-size:13px}.record{font-size:13px}
+  .menu-stamp{right:7%;bottom:8%}.menu-stamp span{font-size:13px}.menu-stamp strong{font-size:41px}
+  .panel{width:min(530px,100%);padding:40px}.panel h2{font-size:62px}.panel p:not(.eyebrow){font-size:17px}.encounter-panel{width:590px}.encounter-button{min-height:105px}.encounter-button strong{font-size:21px}.encounter-button small{font-size:15px}
+}
+@media (min-width:1800px) and (min-height:1100px){
+  .menu-card{width:540px}.menu-screen{padding-left:10vw}.menu-hero{width:900px;right:9%}.description{max-width:460px}.menu-stamp{right:9%}
+}
+@media (min-width:1000px) and (max-height:800px){
+  #pause-panel .panel{padding:24px 32px}
+  #pause-panel .eyebrow{font-size:10px;margin:0 0 12px}
+  #pause-panel h2{font-size:46px;margin:12px 0 18px}
+  #pause-panel .panel p:not(.eyebrow){font-size:15px;line-height:1.5;margin:10px 0}
+  #pause-panel .primary-button{min-height:48px;font-size:16px;margin-top:18px;padding:11px 16px}
+  #pause-panel .panel>.secondary-button{min-height:44px;font-size:14px;margin-top:8px;padding:10px 14px}
+  #pause-panel .text-button{min-height:36px;font-size:14px;margin-top:8px;padding:8px}
+  .menu-screen{align-items:flex-start;padding:92px 9vw 28px;overflow-y:auto}
+  .menu-card{width:430px}.menu-card .eyebrow{font-size:10px;margin:0 0 10px;letter-spacing:2px}.park-mark{font-size:17px}
+  h1{font-size:88px;letter-spacing:-5px;margin:10px 0 0;line-height:.79}
+  .edition{font-size:11px;letter-spacing:6px;margin:15px 0 17px}.intro{font-size:21px;margin-bottom:8px}.description{font-size:14px;line-height:1.45;margin-bottom:15px;max-width:410px}
+  .menu-card .primary-button{min-height:46px;font-size:16px;padding:10px 16px}.menu-card .secondary-button{min-height:43px;font-size:14px;padding:7px 10px}.menu-card .secondary-button small{font-size:12px;margin-top:3px}
+  .menu-secondary{gap:9px;margin-top:9px}.menu-card .howto{font-size:12px;margin-top:13px;padding-top:10px}.menu-card .howto b{font-size:11px}.menu-card .record{font-size:11px;margin:10px 0}
+  .menu-card #continue-run{min-height:38px;padding:7px 12px;margin-bottom:8px;font-size:14px}
+  .menu-hero{width:min(50vw,670px);right:4%;top:51%}.menu-stamp{bottom:8%;right:6%}.menu-stamp strong{font-size:31px}.menu-stamp span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.primary-button:active{transform:none}}

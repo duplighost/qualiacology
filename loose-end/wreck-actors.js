@@ -55,10 +55,9 @@
     path(c,f,part){polygon(c,part.poly.map(p=>this.point(f,p)));}
     body(c,f,cuts){c.save();for(const part of cuts){c.beginPath();c.rect(f.left-1,f.top-1,f.w+2,f.h+2);this.path(c,f,part);c.clip('evenodd');}this.renderer.sprite(c,f.key,0,0,f.w,f.h,0);c.restore();}
     piece(c,f,part,angle=0,dx=0,dy=0){
-      const pivot=this.point(f,part.pivot),asset=this.renderer.assets.get(f.key),crop=asset.spec.crop||{x:0,y:0,w:asset.image.naturalWidth,h:asset.image.naturalHeight};
-      const us=part.poly.map(p=>p[0]),vs=part.poly.map(p=>p[1]),u0=Math.min(...us),u1=Math.max(...us),v0=Math.min(...vs),v1=Math.max(...vs);
+      const pivot=this.point(f,part.pivot);
       c.save();c.translate(pivot[0]+dx,pivot[1]+dy);c.rotate(angle);c.translate(-pivot[0],-pivot[1]);c.beginPath();this.path(c,f,part);c.clip();
-      c.drawImage(asset.image,crop.x+u0*crop.w,crop.y+v0*crop.h,(u1-u0)*crop.w,(v1-v0)*crop.h,f.left+u0*f.w,f.top+v0*f.h,(u1-u0)*f.w,(v1-v0)*f.h);c.restore();
+      this.renderer.sprite(c,f.key,0,0,f.w,f.h,0);c.restore();
     }
     disk(c,f,x,y,r,angle){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.clip();c.translate(x,y);c.rotate(angle);c.translate(-x,-y);this.renderer.sprite(c,f.key,0,0,f.w,f.h,0);c.restore();}
     duration(actor,phase){
@@ -114,7 +113,7 @@
       else{line(c,-r*.94,-r*.13,-r*.94,r*.16,'#bd8b52',2.4);if(e.blockFlash>0){c.globalAlpha=Math.min(.55,e.blockFlash);line(c,r*.96,-r*.51,r*.96,r*.51,'#fff0bc',2.5);c.globalAlpha=1;}}
       c.restore();
       if(e.phase==='stunned'){const sag=p.reduced?0:Math.sin(p.age*8)*.04;line(c,-r*.40,-r*.75,r*.42,-r*.72+sag*r,'#cdbb8d',1.3);}
-      if(e.flash>0){c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.min(.55,e.flash*2.8);ellipse(c,0,0,r*.83,r*.68,'#f0d3a0');c.restore();}c.restore();return true;
+      if(e.flash>0&&!this.renderer.handlesSpriteFlash){c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.min(.55,e.flash*2.8);ellipse(c,0,0,r*.83,r*.68,'#f0d3a0');c.restore();}c.restore();return true;
     }
     drawTopiarist(c,b,t){
       if(!this.ready('topiarist'))return false;
