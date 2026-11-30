@@ -9,6 +9,14 @@
   const TAU = Math.PI * 2;
   const RATE = 22050;
   const MAX_VOICES = 36;
+  const PREWARM_SLICE_MS = 1.5;
+  const EFFECTS = ['collapse', 'win', 'dead', 'part-break', 'iron', 'wood', 'wood-break', 'glass', 'glass-break',
+    'porcelain', 'brass', 'machine-break', 'barrel', 'barrel-break', 'block', 'reflect', 'dash',
+    'foot-garden', 'foot-baths', 'foot-midway', 'warning-topiarist', 'warning-guard', 'warning-bathmaster',
+    'warning-steam', 'warning-thrower', 'warning-carousel', 'warning-rusher', 'shot-pearl', 'shot-spike',
+    'steam-on', 'steam-off', 'shutter', 'charge', 'sweep', 'pulse', 'hurt', 'exit', 'ui-close', 'ui-open'];
+  const TEXTURES = ['amb-garden', 'swing', 'chain', 'amb-baths', 'steam', 'amb-midway'];
+  const clock = () => root.performance && typeof root.performance.now === 'function' ? root.performance.now() : Date.now();
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
   const round = n => Math.round(finite(n) * 10000) / 10000;
@@ -226,6 +234,77 @@
     return buffer;
   }
 
+  // Cooperative copies preserve the original arithmetic (checked by exact sample
+  // hashes). Keep the synchronous path above: yielding within a generator is slower
+  // when drained at once. Idle work yields after at most 1,024 samples per loop.
+  function* renderEffect(ctx, name, variant) {
+    const d = definition(name), random = seeded(name + ':' + variant);
+    const detune = .965 + random() * .07;
+    const frames = Math.ceil(d.length * RATE), buffer = ctx.createBuffer(1, frames, RATE), samples = buffer.getChannelData(0);
+    const sin = Math.sin, exp = Math.exp, min = Math.min, max = Math.max, abs = Math.abs;
+    const colours = { low: new Float32Array(frames), band: new Float32Array(frames), high: new Float32Array(frames) };
+    const phases = d.modes.map(() => random() * .13);
+    yield;
+    let low = 0, upper = 0;
+    for (let i = 0; i < frames; i++) {
+      const white = random() * 2 - 1;
+      low += .046 * (white - low); upper += .48 * (white - upper);
+      colours.low[i] = low * 2.35; colours.band[i] = (upper - low) * 1.3; colours.high[i] = (white - upper) * .80;
+      if ((i & 1023) === 1023) yield;
+    }
+    // Render only each component's audible window. Recursive envelopes avoid
+    // thousands of exp() calls and keep first-use effects out of the frame budget.
+    for (const [hz, end, amp, decay, delay] of d.body) {
+      const first = Math.ceil(delay * RATE), last = min(frames, Math.ceil((delay + decay * 8) * RATE));
+      const sweep = decay * .45, decayStep = exp(-1 / (RATE * decay)), sweepStep = exp(-1 / (RATE * sweep));
+      let age = first / RATE - delay, envelope = amp * exp(-age / decay), frequencyEnvelope = exp(-age / sweep);
+      let phase = TAU * detune * (end * age + (hz - end) * sweep * (1 - frequencyEnvelope));
+      for (let i = first; i < last; i++, age += 1 / RATE) {
+        samples[i] += sin(phase) * envelope * min(1, age / .0018);
+        phase += TAU * detune * (end + (hz - end) * frequencyEnvelope) / RATE;
+        frequencyEnvelope *= sweepStep; envelope *= decayStep;
+        if ((i & 1023) === 1023) yield;
+      }
+    }
+    for (let j = 0; j < d.modes.length; j++) {
+      const [hz, amp, decay, delay, glide] = d.modes[j];
+      const first = Math.ceil(delay * RATE), last = min(frames, Math.ceil((delay + decay * 8) * RATE));
+      const decayStep = exp(-1 / (RATE * decay)), acceleration = TAU * detune * glide / (RATE * RATE);
+      let age = first / RATE - delay, envelope = amp * exp(-age / decay);
+      let phase = TAU * detune * (hz * age + glide * age * age / 2) + phases[j];
+      let phaseStep = TAU * detune * (hz + glide * age + glide / (2 * RATE)) / RATE;
+      for (let i = first; i < last; i++, age += 1 / RATE) {
+        samples[i] += sin(phase) * envelope * min(1, age / .0012);
+        phase += phaseStep; phaseStep += acceleration; envelope *= decayStep;
+        if ((i & 1023) === 1023) yield;
+      }
+    }
+    for (const [colour, amp, decay, delay, attack] of d.noise) {
+      const first = Math.ceil(delay * RATE), last = min(frames, Math.ceil((delay + decay * 8) * RATE)), data = colours[colour];
+      const decayStep = exp(-1 / (RATE * decay));
+      let age = first / RATE - delay, envelope = amp * exp(-age / decay);
+      for (let i = first; i < last; i++, age += 1 / RATE) {
+        samples[i] += data[i] * envelope * min(1, age / attack); envelope *= decayStep;
+        if ((i & 1023) === 1023) yield;
+      }
+    }
+    let peak = .001, lastIn = 0, lastOut = 0;
+    for (let i = 0; i < frames; i++) {
+      // A sub-audible DC blocker removes impact asymmetry without thinning its body.
+      const input = samples[i], output = input - lastIn + .995 * lastOut;
+      lastIn = input; lastOut = output;
+      samples[i] = output * min(1, (frames - i) / (RATE * .012));
+      peak = max(peak, abs(samples[i]));
+      if ((i & 1023) === 1023) yield;
+    }
+    const normalize = .88 / peak;
+    for (let i = 0; i < frames; i++) {
+      samples[i] *= normalize;
+      if ((i & 1023) === 1023) yield;
+    }
+    return buffer;
+  }
+
   function makeTexture(ctx, kind) {
     const length = kind.startsWith('amb-') ? 8 : 2.83;
     const sin = Math.sin, pow = Math.pow, max = Math.max;
@@ -253,6 +332,41 @@
       for (let i = 0; i < fade; i++) {
         const k = i / fade;
         data[frames - fade + i] = data[frames - fade + i] * (1 - k) + data[i] * k;
+      }
+    }
+    return buffer;
+  }
+
+  function* renderTexture(ctx, kind) {
+    const length = kind.startsWith('amb-') ? 8 : 2.83;
+    const sin = Math.sin, pow = Math.pow, max = Math.max;
+    const frames = Math.floor(length * RATE), buffer = ctx.createBuffer(2, frames, RATE);
+    yield;
+    for (let channel = 0; channel < 2; channel++) {
+      const random = seeded(kind + ':' + channel), data = buffer.getChannelData(channel);
+      let low = 0, mid = 0, drift = 0;
+      for (let i = 0; i < frames; i++) {
+        const t = i / RATE, white = random() * 2 - 1;
+        low += .017 * (white - low); mid += .18 * (white - mid); drift += .0004 * (white - drift);
+        if (kind === 'swing') data[i] = (mid - low) * .75 + low * .20;
+        else if (kind === 'chain') {
+          const pulse = pow(max(0, sin(t * 71 + .5 * sin(t * 43))), 18);
+          data[i] = (mid - low) * pulse * .35 + sin(t * 1781) * pulse * .026;
+        } else if (kind === 'steam') data[i] = (mid - low) * .62 + low * .25;
+        else {
+          const wave = .54 + .21 * sin(TAU * t / length + channel) + .14 * sin(TAU * t * 3 / length);
+          if (kind === 'amb-baths') data[i] = low * wave * .75 + sin(TAU * 48 * t) * .015 * wave + drift * .45;
+          else if (kind === 'amb-midway') data[i] = low * wave * .83 + sin(TAU * 36 * t) * .011 * wave + (mid - low) * .025;
+          else data[i] = low * wave * .95 + (mid - low) * .055 * wave;
+        }
+        if ((i & 1023) === 1023) yield;
+      }
+      // Overlap the loop ends; no sudden random-sample discontinuity at wrap.
+      const fade = Math.floor(.055 * RATE);
+      for (let i = 0; i < fade; i++) {
+        const k = i / fade;
+        data[frames - fade + i] = data[frames - fade + i] * (1 - k) + data[i] * k;
+        if ((i & 1023) === 1023) yield;
       }
     }
     return buffer;
@@ -295,6 +409,9 @@
       this.supported = !!(root.AudioContext || root.webkitAudioContext);
       this.unlocked = false; this.destroyed = false;
       this._voices = new Map(); this._tails = new Set(); this._buffers = new Map(); this._loopNodes = new Map();
+      this._warmQueue = []; this._warmJob = null; this._warmHandle = null; this._warmUsesIdle = false;
+      this._prewarm = { started: false, complete: false, total: TEXTURES.length + EFFECTS.length * 4,
+        prepared: 0, onDemand: 0, slices: 0, maxSliceMs: 0 };
       this._tracks = new Map(); this._loading = new Map(); this._failed = new Set(); this._errors = [];
       this._hazards = new Map(); this._cooldowns = new Map(); this._variants = new Map(); this._targets = new WeakMap();
       this._music = null; this._fadingMusic = null; this._desiredTrack = null; this._musicRequest = null;
@@ -324,7 +441,11 @@
       }
       this.unlocked = true;
       this._applyMix(); this._syncMusic();
-      return this._reconcileContext().then(() => this.context && this.context.state === 'running');
+      return this._reconcileContext().then(() => {
+        const running = !!this.context && this.context.state === 'running';
+        if (running) this._startPrewarm();
+        return running;
+      });
     }
 
     _buildGraph() {
@@ -415,8 +536,76 @@
       const variant = this._variants.get(name) || 0;
       this._variants.set(name, (variant + 1) % 4);
       const key = name + ':' + variant;
-      if (!this._buffers.has(key)) this._buffers.set(key, makeEffect(this.context, name, variant));
-      return this._buffers.get(key);
+      return this._cachedBuffer(key, () => makeEffect(this.context, name, variant));
+    }
+
+    _cachedBuffer(key, make) {
+      if (this._buffers.has(key)) return this._buffers.get(key);
+      // An early gameplay request keeps the original fast synchronous path.
+      // Discard its incomplete idle copy; no sound waits for a later callback.
+      // Preparation never advances the playback variant.
+      if (this._warmJob && this._warmJob.key === key) this._warmJob = null;
+      const buffer = make();
+      this._buffers.set(key, buffer); this._prewarm.onDemand++;
+      return buffer;
+    }
+
+    _startPrewarm() {
+      if (this.destroyed || !this.context || this._prewarm.started) return;
+      this._prewarm.started = true;
+      // Later-room ambience and resolution cues are prepared long before their
+      // first use. No playback nodes, music requests, or gain changes occur here.
+      const firstCues = ['collapse', 'win', 'dead', 'part-break'];
+      for (const name of firstCues) this._warmQueue.push({ key: name + ':0', name, variant: 0 });
+      for (const name of TEXTURES) this._warmQueue.push({ key: 'texture:' + name, name, texture: true });
+      for (let variant = 0; variant < 4; variant++) for (const name of EFFECTS) {
+        if (variant === 0 && firstCues.includes(name)) continue;
+        this._warmQueue.push({ key: name + ':' + variant, name, variant });
+      }
+      this._schedulePrewarm();
+    }
+
+    _schedulePrewarm() {
+      if (this.destroyed || this._prewarm.complete || this._warmHandle !== null) return;
+      this._warmUsesIdle = typeof root.requestIdleCallback === 'function';
+      const run = deadline => { this._warmHandle = null; this._prewarmSlice(deadline); };
+      this._warmHandle = this._warmUsesIdle ? root.requestIdleCallback(run, { timeout: 32 }) : root.setTimeout(run, 16);
+    }
+
+    _prewarmSlice(deadline) {
+      if (this.destroyed || !this.context || this.context.state === 'closed') return;
+      const start = clock();
+      // A busy renderer can starve idle callbacks, so the short timeout still
+      // makes a bounded slice of progress. It never drains a whole sample job.
+      const budget = deadline && !deadline.didTimeout && typeof deadline.timeRemaining === 'function'
+        ? Math.min(PREWARM_SLICE_MS, Math.max(.2, deadline.timeRemaining() - .5)) : PREWARM_SLICE_MS;
+      do {
+        if (!this._warmJob) {
+          let item;
+          while (this._warmQueue.length && !item) {
+            const candidate = this._warmQueue.shift();
+            if (!this._buffers.has(candidate.key)) item = candidate;
+          }
+          if (!item) { this._prewarm.complete = true; break; }
+          this._warmJob = { key: item.key, iterator: item.texture
+            ? renderTexture(this.context, item.name) : renderEffect(this.context, item.name, item.variant) };
+        }
+        const job = this._warmJob, step = job.iterator.next();
+        if (step.done) {
+          this._buffers.set(job.key, step.value); this._prewarm.prepared++; this._warmJob = null;
+        }
+      } while (clock() - start < budget);
+      this._prewarm.slices++;
+      this._prewarm.maxSliceMs = Math.max(this._prewarm.maxSliceMs, clock() - start);
+      if (!this._prewarm.complete) this._schedulePrewarm();
+    }
+
+    _cancelPrewarm() {
+      if (this._warmHandle !== null) {
+        if (this._warmUsesIdle && typeof root.cancelIdleCallback === 'function') root.cancelIdleCallback(this._warmHandle);
+        else root.clearTimeout(this._warmHandle);
+      }
+      this._warmHandle = null; this._warmQueue.length = 0; this._warmJob = null;
     }
 
     _pan(x) {
@@ -491,8 +680,8 @@
       if (this._loopNodes.has(name)) return this._loopNodes.get(name);
       const ctx = this.context, source = ctx.createBufferSource(), gain = ctx.createGain(), filter = ctx.createBiquadFilter(), pan = ctx.createStereoPanner();
       const key = 'texture:' + name;
-      if (!this._buffers.has(key)) this._buffers.set(key, makeTexture(ctx, name));
-      source.buffer = this._buffers.get(key); source.loop = true; source.loopStart = .055; source.loopEnd = source.buffer.duration; gain.gain.value = 0;
+      source.buffer = this._cachedBuffer(key, () => makeTexture(ctx, name));
+      source.loop = true; source.loopStart = .055; source.loopEnd = source.buffer.duration; gain.gain.value = 0;
       filter.type = 'lowpass'; filter.frequency.value = name === 'chain' ? 4400 : name === 'swing' ? 1600 : 3100; filter.Q.value = .4;
       source.connect(filter); filter.connect(gain); gain.connect(pan);
       pan.connect(name.startsWith('amb-') ? this._buses.ambience.input : this._impactBus);
@@ -834,7 +1023,8 @@
         loading: Array.from(this._loading.keys()), loadedTracks: Array.from(this._tracks.keys()), errors: this._errors.map(e => ({ ...e })),
         activeVoices: this._voices.size + this._tails.size, activeMusicSources: (this._music ? 1 : 0) + (this._fadingMusic ? 1 : 0) + (this._previewMusic ? 1 : 0),
         warningCount: Array.from(this._voices.values()).filter(v => v.category === 'warning').length,
-        cachedEffects: this._buffers.size, counters: { ...this._counters }, eventCounts: { ...this._eventCounts },
+        cachedEffects: this._buffers.size, prewarm: { ...this._prewarm, maxSliceMs: round(this._prewarm.maxSliceMs) },
+        counters: { ...this._counters }, eventCounts: { ...this._eventCounts },
         rms, peak: master.peak, duck: round(this._musicDuck), continuous: { ...this._continuous }, captureActive: !!this._capture, previewActive: this._previewActive };
     }
 
@@ -856,6 +1046,7 @@
       if (this.destroyed) return;
       this._endPreview();
       this._resetCombat(); this.destroyed = true;
+      this._cancelPrewarm();
       if (root.document) root.document.removeEventListener('visibilitychange', this._visibilityHandler);
       this.releaseCaptureStream();
       for (const request of this._loading.values()) if (request.controller) request.controller.abort();

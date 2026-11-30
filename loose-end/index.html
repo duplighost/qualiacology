@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#0b171b">
   <meta name="description" content="A kinetic cable-weight action game through a painted park after dark. Outmaneuver its guardians with swings, reversals, returns and well-timed dodges.">
   <title>LOOSE END — After Hours | Qualiacology</title>
-  <link rel="preload" href="assets/garden.png" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="wreck-style.css?v=5.3.0">
+  <link rel="preload" href="assets/garden-pc.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="wreck-style.css?v=6.0.0">
+  <link rel="stylesheet" href="pc-ui.css?v=6.0.0">
+  <link rel="stylesheet" href="pc-settings.css?v=6.0.0">
   <link rel="canonical" href="https://qualiacology.com/loose-end/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -82,13 +84,16 @@
     </section>
     <div id="error-message" role="alert" hidden>The game stopped responding. Reload the page to try again.</div>
   </main>
-  <script src="wreck-physics.js?v=5.3.0"></script>
-  <script src="hero-art.js?v=5.3.0"></script>
-  <script src="wreck-render.js?v=5.3.0"></script>
-  <script src="wreck-actors.js?v=5.3.0"></script>
+  <script src="wreck-physics.js?v=6.0.0"></script>
+  <script src="hero-art.js?v=6.0.0"></script>
+  <script>window.LOOSE_END_ART={garden:{src:"assets/garden-pc.webp"},"fixture-planter-pc":{src:"assets/planter-pc.webp"},"fixture-pool-pc":{src:"assets/pool-pc.webp"},"fixture-cabinet-pc":{src:"assets/midway-cabinet-pc.webp"}};</script>
+  <script src="wreck-render.js?v=6.0.0"></script>
+  <script src="wreck-actors.js?v=6.0.0"></script>
   <script>WreckActors.install(WreckRenderer);</script>
-  <script src="score-data.js?v=5.3.0"></script>
-  <script src="wreck-audio.js?v=5.3.0"></script>
-  <script src="wreck-game.js?v=5.3.0"></script>
+  <script src="pc-render.js?v=6.0.0"></script>
+  <script src="score-data.js?v=6.0.0"></script>
+  <script src="wreck-audio.js?v=6.0.0"></script>
+  <script src="pc-controls.js?v=6.0.0"></script>
+  <script src="wreck-game.js?v=6.0.0"></script>
 </body>
 </html>

@@ -388,7 +388,7 @@
       else this.pumpObject(c,r,world);
       }
       if(hp<.72&&o.kind!=='glass'){line(c,-r*.68,-r*.18,-r*.14,r*.07,'#0c121d',2);line(c,-r*.14,r*.07,r*.05,r*.5,'#0c121d',1.3);line(c,-r*.12,r*.04,r*.30,-r*.22,'#59666a',.7);}
-      if((o.flash||0)>0){c.globalAlpha=Math.min(.75,o.flash*4);c.globalCompositeOperation='screen';ellipse(c,0,-3,r*.94,r*.85,'#e5c892');}
+      if((o.flash||0)>0&&!this.handlesSpriteFlash){c.globalAlpha=Math.min(.75,o.flash*4);c.globalCompositeOperation='screen';ellipse(c,0,-3,r*.94,r*.85,'#e5c892');}
       c.restore();
       if(hp<1&&hp>0&&(o.maxHp||1)>1){const width=Math.max(24,r*1.15);box(c,o.x-width/2-1,o.y-r-14,width+2,5,'#07101c',2);box(c,o.x-width/2,o.y-r-13,width*hp,2.5,'#dbb16d',1);}
     }
@@ -578,7 +578,7 @@
         this.drawBossRemains(c,b,t);return;
       }
       if(b.kind==='carousel')this.drawCarousel(c,b,t);else if(b.kind==='bathmaster')this.drawBathmaster(c,b,t);else this.drawTopiarist(c,b,t);
-      if(b.flash>0){c.save();c.globalAlpha=Math.min(.45,b.flash*3.5);c.globalCompositeOperation='screen';ellipse(c,b.x,b.y-4,r*.90,r*.85,'#dbc391');c.restore();}
+      if(b.flash>0&&!this.handlesSpriteFlash){c.save();c.globalAlpha=Math.min(.45,b.flash*3.5);c.globalCompositeOperation='screen';ellipse(c,b.x,b.y-4,r*.90,r*.85,'#dbc391');c.restore();}
     }
     bossLeg(c,x,y,side,step,scale,world){
       const kneeX=x-9*scale+step*4*scale,kneeY=y+side*24*scale,footX=x+13*scale-step*5*scale,footY=y+side*37*scale;
@@ -777,7 +777,7 @@
       if(!this.sprite(c,key,0,0,size,size))this.drawUprightHero(c,direction,stride,t);
       // Small wrist fitting connects the cable to a readable hand rather than the character's feet.
       ellipse(c,gripX,gripY,3.4,3.1,gradient(c,gripX-3,gripY-3,gripX+3,gripY+3,['#d3b277','#755138','#382c27']));
-      if((p.flash||0)>0&&alive){c.save();c.globalAlpha=Math.min(.24,p.flash*.28);c.globalCompositeOperation='screen';ellipse(c,0,bodyY-8,19,31,'#ffe3bd');c.restore();}
+      if((p.flash||0)>0&&alive&&!this.handlesSpriteFlash){c.save();c.globalAlpha=Math.min(.24,p.flash*.28);c.globalCompositeOperation='screen';ellipse(c,0,bodyY-8,19,31,'#ffe3bd');c.restore();}
       c.restore();
     }
     drawUprightHero(c,direction,stride,t){
@@ -802,7 +802,7 @@
     }
     drawCableAndWeight(c,p,t){
       if(!p||!Number.isFinite(p.headX)||!Number.isFinite(p.headY))return;const physicalNodes=p.rope?.nodes||[{x:p.x,y:p.y},{x:p.headX,y:p.headY}],grip=this.heroGrip?.player===p?this.heroGrip:physicalNodes[0],nodes=[grip,...physicalNodes.slice(1)];
-      c.save();c.lineJoin='round';c.lineCap='round';const trace=(ox,oy)=>{c.beginPath();c.moveTo(nodes[0].x+ox,nodes[0].y+oy);for(let i=1;i<nodes.length;i++)c.lineTo(nodes[i].x+ox,nodes[i].y+oy);};
+      c.save();c.lineJoin='round';c.lineCap='round';const trace=(ox,oy)=>{c.beginPath();c.moveTo(nodes[0].x+ox,nodes[0].y+oy);for(let i=1;i<nodes.length-1;i++){const a=nodes[i-1],b=nodes[i],d=nodes[i+1],la=Math.hypot(b.x-a.x,b.y-a.y),lb=Math.hypot(d.x-b.x,d.y-b.y),nearWall=(this.currentState?.walls||[]).some(w=>b.x>w.x-16&&b.x<w.x+w.w+16&&b.y>w.y-16&&b.y<w.y+w.h+16),rr=Math.min(nearWall?2:14,la*.30,lb*.30);if(la>.01&&lb>.01){c.lineTo(b.x-(b.x-a.x)/la*rr+ox,b.y-(b.y-a.y)/la*rr+oy);c.quadraticCurveTo(b.x+ox,b.y+oy,b.x+(d.x-b.x)/lb*rr+ox,b.y+(d.y-b.y)/lb*rr+oy);}else c.lineTo(b.x+ox,b.y+oy);}const end=nodes[nodes.length-1];c.lineTo(end.x+ox,end.y+oy);};
       trace(5,8);c.strokeStyle='rgba(1,7,16,.40)';c.lineWidth=7;c.stroke();trace(0,0);c.strokeStyle='#0c1a28';c.lineWidth=6.3;c.stroke();c.strokeStyle='#8f907b';c.lineWidth=4.1;c.stroke();c.strokeStyle='rgba(219,215,169,.65)';c.lineWidth=1.25;c.stroke();
       let traveled=0;for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i],length=Math.hypot(b.x-a.x,b.y-a.y);if(length<.01)continue;const ux=(b.x-a.x)/length,uy=(b.y-a.y)/length;for(let d=(8-traveled%8)%8;d<length;d+=8){const x=a.x+ux*d,y=a.y+uy*d;line(c,x-ux*1.5-uy*1.5,y-uy*1.5+ux*1.5,x+ux*1.5+uy*1.5,y+uy*1.5-ux*1.5,'#3b4d55',1.2);}traveled+=length;}
       const x=p.headX,y=p.headY,r=p.headR||25;shadow(c,x+9,y+12,r*1.3,r,.65);c.translate(x,y);

@@ -1,0 +1,53 @@
+/* PC options deliberately share the game's existing gold and deep teal palette. */
+.pc-modal { z-index: 18; }
+.pc-panel { width: min(540px,100%); }
+.pc-panel h2 { font-size: 35px; letter-spacing: -1px; margin: 12px 0 25px; }
+.pc-option { margin: 0 0 17px; }
+.pc-option label { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 14px; font-weight: 700; color: #efdfbf; }
+.pc-option output { font-variant-numeric: tabular-nums; color: #e8bd76; font-size: 13px; }
+.pc-option input[type=range] { width: 100%; min-height: 29px; margin: 7px 0 0; accent-color: #e1ba78; cursor: pointer; }
+.pc-option small { display: block; font-size: 11px; line-height: 1.5; color: #afbfbb; }
+.pc-checks { display: flex; gap: 18px; flex-wrap: wrap; margin: 8px 0 22px; }
+.pc-checks label { display: flex; align-items: center; gap: 9px; color: #d9d9c4; font-size: 13px; cursor: pointer; }
+.pc-checks input { accent-color: #d5ac6c; width: 17px; height: 17px; }
+.pc-controls-list { margin: 0; padding-top: 15px; border-top: 1px solid #b49b6140; }
+.pc-bindings { margin: 0 0 19px; padding: 10px 12px; border: 1px solid #b49b6140; border-radius: 3px; }
+.pc-bindings summary { color: #edc68a; font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 0; }
+.pc-panel .pc-bindings p { font-size: 11px; line-height: 1.5; margin: 10px 0; }
+.pc-binding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.pc-binding-grid label { display: flex; justify-content: space-between; align-items: center; gap: 7px; color: #e0dac8; font-size: 12px; }
+.pc-binding-grid button { min-width: 74px; min-height: 31px; border: 1px solid #b7a06d77; border-radius: 3px; background: #0c191d; color: #f4d49c; font-size: 12px; cursor: pointer; }
+.pc-binding-grid button.listening { min-width: 95px; background: #624b2b; border-color: #ffe0a1; }
+.pc-bindings .pc-binding-status { min-height: 16px; color: #f1c88f; }
+.pc-bindings>small { display: block; font-size: 10px; line-height: 1.6; color: #bac8bc; }
+.pc-deadzone { margin: 17px 0 0; }
+.pc-deadzone label { font-size: 12px; }
+.pc-bindings .text-button { font-size: 11px; margin: 11px 0 0; padding: 7px 0; }
+.pc-controls-list div + div { margin-top: 13px; }
+.pc-controls-list dt { color: #e9c486; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+.pc-controls-list dd { margin: 0; font-size: 12px; line-height: 1.6; color: #bccbc1; }
+.pc-panel .pc-save-note { font-size: 11px; margin: 19px 0 0; color: #9fb5b0; }
+.continue-run { width: 100%; margin: 0 0 10px; min-height: 44px; border-color: #d8b46b99; color: #f1d79f; }
+#pc-preparing { margin: 0 0 13px; color: #c1cfc3; font-size: 11px; line-height: 1.6; }
+.pc-preparing-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 5px; }
+.pc-preparing-percent { color: #edc58b; font-variant-numeric: tabular-nums; }
+#pc-preparing progress { display: block; width: 100%; height: 3px; border: 0; border-radius: 2px; accent-color: #edc58b; }
+#pc-preparing progress::-webkit-progress-bar { background: #2b3b3d; border-radius: 2px; }
+#pc-preparing progress::-webkit-progress-value { background: #d9b679; border-radius: 2px; }
+#play:disabled, #practice:disabled, #encounters:disabled, #continue-run:disabled { opacity: .5; cursor: progress; }
+.pc-performance { position: absolute; right: 28px; top: 73px; z-index: 9; pointer-events: none; padding: 4px 7px; border-radius: 3px; background: #09151dd9; color: #d6dac8; font: 11px/1.5 ui-monospace,Consolas,monospace; font-variant-numeric: tabular-nums; }
+.controller-help { display: none; }
+.using-gamepad .desktop-help { display: none !important; }
+.using-gamepad .controller-help { display: flex; gap: 22px; }
+.game-footer .controller-help { order: -1; gap: 18px; }
+.game-footer .controller-help b { margin-right: 4px; }
+.pc-reduced-motion .damage-flash::after { animation: none !important; }
+.pc-reduced-motion .room-banner { transition: opacity .12s; transform: translate(-50%,0); }
+.pc-panel :focus-visible, #pc-settings:focus-visible, #continue-run:focus-visible { outline: 2px solid #ffe3aa; outline-offset: 5px; }
+@media (max-width: 600px) {
+  .pc-panel h2 { font-size: 29px; }
+  .pc-performance { right: 15px; top: 64px; font-size: 10px; }
+  .using-gamepad .controller-help { gap: 12px; }
+  .pc-checks { gap: 12px; }
+  .pc-binding-grid { gap: 8px; }
+}

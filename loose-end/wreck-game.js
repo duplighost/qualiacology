@@ -1,12 +1,13 @@
 /* LOOSE END — input, sound, scenes and a small DOM interface. */
 (() => {
   'use strict';
-  const VERSION = '5.3.0-after-hours';
+  const VERSION = '6.0.0-pc';
   const $ = id => document.getElementById(id);
   const canvas = $('world');
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const coarse = () => matchMedia('(pointer: coarse)').matches;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const qaEnabled = new URLSearchParams(location.search).has('qa');
+  const CHECKPOINT_KEY = 'loose-end-afterhours-checkpoint-v1';
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
   const savedSettings = read('loose-end-settings-v1', {});
@@ -17,12 +18,73 @@
     if (typeof value === 'number' && Number.isFinite(value)) settings[key] = clamp(value, 0, 1);
   }
   let scene = 'menu', practice = false, encounter = null, match, renderer, lastTime = 0, accumulator = 0, frames = 0;
-  let frameAverage = 16.7, renderAverage = 0;
+  let frameAverage = 16.7, renderAverage = 0, lastHUD = 0, lastSnapshot = 0;
   let demoTime = 0, bannerUntil = 0, hintUntil = 0, dashQueued = false;
+  let pendingGuardianBanner = null;
+  let graphicsReady = false, graphicsProgress = 0, graphicsPreparationMS = 0;
   let gameAudio, audioPanelReturnFocus, audioPanelResume = false;
+  let pcControls, pcSettings = { ...LooseEndPC.defaults }, padInput = null, qaInput = null, qaDriver = null, qaFrozen = false, capture = null;
+  let bindings = { ...LooseEndPC.defaultBindings };
+  const movementKeys = new Set();
+  function refreshBindings() {
+    bindings = { ...pcSettings.bindings }; movementKeys.clear();
+    for (const key of [bindings.up, bindings.left, bindings.down, bindings.right, 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) movementKeys.add(key);
+  }
+  const diagnostics = { errors: [], events: [] };
   const keys = new Set(), pointer = { x: 0, y: 0, seen: false };
   const touches = { move: null, aim: null };
   const input = { mx: 0, my: 0, target: null, dash: false, view: null };
+
+  function reportError(error, where = 'runtime') {
+    const text = error?.stack || error?.message || String(error);
+    diagnostics.errors.push({ where, text, at: new Date().toISOString() });
+    if (diagnostics.errors.length > 20) diagnostics.errors.shift();
+    console.error('Loose End ' + where + ' error:', error);
+  }
+  function readCheckpoint() { return LooseEndPC.decodeCheckpoint(read(CHECKPOINT_KEY, null)); }
+  function checkpointAtStage() {
+    if (practice || encounter !== null || !match || match.state.phase === 'won') return;
+    const s = match.state;
+    const checkpoint = { schema: 1, campaign: 'after-hours', roomIndex: s.roomIndex,
+      score: match._roomStartScore || 0, hp: s.player.hp, seed: match._seed >>> 0, savedAt: new Date().toISOString() };
+    save(CHECKPOINT_KEY, checkpoint); pcControls?.refreshCheckpoint(checkpoint);
+  }
+  function continueGame() {
+    if (!graphicsReady) return false;
+    const checkpoint = readCheckpoint();
+    if (!checkpoint) { pcControls?.refreshCheckpoint(null); return false; }
+    startGame(false, null, checkpoint); return true;
+  }
+  function configurePC(value) {
+    const graphicsChanged = ['renderScale','effectsIntensity','screenShake','cameraZoom','reducedMotion'].some(key => pcSettings[key] !== value[key]);
+    pcSettings = { ...value }; refreshBindings(); refreshInputHint();
+    if (renderer && graphicsChanged) { renderer.configure?.(pcSettings); resize(); }
+  }
+  async function prepareGraphics() {
+    const status = document.createElement('div'); status.id = 'pc-preparing';
+    status.innerHTML = '<div class="pc-preparing-row"><span role="status" aria-live="polite">Preparing the park…</span><span class="pc-preparing-percent" aria-hidden="true">0%</span></div><progress max="1" value="0" aria-label="Preparing the park"></progress>';
+    $('continue-run').before(status); $('menu').setAttribute('aria-busy', 'true');
+    const buttons = ['play','practice','encounters','continue-run'].map($);
+    for (const button of buttons) button.disabled = true;
+    const started = performance.now();
+    const progress = value => {
+      const fraction = typeof value === 'number' ? value : (value?.completed ?? value?.done ?? 0) / Math.max(1, value?.total || 1);
+      if (!Number.isFinite(fraction)) return;
+      graphicsProgress = Math.max(graphicsProgress, clamp(fraction, 0, 1));
+      status.querySelector('progress').value = graphicsProgress;
+      status.querySelector('.pc-preparing-percent').textContent = Math.floor(graphicsProgress * 100) + '%';
+    };
+    try {
+      await renderer.prepareAssets(progress);
+      graphicsPreparationMS = performance.now() - started; graphicsReady = true; graphicsProgress = 1;
+      status.hidden = true; $('menu').setAttribute('aria-busy', 'false');
+      for (const button of buttons) button.disabled = false;
+    } catch (error) {
+      graphicsPreparationMS = performance.now() - started;
+      status.querySelector('[role="status"]').textContent = 'Preparation failed. Reload to try again.';
+      $('menu').setAttribute('aria-busy', 'false'); reportError(error, 'graphics preparation'); $('error-message').hidden = false;
+    }
+  }
 
   function unlockAudio() { gameAudio?.unlock(); }
   function syncAudio() {
@@ -65,33 +127,61 @@
   function clearInputs() {
     keys.clear(); touches.move = null; touches.aim = null; pointer.seen = false;
     input.mx = input.my = 0; input.target = null; input.dash = false; dashQueued = false;
+    qaInput = null; qaDriver = null;
   }
   function banner(kicker, title, note = '', duration = 1.5) {
     $('banner-kicker').textContent = kicker; $('banner-title').textContent = title;
     $('banner-note').textContent = note; $('room-banner').classList.add('show');
     bannerUntil = performance.now() + duration * 1000;
   }
+  function deferGuardianBanner() {
+    const s = match.state;
+    if (pendingGuardianBanner?.player === s.player && pendingGuardianBanner.roomIndex === s.roomIndex) return;
+    pendingGuardianBanner = { player: s.player, roomIndex: s.roomIndex, at: s.time + .55 };
+    $('room-banner').classList.remove('show');
+  }
+  function updateGuardianBanner() {
+    if (!pendingGuardianBanner) return;
+    const s = match.state, pending = pendingGuardianBanner;
+    if ((scene !== 'play' && scene !== 'pause') || s.player !== pending.player || s.roomIndex !== pending.roomIndex) { pendingGuardianBanner = null; return; }
+    if (scene === 'play' && s.time >= pending.at) {
+      pendingGuardianBanner = null;
+      banner('GUARDIAN DOWN', 'WAY CLEAR', 'Take the open exit.', 1.4);
+    }
+  }
   function roomBanner() {
     const s = match.state;
     banner(practice ? 'FREE SMASH' : encounter !== null ? 'ENCOUNTER PRACTICE' : (s.roomType === 'boss' ? 'GUARDIAN' : 'STAGE') + ' ' + String(s.roomIndex + 1).padStart(2, '0') + ' / ' + String(s.roomCount || 6).padStart(2, '0'),
       s.roomName, s.roomSubtitle || 'Break enough targets to open the exit.', 1.45);
   }
+  function inputHint() {
+    return pcControls?.mode === 'gamepad'
+      ? 'Left stick moves. Sweep the right stick to swing. A, B, or a shoulder button dodges.'
+      : coarse() ? 'Left thumb moves. Sweep your right thumb to smash the marked targets.'
+      : 'Sweep the weight through targets. ' + (pcControls?.movementLabel() || 'WASD') + ' moves you. ' + (pcControls?.dashLabel() || 'Space') + ' dodges.';
+  }
+  function refreshInputHint() { if (!$('hint').hidden && $('hint').textContent !== inputHint()) $('hint').textContent = inputHint(); }
   function onEvent(event) {
     if (scene !== 'play') return;
-    if (event.type === 'room') syncAudio();
+    renderer?.onEvent?.(event, match.state);
+    if (qaEnabled) { diagnostics.events.push({ ...event, at: match.state.time }); if (diagnostics.events.length > 150) diagnostics.events.shift(); }
+    if (event.type === 'room') { pendingGuardianBanner = null; syncAudio(); checkpointAtStage(); }
     gameAudio?.event(event, match.state);
     const power = clamp(event.power ?? .6, 0, 1);
     if (event.type === 'break') {
       if (match.state.destroyed >= 2) $('hint').hidden = true;
       if (coarse() && power > .7 && navigator.vibrate) navigator.vibrate(10);
     } else if (event.type === 'boss-break') {
-      banner('GUARDIAN DOWN', 'WAY CLEAR', 'Take the open exit.', 1.4);
+      deferGuardianBanner();
     } else if (event.type === 'hurt') {
-      $('game').classList.remove('damage-flash');
-      void $('game').offsetWidth; $('game').classList.add('damage-flash');
+      if (!pcSettings.reducedMotion && pcSettings.effectsIntensity > 0) {
+        $('game').classList.remove('damage-flash');
+        void $('game').offsetWidth; $('game').classList.add('damage-flash');
+      }
       if (coarse() && navigator.vibrate) navigator.vibrate(25);
     } else if (event.type === 'exit') {
-      banner(match.state.roomType === 'boss' ? 'GUARDIAN DOWN' : 'WAY CLEAR', 'EXIT OPEN', 'Walk through the open archway.', 1.2);
+      if (match.state.roomType === 'boss') deferGuardianBanner();
+      else banner('WAY CLEAR', 'EXIT OPEN', 'Walk through the open archway.', 1.2);
     } else if (event.type === 'room') roomBanner();
     else if (event.type === 'win' || event.type === 'dead') showResult(event.type === 'win');
   }
@@ -101,15 +191,15 @@
     if (!visible) $('boss-hud').hidden = true;
     document.body.classList.toggle('playing', visible);
   }
-  function startGame(free = false, chosenEncounter = null) {
-    unlockAudio(); practice = free; encounter = chosenEncounter; clearInputs(); scene = 'starting';
-    match = new WreckPhysics.Match({ onEvent, practice, encounter });
+  function startGame(free = false, chosenEncounter = null, checkpoint = null) {
+    if (!graphicsReady) return false;
+    pendingGuardianBanner = null; unlockAudio(); practice = free; encounter = chosenEncounter; clearInputs(); scene = 'starting';
+    match = new WreckPhysics.Match({ onEvent, practice, encounter, ...(checkpoint ? {seed: checkpoint.seed} : {}) });
+    if (checkpoint) { match.state.score = checkpoint.score; match.loadRoom(checkpoint.roomIndex, checkpoint.hp); }
     scene = 'play'; match.start();
     $('menu').hidden = true; $('encounter-panel').hidden = true; $('pause-panel').hidden = true; $('result-panel').hidden = true;
     $('combo').hidden = true; showGameUI(true);
-    $('hint').textContent = coarse()
-      ? 'Left thumb moves. Sweep your right thumb to smash the marked targets.'
-      : 'Sweep the weight through targets. WASD moves you. Space dodges.';
+    $('hint').textContent = inputHint();
     $('hint').hidden = match.state.roomType === 'boss'; hintUntil = performance.now() + 6500;
     accumulator = 0; lastTime = performance.now();
     roomBanner(); syncAudio(); updateHUD(); canvas.focus({ preventScroll: true });
@@ -126,14 +216,14 @@
     accumulator = 0; lastTime = performance.now(); canvas.focus({ preventScroll: true }); syncAudio(); updateHUD();
   }
   function retryRoom() {
-    unlockAudio(); clearInputs(); scene = 'starting';
+    pendingGuardianBanner = null; unlockAudio(); clearInputs(); scene = 'starting';
     match.retry(); scene = 'play'; match.start();
     $('pause-panel').hidden = true; $('result-panel').hidden = true; $('combo').hidden = true;
     showGameUI(true); accumulator = 0; lastTime = performance.now(); roomBanner();
     canvas.focus({ preventScroll: true }); syncAudio(); updateHUD();
   }
   function showResult(won) {
-    scene = 'over'; clearInputs(); $('result-panel').hidden = false;
+    pendingGuardianBanner = null; scene = 'over'; clearInputs(); $('result-panel').hidden = false;
     $('room-banner').classList.remove('show'); $('hint').hidden = true; $('combo').hidden = true;
     $('touch-dash').hidden = true;
     const s = match.state;
@@ -146,6 +236,10 @@
     $('retry').dataset.won = String(won);
     const best = Math.max(Number(read('loose-end-afterhours-best-v1', 0)) || 0, s.score);
     if (encounter === null) save('loose-end-afterhours-best-v1', best); updateRecord();
+    if (won && !practice && encounter === null) {
+      try { localStorage.removeItem(CHECKPOINT_KEY); } catch {}
+      pcControls?.refreshCheckpoint(null);
+    }
     syncAudio(); $('retry').focus({ preventScroll: true }); updateHUD();
   }
   function updateRecord() {
@@ -153,6 +247,7 @@
     $('record').hidden = !best; $('record').textContent = 'BEST NIGHT  ' + Math.round(best).toLocaleString();
   }
   function makeDemo() {
+    pendingGuardianBanner = null;
     match = new WreckPhysics.Match({ onEvent, practice: true, seed: 842 });
     match.start(); demoTime = 0;
   }
@@ -160,7 +255,9 @@
     clearInputs(); scene = 'menu'; showGameUI(false);
     $('menu').hidden = false; $('encounter-panel').hidden = true; $('pause-panel').hidden = true; $('result-panel').hidden = true;
     $('room-banner').classList.remove('show'); $('combo').hidden = true; $('hint').hidden = true;
-    practice = false; encounter = null; makeDemo(); syncAudio(); updateRecord(); $('play').focus({ preventScroll: true });
+    practice = false; encounter = null; makeDemo(); syncAudio(); updateRecord();
+    const checkpoint = readCheckpoint(); pcControls?.refreshCheckpoint(checkpoint);
+    (checkpoint ? $('continue-run') : $('play')).focus({ preventScroll: true });
   }
   function updateHUD() {
     if (!match || !renderer) return;
@@ -207,11 +304,15 @@
     $('combo-number').textContent = combo + '×';
     $('combo-label').textContent = combo >= 8 ? 'BEAUTIFUL DAMAGE' : combo >= 4 ? 'FULL SWING' : 'KEEP BREAKING';
     $('combo-fill').style.transform = 'scaleX(' + clamp(comboTime / (s.comboDuration || 3), 0, 1) + ')';
+  }
+  function inspectState() {
+    if (!match || !renderer) return { version: VERSION, scene };
+    const s = match.state, p = s.player;
     const pos = renderer.worldToScreen(p.x, p.y), head = renderer.worldToScreen(p.headX, p.headY);
     const nodes = p.rope.nodes, anchor = nodes[0];
     const center = renderer.worldToScreen(s.exit.x + s.exit.w / 2, s.exit.y + s.exit.h / 2);
     const number = x => Math.round((Number(x) || 0) * 10) / 10;
-    canvas.dataset.state = JSON.stringify({
+    return {
       version: VERSION, scene, phase: s.phase, time: number(s.time), frameMS:number(frameAverage),renderMS:number(renderAverage),roomIndex: s.roomIndex,
       roomName: s.roomName, roomType: s.roomType, theme: s.theme, roomCount: s.roomCount, encounter, destroyed: s.destroyed, required: s.required, score: s.score, combo: s.combo,
       player: { x: number(p.x), y: number(p.y), hp: p.hp, screenX: number(pos.x), screenY: number(pos.y), headX: number(p.headX), headY: number(p.headY), headScreenX: number(head.x), headScreenY: number(head.y), dashCooldown: number(p.dashCooldown) },
@@ -224,16 +325,19 @@
       hazards:(s.hazards||[]).map(h=>({id:h.id,x:h.x,y:h.y,r:h.r,phase:h.phase,timer:number(h.timer),disabled:h.disabled})),
       art: renderer.assets ? [...renderer.assets].filter(([,value])=>value.ready).map(([key])=>key) : [],
       combat:s.combat,view:input.view,audio:gameAudio?.inspect() || null,
+      settings:{...pcSettings},controller:pcControls?.mode || 'keyboard',
+      canvas:{width:canvas.width,height:canvas.height,cssWidth:innerWidth,cssHeight:innerHeight},
       input: { mx: input.mx, my: input.my, target: input.target }, touches: { move: !!touches.move, aim: !!touches.aim }
-    });
+    };
   }
   function gatherInput() {
     const viewA = renderer.screenToWorld(0, 0);
     const viewB = renderer.screenToWorld(innerWidth, innerHeight);
     input.view = { left: Math.min(viewA.x, viewB.x), right: Math.max(viewA.x, viewB.x),
       top: Math.min(viewA.y, viewB.y), bottom: Math.max(viewA.y, viewB.y) };
-    input.mx = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
-    input.my = (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0);
+    input.mx = (keys.has(bindings.right) || keys.has('ArrowRight') ? 1 : 0) - (keys.has(bindings.left) || keys.has('ArrowLeft') ? 1 : 0);
+    input.my = (keys.has(bindings.down) || keys.has('ArrowDown') ? 1 : 0) - (keys.has(bindings.up) || keys.has('ArrowUp') ? 1 : 0);
+    if (!input.mx && !input.my && padInput && pcControls.mode === 'gamepad') { input.mx = padInput.mx; input.my = padInput.my; }
     if (touches.move) {
       const t = touches.move, dx = t.x - t.ox, dy = t.y - t.oy, distance = Math.hypot(dx, dy);
       if (distance > 5) {
@@ -253,8 +357,41 @@
         const amount = clamp(distance / 75, .15, 1);
         input.target = { x: match.state.player.x + direction.x * reach * amount, y: match.state.player.y + direction.y * reach * amount };
       }
-    } else if (pointer.seen) input.target = renderer.screenToWorld(pointer.x, pointer.y);
+    } else if (padInput && pcControls.mode === 'gamepad' && Math.hypot(padInput.ax, padInput.ay) > .01) {
+      const direction = renderer.screenVectorToWorld(padInput.ax, padInput.ay);
+      const p = match.state.player, reach = p.rope.length + 25;
+      input.target = { x: p.x + direction.x * reach, y: p.y + direction.y * reach };
+    } else if (pointer.seen && pcControls.mode !== 'gamepad') input.target = renderer.screenToWorld(pointer.x, pointer.y);
     input.dash = dashQueued;
+    if (qaInput) {
+      input.mx = clamp(Number(qaInput.mx) || 0, -1, 1); input.my = clamp(Number(qaInput.my) || 0, -1, 1);
+      input.target = qaInput.target || null; input.dash = !!qaInput.dash || dashQueued;
+    }
+  }
+  function pollController() {
+    padInput = pcControls.poll();
+    if (!padInput) return;
+    if (padInput.active) { pointer.seen = false; refreshInputHint(); }
+    if (padInput.pause) {
+      unlockAudio();
+      if (pcControls.opened) pcControls.close();
+      else if (!$('audio-panel').hidden) closeAudioPanel();
+      else if (scene === 'play') pauseGame();
+      else if (scene === 'pause') resumeGame();
+      else if (scene === 'menu') { if (!continueGame()) startGame(false); }
+      return;
+    }
+    if (scene === 'play') { if (padInput.dash) { dashQueued = true; unlockAudio(); } return; }
+    if (padInput.back) {
+      if (pcControls.opened) pcControls.close();
+      else if (!$('audio-panel').hidden) closeAudioPanel();
+      else if (scene === 'pause') resumeGame();
+      else if (scene === 'select') { scene = 'menu'; $('encounter-panel').hidden = true; $('encounters').focus(); }
+      else if (scene === 'over') toMenu();
+      return;
+    }
+    if (padInput.confirm) unlockAudio();
+    pcControls.navigate(padInput);
   }
   function animateDemo(dt) {
     demoTime += dt;
@@ -270,24 +407,39 @@
       const elapsed = Math.max(0, now - lastTime);
       if (elapsed < 500) frameAverage += (elapsed - frameAverage) * .05;
       const dt = clamp(elapsed / 1000, 0, .065); lastTime = now;
-      if (scene === 'play') {
+      pollController();
+      if (scene === 'play' && !qaFrozen) {
         gatherInput(); accumulator += dt;
         for (let step = 0; accumulator >= 1 / 120 && step < 9; step++) {
+          if (qaDriver) {
+            const controls = qaDriver(match.state, 1 / 120) || {};
+            input.mx = clamp(Number(controls.mx) || 0, -1, 1); input.my = clamp(Number(controls.my) || 0, -1, 1);
+            input.target = controls.target || null; input.dash = !!controls.dash;
+          }
+          renderer.captureTransforms?.(match.state);
           match.update(1 / 120, input); accumulator -= 1 / 120;
-          input.dash = false; dashQueued = false;
+          input.dash = false; dashQueued = false; if (qaInput) qaInput.dash = false;
           if (scene !== 'play') { accumulator = 0; break; }
         }
-      } else if (scene === 'menu' || scene === 'select') animateDemo(dt);
-      if (reducedMotion) match.state.shake = 0;
+      } else if (!qaFrozen && (scene === 'menu' || scene === 'select')) animateDemo(dt);
+      updateGuardianBanner();
       const renderStart = performance.now();
-      renderer.render(match.state, { ...input, touches, pointer: pointer.seen ? pointer : null, scene, reducedMotion });
-      renderAverage += (performance.now() - renderStart - renderAverage) * .05;
+      renderer.render(match.state, { ...input, touches, pointer: pointer.seen ? pointer : null, scene,
+        reducedMotion: pcSettings.reducedMotion, settings: pcSettings, effectsIntensity: pcSettings.effectsIntensity,
+        screenShake: pcSettings.screenShake, cameraZoom: pcSettings.cameraZoom,
+        interpolation: scene === 'play' && !qaFrozen ? accumulator * 120 : 1 });
+      const renderMS = performance.now() - renderStart;
+      renderAverage += (renderMS - renderAverage) * .05;
+      if (capture && capture.frames.length < 18000) { capture.frames.push(elapsed); capture.render.push(renderMS); }
       syncAudio();
-      if (++frames % 5 === 0) updateHUD();
+      frames++;
+      if (now - lastHUD >= 1000 / 30) { updateHUD(); lastHUD = now; }
+      if (qaEnabled && now - lastSnapshot >= 250) { canvas.dataset.state = JSON.stringify(inspectState()); lastSnapshot = now; }
+      pcControls.updatePerformance(now, frameAverage);
       if (now > bannerUntil) $('room-banner').classList.remove('show');
       if (now > hintUntil) $('hint').hidden = true;
       requestAnimationFrame(tick);
-    } catch (error) { console.error('Loose End game error:', error); $('error-message').hidden = false; }
+    } catch (error) { reportError(error); clearInputs(); $('error-message').hidden = false; }
   }
 
   canvas.addEventListener('pointerdown', event => {
@@ -300,7 +452,7 @@
         touches[role] = { id: event.pointerId, ox: event.clientX, oy: event.clientY, x: event.clientX, y: event.clientY };
         canvas.setPointerCapture(event.pointerId);
       }
-    } else { pointer.x = event.clientX; pointer.y = event.clientY; pointer.seen = true; }
+    } else { pcControls.useKeyboard(); pointer.x = event.clientX; pointer.y = event.clientY; pointer.seen = true; }
   });
   canvas.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || event.pointerType === 'pen') {
@@ -308,7 +460,7 @@
         const t = touches[role];
         if (t && t.id === event.pointerId) { t.x = event.clientX; t.y = event.clientY; event.preventDefault(); }
       }
-    } else if (scene === 'play') { pointer.x = event.clientX; pointer.y = event.clientY; pointer.seen = true; }
+    } else if (scene === 'play') { pcControls.useKeyboard(); refreshInputHint(); pointer.x = event.clientX; pointer.y = event.clientY; pointer.seen = true; }
   });
   function releaseTouch(event) { for (const role of ['move','aim']) if (touches[role]?.id === event.pointerId) touches[role] = null; }
   for (const name of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(name, releaseTouch);
@@ -316,8 +468,10 @@
   $('touch-dash').addEventListener('pointerdown', event => {
     event.preventDefault(); if (scene === 'play') { dashQueued = true; unlockAudio(); }
   });
-  const movementKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
   document.addEventListener('keydown', event => {
+    pcControls?.useKeyboard();
+    if (scene === 'play') refreshInputHint();
+    if (pcControls?.keydown(event)) return;
     if (!$('audio-panel').hidden) {
       if (event.code === 'Escape') { event.preventDefault(); closeAudioPanel(); }
       if (event.code === 'Tab') {
@@ -336,11 +490,17 @@
     if (scene === 'over' && event.code === 'KeyR' && !event.repeat) { event.preventDefault(); if (match.state.phase === 'won') startGame(false, encounter); else retryRoom(); return; }
     if (scene !== 'play') return;
     if (movementKeys.has(event.code)) { event.preventDefault(); keys.add(event.code); unlockAudio(); }
-    if (['Space','ShiftLeft','ShiftRight'].includes(event.code)) { event.preventDefault(); if (!event.repeat) dashQueued = true; unlockAudio(); }
+    if ([bindings.dash,'ShiftLeft','ShiftRight'].includes(event.code)) { event.preventDefault(); if (!event.repeat) dashQueued = true; unlockAudio(); }
   });
   document.addEventListener('keyup', event => keys.delete(event.code));
-  window.addEventListener('blur', () => { if (scene === 'play') pauseGame(); else clearInputs(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && scene === 'play') pauseGame(); syncAudio(); });
+  window.addEventListener('blur', () => {
+    if (pcControls) pcControls.resumeOnClose = false; audioPanelResume = false;
+    if (scene === 'play') pauseGame(); else clearInputs();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (scene === 'play') pauseGame(); else clearInputs(); if (pcControls) pcControls.resumeOnClose = false; audioPanelResume = false; }
+    accumulator = 0; lastTime = performance.now(); syncAudio();
+  });
   $('play').addEventListener('click', () => startGame(false));
   $('practice').addEventListener('click', () => startGame(true));
   $('encounters').addEventListener('click', () => { scene = 'select'; $('encounter-panel').hidden = false; document.querySelector('.encounter-button').focus(); });
@@ -370,17 +530,70 @@
   });
   document.addEventListener('fullscreenchange', () => $('fullscreen').setAttribute('aria-label', document.fullscreenElement ? 'Exit full screen' : 'Enter full screen'));
   function resize() { renderer.resize(innerWidth, innerHeight); }
+  window.addEventListener('error', event => { if (event.error) reportError(event.error, 'uncaught'); });
+  window.addEventListener('unhandledrejection', event => reportError(event.reason, 'promise'));
   try {
+    pcControls = new LooseEndPC.Controls({ scene: () => scene, pause: pauseGame, resume: resumeGame,
+      continueRun: continueGame, settingsChanged: configurePC });
+    pcSettings = { ...pcControls.settings };
+    refreshBindings();
     gameAudio = new WreckAudio(settings);
-    renderer = new WreckRenderer(canvas); makeDemo(); resize();
+    renderer = new WreckRenderer(canvas); renderer.configure?.(pcSettings); makeDemo(); resize();
     setMuted(settings.muted, false); refreshAudioControls(); updateRecord();
+    pcControls.refreshCheckpoint(readCheckpoint());
     window.addEventListener('resize', () => { clearInputs(); resize(); });
     lastTime = performance.now(); requestAnimationFrame(tick);
-    window.looseEnd = Object.freeze({ getState: () => JSON.parse(canvas.dataset.state || '{}'), version: VERSION,
+    const qa = qaEnabled ? Object.freeze({
+      inspect: inspectState,
+      get match() { return match; },
+      get state() { return match.state; },
+      get renderer() { return renderer; },
+      get errors() { return diagnostics.errors.slice(); },
+      get events() { return diagnostics.events.slice(); },
+      start: startGame, pause: pauseGame, resume: resumeGame, menu: toMenu, continue: continueGame,
+      room(index, options = {}) {
+        if (!graphicsReady) throw new Error('Graphics preparation has not finished.');
+        if (!Number.isInteger(index) || index < 0 || index > 5) throw new RangeError('Stage index must be 0 through 5.');
+        startGame(!!options.practice, null);
+        match.state.score = Number.isFinite(options.score) ? Math.max(0, options.score) : 0;
+        match.loadRoom(index, clamp(options.hp || 4, 1, 4)); match.start();
+        $('hint').hidden = match.state.roomType === 'boss';
+        renderer.cameraNeedsSnap = true; accumulator = 0; clearInputs(); updateHUD(); return inspectState();
+      },
+      pose(x, y) {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Position must be finite.');
+        const p = match.state.player, dx = x - p.x, dy = y - p.y;
+        for (const node of p.rope.nodes) { node.x += dx; node.oldX += dx; node.y += dy; node.oldY += dy; node.vx = node.vy = 0; }
+        p.x = x; p.y = y; p.vx = p.vy = p.headVX = p.headVY = 0;
+        p.handX += dx; p.handY += dy; p.headX += dx; p.headY += dy; p.prevHeadX = p.headX; p.prevHeadY = p.headY;
+        renderer.cameraNeedsSnap = true; return inspectState();
+      },
+      invulnerable(seconds = 10000) { match.state.player.invulnerable = Math.max(0, Number(seconds) || 0); },
+      input(value) { qaInput = value ? { ...value, target: value.target ? { ...value.target } : null } : null; },
+      drive(controller) { if (controller !== null && typeof controller !== 'function') throw new TypeError('Controller must be a function or null.'); qaDriver = controller; },
+      freeze(value = true) { qaFrozen = !!value; accumulator = 0; },
+      step(seconds = 1 / 120, controls = {}) {
+        const count = Math.ceil(clamp(Number(seconds) || 0, 0, 15) * 120);
+        for (let n = 0; n < count && scene === 'play'; n++) {
+          renderer.captureTransforms?.(match.state);
+          match.update(1 / 120, { ...controls, dash: n === 0 && !!controls.dash });
+        }
+        updateGuardianBanner(); updateHUD(); return inspectState();
+      },
+      settings(value) { pcControls.settings = LooseEndPC.sanitizeSettings({ ...pcSettings, ...value }); pcControls.commit(); return { ...pcSettings }; },
+      checkpoint: readCheckpoint,
+      beginCapture() { capture = { startedAt: performance.now(), frames: [], render: [] }; },
+      endCapture() { const result = capture; capture = null; return result ? { ...result, endedAt: performance.now(), state: inspectState(), errors: diagnostics.errors.slice() } : null; },
+      assetsReady() { return graphicsReady && [...renderer.assets.values()].every(asset => asset.ready || asset.failed); },
+      preparation() { return { ready: graphicsReady, progress: graphicsProgress, durationMS: graphicsPreparationMS }; }
+    }) : undefined;
+    window.looseEnd = Object.freeze({ getState: () => JSON.parse(JSON.stringify(inspectState())), version: VERSION,
+      ...(qa ? { qa } : {}),
       ...(new URLSearchParams(location.search).has('audioQA') ? {
         createAudioCaptureStream: () => gameAudio.createCaptureStream(),
         releaseAudioCaptureStream: () => gameAudio.releaseCaptureStream()
       } : {})
     });
-  } catch (error) { console.error('Loose End startup error:', error); $('error-message').hidden = false; }
+    prepareGraphics();
+  } catch (error) { reportError(error, 'startup'); $('error-message').hidden = false; }
 })();
