@@ -130,7 +130,7 @@
 /chorus  /sidechain/  302
 
 # --- EVERHOUSE ---
-/everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.0/EVERHOUSE-Windows.zip  302
+/everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.1/EVERHOUSE-Windows.zip  302
 
 # --- THE FOURTH SITTER (a Windows download: its zip is on this repo's GitHub release, made by
 # build/scripts/pack-the-fourth-sitter.py. A new build is a new release and a new tag in the second line) ---
