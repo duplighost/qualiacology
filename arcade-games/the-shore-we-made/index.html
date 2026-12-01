@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2029">
+  <title>The Shore We Made | Qualiacology</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2931'/%3E%3Cpath d='M13 43L29 18L32 37L35 18L51 43' fill='none' stroke='%23e0a779' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DZRXmRLa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bj94dCa1.css">
+
+<meta name="description" content="Create a sheltered wake for a convoy of small boats. Recruit waiting launches, keep followers in calm water, ride the leaders’ draft, and bring all eighteen people into harbor.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/the-shore-we-made/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Shore We Made | Qualiacology">
+<meta property="og:description" content="Create a sheltered wake for a convoy of small boats. Recruit waiting launches, keep followers in calm water, ride the leaders’ draft, and bring all eighteen people into harbor.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/the-shore-we-made/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/the-shore-we-made-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Shore We Made | Qualiacology">
+<meta name="twitter:description" content="Create a sheltered wake for a convoy of small boats. Recruit waiting launches, keep followers in calm water, ride the leaders’ draft, and bring all eighteen people into harbor.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/the-shore-we-made-og-v20261130.jpg">
+</head>
+<body>
+  <main id="game" aria-label="The Shore We Made game">
+    <canvas id="sea" tabindex="-1" aria-label="The sea and your rescue craft"></canvas>
+    <div id="film-grain" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="loading" role="status"><span class="loading-mark"></span><p>Finding the water</p></div>
+    <section id="menu" class="screen" aria-label="Main menu" hidden>
+      <div class="menu-eyebrow"><span class="line"></span> A VOYAGE IN THREE REACHES</div>
+      <div class="menu-content">
+        <p class="edition">MAKE ROOM FOR ONE ANOTHER</p>
+        <h1>THE SHORE<br><em>WE MADE</em></h1>
+        <p class="tagline">Carry a little calm.</p>
+        <div class="menu-actions"><button id="begin" class="primary">Begin voyage</button><button id="continue" class="secondary" hidden>Continue voyage</button></div>
+        <div class="quiet-actions"><button id="menu-settings">Settings</button><button id="menu-controls">How to steer</button><button id="menu-credits">About the voyage</button></div>
+      </div>
+      <div class="menu-footer"><span>HEADPHONES WELCOME</span><span>KEYBOARD · CONTROLLER · TOUCH</span></div>
+      <div class="menu-right"><span>THE TERRACES</span><p>Six boats.<br>One stretch of water.</p></div>
+    </section>
+    <div id="hud" hidden>
+      <header class="voyage-header">
+        <div class="objective"><span id="reach" class="eyebrow">THE TERRACES</span><h2 id="objective-title">Find the first launch</h2><p id="objective-detail">Open your wings to give them calmer water.</p></div>
+        <div class="fleet"><span class="eyebrow">IN COMPANY</span><div><strong id="fleet-count">0</strong><span class="fleet-total"> / 6</span></div><div id="fleet-marks" aria-hidden="true"></div></div>
+      </header>
+      <button id="pause-button" class="icon-button" aria-label="Pause the voyage"><span></span><span></span></button>
+      <div id="bearing" aria-hidden="true"><span id="bearing-arrow">⌃</span><span id="bearing-name"></span><small id="bearing-distance"></small></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div class="instrument-bar">
+        <div class="speed"><strong id="speed">0</strong><span>KNOTS</span></div>
+        <div class="wing-instrument"><div class="wing-lines"><i id="wing-left"></i><i id="wing-right"></i></div><span id="wing-label">WINGS FOLDED</span></div>
+        <div id="draft-indicator"><span class="draft-line"></span><span>SHARING A WAKE</span></div>
+      </div>
+      <div id="control-hint"><kbd>W A S D</kbd> steer <span>·</span> hold <kbd>SPACE</kbd> to open your wings</div>
+      <div id="touch-controls"><div id="joystick" role="application" aria-label="Drag to steer and accelerate"><div id="stick"></div><span>STEER</span></div><button id="wing-button" aria-label="Hold to open wings"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M8 32L27 9L30 31L33 9L52 32"/></svg><span>OPEN</span></button></div>
+      <div id="debug" hidden></div>
+    </div>
+    <section id="pause" class="modal-screen" aria-label="Voyage paused" hidden><div class="panel">
+      <span class="eyebrow">TAKE YOUR TIME</span><h2>Still water.</h2><p>Your voyage is saved on this device.</p>
+      <button id="resume" class="primary">Return to the sea</button><div class="panel-links"><button id="pause-settings">Settings</button><button id="pause-controls">Controls</button><button id="recover">Return to safe water</button><button id="restart">New voyage</button><button id="back-menu">Title screen</button></div>
+    </div></section>
+    <section id="settings" class="modal-screen" aria-label="Settings" hidden><div class="panel settings-panel">
+      <span class="eyebrow">MAKE YOURSELF AT HOME</span><h2>Settings</h2>
+      <label>Master volume <input id="volume-master" type="range" min="0" max="1" step=".01" value=".65"></label>
+      <label>Music <input id="volume-music" type="range" min="0" max="1" step=".01" value=".52"></label>
+      <label>Sea &amp; vessels <input id="volume-effects" type="range" min="0" max="1" step=".01" value=".72"></label>
+      <label>Visual detail <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option></select></label>
+      <label class="check-label"><span>Reduced camera motion</span><input type="checkbox" id="reduced-motion"></label>
+      <label class="check-label"><span>Toggle wings instead of holding</span><input type="checkbox" id="toggle-wings"></label>
+      <button id="settings-fullscreen" class="secondary" aria-pressed="false">Enter fullscreen</button>
+      <button id="settings-back" class="primary">Done</button>
+    </div></section>
+    <section id="controls" class="modal-screen" aria-label="Controls" hidden><div class="panel controls-panel">
+      <span class="eyebrow">THE WATER IS YOUR WAY THROUGH</span><h2>A good line.</h2>
+      <p>Open your wings near a waiting boat. Give it a broad, smooth stretch of water to join you.</p>
+      <dl><dt>W / S</dt><dd>Accelerate / brake and reverse</dd><dt>A / D</dt><dd>Carve left / right</dd><dt>Space</dt><dd>Open the wavebreaking wings</dd><dt>Right mouse drag</dt><dd>Look around while you sail</dd><dt>Escape / P</dt><dd>Pause</dd><dt>M / F</dt><dd>Mute / fullscreen</dd></dl>
+      <p class="small">Controller: left stick to steer, triggers to accelerate or brake, A to open, Start to pause. In menus, use the stick or D-pad and A; left/right adjusts settings. On touch, use the left pad and hold OPEN.</p>
+      <p class="tip">A launch ahead of you leaves a narrow silver wake. Sail into it, in the same direction, and let them carry you for a while.</p>
+      <button id="controls-back" class="primary">Understood</button>
+    </div></section>
+    <section id="credits" class="modal-screen" aria-label="About the voyage" hidden><div class="panel">
+      <span class="eyebrow">THE SHORE WE MADE</span><h2>A place,<br>in motion.</h2><p>You make shelter. They make a way through.</p><p class="small">An original game created with Alex and Bytewhore. Procedural world, vessel design, adaptive music and shared surface simulation. Built with the Three.js rendering engine (MIT license). All game code and artistic geometry were created for this voyage.</p><p class="small">A stylized model of moving water, made for play. The voyage saves locally. No account, camera or microphone is used by the game.</p><button id="credits-back" class="primary">Back</button>
+    </div></section>
+    <section id="ending" class="modal-screen ending-screen" aria-label="Voyage complete" hidden><div class="panel ending-panel">
+      <span class="eyebrow">A SHARED SHORE</span><h2>All of us.<br><em>Here.</em></h2><p>You did not find a harbor.<br>You brought one with you.</p><div class="arrival-stats"><div><strong id="end-people">18</strong><span>PEOPLE TOGETHER</span></div><div><strong id="end-time">0:00</strong><span>YOUR PASSAGE</span></div><div><strong id="end-wake">0s</strong><span>IN ANOTHER'S WAKE</span></div></div><button id="sail-on" class="primary">Stay on the water</button><button id="another-voyage" class="text-button">Make another passage</button>
+    </div></section>
+    <section id="confirm" class="modal-screen" aria-label="Confirm new voyage" hidden><div class="panel"><span class="eyebrow">A FRESH START</span><h2>Begin again?</h2><p>This replaces the voyage saved on this device.</p><button id="confirm-new" class="primary">Start a new voyage</button><button id="confirm-cancel" class="text-button">Keep this voyage</button></div></section>
+    <section id="error" class="modal-screen" aria-label="Game could not start" hidden><div class="panel"><span class="eyebrow">THE SEA IS OUT OF REACH</span><h2>A little trouble.</h2><p id="error-message">This browser could not create a WebGL 2 surface. Try a current browser with hardware acceleration enabled.</p><button id="reload" class="primary">Try again</button></div></section>
+  </main>
+</body>
+</html>

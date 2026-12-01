@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "metadata": {
     "title": "Alex’s Complete Arcade",
-    "asOf": "2026-11-22",
+    "asOf": "2026-11-30",
     "recentSince": "2026-11-08",
-    "recentUntil": "2026-11-22T23:59:59Z",
+    "recentUntil": "2026-12-01T04:59:59Z",
     "dateBasis": "Dates reflect saved files, installed builds, source records, or live Site updates; original creation dates are not always known.",
     "counts": {
-      "families": 811,
-      "versions": 1783,
+      "families": 850,
+      "versions": 1823,
       "baselineSourceRecords": 1716,
       "baselineSourceFamilies": 766,
       "baselineBrowserFamiliesInventoried": 755,
@@ -17,14 +17,14 @@
       "baselineNativeFamiliesPreserved": 11,
       "verifiedIdentityFamiliesMerged": 3,
       "excludedNonGameFamilies": 2,
-      "newFamilies": 50,
+      "newFamilies": 89,
       "exactDuplicateRecordsCollapsed": 0,
-      "withImages": 811,
-      "recentFamilies": 93,
+      "withImages": 850,
+      "recentFamilies": 133,
       "kinds": {
         "collection": 1,
-        "experience": 32,
-        "game": 760,
+        "experience": 34,
+        "game": 797,
         "native": 18
       },
       "versionStatuses": {
@@ -36,7 +36,7 @@
         "launch-unverified": 8,
         "link-checked": 1169,
         "unavailable": 10,
-        "untested": 8
+        "untested": 48
       }
     }
   },
@@ -110,6 +110,77 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "33-candles",
+      "title": "33 Candles",
+      "description": "You're a tiny, highly motivated flame. Light all 33 candles before time runs out. Avoid the ice. Each candle buys you a little more time.",
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Move your mouse, drag anywhere on the cake, or use WASD / arrow keys.",
+        "Click or tap Set the cake on fire to begin."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T15:19:19.404211+00:00",
+      "lastDate": "2026-11-28T15:19:19.404211+00:00",
+      "featured": false,
+      "preferredId": "website-33-candles-20261130",
+      "versions": [
+        {
+          "id": "website-33-candles-20261130",
+          "title": "33 Candles",
+          "label": "Saved November 2026 release",
+          "date": "2026-11-28T15:19:19.404211+00:00",
+          "url": "https://qualiacology.com/arcade-games/33-candles/",
+          "status": "untested",
+          "controls": [
+            "Move your mouse, drag anywhere on the cake, or use WASD / arrow keys.",
+            "Click or tap Set the cake on fire to begin."
+          ],
+          "originalEntrySha256": "198d2a3efb8c29dfdd55879bd91741aceb70482cf2ede271881964909b9d5582",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "33-candles.html",
+            "file_id": "file_00000000d86881f591db6f3c3404dbbf",
+            "library_file_id": "libfile_fde3_f-f5b87e4d42088191a50a54ebf33671fb_a37675fcb1bc81918417404f64713c09",
+            "version_id": "0",
+            "created_at": "2026-11-28T15:19:19.404211+00:00",
+            "modified_at": "2026-11-28T15:19:19.404211+00:00",
+            "size_bytes": 15675,
+            "sha256": "198d2a3efb8c29dfdd55879bd91741aceb70482cf2ede271881964909b9d5582"
+          },
+          "sourceQaNote": "No standalone source QA report was present in this recent inventory; source and visible text inspected only.",
+          "bytes": 16969,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "d54c9333e8f819b583fff1a28c9fbfdec601eb8efc95dfd9e4f6c40c412b2c99"
+        }
+      ],
+      "searchTerms": [
+        "33-candles",
+        "33 Candles",
+        "Arcade",
+        "Action"
+      ],
+      "identityNote": "Standalone birthday-themed arcade mini-game. Visible text has no private biography or personal letter.",
+      "imageUrl": "/assets/arcade/covers/33-candles-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded game screenshot",
+      "imageAlt": "33 Candles — game screenshot",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "game-screenshot"
     },
     {
       "id": "a-good-way-through",
@@ -791,6 +862,79 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "after-you-reeds",
+      "title": "AFTER YOU — Two Directions",
+      "description": "Skate through six stretches of water with a companion, swing around reeds, and share a push.",
+      "genres": [
+        "Skating / companionship"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD/arrows skate",
+        "Hold Space to catch a reed; release to glide",
+        "E shares a push",
+        "R returns to the last bay",
+        "Escape pauses",
+        "Controller left stick/A/B",
+        "Touch controls"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-23T00:38:26.235816+00:00",
+      "lastDate": "2026-11-23T00:38:26.235816+00:00",
+      "featured": false,
+      "preferredId": "website-after-you-reeds-20261130",
+      "versions": [
+        {
+          "id": "website-after-you-reeds-20261130",
+          "title": "AFTER YOU — Two Directions",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-23T00:38:26.235816+00:00",
+          "url": "https://qualiacology.com/arcade-games/after-you-reeds/",
+          "bytes": 851542,
+          "status": "untested",
+          "controls": [
+            "WASD/arrows skate",
+            "Hold Space to catch a reed; release to glide",
+            "E shares a push",
+            "R returns to the last bay",
+            "Escape pauses",
+            "Controller left stick/A/B",
+            "Touch controls"
+          ],
+          "entrySha256": "c40eff38adfdeabd2ffe0a01f8c1e776f745a7930b965bca4ae904fc6ed595dc",
+          "originalEntrySha256": "4b36c4e0d5ae3254222760612fadf37afea116463b7936cc837a0411f2647616",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-0b99785ebf2c81918ee0b7b3db650861_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-0b99785ebf2c81918ee0b7b3db650861_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Original bytes and embedded script syntax checked. No gameplay claim from recovery alone."
+          },
+          "sourceVersionId": "library-after-you-reeds-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "after-you-reeds",
+        "AFTER YOU — Two Directions",
+        "Skating / companionship"
+      ],
+      "imageUrl": "/assets/arcade/covers/after-you-reeds-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "AFTER YOU — Two Directions — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "afterbell",
       "title": "AFTERBELL — Before the Last Toll",
       "description": "AFTERBELL. A fast first-person journey through the houses of a drowning city.",
@@ -1129,6 +1273,84 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-existing-image"
+    },
+    {
+      "id": "afterglow-port-azure",
+      "title": "AFTERGLOW · Port Azure",
+      "description": "A complete standalone browser skateboarding game set in Port Azure, an original coastal park at golden hour.",
+      "genres": [
+        "Sports",
+        "Skateboarding"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/Up push; A/D or arrows steer; S/Down brake; hold Space and release to ollie.",
+        "J flip; K grab; L grind; I manual; Q/E spin; F revert; T special; Shift modifier.",
+        "Drag to orbit camera; Tab camera; H trick book; M choose a spot; R restart current spot; Esc pause.",
+        "Touch: left stick steers; hold/release OLLIE; FLIP, GRAB, GRIND, MANUAL and additional onscreen actions.",
+        "Standard gamepad controls are implemented."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T06:17:12.479149+00:00",
+      "lastDate": "2026-11-28T06:17:12.479149+00:00",
+      "featured": false,
+      "preferredId": "website-afterglow-port-azure-20261130",
+      "versions": [
+        {
+          "id": "website-afterglow-port-azure-20261130",
+          "title": "AFTERGLOW · Port Azure",
+          "label": "1.0.0",
+          "date": "2026-11-28T06:17:12.479149+00:00",
+          "url": "https://qualiacology.com/arcade-games/afterglow-port-azure/",
+          "status": "untested",
+          "controls": [
+            "W/Up push; A/D or arrows steer; S/Down brake; hold Space and release to ollie.",
+            "J flip; K grab; L grind; I manual; Q/E spin; F revert; T special; Shift modifier.",
+            "Drag to orbit camera; Tab camera; H trick book; M choose a spot; R restart current spot; Esc pause.",
+            "Touch: left stick steers; hold/release OLLIE; FLIP, GRAB, GRIND, MANUAL and additional onscreen actions.",
+            "Standard gamepad controls are implemented."
+          ],
+          "originalEntrySha256": "e71118d546ece9b9a110efc52788f57a401eb34875317c4639d62fc00f3567c3",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "AFTERGLOW.html",
+            "file_id": "file_00000000440081f596ad5aa929e641b6",
+            "library_file_id": "libfile_fde3_f-6909da0b58a88191a3ee6618731de042_a37675fcb1bc81918417404f64713c09",
+            "version_id": "0",
+            "created_at": "2026-11-28T06:17:12.479149+00:00",
+            "modified_at": "2026-11-28T06:17:12.479149+00:00",
+            "size_bytes": 5065685,
+            "sha256": "e71118d546ece9b9a110efc52788f57a401eb34875317c4639d62fc00f3567c3"
+          },
+          "sourceQaNote": "Source report identifies the exact final hash and an offline actionable menu with zero HTTP requests, runtime errors or warnings. The immediately preceding build received native keyboard ollie/pause checks. Recorded earlier gameplay includes flips, grind/landing/banking, two-minute score attack and restart, plus emulated portrait/landscape touch layouts. Software-rendered Chromium; no physical-phone or gamepad benchmark.",
+          "bytes": 5066749,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "8d160820007419745c558597163eec12e76c28edacad8a3b3623846730701108"
+        }
+      ],
+      "searchTerms": [
+        "afterglow-port-azure",
+        "AFTERGLOW · Port Azure",
+        "Sports",
+        "Skateboarding"
+      ],
+      "identityNote": "Distinct from excluded pc-afterglow. Actual old archived js/game.js describes a Canvas2D neon survival roguelite (last spark of a dead star); this release is a newly authored 3D skateboarding park.",
+      "imageUrl": "/assets/arcade/covers/afterglow-port-azure-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "AFTERGLOW · Port Azure — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
     },
     {
       "id": "afterglow-relay",
@@ -2477,6 +2699,86 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "bad-fit",
+      "title": "BAD FIT",
+      "description": "A deforming body borrows motion from belts, presses and drums. Redirect that energy, move persistent machinery, and find a route through five connected factory spaces.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Puzzle",
+        "Platformer"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move relative to the camera. Hold Space or the left mouse button to brace; release to spring.",
+        "Right-drag turns the camera. R recovers; M opens the route map.",
+        "Touch movement/brace controls and gamepad controls are implemented. A brace-toggle option is available."
+      ],
+      "firstDate": "2026-11-25T08:30:01.649467+00:00",
+      "lastDate": "2026-11-25T10:43:18.504004+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-bad-fit-20261130",
+          "title": "BAD FIT",
+          "label": "Published v6 · November 25 import",
+          "date": "2026-11-25T10:43:18.504004+00:00",
+          "url": "https://qualiacology.com/arcade-games/bad-fit/",
+          "originalPlayUrl": "https://bad-fit-motion.qualiacology.chatgpt.site",
+          "bytes": 1457975,
+          "status": "untested",
+          "controls": [
+            "WASD or arrows move relative to the camera. Hold Space or the left mouse button to brace; release to spring.",
+            "Right-drag turns the camera. R recovers; M opens the route map.",
+            "Touch movement/brace controls and gamepad controls are implemented. A brace-toggle option is available."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 6,
+          "entrySha256": "6ef7e9a8e6e090172d92feecc00fca5ad336fc0ed9f6fcaf86b0c0cab47fa4aa",
+          "originalEntrySha256": "6fa42480f2b8aaac0d73ccbf4422b1991e63b1a008fa65c5cd71874118b2652a",
+          "projectId": "appgprj_6b069c8947b8819186344d6b15318c10",
+          "publishedVersion": 6,
+          "publishedCommit": "0670fc4f56a0541bc565a8f7f2fcb9b6a1081014",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: WebGL could not start: THREE.WebGLRenderer: Error creating WebGL context."
+          },
+          "sourceVersionId": "site-appgprj_6b069c8947b8819186344d6b15318c10-v6-20261125"
+        }
+      ],
+      "searchTerms": [
+        "bad-fit",
+        "BAD FIT"
+      ],
+      "preferredId": "website-bad-fit-20261130",
+      "imageUrl": "/assets/arcade/covers/bad-fit-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v6",
+      "imageAlt": "BAD FIT — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Promising physical puzzles",
+        "summary": "Borrow motion from belts, impacts and a rotating drum, then spend it somewhere useful. Persistent carriages and a finite-energy flywheel make earlier actions matter on the return route, giving the machinery a purpose beyond spectacle.",
+        "caveat": "The systems are ambitious, but camera-relative movement, changing body shape and contact-driven energy need a live test for clarity and frustration. A neutral release includes a fixed assist, so not every launch is purely recovered machine energy.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b069c8947b8819186344d6b15318c10-v6-20261125",
+        "recommended": true,
+        "rank": 6
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
+    },
+    {
       "id": "bad-glass",
       "title": "BAD GLASS — First Light",
       "description": "An original game recovered from your ChatGPT files.",
@@ -3172,6 +3474,179 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-existing-image"
+    },
+    {
+      "id": "batavian-tear-specimen-049",
+      "title": "BATAVIAN TEAR // SPECIMEN 049",
+      "description": "Guide a glass drop through five foundry chambers, ricocheting off hammers and protecting its fragile tail.",
+      "kind": "game",
+      "genres": [
+        "Physics platformer",
+        "Action"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Mouse aims the glass head",
+        "WASD drift",
+        "Click or Space flicks / tethers",
+        "Right click or Shift slows time",
+        "E flash-anneals the glass",
+        "R restarts the specimen",
+        "Touch drag aims; tap flicks"
+      ],
+      "firstDate": "2026-11-24T08:23:45.056Z",
+      "lastDate": "2026-11-24T08:23:45.056Z",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/batavian-tear-specimen-049/",
+          "bytes": 108827,
+          "runtimeFileCount": 1,
+          "entrySha256": "da3af2d4ba56525b4669e147dbaa36eb68562781e433dfbeabab2bbda6894b7d",
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-batavian-tear-specimen-049-20261130",
+          "title": "BATAVIAN TEAR // SPECIMEN 049",
+          "label": "Original Drive build — saved 2026-11-24",
+          "date": "2026-11-24T08:23:45.056Z",
+          "status": "untested",
+          "controls": [
+            "Mouse aims the glass head",
+            "WASD drift",
+            "Click or Space flicks / tethers",
+            "Right click or Shift slows time",
+            "E flash-anneals the glass",
+            "R restarts the specimen",
+            "Touch drag aims; tap flicks"
+          ],
+          "originalEntrySha256": "96c1f639794305b8b24dbd694cf0f5470ddf78dd35429cf137083fb462d9a155",
+          "notes": "Recovered original game; earlier catalog entries and builds are retained.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Google Drive",
+            "url": "https://drive.google.com/file/d/1NTPq7gr5H9cL7G4LYWDQ7WWT4WHAsLjM/view?usp=drivesdk",
+            "originalSha256": "96c1f639794305b8b24dbd694cf0f5470ddf78dd35429cf137083fb462d9a155",
+            "originalModifiedAt": "2026-11-23T01:23:09.857Z"
+          },
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T00:44:27.648Z",
+            "qaNote": "Campaign start rendered the animated glass specimen and chamber HUD. D movement, mouse click/flick, Shift and E were exercised; specimen position and camera changed and a chamber log appeared. Only initial chamber sampled; completion and gamepad/touch not tested. No page-code console errors observed."
+          },
+          "sourceVersionId": "collection-drive-batavian-tear-specimen-049"
+        }
+      ],
+      "searchTerms": [
+        "batavian-tear-specimen-049",
+        "BATAVIAN TEAR // SPECIMEN 049",
+        "Physics platformer",
+        "Action",
+        "Original Drive build — saved 2026-11-24"
+      ],
+      "imageUrl": "/assets/arcade/covers/batavian-tear-specimen-049-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "BATAVIAN TEAR // SPECIMEN 049 — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "preferredId": "website-batavian-tear-specimen-049-20261130"
+    },
+    {
+      "id": "bayonetta-al-dente",
+      "title": "Bayonetta · Al Dente — The Vestibule",
+      "description": "A playable prologue review build of Bayonetta reimagined in pasta. Chain punches, kicks and gunfire, evade into Witch Time, and inspect the spaghetti witch in a material study.",
+      "genres": [
+        "Action",
+        "Combat"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD moves; J/left click punches; K/right click kicks; L shoots; Shift evades; Space jumps.",
+        "E performs a Torture Attack when magic is full; Q cycles lock-on; arrows or middle-drag turn the camera; R resets the view; Esc pauses.",
+        "Controller and onscreen touch controls are implemented. Combos and dodge timing are explained in the game."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-29T20:39:35.808029+00:00",
+      "lastDate": "2026-11-30T09:30:13.577099+00:00",
+      "featured": false,
+      "preferredId": "website-bayonetta-al-dente-20261130",
+      "versions": [
+        {
+          "id": "website-bayonetta-al-dente-20261130",
+          "title": "Bayonetta · Al Dente — The Vestibule",
+          "label": "2.1.0-review-r7c",
+          "date": "2026-11-30T09:30:13.577099+00:00",
+          "url": "https://qualiacology.com/arcade-games/bayonetta-al-dente/",
+          "status": "untested",
+          "controls": [
+            "WASD moves; J/left click punches; K/right click kicks; L shoots; Shift evades; Space jumps.",
+            "E performs a Torture Attack when magic is full; Q cycles lock-on; arrows or middle-drag turn the camera; R resets the view; Esc pauses.",
+            "Controller and onscreen touch controls are implemented. Combos and dodge timing are explained in the game."
+          ],
+          "originalEntrySha256": "6e09a1c930c94ce31001f6ccb80a94462270c14c45dd41a48a78b485a09f5f7a",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "Bayonetta_Al_Dente.html",
+            "file_id": "file_00000000ffec81f592262f6a35588dd0",
+            "library_file_id": "libfile_fde3_f-75bf0cc1f4408191ab1bdf3d69447417_a37675fcb1bc81918417404f64713c09",
+            "version_id": "5",
+            "created_at": "2026-11-29T20:39:35.808029+00:00",
+            "modified_at": "2026-11-30T09:30:13.577099+00:00",
+            "size_bytes": 63375070,
+            "sha256": "6e09a1c930c94ce31001f6ccb80a94462270c14c45dd41a48a78b485a09f5f7a"
+          },
+          "packaging": {
+            "slug": "bayonetta-al-dente",
+            "source_file": "Bayonetta_Al_Dente.html",
+            "source_sha256": "6e09a1c930c94ce31001f6ccb80a94462270c14c45dd41a48a78b485a09f5f7a",
+            "source_size_bytes": 63375070,
+            "title": "Bayonetta · Al Dente — The Vestibule",
+            "hosted_index_sha256": "763781e0f0d0b8a4f7cc2786b0c844d799bdaa7aced09ede46baff5c135e9c57",
+            "hosted_index_size_bytes": 5672528,
+            "total_hosted_size_bytes": 48949498,
+            "file_count": 24,
+            "externalized_asset_count": 23,
+            "all_files_below_25_mib": true,
+            "all_gameplay_source_unchanged": true
+          },
+          "bytes": 48951014,
+          "runtimeFileCount": 24,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "1e88851097c296aa4514b288f0e28caa9ebbc5f308afc47241f7ad73e996a294",
+          "sourceScreenshotEvidence": {
+            "caption": "Existing gameplay capture from the released build.",
+            "originalEntrySha256": "6e09a1c930c94ce31001f6ccb80a94462270c14c45dd41a48a78b485a09f5f7a",
+            "freshCapture": false,
+            "screenshotSha256": "9d6393f54b7b71064be7feb287c26a664a5e8dee92787b12718807284f358f86"
+          }
+        }
+      ],
+      "searchTerms": [
+        "bayonetta-al-dente",
+        "Bayonetta · Al Dente — The Vestibule",
+        "Action",
+        "Combat"
+      ],
+      "imageUrl": "/assets/arcade/covers/bayonetta-al-dente-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Existing gameplay capture from the released build.",
+      "imageAlt": "Bayonetta · Al Dente — The Vestibule — game screenshot",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "archived-exact-build-screenshot"
     },
     {
       "id": "behind-you",
@@ -5492,6 +5967,86 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "borrowed-hills",
+      "title": "Borrowed Hills",
+      "description": "Ride a flexible coastal road with three other riders. Load the surface, release traveling waves, catch the movement others leave behind, and carve a line to the shore.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Movement",
+        "Experimental"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/up pushes, S/down brakes, A/D or left/right carve.",
+        "Hold Space to load the road; release to spring. Hold Shift to tuck. R recovers; P pauses.",
+        "Touch movement, pump and tuck controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-25T03:19:40.855766+00:00",
+      "lastDate": "2026-11-25T05:21:24.849267+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-borrowed-hills-20261130",
+          "title": "Borrowed Hills",
+          "label": "Published v2 · November 25 import",
+          "date": "2026-11-25T05:21:24.849267+00:00",
+          "url": "https://qualiacology.com/arcade-games/borrowed-hills/",
+          "originalPlayUrl": "https://borrowed-hills-261124.qualiacology.chatgpt.site",
+          "bytes": 7259375,
+          "status": "untested",
+          "controls": [
+            "W/up pushes, S/down brakes, A/D or left/right carve.",
+            "Hold Space to load the road; release to spring. Hold Shift to tuck. R recovers; P pauses.",
+            "Touch movement, pump and tuck controls and gamepad controls are implemented."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 25,
+          "entrySha256": "8dc1911cd7e8b11abc185f98dab83db3214c96736b99264c71f25925bfcc43b2",
+          "originalEntrySha256": "9625df03b21bac3e56fc4a7be7dcc7fb3f50db198e3c48c0ee5a476b730faa84",
+          "projectId": "appgprj_6b0653cc80a48191b67d31a52d7e7b03",
+          "publishedVersion": 2,
+          "publishedCommit": "d47bf0d694db4630af8712126e3b522291adf2e3",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: This game needs a browser with WebGL 2 graphics. Error creating WebGL context."
+          },
+          "sourceVersionId": "site-appgprj_6b0653cc80a48191b67d31a52d7e7b03-v2-20261125"
+        }
+      ],
+      "searchTerms": [
+        "borrowed-hills",
+        "Borrowed Hills"
+      ],
+      "preferredId": "website-borrowed-hills-20261130",
+      "imageUrl": "/assets/arcade/covers/borrowed-hills-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v2",
+      "imageAlt": "Borrowed Hills — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Interesting movement experiment",
+        "summary": "Four riders deform one flexible road. Charge and release to send waves along it, catch another rider’s movement, and choose a line through three larger terrain features. The shared surface is implemented rather than merely animated.",
+        "caveat": "The wave exchange is the attractive part, but the only finish requirement is crossing the end of the course; sharing is measured, not required. Whether the mechanic produces deliberate cooperation or mostly incidental boosts remains untested.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b0653cc80a48191b67d31a52d7e7b03-v2-20261125",
+        "recommended": false,
+        "rank": 100
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
+    },
+    {
       "id": "borrowed-impact",
       "title": "BORROWED IMPACT",
       "description": "An original game recovered from your ChatGPT files.",
@@ -5773,6 +6328,201 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "boundary-dispute",
+      "title": "BOUNDARY DISPUTE",
+      "description": "Return the ball and redraw the court. Fast drives and held cuts move the dividing line through a six-rival circuit.",
+      "kind": "game",
+      "genres": [
+        "Sports",
+        "Arcade",
+        "Dueling"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD / arrows move; Space holds CUT; Shift dashes; Esc pauses; M mutes.",
+        "Mouse drag moves; right mouse holds CUT. Touch movement, CUT and DASH buttons; gamepad supported."
+      ],
+      "firstDate": "2026-11-25",
+      "lastDate": "2026-11-25T21:44:23.434525+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/boundary-dispute/",
+          "bytes": 337730,
+          "runtimeFileCount": 13,
+          "entrySha256": "63226502168d6a25953e8f60539bc0a986108d4aa64505c4f5f4d83b1d716cba",
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-boundary-dispute-20261130",
+          "title": "BOUNDARY DISPUTE",
+          "label": "Published version 2 · circuit edition",
+          "date": "2026-11-25T21:44:23.434525+00:00",
+          "status": "untested",
+          "controls": [
+            "WASD / arrows move; Space holds CUT; Shift dashes; Esc pauses; M mutes.",
+            "Mouse drag moves; right mouse holds CUT. Touch movement, CUT and DASH buttons; gamepad supported."
+          ],
+          "originalEntrySha256": "d347a5b67457b22d319edc38ccc91709fdf84caa36cff683fb14e2d798278621",
+          "notes": "Imported from the exact published source. All earlier builds are retained. Only packaging paths differ where noted.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Sites",
+            "projectId": "appgprj_6b074912041c81918eba2f9b8d073f5c",
+            "sourceCommit": "ceb8d393f2b4288148ca966e3099897930c0251e",
+            "publishedVersion": 2,
+            "url": "https://boundary-dispute-alex-1125.qualiacology.chatgpt.site"
+          },
+          "projectId": "appgprj_6b074912041c81918eba2f9b8d073f5c",
+          "publishedVersion": 2,
+          "publishedCommit": "ceb8d393f2b4288148ca966e3099897930c0251e",
+          "originalPlayUrl": "https://boundary-dispute-alex-1125.qualiacology.chatgpt.site",
+          "controlChecks": [
+            {
+              "runId": "controls-2026-11-25",
+              "gameId": "boundary-dispute",
+              "versionId": "collection-boundary-dispute-site-v2",
+              "checkedAt": "2026-11-26T01:55:14.004000Z",
+              "outcome": "blocked",
+              "label": "Check blocked in this environment",
+              "testedUrl": "http://127.0.0.1:4173/collection-2026-11-25/boundary-dispute-site-v2/index.html",
+              "surface": "unverified-cloud-localhost",
+              "browser": "Cloud CUA Chrome",
+              "actions": [],
+              "observations": [
+                "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+              ],
+              "limitations": [
+                "No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version.",
+                "Matching local source files do not establish which bytes the separate cloud browser received."
+              ],
+              "sourceEvidenceFile": "controls-sweep-root-20261125.json",
+              "reviewNote": "Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build.",
+              "initialObservation": {
+                "acceptance": "Unverified and excluded from accepted launch/control evidence.",
+                "checkedAt": "2026-11-26T01:55:14.004Z",
+                "previousOutcome": "launch-checked",
+                "surface": "source-preview",
+                "actions": [
+                  {
+                    "input": "Enter the circuit; D/Shift/Space; pointer drag and Dash button",
+                    "observed": "First Nell Mercer match entered and ball/court animated; only slight player displacement observed, insufficient for a confident movement pass.",
+                    "kind": "menu"
+                  }
+                ],
+                "observations": [
+                  "First Nell Mercer match entered and ball/court animated; only slight player displacement observed, insufficient for a confident movement pass."
+                ],
+                "limitations": [
+                  "Retest in an exclusive browser tab; simultaneous cloud tabs may have affected rendering."
+                ]
+              },
+              "blocker": {
+                "kind": "preview-target-mismatch",
+                "scope": "this-check",
+                "detail": "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+              },
+              "binding": {
+                "basis": "unverified-preview-attempt",
+                "expectedVersionId": "collection-boundary-dispute-site-v2",
+                "expectedEntrySha256": "d347a5b67457b22d319edc38ccc91709fdf84caa36cff683fb14e2d798278621",
+                "deliveredBuildVerified": false,
+                "note": "Expected artifact metadata only. The browser response was not bound to this build; no delivered entry hash, launch, graphics or control result is asserted."
+              },
+              "id": "control-check-31261798aa4f348a1fe6"
+            }
+          ],
+          "qaHistory": [
+            {
+              "basis": "catalog-before-control-evidence",
+              "status": "launch-checked",
+              "qaNote": "The in-arcade game rendered in the managed preview. Free Court started; keyboard input was sent; the Controls overlay, Restart to the title screen, and Back to arcade were verified. No full circuit, sound, physical touch or gamepad test was performed.",
+              "checkedAt": "2026-11-26T00:38:00Z"
+            }
+          ],
+          "currentControlCheck": {
+            "runId": "controls-2026-11-25",
+            "gameId": "boundary-dispute",
+            "versionId": "collection-boundary-dispute-site-v2",
+            "checkedAt": "2026-11-26T01:55:14.004000Z",
+            "outcome": "blocked",
+            "label": "Check blocked in this environment",
+            "testedUrl": "http://127.0.0.1:4173/collection-2026-11-25/boundary-dispute-site-v2/index.html",
+            "surface": "unverified-cloud-localhost",
+            "browser": "Cloud CUA Chrome",
+            "actions": [],
+            "observations": [
+              "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+            ],
+            "limitations": [
+              "No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version.",
+              "Matching local source files do not establish which bytes the separate cloud browser received."
+            ],
+            "sourceEvidenceFile": "controls-sweep-root-20261125.json",
+            "reviewNote": "Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build.",
+            "initialObservation": {
+              "acceptance": "Unverified and excluded from accepted launch/control evidence.",
+              "checkedAt": "2026-11-26T01:55:14.004Z",
+              "previousOutcome": "launch-checked",
+              "surface": "source-preview",
+              "actions": [
+                {
+                  "input": "Enter the circuit; D/Shift/Space; pointer drag and Dash button",
+                  "observed": "First Nell Mercer match entered and ball/court animated; only slight player displacement observed, insufficient for a confident movement pass.",
+                  "kind": "menu"
+                }
+              ],
+              "observations": [
+                "First Nell Mercer match entered and ball/court animated; only slight player displacement observed, insufficient for a confident movement pass."
+              ],
+              "limitations": [
+                "Retest in an exclusive browser tab; simultaneous cloud tabs may have affected rendering."
+              ]
+            },
+            "blocker": {
+              "kind": "preview-target-mismatch",
+              "scope": "this-check",
+              "detail": "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+            },
+            "binding": {
+              "basis": "unverified-preview-attempt",
+              "expectedVersionId": "collection-boundary-dispute-site-v2",
+              "expectedEntrySha256": "d347a5b67457b22d319edc38ccc91709fdf84caa36cff683fb14e2d798278621",
+              "deliveredBuildVerified": false,
+              "note": "Expected artifact metadata only. The browser response was not bound to this build; no delivered entry hash, launch, graphics or control result is asserted."
+            },
+            "id": "control-check-31261798aa4f348a1fe6"
+          },
+          "sourceCheck": {
+            "status": "launch-checked",
+            "checkedAt": "2026-11-26T00:38:00Z",
+            "qaNote": "Check blocked in this environment (Cloud CUA Chrome; unverified-cloud-localhost, 2026-11-26T01:55:14.004000Z): The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build. Attribution review: Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build. Limits: No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version. Matching local source files do not establish which bytes the separate cloud browser received. Earlier build status is retained; this observation does not establish a universal game failure."
+          },
+          "sourceVersionId": "collection-boundary-dispute-site-v2"
+        }
+      ],
+      "searchTerms": [
+        "boundary-dispute",
+        "BOUNDARY DISPUTE",
+        "Sports",
+        "Arcade",
+        "Dueling",
+        "Published version 2 · circuit edition"
+      ],
+      "imageUrl": "/assets/arcade/covers/boundary-dispute-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published-build title and court screen",
+      "imageAlt": "BOUNDARY DISPUTE — Recorded published-build gameplay screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "recovered-game-screenshot",
+      "preferredId": "website-boundary-dispute-20261130"
     },
     {
       "id": "brasswick",
@@ -6507,6 +7257,87 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-current-capture"
+    },
+    {
+      "id": "canticle-the-insatiable-tide",
+      "title": "CANTICLE — The Insatiable Tide",
+      "description": "Surf glass dunes, grapple across giant creatures, and restore three seals in a 3D movement campaign.",
+      "kind": "game",
+      "genres": [
+        "3D traversal",
+        "Action adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD or arrows steer",
+        "Mouse / drag camera",
+        "Shift dives and carves slopes",
+        "Space jumps / grapples",
+        "Left click or E phase strike",
+        "Right click or F parry",
+        "Touch joystick and action buttons"
+      ],
+      "firstDate": "2026-11-24T08:23:44.835Z",
+      "lastDate": "2026-11-24T08:23:44.835Z",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/canticle-the-insatiable-tide/",
+          "bytes": 3454082,
+          "runtimeFileCount": 26,
+          "entrySha256": "71d8bbe8c96ba43c466d8a417e7082308e68582848bebc92fc0e5229406e85ed",
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-canticle-the-insatiable-tide-20261130",
+          "title": "CANTICLE — The Insatiable Tide",
+          "label": "Portable recovered build · local narration",
+          "date": "2026-11-24T08:23:44.835Z",
+          "status": "untested",
+          "controls": [
+            "WASD or arrows steer",
+            "Mouse / drag camera",
+            "Shift dives and carves slopes",
+            "Space jumps / grapples",
+            "Left click or E phase strike",
+            "Right click or F parry",
+            "Touch joystick and action buttons"
+          ],
+          "originalEntrySha256": "da4b06ba13667057271670fe8e200653b51d55f71074b06686aecb5c2a52d6d4",
+          "notes": "Exact Three r128 and original postprocessing scripts, compiled styles, and original font families are bundled locally. With no API key, narration uses the original local verses immediately. Original Drive HTML retained unchanged as a download.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Google Drive",
+            "url": "https://drive.google.com/file/d/1TmOMuwhTY3cCI5FvQ1ONQTnoKQMukGwq/view?usp=drivesdk",
+            "originalSha256": "da4b06ba13667057271670fe8e200653b51d55f71074b06686aecb5c2a52d6d4",
+            "originalModifiedAt": "2026-11-23T01:23:32.254Z"
+          },
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T01:18:54.761345+00:00",
+            "qaNote": "Hosted recovery entered Act I with immediate local chorus narration. W+Shift, Space and E were exercised; speed changed27→69KTS and slingshot distance99→83m. Menu worked. Opening sample only; seals, ending, audio and camera capture not evaluated. No page-code console errors for this page."
+          },
+          "sourceVersionId": "collection-drive-canticle-the-insatiable-tide"
+        }
+      ],
+      "searchTerms": [
+        "canticle-the-insatiable-tide",
+        "CANTICLE — The Insatiable Tide",
+        "3D traversal",
+        "Action adventure",
+        "Portable recovered build · local narration"
+      ],
+      "imageUrl": "/assets/arcade/covers/canticle-the-insatiable-tide-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "CANTICLE — The Insatiable Tide — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "preferredId": "website-canticle-the-insatiable-tide-20261130"
     },
     {
       "id": "carry",
@@ -8689,6 +9520,69 @@
       "imageSourceKind": "reviewed-existing-image"
     },
     {
+      "id": "cut-on-motion",
+      "title": "CUT ON MOTION",
+      "description": "Move the cut. Keep your momentum.",
+      "genres": [
+        "Action / spatial movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "Touch: left thumb runs; flick upward to jump. Right thumb moves the cut.",
+        "A/D or arrows move; Space jumps; J/L move the cut."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T07:33:01.261208+00:00",
+      "lastDate": "2026-11-27T07:33:01.261208+00:00",
+      "featured": false,
+      "preferredId": "website-cut-on-motion-20261130",
+      "versions": [
+        {
+          "id": "website-cut-on-motion-20261130",
+          "title": "CUT ON MOTION",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T07:33:01.261208+00:00",
+          "url": "https://qualiacology.com/arcade-games/cut-on-motion/?no-sw=1",
+          "bytes": 3810311,
+          "status": "untested",
+          "controls": [
+            "Touch: left thumb runs; flick upward to jump. Right thumb moves the cut.",
+            "A/D or arrows move; Space jumps; J/L move the cut."
+          ],
+          "entrySha256": "2034b2b291c31cad7ff8bfe33f75ecc6ad9e1add489c36b23366cd666636db77",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-268e4fac0c948191ac93ef205d2c5c3c_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-268e4fac0c948191ac93ef205d2c5c3c_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "a124b4550b28bfd9bf8b10527adbfc395a7ff7f6676903f7f2ad300528d46f97",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-cut-on-motion-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "cut-on-motion",
+        "CUT ON MOTION",
+        "Action / spatial movement"
+      ],
+      "imageUrl": "/assets/arcade/covers/cut-on-motion-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "CUT ON MOTION — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "cut-the-tide",
       "title": "CUT THE TIDE",
       "description": "Throw a crescent, ride along its trail, then time the returning catch while crossing a submerged city.",
@@ -9275,6 +10169,82 @@
       "imageSourceKind": "reviewed-current-capture"
     },
     {
+      "id": "deadweight-sled",
+      "title": "DEADWEIGHT — One Sled, Two Travelers",
+      "description": "Tow one very large passenger through six reaches; shorten the line and release into each turn.",
+      "genres": [
+        "Towing / momentum"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/up thrust",
+        "A/D steer",
+        "S/Shift brakes",
+        "Hold Space to reel, release to sling",
+        "R recovers",
+        "Escape/P pauses",
+        "Touch pad and hold button",
+        "Gamepad supported"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-23T01:13:25.125763+00:00",
+      "lastDate": "2026-11-23T01:13:25.125763+00:00",
+      "featured": false,
+      "preferredId": "website-deadweight-sled-20261130",
+      "versions": [
+        {
+          "id": "website-deadweight-sled-20261130",
+          "title": "DEADWEIGHT — One Sled, Two Travelers",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-23T01:13:25.125763+00:00",
+          "url": "https://qualiacology.com/arcade-games/deadweight-sled/",
+          "bytes": 620201,
+          "status": "untested",
+          "controls": [
+            "W/up thrust",
+            "A/D steer",
+            "S/Shift brakes",
+            "Hold Space to reel, release to sling",
+            "R recovers",
+            "Escape/P pauses",
+            "Touch pad and hold button",
+            "Gamepad supported"
+          ],
+          "entrySha256": "f3e9715cf1397c9cbd1833d7c005594005104474e246c32a87b4f0775064336e",
+          "originalEntrySha256": "aca2af483afb657c949394afe2d03fe3e4064f67365e3530da96cd5ab3776ae6",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-443ce7c4c1a48191ada6db0196b63ea3_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-443ce7c4c1a48191ada6db0196b63ea3_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: This browser could not start the 3D view."
+          },
+          "sourceVersionId": "library-deadweight-sled-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "deadweight-sled",
+        "DEADWEIGHT — One Sled, Two Travelers",
+        "Towing / momentum"
+      ],
+      "imageUrl": "/assets/arcade/covers/deadweight-sled-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "DEADWEIGHT — One Sled, Two Travelers — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "death-of-the-party",
       "title": "DEATH OF THE PARTY",
       "description": "An original game recovered from your ChatGPT files.",
@@ -9380,6 +10350,86 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "dinner-at-terminal-velocity",
+      "title": "Dinner at Terminal Velocity",
+      "description": "Steer an entire downhill banquet through a seaside city. Bank between obstacles, brace and spring over gaps, and brake the table and all eight diners onto the final terrace.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Racing",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/up pushes, S/down brakes, A/D or left/right steer and lean.",
+        "Hold Space to brace, then release to spring. Brace while steering to hold a banked posture; R recovers.",
+        "Touch steering/brace controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-25T08:28:27.627713+00:00",
+      "lastDate": "2026-11-25T10:05:01.573592+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-dinner-at-terminal-velocity-20261130",
+          "title": "Dinner at Terminal Velocity",
+          "label": "Published v5 · November 25 import",
+          "date": "2026-11-25T10:05:01.573592+00:00",
+          "url": "https://qualiacology.com/arcade-games/dinner-at-terminal-velocity/",
+          "originalPlayUrl": "https://dinner-at-terminal-velocity.qualiacology.chatgpt.site",
+          "bytes": 1393281,
+          "status": "untested",
+          "controls": [
+            "W/up pushes, S/down brakes, A/D or left/right steer and lean.",
+            "Hold Space to brace, then release to spring. Brace while steering to hold a banked posture; R recovers.",
+            "Touch steering/brace controls and gamepad controls are implemented."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 5,
+          "entrySha256": "0f2ea65946397539d43cbb40c090271bcb78e9608bb253173edbad29ee98e84d",
+          "originalEntrySha256": "d5134e04a8ad4775e9bae4757c7c189a8fc77f7e699e7b7c8976a501dfe608cb",
+          "projectId": "appgprj_6b069c2b47c881918886069da790cb71",
+          "publishedVersion": 5,
+          "publishedCommit": "23f460c607f575bf83c0073b36e94c4107087beb",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: This browser could not create a WebGL 2 view."
+          },
+          "sourceVersionId": "site-appgprj_6b069c2b47c881918886069da790cb71-v5-20261125"
+        }
+      ],
+      "searchTerms": [
+        "dinner-at-terminal-velocity",
+        "Dinner at Terminal Velocity"
+      ],
+      "preferredId": "website-dinner-at-terminal-velocity-20261130",
+      "imageUrl": "/assets/arcade/covers/dinner-at-terminal-velocity-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v5",
+      "imageAlt": "Dinner at Terminal Velocity — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Clear premise, familiar course",
+        "summary": "A whole banquet hurtles downhill: steer, brake, bank the table, brace and spring over gaps. Diners, chairs and the table contribute to real support and collision geometry, and the ending asks you to bring the complete meal to a stop.",
+        "caveat": "The three-chapter route mostly repeats banked rails, planters, gaps and ramps, with forward progress constrained to the course. Its immediate spectacle may be stronger than its long-term variety; handling and obstacle readability still need a live run.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b069c2b47c881918886069da790cb71-v5-20261125",
+        "recommended": false,
+        "rank": 100
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "do-not-improve-this",
@@ -9563,6 +10613,85 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-current-capture"
+    },
+    {
+      "id": "dont-look-small",
+      "title": "DON’T LOOK SMALL",
+      "description": "Bluff predators with the size and angle of your mantle. Surprise watchers, lure rushers into reefs, protect a small school, and outwit a boss that remembers your approach.",
+      "kind": "game",
+      "genres": [
+        "Action",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows swim. Aim with the mouse or I/J/K/L; hold Space or the left mouse button to open your mantle.",
+        "Face a rushing watcher and open at the right moment; release to fold. Esc or P pauses.",
+        "Touch: left side moves, right side aims and displays. Gamepad: left stick moves, right stick aims, A or right trigger displays."
+      ],
+      "firstDate": "2026-11-22T23:43:01.943348+00:00",
+      "lastDate": "2026-11-23T00:35:04.570278+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-dont-look-small-20261130",
+          "title": "DON’T LOOK SMALL",
+          "label": "Published v3 · November 25 import",
+          "date": "2026-11-23T00:35:04.570278+00:00",
+          "url": "https://qualiacology.com/arcade-games/dont-look-small/",
+          "originalPlayUrl": "https://dont-look-small-alex.qualiacology.chatgpt.site",
+          "bytes": 2480360,
+          "status": "untested",
+          "controls": [
+            "WASD or arrows swim. Aim with the mouse or I/J/K/L; hold Space or the left mouse button to open your mantle.",
+            "Face a rushing watcher and open at the right moment; release to fold. Esc or P pauses.",
+            "Touch: left side moves, right side aims and displays. Gamepad: left stick moves, right stick aims, A or right trigger displays."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 13,
+          "entrySha256": "ddb408cd181c208d1cf1250ada6484fc93c597ae899416616156103cf045bb84",
+          "originalEntrySha256": "a18b6213eeec2145efd020b08193787659ab8deb0ce5e1fe8d6e40ef47f1cc53",
+          "projectId": "appgprj_6b037e059e848191997b01675bed39ee",
+          "publishedVersion": 3,
+          "publishedCommit": "640f0f6a2e2f5cb8470405d9f4755873c7cddf18",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Source commit and distributed files verified. Gameplay checks are recorded separately."
+          },
+          "sourceVersionId": "site-appgprj_6b037e059e848191997b01675bed39ee-v3-20261125"
+        }
+      ],
+      "searchTerms": [
+        "dont-look-small",
+        "DON’T LOOK SMALL"
+      ],
+      "preferredId": "website-dont-look-small-20261130",
+      "imageUrl": "/assets/arcade/covers/dont-look-small-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v3",
+      "imageAlt": "DON’T LOOK SMALL — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Sharp combat concept",
+        "summary": "Win confrontations by changing the silhouette a predator sees. Face and surprise watchers, lure rushers into reefs, and approach a remembering boss from a new angle. Five encounters build a compact, varied rule set around one creature.",
+        "caveat": "Success combines facing, distance, a fresh display and an attack window. That could feel satisfying or opaque; readability is unverified. The small companions scatter and return, and stage completion depends on resolving enemies, so their protection is not a separate failure condition.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b037e059e848191997b01675bed39ee-v3-20261125",
+        "recommended": true,
+        "rank": 7
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "dragline",
@@ -10122,6 +11251,86 @@
       "imageSourceKind": "reviewed-current-capture"
     },
     {
+      "id": "everybody-leans",
+      "title": "Everybody Leans",
+      "description": "Skate across a floating waterfront and use your weight to align its streets. Brace moving crossings into place so residents and freight can reach the final quay.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Platformer",
+        "Puzzle"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows skate; Space jumps; hold Shift to brace and settle a moving crossing.",
+        "Drag to turn the camera. M opens the route map; R recovers.",
+        "Touch movement, Jump and Brace controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-25T03:18:22.736646+00:00",
+      "lastDate": "2026-11-25T05:13:03.775639+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-everybody-leans-20261130",
+          "title": "Everybody Leans",
+          "label": "Published v1 · November 25 import",
+          "date": "2026-11-25T05:13:03.775639+00:00",
+          "url": "https://qualiacology.com/arcade-games/everybody-leans/",
+          "originalPlayUrl": "https://everybody-leans-adg.qualiacology.chatgpt.site",
+          "bytes": 3057592,
+          "status": "untested",
+          "controls": [
+            "WASD or arrows skate; Space jumps; hold Shift to brace and settle a moving crossing.",
+            "Drag to turn the camera. M opens the route map; R recovers.",
+            "Touch movement, Jump and Brace controls and gamepad controls are implemented."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 7,
+          "entrySha256": "3d9831b7e577a0f71110cc3afc75b9ad1689ee07a21d7f1fc86a35ab7da3eaf8",
+          "originalEntrySha256": "50ad111d2c3744a4c3e544e3d6e9d5e3185691410652b133215d0cef118d9783",
+          "projectId": "appgprj_6b06537e5fbc8191be16ee9ca09f5f91",
+          "publishedVersion": 1,
+          "publishedCommit": "732d89eb20790ed68516be6a17445d7996b0ffdb",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Source commit and distributed files verified. Gameplay checks are recorded separately."
+          },
+          "sourceVersionId": "site-appgprj_6b06537e5fbc8191be16ee9ca09f5f91-v1-20261125"
+        }
+      ],
+      "searchTerms": [
+        "everybody-leans",
+        "Everybody Leans"
+      ],
+      "preferredId": "website-everybody-leans-20261130",
+      "imageUrl": "/assets/arcade/covers/everybody-leans-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v1",
+      "imageAlt": "Everybody Leans — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Thoughtful, possibly repetitive",
+        "summary": "Use body weight and bracing to align floating streets, then let residents and freight change the balance as they cross. Coupled leaves and a moving final berth extend the idea beyond a single seesaw puzzle.",
+        "caveat": "Much of the progression repeats alignment-and-hold latches, and completion waits for all required residents after the crossings are open. The risk is slow escort pacing and unclear load feedback, not an established bug.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b06537e5fbc8191be16ee9ca09f5f91-v1-20261125",
+        "recommended": false,
+        "rank": 100
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
+    },
+    {
       "id": "everybody-leaves-in-4-4",
       "title": "EVERYBODY LEAVES IN 4/4",
       "description": "A playable breakup song about catching what the old band throws and deciding what to do with it.",
@@ -10372,6 +11581,81 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "excuse-me",
+      "title": "EXCUSE ME",
+      "description": "Move the space between people while the crowd keeps its shape.",
+      "genres": [
+        "Crowd movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD/arrows move",
+        "Drag or left stick moves",
+        "Release to wait"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-23T12:34:18.816448+00:00",
+      "lastDate": "2026-11-23T12:34:18.816448+00:00",
+      "featured": false,
+      "preferredId": "website-excuse-me-20261130",
+      "versions": [
+        {
+          "id": "website-excuse-me-20261130",
+          "title": "EXCUSE ME",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-23T12:34:18.816448+00:00",
+          "url": "https://qualiacology.com/arcade-games/excuse-me/",
+          "bytes": 116713,
+          "status": "untested",
+          "controls": [
+            "WASD/arrows move",
+            "Drag or left stick moves",
+            "Release to wait"
+          ],
+          "entrySha256": "3f5185605978972211a9badea51b39e8f276d78af2185c670e64f9e41f4e8449",
+          "originalEntrySha256": "2ac755e29667508ad4b2bd6d4d54510f810cef71c5fc67da10f5db7f97dbef98",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-d917a268ca20819180a7c6140d2836c8_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-d917a268ca20819180a7c6140d2836c8_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Observed: Started FLOOR; WASD moved a pocket of open floor through the crowd; Crowd positions visibly responded; Prompt said Move. Then leave the opening still.. No chapter advancement observed. This may be exploratory pacing rather than a defect. Audio, physical touch, gamepads, endings and save persistence were not tested. Cloud timing was slow, so performance on the user’s device is not established."
+          },
+          "sourceVersionId": "library-excuse-me-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "excuse-me",
+        "EXCUSE ME",
+        "Crowd movement"
+      ],
+      "imageUrl": "/assets/arcade/covers/excuse-me-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "EXCUSE ME — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "review": {
+        "verdict": "Interesting but less immediately clear",
+        "summary": "Distinctive negative-space interaction and an attractive living crowd. The opening objective was less immediately legible than No Road Behind You or Receipt.",
+        "caveat": "No chapter advancement observed. This may be exploratory pacing rather than a defect. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "library-excuse-me-20261125",
+        "rank": 100,
+        "recommended": false
+      }
     },
     {
       "id": "falling-open",
@@ -10951,6 +12235,69 @@
       "imageSourceKind": "reviewed-existing-image"
     },
     {
+      "id": "full-of-yourself",
+      "title": "FULL OF YOURSELF",
+      "description": "Squeeze through the city. Catch the air. Make the parade.",
+      "genres": [
+        "Movement / shape changing"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "Touch: steer and squeeze with one thumb, or use a two-thumb pinch.",
+        "A/D steer; S or Space squeezes; W expands."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T06:15:37.167453+00:00",
+      "lastDate": "2026-11-27T06:15:37.167453+00:00",
+      "featured": false,
+      "preferredId": "website-full-of-yourself-20261130",
+      "versions": [
+        {
+          "id": "website-full-of-yourself-20261130",
+          "title": "FULL OF YOURSELF",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T06:15:37.167453+00:00",
+          "url": "https://qualiacology.com/arcade-games/full-of-yourself/",
+          "bytes": 702401,
+          "status": "untested",
+          "controls": [
+            "Touch: steer and squeeze with one thumb, or use a two-thumb pinch.",
+            "A/D steer; S or Space squeezes; W expands."
+          ],
+          "entrySha256": "ec1027ec09eaa64437910ac40df06e5566ba6b1245851a35b9a70db1c3af2357",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-dc0f4fd67cac8191ad7accd21b36eefe_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-dc0f4fd67cac8191ad7accd21b36eefe_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "20f73d0a08d015459f6c90d79d128f422d6e807bbb4d50e053210fe39287cacf",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-full-of-yourself-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "full-of-yourself",
+        "FULL OF YOURSELF",
+        "Movement / shape changing"
+      ],
+      "imageUrl": "/assets/arcade/covers/full-of-yourself-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "FULL OF YOURSELF — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "galactic-cream",
       "title": "Galactic cream",
       "description": "",
@@ -11096,6 +12443,83 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-current-capture"
+    },
+    {
+      "id": "gears-of-pasta",
+      "title": "GEARS OF PASTA — 14 Years Al Dente",
+      "description": "A standalone third-person cover shooter recreating the opening prison-escape chapter of Gears of War (2006) as a prison built entirely from pasta.",
+      "genres": [
+        "Action",
+        "Shooter"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD move; mouse look; left click fire; right click aim.",
+        "Space cover, vault or roll; Shift run; R reload and active reload; G grenade; E interact; F melee.",
+        "1/2 or mouse wheel change weapon; Q change shoulder; C crouch; Esc pause.",
+        "Touch: left thumb moves, right thumb looks, onscreen action buttons; landscape recommended.",
+        "Standard gamepad controls are implemented."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T06:20:14.964760+00:00",
+      "lastDate": "2026-11-28T06:20:14.964760+00:00",
+      "featured": false,
+      "preferredId": "website-gears-of-pasta-20261130",
+      "versions": [
+        {
+          "id": "website-gears-of-pasta-20261130",
+          "title": "GEARS OF PASTA — 14 Years Al Dente",
+          "label": "Saved November 2026 release",
+          "date": "2026-11-28T06:20:14.964760+00:00",
+          "url": "https://qualiacology.com/arcade-games/gears-of-pasta/",
+          "status": "untested",
+          "controls": [
+            "WASD move; mouse look; left click fire; right click aim.",
+            "Space cover, vault or roll; Shift run; R reload and active reload; G grenade; E interact; F melee.",
+            "1/2 or mouse wheel change weapon; Q change shoulder; C crouch; Esc pause.",
+            "Touch: left thumb moves, right thumb looks, onscreen action buttons; landscape recommended.",
+            "Standard gamepad controls are implemented."
+          ],
+          "originalEntrySha256": "ff1247105ae9d71084d22046eebc59030a1ad032e98b42cbce709407e4717be3",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "GEARS_OF_PASTA.html",
+            "file_id": "file_00000000d24c81f58d97cc61f5ca79c0",
+            "library_file_id": "libfile_fde3_f-00e212546bbc8191a12346dcd59ec2f3_a37675fcb1bc81918417404f64713c09",
+            "version_id": "0",
+            "created_at": "2026-11-28T06:20:14.964760+00:00",
+            "modified_at": "2026-11-28T06:20:14.964760+00:00",
+            "size_bytes": 3013723,
+            "sha256": "ff1247105ae9d71084d22046eebc59030a1ad032e98b42cbce709407e4717be3"
+          },
+          "sourceQaNote": "Source report records 37/37 CPU simulation checks and 13/13 route segments. Traversal used real movement but invulnerability and injected enemy damage; browser launch was blocked in that build environment. No runtime/browser or GPU gameplay claim is supported by this historical report.",
+          "bytes": 3015061,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "e6ac425e745954630b0512da5096de4665f3d00ce4c6bf8b619583369cfa567a"
+        }
+      ],
+      "searchTerms": [
+        "gears-of-pasta",
+        "GEARS OF PASTA — 14 Years Al Dente",
+        "Action",
+        "Shooter"
+      ],
+      "imageUrl": "/assets/arcade/covers/gears-of-pasta-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "GEARS OF PASTA — 14 Years Al Dente — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
     },
     {
       "id": "giants-wake",
@@ -13945,6 +15369,164 @@
       "imageSourceKind": "reviewed-current-capture"
     },
     {
+      "id": "grand-ride",
+      "title": "Grand Ride",
+      "description": "Carve the promenade. Catch the air. Find your line.",
+      "genres": [
+        "Skating / exploration"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "Touch: hold the left pad to push; drag sideways to carve; drag down or hold BRAKE to slow.",
+        "Hold JUMP to charge, then release. Let go of the pad to coast.",
+        "Keyboard: W/Up pushes, A/D or arrows steer, S/Down brakes, hold/release Space jumps, R returns to checkpoint, Escape pauses."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T05:26:43.671480Z",
+      "lastDate": "2026-11-27T05:26:43.671480Z",
+      "featured": false,
+      "preferredId": "website-grand-ride-20261130",
+      "versions": [
+        {
+          "id": "website-grand-ride-20261130",
+          "title": "Grand Ride",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T05:26:43.671480Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ride/",
+          "bytes": 2247702,
+          "status": "untested",
+          "controls": [
+            "Touch: hold the left pad to push; drag sideways to carve; drag down or hold BRAKE to slow.",
+            "Hold JUMP to charge, then release. Let go of the pad to coast.",
+            "Keyboard: W/Up pushes, A/D or arrows steer, S/Down brakes, hold/release Space jumps, R returns to checkpoint, Escape pauses."
+          ],
+          "entrySha256": "19d3e6c7f6dea57408a63d5a3ab4fa226705c8dd44835facd707d0f1f11ff7d9",
+          "sizeBasis": "runtime-folder",
+          "runtimeFileCount": 15,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files. The downloaded game uses ES modules and needs an HTTP server; use Play here for phone play.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceProjectId": "appgprj_6b090ae813348191bcd847d831527cb5",
+          "sourceCommit": "37adda02248bc088bc98a42c27e79afee2f8f30d",
+          "sourceSiteVersion": 2,
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "site-grand-ride-v2-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "grand-ride",
+        "Grand Ride",
+        "Skating / exploration"
+      ],
+      "imageUrl": "/assets/arcade/covers/grand-ride-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Grand Ride — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "grand-ruin",
+      "title": "GRAND RUIN — The Last Revel",
+      "description": "Swing a heavy weight through a ruined palace. Build momentum, dash through danger and choose gifts between eighteen waves, with three sovereigns waiting in the court.",
+      "genres": [
+        "Action",
+        "Physics"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD moves Scarlet; mouse motion steers the swinging weight; Space dashes.",
+        "Hold right mouse to recall the weight; Q spends a full Rapture meter; Esc pauses; 1/2/3 chooses a gift.",
+        "Touch uses separate movement and weapon controls. Controller: left/right sticks move and steer, A dashes, LT recalls, Y unleashes Rapture."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T11:09:07.415851+00:00",
+      "lastDate": "2026-11-28T12:02:45.068451+00:00",
+      "featured": false,
+      "preferredId": "website-grand-ruin-20261130",
+      "versions": [
+        {
+          "id": "website-grand-ruin-20261130",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "1.0.0",
+          "date": "2026-11-28T12:02:45.068451+00:00",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "untested",
+          "controls": [
+            "WASD moves Scarlet; mouse motion steers the swinging weight; Space dashes.",
+            "Hold right mouse to recall the weight; Q spends a full Rapture meter; Esc pauses; 1/2/3 chooses a gift.",
+            "Touch uses separate movement and weapon controls. Controller: left/right sticks move and steer, A dashes, LT recalls, Y unleashes Rapture."
+          ],
+          "originalEntrySha256": "24776c76b2b729843a31ec6999f05666c23cfc8c6652121870c29bc598409605",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "GRAND_RUIN.html",
+            "file_id": "file_0000000080bc8212ad7ef8d0f06fa7d5",
+            "library_file_id": "libfile_fde3_f-73029421c3948191aa99188af6d903bb_a37675fcb1bc81918417404f64713c09",
+            "version_id": "1",
+            "created_at": "2026-11-28T11:09:07.415851+00:00",
+            "modified_at": "2026-11-28T12:02:45.068451+00:00",
+            "size_bytes": 14904518,
+            "sha256": "24776c76b2b729843a31ec6999f05666c23cfc8c6652121870c29bc598409605"
+          },
+          "packaging": {
+            "slug": "grand-ruin",
+            "source_file": "GRAND_RUIN.html",
+            "source_sha256": "24776c76b2b729843a31ec6999f05666c23cfc8c6652121870c29bc598409605",
+            "source_size_bytes": 14904518,
+            "title": "GRAND RUIN — The Last Revel",
+            "hosted_index_sha256": "24776c76b2b729843a31ec6999f05666c23cfc8c6652121870c29bc598409605",
+            "hosted_index_size_bytes": 14904518,
+            "total_hosted_size_bytes": 14904518,
+            "file_count": 1,
+            "externalized_asset_count": 0,
+            "all_files_below_25_mib": true,
+            "all_gameplay_source_unchanged": true
+          },
+          "bytes": 14905952,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "58a06a5a909b18e6404b81a40f1dd0238078e2aabca5826a443099912a6c67e4",
+          "sourceScreenshotEvidence": {
+            "caption": "Existing gameplay capture from the released build.",
+            "originalEntrySha256": "24776c76b2b729843a31ec6999f05666c23cfc8c6652121870c29bc598409605",
+            "freshCapture": false,
+            "screenshotSha256": "21a548f320ef0f9232cd6ae2e2ca810fd76776efc1aead5a64f0f96f3f66405f"
+          }
+        }
+      ],
+      "searchTerms": [
+        "grand-ruin",
+        "GRAND RUIN — The Last Revel",
+        "Action",
+        "Physics"
+      ],
+      "imageUrl": "/assets/arcade/covers/grand-ruin-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Existing gameplay capture from the released build.",
+      "imageAlt": "GRAND RUIN — The Last Revel — game screenshot",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "archived-exact-build-screenshot"
+    },
+    {
       "id": "grave-signal",
       "title": "GRAVE SIGNAL",
       "description": "An original game recovered from your ChatGPT files.",
@@ -15764,6 +17346,73 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "hit-me-back",
+      "title": "HIT ME BACK",
+      "description": "Hit somebody. Become them. Keep moving.",
+      "genres": [
+        "Action / body exchange"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad",
+        "mouse"
+      ],
+      "controls": [
+        "WASD or arrow keys move; Space jumps.",
+        "J, Shift, or click exchanges bodies.",
+        "Touch: left movement area, JUMP and EXCHANGE buttons."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T09:06:36.247506+00:00",
+      "lastDate": "2026-11-27T09:06:36.247506+00:00",
+      "featured": false,
+      "preferredId": "website-hit-me-back-20261130",
+      "versions": [
+        {
+          "id": "website-hit-me-back-20261130",
+          "title": "HIT ME BACK",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T09:06:36.247506+00:00",
+          "url": "https://qualiacology.com/arcade-games/hit-me-back/",
+          "bytes": 725775,
+          "status": "untested",
+          "controls": [
+            "WASD or arrow keys move; Space jumps.",
+            "J, Shift, or click exchanges bodies.",
+            "Touch: left movement area, JUMP and EXCHANGE buttons."
+          ],
+          "entrySha256": "da6dc5c4ed76126a017285e9aa32b9282fa92f837be2f7d55168e54fce4f2258",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-ad005579568c8191ad1aa687f1083185_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-ad005579568c8191ad1aa687f1083185_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "5ecf2ec270de8d9202e850daf6dfbec6eaf12fd16379a7a91f5710b6ab886dcf",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-hit-me-back-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "hit-me-back",
+        "HIT ME BACK",
+        "Action / body exchange"
+      ],
+      "imageUrl": "/assets/arcade/covers/hit-me-back-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "HIT ME BACK — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "hold",
       "title": "HOLD · NIGHTFALL",
       "description": "HOLD: NIGHTFALL. One finger. One breath. Something in the doorway. An offline, spatial-audio horror game.",
@@ -15929,6 +17578,90 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "hold-it-level",
+      "title": "HOLD IT LEVEL",
+      "description": "Guide a suspended ferry through six stretches of a coastal crossing. Shift your body weight, call passengers into a timed push, and brace to steady the swing.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows shift your body weight; forward/back changes the ferry’s speed.",
+        "Space calls the crew to push toward your selected side. Hold Shift to brace and slow; R recovers.",
+        "Touch movement, Call and Brace controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-23T00:20:07.512042+00:00",
+      "lastDate": "2026-11-23T00:48:34.501447+00:00",
+      "featured": false,
+      "preferredId": "website-hold-it-level-20261130",
+      "versions": [
+        {
+          "id": "website-hold-it-level-20261130",
+          "title": "HOLD IT LEVEL",
+          "label": "Published v6 · November 25 import",
+          "date": "2026-11-23T00:48:34.501447+00:00",
+          "url": "https://qualiacology.com/arcade-games/hold-it-level/",
+          "originalPlayUrl": "https://hold-it-level-alex.qualiacology.chatgpt.site",
+          "bytes": 1362988,
+          "status": "untested",
+          "controls": [
+            "WASD or arrows shift your body weight; forward/back changes the ferry’s speed.",
+            "Space calls the crew to push toward your selected side. Hold Shift to brace and slow; R recovers.",
+            "Touch movement, Call and Brace controls and gamepad controls are implemented."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 5,
+          "entrySha256": "81830d9ef6330af57d146a55f124fe422e2f7e93e7e2d9bb0eb7fa95948be656",
+          "originalEntrySha256": "57cdc1581333f8a67e3e068ab9eb9aba4b24742e5d08f29a0ea2891348d010f8",
+          "projectId": "appgprj_6b037e25b78881918bfc216c6c333b91",
+          "publishedVersion": 6,
+          "publishedCommit": "2f9cb7937cb74e4021805a8a29c825b50afa737e",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: THREE.WebGLRenderer: Error creating WebGL context. One reload gave the same result."
+          },
+          "sourceVersionId": "site-appgprj_6b037e25b78881918bfc216c6c333b91-v6-20261125"
+        }
+      ],
+      "searchTerms": [
+        "HOLD IT LEVEL",
+        "hold-it-level",
+        "cable ferry",
+        "crew shift",
+        "reservoir",
+        "balance",
+        "physics"
+      ],
+      "imageUrl": "/assets/arcade/covers/hold-it-level-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v6",
+      "imageAlt": "HOLD IT LEVEL — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Narrower arcade loop",
+        "summary": "Steer a suspended ferry through its pendulum swing. Your weight supplies steady torque; a deliberate crew call adds a timed push, while bracing damps motion. Optional passengers make later calls stronger.",
+        "caveat": "The six sections largely recombine the same gates, pillars and overhead beams, and the ferry always advances at a positive minimum speed. This may be a pleasant focused challenge, but the source offers less mechanical variety than the leading candidates and crew collection is not required to finish.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b037e25b78881918bfc216c6c333b91-v6-20261125",
+        "recommended": false,
+        "rank": 100
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "hold-nightterror",
@@ -16172,6 +17905,71 @@
       "imageKind": "title",
       "imageCaption": "Title artwork · gameplay screenshot not yet captured",
       "imageAlt": "HOMING — A place to return to — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "hot-work",
+      "title": "HOT WORK",
+      "description": "Cut a connection. Change the way through.",
+      "genres": [
+        "Action / physical cutting"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "A/D or arrows move; Space, W, or Up jumps.",
+        "J, X, or K cuts.",
+        "Touch: movement on the left, CUT and JUMP on the right. Landscape orientation."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T08:29:00.391054+00:00",
+      "lastDate": "2026-11-27T08:29:00.391054+00:00",
+      "featured": false,
+      "preferredId": "website-hot-work-20261130",
+      "versions": [
+        {
+          "id": "website-hot-work-20261130",
+          "title": "HOT WORK",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T08:29:00.391054+00:00",
+          "url": "https://qualiacology.com/arcade-games/hot-work/",
+          "bytes": 9753637,
+          "status": "untested",
+          "controls": [
+            "A/D or arrows move; Space, W, or Up jumps.",
+            "J, X, or K cuts.",
+            "Touch: movement on the left, CUT and JUMP on the right. Landscape orientation."
+          ],
+          "entrySha256": "269b9d041085521dab811351c2931f757088551ce06b0ca85f68c46ed47b4ea7",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-625b43ae898c819199b48637ce3bcfba_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-625b43ae898c819199b48637ce3bcfba_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "e23ff4accd465e216d3593f0947b7003a40a3b0c71e9f50ea0f4a34d2518b1a5",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-hot-work-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "hot-work",
+        "HOT WORK",
+        "Action / physical cutting"
+      ],
+      "imageUrl": "/assets/arcade/covers/hot-work-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "HOT WORK — title artwork",
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
@@ -21951,18 +23749,27 @@
     {
       "id": "misprint",
       "title": "MISPRINT",
-      "description": "A kinetic game about spectators becoming the event. Flex, heave, catch and sling a row of municipal seating through a sun-bleached sports complex.",
+      "description": "Roll, crumple, unfold and fly a printed sheet through six worlds: Factory, Courtyard, Rooftops, Rain Garden, Workshop Yard and Coast. The paper records its contact with the world.",
       "genres": [
-        "Physics"
+        "Physics",
+        "Platformer",
+        "Experimental"
       ],
-      "controlKinds": [],
-      "controls": [],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or arrows roll and steer; hold Space to open, release to curl; F folds a plane; E origami strike.",
+        "R recovers; I inspects your print; Esc / P pauses. Touch and gamepad controls are included."
+      ],
       "kind": "game",
-      "imageUrl": "/assets/arcade/covers/046b80c52f379e65f0c85893.webp",
+      "imageUrl": "/assets/arcade/covers/misprint-v20261130.webp",
       "firstDate": "2026-11-22T02:19:20.252076Z",
-      "lastDate": "2026-11-22T04:25:09.007532Z",
+      "lastDate": "2026-11-25T22:36:49.761030+00:00",
       "featured": false,
-      "preferredId": "site-misprint",
+      "preferredId": "website-misprint-20261130",
       "versions": [
         {
           "id": "site-misprint",
@@ -21977,19 +23784,191 @@
           "downloadUrl": null,
           "qaNote": "The public entry responded. Gameplay has not been verified by this check.",
           "checkedAt": "2026-11-22T08:28:32.606Z"
+        },
+        {
+          "url": "https://qualiacology.com/arcade-games/misprint/",
+          "bytes": 20850558,
+          "runtimeFileCount": 1,
+          "entrySha256": "d3644760cea5fbc3c70212b8cbe0a4abd29588eb76ff78eb15dcf6c19e7fa6c8",
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-misprint-20261130",
+          "title": "MISPRINT",
+          "label": "3.0.0 · six-world release · Site v7",
+          "date": "2026-11-25T22:36:49.761030+00:00",
+          "status": "untested",
+          "controls": [
+            "A/D or arrows roll and steer; hold Space to open, release to curl; F folds a plane; E origami strike.",
+            "R recovers; I inspects your print; Esc / P pauses. Touch and gamepad controls are included."
+          ],
+          "originalEntrySha256": "ecc96b6995b77bf0f041850ca4333ff36377c5af7ad0c50da5d5efe66900f449",
+          "notes": "Imported from the exact published source. All earlier builds are retained. Only packaging paths differ where noted. Point the two in-game download links to the preserved offline/source files already copied to collection-downloads.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Sites",
+            "projectId": "appgprj_6b025127ec588191bcecafe62eeec060",
+            "sourceCommit": "7afd025ed7389576d76f85f96b1219443f722eac",
+            "publishedVersion": 7,
+            "url": "https://misprint-alex.qualiacology.chatgpt.site"
+          },
+          "projectId": "appgprj_6b025127ec588191bcecafe62eeec060",
+          "publishedVersion": 7,
+          "publishedCommit": "7afd025ed7389576d76f85f96b1219443f722eac",
+          "originalPlayUrl": "https://misprint-alex.qualiacology.chatgpt.site",
+          "hostingAdaptations": [
+            "Point the two in-game download links to the preserved offline/source files already copied to collection-downloads."
+          ],
+          "controlChecks": [
+            {
+              "runId": "controls-2026-11-25",
+              "gameId": "misprint",
+              "versionId": "collection-misprint-site-v7",
+              "checkedAt": "2026-11-26T01:53:43.656000Z",
+              "outcome": "blocked",
+              "label": "Check blocked in this environment",
+              "testedUrl": "http://127.0.0.1:4173/collection-2026-11-25/misprint-site-v7/index.html",
+              "surface": "unverified-cloud-localhost",
+              "browser": "Cloud CUA Chrome",
+              "actions": [],
+              "observations": [
+                "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+              ],
+              "limitations": [
+                "No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version.",
+                "Matching local source files do not establish which bytes the separate cloud browser received."
+              ],
+              "sourceEvidenceFile": "controls-sweep-root-20261125.json",
+              "reviewNote": "Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build.",
+              "initialObservation": {
+                "acceptance": "Unverified and excluded from accepted launch/control evidence.",
+                "checkedAt": "2026-11-26T01:53:43.656Z",
+                "previousOutcome": "input-checked",
+                "surface": "source-preview",
+                "actions": [
+                  {
+                    "input": "Play Courtyard; hold right side of roll pad; Space; F; E",
+                    "observed": "Courtyard gameplay opened; paper rotated and scenery shifted horizontally; F changed to PLANE READY; E changed to FOLDING THE POINT.",
+                    "kind": "gameplay"
+                  }
+                ],
+                "observations": [
+                  "Courtyard gameplay opened; paper rotated and scenery shifted horizontally; F changed to PLANE READY; E changed to FOLDING THE POINT."
+                ],
+                "limitations": [
+                  "Compatibility graphics mode; full WebGL 2 rendering and complete stages not checked."
+                ]
+              },
+              "blocker": {
+                "kind": "preview-target-mismatch",
+                "scope": "this-check",
+                "detail": "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+              },
+              "binding": {
+                "basis": "unverified-preview-attempt",
+                "expectedVersionId": "collection-misprint-site-v7",
+                "expectedEntrySha256": "f98eeb79a3980d7d7dd2e33ee9133c5fb4d6cfa08ffb61ba020d2c9abe96d21b",
+                "deliveredBuildVerified": false,
+                "note": "Expected artifact metadata only. The browser response was not bound to this build; no delivered entry hash, launch, graphics or control result is asserted."
+              },
+              "id": "control-check-943bbe328154c1808599"
+            }
+          ],
+          "qaHistory": [
+            {
+              "basis": "catalog-before-control-evidence",
+              "status": "launch-checked",
+              "qaNote": "Original Site v7/game3.0.0 was checked in normal Chrome against the imported source commit. Six-stage title menu, Courtyard scene and print inspection rendered. Roll/open/plane inputs were exercised, but sustained physics, flight and stage completion were not established. No page-code console errors observed.",
+              "checkedAt": "2026-11-26T01:06:44.566767+00:00"
+            }
+          ],
+          "currentControlCheck": {
+            "runId": "controls-2026-11-25",
+            "gameId": "misprint",
+            "versionId": "collection-misprint-site-v7",
+            "checkedAt": "2026-11-26T01:53:43.656000Z",
+            "outcome": "blocked",
+            "label": "Check blocked in this environment",
+            "testedUrl": "http://127.0.0.1:4173/collection-2026-11-25/misprint-site-v7/index.html",
+            "surface": "unverified-cloud-localhost",
+            "browser": "Cloud CUA Chrome",
+            "actions": [],
+            "observations": [
+              "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+            ],
+            "limitations": [
+              "No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version.",
+              "Matching local source files do not establish which bytes the separate cloud browser received."
+            ],
+            "sourceEvidenceFile": "controls-sweep-root-20261125.json",
+            "reviewNote": "Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build.",
+            "initialObservation": {
+              "acceptance": "Unverified and excluded from accepted launch/control evidence.",
+              "checkedAt": "2026-11-26T01:53:43.656Z",
+              "previousOutcome": "input-checked",
+              "surface": "source-preview",
+              "actions": [
+                {
+                  "input": "Play Courtyard; hold right side of roll pad; Space; F; E",
+                  "observed": "Courtyard gameplay opened; paper rotated and scenery shifted horizontally; F changed to PLANE READY; E changed to FOLDING THE POINT.",
+                  "kind": "gameplay"
+                }
+              ],
+              "observations": [
+                "Courtyard gameplay opened; paper rotated and scenery shifted horizontally; F changed to PLANE READY; E changed to FOLDING THE POINT."
+              ],
+              "limitations": [
+                "Compatibility graphics mode; full WebGL 2 rendering and complete stages not checked."
+              ]
+            },
+            "blocker": {
+              "kind": "preview-target-mismatch",
+              "scope": "this-check",
+              "detail": "The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build."
+            },
+            "binding": {
+              "basis": "unverified-preview-attempt",
+              "expectedVersionId": "collection-misprint-site-v7",
+              "expectedEntrySha256": "f98eeb79a3980d7d7dd2e33ee9133c5fb4d6cfa08ffb61ba020d2c9abe96d21b",
+              "deliveredBuildVerified": false,
+              "note": "Expected artifact metadata only. The browser response was not bound to this build; no delivered entry hash, launch, graphics or control result is asserted."
+            },
+            "id": "control-check-943bbe328154c1808599"
+          },
+          "sourceCheck": {
+            "status": "launch-checked",
+            "checkedAt": "2026-11-26T01:06:44.566767+00:00",
+            "qaNote": "Check blocked in this environment (Cloud CUA Chrome; unverified-cloud-localhost, 2026-11-26T01:53:43.656000Z): The cloud browser's localhost:4173 endpoint could not be linked to this executor's managed preview. Its root showed THOROUGHBRED LIARS and then LONG SHOT while the generated arcade Worker root was independently correct. The earlier requested runtime response could not be bound to this selected build. Attribution review: Provenance correction: the earlier observations are retained only as initialObservation and are excluded from accepted launch/control evidence. Runtime delivery could not be bound to the requested build. Limits: No launch, gameplay-control, or graphics conclusion from this attempt is accepted for the selected catalog version. Matching local source files do not establish which bytes the separate cloud browser received. Earlier build status is retained; this observation does not establish a universal game failure."
+          },
+          "sourceVersionId": "collection-misprint-site-v7"
         }
       ],
       "searchTerms": [
         "misprint",
         "MISPRINT",
-        "Physics"
+        "Physics",
+        "Current published Site · version 4",
+        "Current hosted edition",
+        "v6 · final saved build · 2026-11-22",
+        "3.0.0 · six-world release · Site v7",
+        "Photographic v3 experiment · Drive"
       ],
       "imageKind": "screenshot",
-      "imageCaption": "Saved game screenshot",
-      "imageAlt": "MISPRINT — game screen",
+      "imageCaption": "Recorded published Site title screen · v5",
+      "imageAlt": "MISPRINT — recorded published title screen",
       "imageWidth": 800,
       "imageHeight": 450,
-      "imageSourceKind": "reviewed-existing-image"
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Movement pick",
+        "summary": "The most appealing movement candidate I could actually sample. The transformation is visible and immediately useful, and the industrial graphic style is cohesive.",
+        "caveat": "Opening only. No ink stage or later chapter reached; no complete-game judgment. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b025127ec588191bcecafe62eeec060-v5-20261125",
+        "rank": 1,
+        "recommended": true
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "montanha",
@@ -24732,6 +26711,85 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "no-road-behind-you",
+      "title": "No Road Behind You",
+      "description": "Make a continuous road so eight waiting passengers can reach the terminal.",
+      "genres": [
+        "Road building / movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD move",
+        "Space lays pavement",
+        "E lifts pavement",
+        "Shift boosts",
+        "R restarts"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-25T08:26:31.491080+00:00",
+      "lastDate": "2026-11-25T08:26:31.491080+00:00",
+      "featured": false,
+      "preferredId": "website-no-road-behind-you-20261130",
+      "versions": [
+        {
+          "id": "website-no-road-behind-you-20261130",
+          "title": "No Road Behind You",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-25T08:26:31.491080+00:00",
+          "url": "https://qualiacology.com/arcade-games/no-road-behind-you/",
+          "bytes": 51750,
+          "status": "untested",
+          "controls": [
+            "WASD move",
+            "Space lays pavement",
+            "E lifts pavement",
+            "Shift boosts",
+            "R restarts"
+          ],
+          "entrySha256": "09e7f593203ce52f68147a1db5256e5da14c3a1844c9a9bd28209bbffb3a03ce",
+          "originalEntrySha256": "6cd9ea0407a4d80f5f9538cbd96a04fa0b92447634171c224c72951ad19f8f0b",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-0261b7ca9bbc819190bf90f92b9539f7_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-0261b7ca9bbc819190bf90f92b9539f7_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Observed: Started Chapter 1 The Gap; Held Space+D to lay a continuous road over both water gaps; Pavement inventory decreased from15 to3; All8 passengers changed from waiting to walking once the road connected. Opening crossing tested, not all four chapters. Passenger arrival and pavement recovery were not verified. Audio, physical touch, gamepads, endings and save persistence were not tested. Cloud timing was slow, so performance on the user’s device is not established."
+          },
+          "sourceVersionId": "library-no-road-behind-you-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "no-road-behind-you",
+        "No Road Behind You",
+        "Road building / movement"
+      ],
+      "imageUrl": "/assets/arcade/covers/no-road-behind-you-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "No Road Behind You — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "review": {
+        "verdict": "Thoughtful puzzle pick",
+        "summary": "Strong connection between the task and its meaning. The overhead view and simple controls make the opening clear, and people visibly using the road is satisfying feedback.",
+        "caveat": "Opening crossing tested, not all four chapters. Passenger arrival and pavement recovery were not verified. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "library-no-road-behind-you-20261125",
+        "rank": 3,
+        "recommended": true
+      }
+    },
+    {
       "id": "no-safe-door",
       "title": "NO SAFE DOOR",
       "description": "An original game recovered from your ChatGPT files.",
@@ -25344,6 +27402,86 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "off-spec",
+      "title": "OFF-SPEC",
+      "description": "Guide a strip of spring steel through five factory chapters. Coil to launch, stretch to cross gaps and fit slots, swing from bars, and carry momentum between machines.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Platformer",
+        "Puzzle"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or left/right arrows move. Hold Space to bend; release to spring.",
+        "Hold Shift to stretch flat. R recovers at a checkpoint.",
+        "Touch movement, Bend and Flat controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-25T08:26:08.891562+00:00",
+      "lastDate": "2026-11-25T09:12:56.340399+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-off-spec-20261130",
+          "title": "OFF-SPEC",
+          "label": "Published v1 · November 25 import",
+          "date": "2026-11-25T09:12:56.340399+00:00",
+          "url": "https://qualiacology.com/arcade-games/off-spec/",
+          "originalPlayUrl": "https://off-spec-springworks.qualiacology.chatgpt.site",
+          "bytes": 4984139,
+          "status": "untested",
+          "controls": [
+            "A/D or left/right arrows move. Hold Space to bend; release to spring.",
+            "Hold Shift to stretch flat. R recovers at a checkpoint.",
+            "Touch movement, Bend and Flat controls and gamepad controls are implemented."
+          ],
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "runtimeFileCount": 3,
+          "entrySha256": "a88134f9701241ebd3543c83f139663919531dd9284e5943df328d325a1c51e3",
+          "originalEntrySha256": "f80f384975acdb71635b1fb15fb626bc06b91cb0338358e397ec76c296128a8e",
+          "projectId": "appgprj_6b069ba08c1881919c2160812eda8bf4",
+          "publishedVersion": 1,
+          "publishedCommit": "399d1d707088fdd19686ddef084f60e14b0ce141",
+          "notes": "Imported from the current published source without changing gameplay. Earlier builds remain in the selector.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "sourceCheck": {
+            "status": "environment-limited",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "The cloud test browser could not create the graphics context this game needs. This is an environment limitation, not a finding that the game is broken. Recorded message: This browser could not create the graphics view. WebGL 2 support required."
+          },
+          "sourceVersionId": "site-appgprj_6b069ba08c1881919c2160812eda8bf4-v1-20261125"
+        }
+      ],
+      "searchTerms": [
+        "off-spec",
+        "OFF-SPEC"
+      ],
+      "preferredId": "website-off-spec-20261130",
+      "imageUrl": "/assets/arcade/covers/off-spec-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · v1",
+      "imageAlt": "OFF-SPEC — recorded published title screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "published-site-screenshot",
+      "review": {
+        "verdict": "Strong movement design",
+        "summary": "A spring strip whose shape solves different problems: coil to launch, flatten to fit or bridge a gap, catch a bar and release, then use airflow and captured landing energy. The factory keeps recombining those abilities across five chapters.",
+        "caveat": "The strongest platforming structure on paper, but bend/stretch coordination and bar catches may be fiddly in practice. It shares the industrial shape-changing theme with BAD FIT, so try both before treating them as equally distinct favorites.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b069ba08c1881919c2160812eda8bf4-v1-20261125",
+        "recommended": true,
+        "rank": 5
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "offcut",
@@ -26267,7 +28405,7 @@
     {
       "id": "pale-crown",
       "title": "Pale Crown",
-      "description": "Explore thirty connected gothic chambers with a directly steered spinning chain wheel. This repaired release steadies enemies, makes attacks readable through poses and world effects, simplifies the journal, and fits portrait and landscape screens.",
+      "description": "Explore thirty connected gothic chambers with sharper stonework and landmark art, layered arches and floor depth, a simple Map/Gear menu, and physical chain swinging.",
       "genres": [
         "Action",
         "Gothic exploration action RPG",
@@ -26279,14 +28417,10 @@
         "gamepad"
       ],
       "controls": [
-        "Move, jump, sweep, release. Phone: left stick moves, separate JUMP jumps, right BLADE stick steers and sweeps; release to recall. Keyboard: A/D move; Space/W/Up/Shift jump; hold and move the mouse to steer; J/Z extends forward; release recalls; Q/L lance; E/F interact; C journal; M map; I gear. Gale Wing unlocks the air jump. Sweep through an enemy again for a fresh hit; a parked wheel does not keep cutting.",
-        "Keyboard & mouse",
-        "Controller",
-        "Touch",
-        "Use the instructions and controls shown in the game."
+        "Move with A/D or the left stick. Hold and steer the blade into a chain ring, then keep holding while A/D or the left stick builds swing momentum. Space, right mouse, controller A/B, or touch LAUNCH releases you into a jump; release the blade control to let go. J/Z can catch a nearby clear ring. MENU opens Map and Gear; shrines offer More life and Stronger blade for essence."
       ],
       "kind": "game",
-      "imageUrl": "/assets/arcade/covers/d45cd096b1c55611d766d21e.webp",
+      "imageUrl": "/assets/arcade/covers/pale-crown-v20261130.webp",
       "firstDate": "2026-10-26T19:12:26.259000Z",
       "lastDate": "2026-11-25",
       "featured": false,
@@ -26430,7 +28564,18 @@
         "Action",
         "Gothic exploration action RPG",
         "3D browser game",
-        "Adventure"
+        "Adventure",
+        "Drive standalone · 2026-11-02",
+        "Drive standalone · 2026-10-31",
+        "Historical Drive build · 2026-10-31",
+        "Standalone Drive copy · 2026-11-08",
+        "Simpler gear and physical swinging",
+        "Map Gear shrine upgrades",
+        "chain swing",
+        "Castle depth and detail",
+        "Native resolution",
+        "Ultra rendering",
+        "detailed stonework"
       ],
       "imageKind": "screenshot",
       "imageCaption": "Saved game screenshot",
@@ -28268,6 +30413,77 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "pc-flatwork",
+      "title": "Don’t walk on it.",
+      "description": "Guide a concrete finisher’s hand through float, trowel and broom work before the surface hardens. The November 23 release adds responsive layouts, touch controls and photographed materials.",
+      "kind": "game",
+      "genres": [
+        "Simulation",
+        "Prototype"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Mouse / touch moves the hand; hold to apply weight. Click a tool or press 1, 2, 3 to switch.",
+        "Esc pauses; M mutes; F toggles fullscreen. On-screen controls adapt to phones."
+      ],
+      "firstDate": "2026-11-21",
+      "lastDate": "2026-11-23T12:12:40Z",
+      "featured": false,
+      "preferredId": "website-pc-flatwork-20261130",
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/pc-flatwork/",
+          "bytes": 20791632,
+          "runtimeFileCount": 26,
+          "entrySha256": "b721f656d881489611bbfebd044fc68f11792c1366a72b4abe5b5a3605236a36",
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-pc-flatwork-20261130",
+          "title": "Don’t walk on it.",
+          "label": "Responsive / photoreal PC release · November 23",
+          "date": "2026-11-23T12:12:40Z",
+          "status": "untested",
+          "controls": [
+            "Mouse / touch moves the hand; hold to apply weight. Click a tool or press 1, 2, 3 to switch.",
+            "Esc pauses; M mutes; F toggles fullscreen. On-screen controls adapt to phones."
+          ],
+          "originalEntrySha256": "adffcda3f59f72c4ee28dc2161c11676ac6a03debbf05d8768d7f23bae19d307",
+          "notes": "Recovered exact PC web archive; normalized Windows ZIP path separators and converted absolute asset URLs to relative URLs for subdirectory hosting. Gameplay code unchanged apart from resource paths.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "PC",
+            "sourcePath": "C:\\Projects\\flatwork-release\\Dont-walk-on-it-web-build-2026-11-23.zip",
+            "sourceSha256": "0129695651890bec583f0f80c3411dfeded7869936f012e0623c737e528c2dfa"
+          },
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T01:20:25.850973+00:00",
+            "qaNote": "Hosted November23 PC web build checked in normal Chrome. Textured concrete, tools and hand rendered; dragging moved the tool and keyboard2 switched tools. Short interaction only; finish, audio and actual phone controls not assessed. No page-code console errors observed."
+          },
+          "sourceVersionId": "collection-pc-flatwork-20261123"
+        }
+      ],
+      "searchTerms": [
+        "Don’t walk on it.",
+        "pc-flatwork",
+        "flatwork",
+        "concrete finishing",
+        "Responsive / photoreal PC release · November 23"
+      ],
+      "imageUrl": "/assets/arcade/covers/pc-flatwork-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Fresh 1280×720 capture after a short ordinary-input sample on the PC.",
+      "imageAlt": "Don’t walk on it. — recovered game scene",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "reviewed-pc-gameplay-capture",
+      "periodNote": "Recovery manifest records modifiedDate 2026-11-21, without a time or creation-date claim. This is a recently modified recovered PC game. Concrete-finishing prototype, titled “Don’t walk on it.” Date basis: source-project-modified-date-day-precision. Recovered recent PC project; original model authorship is not established."
     },
     {
       "id": "pc-free-play",
@@ -32186,6 +34402,146 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "please-move-during-the-photograph",
+      "title": "Please Move During the Photograph",
+      "description": "Expose a moving road for the vehicle behind you, then drive the road you made.",
+      "genres": [
+        "Driving / route making"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "W/S steer",
+        "A/Space slows and widens the road",
+        "D speeds up and narrows the road",
+        "Pointer/touch steering"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-24T03:39:18.166468+00:00",
+      "lastDate": "2026-11-24T03:39:18.166468+00:00",
+      "featured": false,
+      "preferredId": "website-please-move-during-the-photograph-20261130",
+      "versions": [
+        {
+          "id": "website-please-move-during-the-photograph-20261130",
+          "title": "Please Move During the Photograph",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-24T03:39:18.166468+00:00",
+          "url": "https://qualiacology.com/arcade-games/please-move-during-the-photograph/",
+          "bytes": 63611,
+          "status": "untested",
+          "controls": [
+            "W/S steer",
+            "A/Space slows and widens the road",
+            "D speeds up and narrows the road",
+            "Pointer/touch steering"
+          ],
+          "entrySha256": "9817473e36a57761fd371ad8492afbc6cddbdacab317fd392710e6f96234d374",
+          "originalEntrySha256": "51ca7901a8afd6a2c87c10edfb115f414dd20a45747e0a8d54be6a3ea5872389",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-f58d8720eb94819197a8eb9785d264c1_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-f58d8720eb94819197a8eb9785d264c1_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Observed: Started Shallow water; D increased speed to77km/h with6.0m road; A reduced speed to36km/h and widened road to8.5m; S visibly steered the vehicle; Reached6% terminal progress with rear vehicle100%. Only the beginning of the first exposure. Long-term variety and difficulty are untested. Audio, physical touch, gamepads, endings and save persistence were not tested. Cloud timing was slow, so performance on the user’s device is not established."
+          },
+          "sourceVersionId": "library-please-move-during-the-photograph-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "please-move-during-the-photograph",
+        "Please Move During the Photograph",
+        "Driving / route making"
+      ],
+      "imageUrl": "/assets/arcade/covers/please-move-during-the-photograph-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Please Move During the Photograph — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "review": {
+        "verdict": "Unusual mechanic pick",
+        "summary": "A legible and distinctive tradeoff: the pace of your movement changes the road left for someone behind you. Strong visual presentation, with enough feedback to understand what the controls do.",
+        "caveat": "Only the beginning of the first exposure. Long-term variety and difficulty are untested. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "library-please-move-during-the-photograph-20261125",
+        "rank": 4,
+        "recommended": true
+      }
+    },
+    {
+      "id": "please-pass",
+      "title": "PLEASE PASS",
+      "description": "Dinner has left the building.",
+      "genres": [
+        "Physical movement"
+      ],
+      "controlKinds": [
+        "touch",
+        "pointer"
+      ],
+      "controls": [
+        "Drag the two table-end controls, A and B, to pull, roll, and turn.",
+        "Touch or pointer controls; Escape pauses."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T06:59:13.320864+00:00",
+      "lastDate": "2026-11-27T06:59:13.320864+00:00",
+      "featured": false,
+      "preferredId": "website-please-pass-20261130",
+      "versions": [
+        {
+          "id": "website-please-pass-20261130",
+          "title": "PLEASE PASS",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T06:59:13.320864+00:00",
+          "url": "https://qualiacology.com/arcade-games/please-pass/",
+          "bytes": 673456,
+          "status": "untested",
+          "controls": [
+            "Drag the two table-end controls, A and B, to pull, roll, and turn.",
+            "Touch or pointer controls; Escape pauses."
+          ],
+          "entrySha256": "55afdbc204c45dd164f4a3461c02de61ea68ab85ae1e48ef362a6ad88c18f285",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-c6fcd10d05248191bfde40ae7138842b_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-c6fcd10d05248191bfde40ae7138842b_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "a6a441ed7dc2d18eaf7c270e3a9358670c578c7fdefbb69b57f980afe9c63627",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-please-pass-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "please-pass",
+        "PLEASE PASS",
+        "Physical movement"
+      ],
+      "imageUrl": "/assets/arcade/covers/please-pass-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "PLEASE PASS — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "please-stand-by",
       "title": "PLEASE STAND BY — CH 05 · FABLE",
       "description": "Suspended June 12, 2026. Restored July 1. Tune the channel back to life. Sound on.",
@@ -32403,6 +34759,91 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-current-capture"
+    },
+    {
+      "id": "pocket-spaghetti",
+      "title": "Pocket Spaghetti — The Late Shift",
+      "description": "Work a chaotic late shift at a game shop. Question customers, decide who gets served, and throw the rock when hidden spaghetti erupts.",
+      "genres": [
+        "Arcade",
+        "Comedy"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "1/2/3 ask questions; E sells a game; Q asks the customer to leave.",
+        "Space throws the rock when spaghetti appears; Enter calls the next customer; Esc/P pauses.",
+        "Mouse or drag looks around the counter. All actions also have touch buttons."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T12:31:47.599736+00:00",
+      "lastDate": "2026-11-28T16:59:38.519704+00:00",
+      "featured": false,
+      "preferredId": "website-pocket-spaghetti-20261130",
+      "versions": [
+        {
+          "id": "website-pocket-spaghetti-20261130",
+          "title": "Pocket Spaghetti — The Late Shift",
+          "label": "Saved November 2026 release",
+          "date": "2026-11-28T16:59:38.519704+00:00",
+          "url": "https://qualiacology.com/arcade-games/pocket-spaghetti/",
+          "status": "untested",
+          "controls": [
+            "1/2/3 ask questions; E sells a game; Q asks the customer to leave.",
+            "Space throws the rock when spaghetti appears; Enter calls the next customer; Esc/P pauses.",
+            "Mouse or drag looks around the counter. All actions also have touch buttons."
+          ],
+          "originalEntrySha256": "c4934d7ed8e75b5fdcfa783aa472b5dd863ddfc0e9b4dc68eecfe4f4c99c410f",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "Pocket-Spaghetti.html",
+            "file_id": "file_00000000d6108212a20af522b65b37eb",
+            "library_file_id": "libfile_fde3_f-663e2d31ca508191823d65fd0362dd75_a37675fcb1bc81918417404f64713c09",
+            "version_id": "2",
+            "created_at": "2026-11-28T12:31:47.599736+00:00",
+            "modified_at": "2026-11-28T16:59:38.519704+00:00",
+            "size_bytes": 50262104,
+            "sha256": "c4934d7ed8e75b5fdcfa783aa472b5dd863ddfc0e9b4dc68eecfe4f4c99c410f"
+          },
+          "packaging": {
+            "slug": "pocket-spaghetti",
+            "source_file": "Pocket-Spaghetti.html",
+            "source_sha256": "c4934d7ed8e75b5fdcfa783aa472b5dd863ddfc0e9b4dc68eecfe4f4c99c410f",
+            "source_size_bytes": 50262104,
+            "title": "Pocket Spaghetti — The Late Shift",
+            "hosted_index_sha256": "f7c84d58ca82803b93a7328fbffd0c1e205aed4f91686dfec378c30327e6eb88",
+            "hosted_index_size_bytes": 7009885,
+            "total_hosted_size_bytes": 39449342,
+            "file_count": 46,
+            "externalized_asset_count": 45,
+            "all_files_below_25_mib": true,
+            "all_gameplay_source_unchanged": true
+          },
+          "bytes": 39450498,
+          "runtimeFileCount": 46,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "dca1a8992c241d684ca2bb658a994eeaeabeabb576d2079d605e79ac2a574c02"
+        }
+      ],
+      "searchTerms": [
+        "pocket-spaghetti",
+        "Pocket Spaghetti — The Late Shift",
+        "Arcade",
+        "Comedy"
+      ],
+      "imageUrl": "/assets/arcade/covers/pocket-spaghetti-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Pocket Spaghetti — The Late Shift — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
     },
     {
       "id": "pocket-sun",
@@ -32988,6 +35429,83 @@
       "imageSourceKind": "exact-title-graphic"
     },
     {
+      "id": "push-luck-2",
+      "title": "PUSH LUCK 2 — Second Wind",
+      "description": "A 3D arcade skateboarding game set in one connected coastal park: carve, build speed, pop an ollie, flip the board, catch a rail, and keep a line going.",
+      "genres": [
+        "Sports",
+        "Skateboarding"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/Up push; A/D or arrows carve; S/Down brake; hold Space and release to ollie.",
+        "Q kickflip; F heelflip; E shove-it; Shift grind; X manual; Z grab.",
+        "V set marker; R retry marker; N spots; L circuit; H guide; C camera; Tab session card; Esc pause.",
+        "Touch: left thumb steers/pushes/brakes; OLLIE, FLIP, SHOVE, GRIND and MANUAL buttons; landscape recommended.",
+        "Standard gamepad controls are implemented."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T11:21:40.335307+00:00",
+      "lastDate": "2026-11-28T12:10:53.928568+00:00",
+      "featured": false,
+      "preferredId": "website-push-luck-2-20261130",
+      "versions": [
+        {
+          "id": "website-push-luck-2-20261130",
+          "title": "PUSH LUCK 2 — Second Wind",
+          "label": "2.0.0",
+          "date": "2026-11-28T12:10:53.928568+00:00",
+          "url": "https://qualiacology.com/arcade-games/push-luck-2/",
+          "status": "untested",
+          "controls": [
+            "W/Up push; A/D or arrows carve; S/Down brake; hold Space and release to ollie.",
+            "Q kickflip; F heelflip; E shove-it; Shift grind; X manual; Z grab.",
+            "V set marker; R retry marker; N spots; L circuit; H guide; C camera; Tab session card; Esc pause.",
+            "Touch: left thumb steers/pushes/brakes; OLLIE, FLIP, SHOVE, GRIND and MANUAL buttons; landscape recommended.",
+            "Standard gamepad controls are implemented."
+          ],
+          "originalEntrySha256": "cd855eb35f77102f804d33d4276b0d242a40ca75365820a5114ef8cd1dad5f75",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "PUSH_LUCK_2.html",
+            "file_id": "file_00000000335882128ee91d58e42d5584",
+            "library_file_id": "libfile_fde3_f-c47fe9d09f788191a14a5442b547c920_a37675fcb1bc81918417404f64713c09",
+            "version_id": "1",
+            "created_at": "2026-11-28T11:21:40.335307+00:00",
+            "modified_at": "2026-11-28T12:10:53.928568+00:00",
+            "size_bytes": 799628,
+            "sha256": "cd855eb35f77102f804d33d4276b0d242a40ca75365820a5114ef8cd1dad5f75"
+          },
+          "sourceQaNote": "Source report reproduces and fixes the previous first-fall permanent fallen pose. Exact final-hash keyboard and touch receipts show fall, recovery and another banked trick in the same session. The preceding long-run candidate completed the 7-checkpoint circuit and full 2-minute Jam with nine falls/recoveries, no runtime errors or external requests. Browser on RTX 5070; touch was Chrome emulation, not a physical phone.",
+          "bytes": 800887,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "66cdb48579b7039f44757f53fd8e4b02a6382847d4ffcdc7cd7ed13b4c4cef9e"
+        }
+      ],
+      "searchTerms": [
+        "push-luck-2",
+        "PUSH LUCK 2 — Second Wind",
+        "Sports",
+        "Skateboarding"
+      ],
+      "imageUrl": "/assets/arcade/covers/push-luck-2-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "PUSH LUCK 2 — Second Wind — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "quantum-flux",
       "title": "Quantum Flux Visualizer (Audio Reactive)",
       "description": "Six evolving particle modes respond to your pointer and an audio file you load.",
@@ -33535,6 +36053,82 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-existing-image"
+    },
+    {
+      "id": "read-me-wrong",
+      "title": "READ ME WRONG",
+      "description": "A three-bout duel against an opponent that learns how you escape. Teach it a habit, bait its prediction, then strike through the opening.",
+      "kind": "game",
+      "genres": [
+        "Dueling",
+        "Action"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD / arrows move; Space or Shift dodges; J / K or click strikes; Esc / P pauses.",
+        "Touch: movement drag and on-screen dodge / strike buttons."
+      ],
+      "firstDate": "2026-11-25",
+      "lastDate": "2026-11-25T21:51:10.357303+00:00",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/read-me-wrong/",
+          "bytes": 2312850,
+          "runtimeFileCount": 10,
+          "entrySha256": "3194b841cebbc27ad61f5ee6ff8940716a19778e337ee731279b2dd1ff1b47a6",
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-read-me-wrong-20261130",
+          "title": "READ ME WRONG",
+          "label": "Published version 2 · three-bout duel",
+          "date": "2026-11-25T21:51:10.357303+00:00",
+          "status": "untested",
+          "controls": [
+            "WASD / arrows move; Space or Shift dodges; J / K or click strikes; Esc / P pauses.",
+            "Touch: movement drag and on-screen dodge / strike buttons."
+          ],
+          "originalEntrySha256": "e0d46a7c47ec071ee20502015ef5e5cd89ae6b1be66fd21462237c9d0b630d2e",
+          "notes": "Imported from the exact published source. All earlier builds are retained. Only packaging paths differ where noted.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Sites",
+            "projectId": "appgprj_6b07483677e48191bf5b992cae4484a9",
+            "sourceCommit": "dd4bc77a21e134bc45b32e79fc7bb5cd46e660fd",
+            "publishedVersion": 2,
+            "url": "https://read-me-wrong-alex.qualiacology.chatgpt.site"
+          },
+          "projectId": "appgprj_6b07483677e48191bf5b992cae4484a9",
+          "publishedVersion": 2,
+          "publishedCommit": "dd4bc77a21e134bc45b32e79fc7bb5cd46e660fd",
+          "originalPlayUrl": "https://read-me-wrong-alex.qualiacology.chatgpt.site",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T01:06:44.566767+00:00",
+            "qaNote": "Original Site v2 was checked in normal Chrome against the imported source commit. Bout I rendered; movement changed the player position; pause and resume worked. Dodge/strike inputs were exercised, but successful hits, a complete bout and adaptive-rival behavior were not verified. No page-code console errors observed."
+          },
+          "sourceVersionId": "collection-read-me-wrong-site-v2"
+        }
+      ],
+      "searchTerms": [
+        "read-me-wrong",
+        "READ ME WRONG",
+        "Dueling",
+        "Action",
+        "Published version 2 · three-bout duel"
+      ],
+      "imageUrl": "/assets/arcade/covers/read-me-wrong-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published-build gameplay screen",
+      "imageAlt": "READ ME WRONG — Recorded published-build gameplay screen",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "recovered-game-screenshot",
+      "preferredId": "website-read-me-wrong-20261130"
     },
     {
       "id": "recent-aftercurrent",
@@ -34375,6 +36969,78 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "ref-spreadsheet",
+      "title": "#REF!",
+      "description": "Skate across a spreadsheet, balance on its rails, and land circular-reference tricks that delete pieces of the level.",
+      "kind": "game",
+      "genres": [
+        "Skateboarding",
+        "Platformer",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "A/D or left/right arrows move and balance. Space or Up pops; hold F or Shift early in the air for a circular-reference trick.",
+        "Use the on-screen stick, POP and REF controls on touch screens. Escape pauses; sound, shake and recalculate controls are in the workbook."
+      ],
+      "firstDate": "2026-11-23T00:19:31.966Z",
+      "lastDate": "2026-11-23T00:19:31.966Z",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/ref-spreadsheet/",
+          "bytes": 1111574,
+          "runtimeFileCount": 10,
+          "entrySha256": "b8305c684eb11d5cf8fa1a60279bf590de0e82040fce67d5457ae501161dfcdc",
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-ref-spreadsheet-20261130",
+          "title": "#REF!",
+          "label": "Recovered original build · 2026-11-23",
+          "date": "2026-11-23T00:19:31.966Z",
+          "status": "untested",
+          "controls": [
+            "A/D or left/right arrows move and balance. Space or Up pops; hold F or Shift early in the air for a circular-reference trick.",
+            "Use the on-screen stick, POP and REF controls on touch screens. Escape pauses; sound, shake and recalculate controls are in the workbook."
+          ],
+          "originalEntrySha256": "5b08d6a0c38d163c13eec494bcc64f381aa2704b56175e49f87d2f87c472fa7c",
+          "notes": "Original Workbook component, game modules and CSS unchanged. Added a standalone React entry and bundled declared-compatible React 19.2.0, Three 0.187.0, Tailwind 4.3.5 and Vite 8.3.8. Original optional Google Fonts stylesheet retained.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Google Drive",
+            "fileId": "1-vKyOwEUMYCL4lo0GaOUMtl3BcsRuQGQ",
+            "filename": "fv45SBX5PeRtfqVq-grok-workspace.zip",
+            "url": "https://drive.google.com/file/d/1-vKyOwEUMYCL4lo0GaOUMtl3BcsRuQGQ/view?usp=drivesdk"
+          },
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T01:20:25.850973+00:00",
+            "qaNote": "Hosted recovery checked in normal Chrome. Enable Editing opened the 3D workbook rails. D, Space and F changed the cell/formula display, entered Circular status, and produced Chain1/Best1. Opening sample only; full laps, touch and all scoring combinations not assessed. No page-code console errors observed."
+          },
+          "sourceVersionId": "collection-drive-older-ref-spreadsheet"
+        }
+      ],
+      "searchTerms": [
+        "ref-spreadsheet",
+        "#REF!",
+        "Skateboarding",
+        "Platformer",
+        "Arcade",
+        "Recovered original build · 2026-11-23"
+      ],
+      "imageUrl": "/assets/arcade/covers/ref-spreadsheet-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Game capture included in the original source archive",
+      "imageAlt": "#REF! — Game capture included in the original source archive",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "recovered-game-screenshot",
+      "preferredId": "website-ref-spreadsheet-20261130"
     },
     {
       "id": "repeat-offender-v1-1",
@@ -36844,6 +39510,69 @@
       "imageSourceKind": "reviewed-existing-image"
     },
     {
+      "id": "silt",
+      "title": "SILT — The water remembers",
+      "description": "Draw currents that return every eight seconds as an interactive visual instrument.",
+      "genres": [
+        "Interactive instrument"
+      ],
+      "controlKinds": [
+        "pointer",
+        "touch"
+      ],
+      "controls": [
+        "Drag or touch to draw currents",
+        "Use Clear memory to start again"
+      ],
+      "kind": "experience",
+      "firstDate": "2026-11-24T09:20:45.737178+00:00",
+      "lastDate": "2026-11-24T09:20:45.737178+00:00",
+      "featured": false,
+      "preferredId": "website-silt-20261130",
+      "versions": [
+        {
+          "id": "website-silt-20261130",
+          "title": "SILT — The water remembers",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-24T09:20:45.737178+00:00",
+          "url": "https://qualiacology.com/arcade-games/silt/",
+          "bytes": 18269,
+          "status": "untested",
+          "controls": [
+            "Drag or touch to draw currents",
+            "Use Clear memory to start again"
+          ],
+          "entrySha256": "58b915c3b4143ffb62dc5655b07c107cf7ce8c513dc9d6fb2646f02741de0604",
+          "originalEntrySha256": "2a1449ce559fc1eda68b5f282cab544acb0717b883f88fd7d2bfb6946fd070ef",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-1282bc2e20a881919c7371cbfcb571a6_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-1282bc2e20a881919c7371cbfcb571a6_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Original bytes and embedded script syntax checked. No gameplay claim from recovery alone."
+          },
+          "sourceVersionId": "library-silt-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "silt",
+        "SILT — The water remembers",
+        "Interactive instrument"
+      ],
+      "imageUrl": "/assets/arcade/covers/silt-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "SILT — The water remembers — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "site-afterbloom-alex-1107",
       "title": "AFTERBLOOM",
       "description": "A vibrant third-person action adventure through floating gardens, built around ribbon dashes, timed parries, and restoring a broken sky.",
@@ -38323,6 +41052,135 @@
       "imageSourceKind": "reviewed-existing-image"
     },
     {
+      "id": "slick",
+      "title": "SLICK",
+      "description": "Take grip. The world moves. Give it back. You keep going.",
+      "genres": [
+        "Movement / momentum"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrow keys move; Space jumps.",
+        "E takes grip; Q gives grip.",
+        "Touch controls and controller support are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-27T08:30:05.874544+00:00",
+      "lastDate": "2026-11-27T08:30:05.874544+00:00",
+      "featured": false,
+      "preferredId": "website-slick-20261130",
+      "versions": [
+        {
+          "id": "website-slick-20261130",
+          "title": "SLICK",
+          "label": "Latest saved build · November 27",
+          "date": "2026-11-27T08:30:05.874544+00:00",
+          "url": "https://qualiacology.com/arcade-games/slick/",
+          "bytes": 683358,
+          "status": "untested",
+          "controls": [
+            "WASD or arrow keys move; Space jumps.",
+            "E takes grip; Q gives grip.",
+            "Touch controls and controller support are included."
+          ],
+          "entrySha256": "05e7ed08ca4835eff956934a07863599ff910f5d52020306e6c8ca2bc5755f61",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "notes": "Original game files copied byte-for-byte. The ZIP contains the complete playable files.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "libraryFileId": "libfile_fde3_f-21329f0d931c8191943f50f50e6b9a8d_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-21329f0d931c8191943f50f50e6b9a8d_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "originalEntrySha256": "c476ecadba50424d4a6ec2174dc44b10d08bc3ff99bdc16d043fea9b94959f2b",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": null,
+            "qaNote": "Original file hashes and complete ZIP contents verified; scripts checked for syntax. These integration checks do not establish a complete gameplay playtest."
+          },
+          "sourceVersionId": "library-slick-20261127",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "slick",
+        "SLICK",
+        "Movement / momentum"
+      ],
+      "imageUrl": "/assets/arcade/covers/slick-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "SLICK — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "slime-lab",
+      "title": "Slime Lab",
+      "description": "Stretch, squish, slice and dye a soft-body material.",
+      "genres": [
+        "Physics toy"
+      ],
+      "controlKinds": [
+        "pointer",
+        "touch"
+      ],
+      "controls": [
+        "Pointer or touch to pull / squish / slice",
+        "Two fingers stretch"
+      ],
+      "kind": "experience",
+      "firstDate": "2026-11-24T04:39:39.933898+00:00",
+      "lastDate": "2026-11-24T04:39:39.933898+00:00",
+      "featured": false,
+      "preferredId": "website-slime-lab-20261130",
+      "versions": [
+        {
+          "id": "website-slime-lab-20261130",
+          "title": "Slime Lab",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-24T04:39:39.933898+00:00",
+          "url": "https://qualiacology.com/arcade-games/slime-lab/",
+          "bytes": 20121,
+          "status": "untested",
+          "controls": [
+            "Pointer or touch to pull / squish / slice",
+            "Two fingers stretch"
+          ],
+          "entrySha256": "a447a3cc305fc598fbd0290c8fb8c023fae0548ec3490f645865125fa71042c2",
+          "originalEntrySha256": "5d712e409fff71c6bd7235663c6ac9584fe4e7bcc113fed1d0227f61bbae37d1",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-dedc40908dec8191a7844c594eb9d4a2_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-dedc40908dec8191a7844c594eb9d4a2_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "launch-unverified",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Original bytes and embedded script syntax checked. No gameplay claim from recovery alone."
+          },
+          "sourceVersionId": "library-slime-lab-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "slime-lab",
+        "Slime Lab",
+        "Physics toy"
+      ],
+      "imageUrl": "/assets/arcade/covers/slime-lab-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Slime Lab — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic"
+    },
+    {
       "id": "slow-weather",
       "title": "Slow Weather",
       "description": "An original game recovered from your Google Drive.",
@@ -38412,6 +41270,88 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "somebody-elses-landing",
+      "title": "Somebody Else’s Landing",
+      "description": "Cross five spans with another person using the weight and recoil of shared fabric.",
+      "genres": [
+        "Movement / platformer"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or arrows run",
+        "Space jumps",
+        "Shift/down holds and releases weight; midair stomp",
+        "R retries",
+        "Escape pauses",
+        "Gamepad stick/A/X/RT"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-24T03:49:54.404044+00:00",
+      "lastDate": "2026-11-24T03:49:54.404044+00:00",
+      "featured": false,
+      "preferredId": "website-somebody-elses-landing-20261130",
+      "versions": [
+        {
+          "id": "website-somebody-elses-landing-20261130",
+          "title": "Somebody Else’s Landing",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-24T03:49:54.404044+00:00",
+          "url": "https://qualiacology.com/arcade-games/somebody-elses-landing/",
+          "bytes": 2350460,
+          "status": "untested",
+          "controls": [
+            "A/D or arrows run",
+            "Space jumps",
+            "Shift/down holds and releases weight; midair stomp",
+            "R retries",
+            "Escape pauses",
+            "Gamepad stick/A/X/RT"
+          ],
+          "entrySha256": "b9d1ccf1e3d31eee47bb6f1e03e1980ae605fd146f37bc78d0663a10125e887a",
+          "originalEntrySha256": "364cd081076f591dae5aa973c9f0a92ad5ec978803415ec97587779e6f0f9ad5",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-10cd96777c48819187e10398118c99b8_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-10cd96777c48819187e10398118c99b8_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Observed: Started crossing; D moved the runner from7m to26m of366m; Companion stopped before the missing lane; Contextual prompt changed to Their lane stops here and explained weight transfer. Weight transfer was not successfully evaluated before a preview reload interrupted the sample; do not claim the companion crossing was completed. Audio, physical touch, gamepads, endings and save persistence were not tested. Cloud timing was slow, so performance on the user’s device is not established."
+          },
+          "sourceVersionId": "library-somebody-elses-landing-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "somebody-elses-landing",
+        "Somebody Else’s Landing",
+        "Movement / platformer"
+      ],
+      "imageUrl": "/assets/arcade/covers/somebody-elses-landing-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Somebody Else’s Landing — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "review": {
+        "verdict": "Worth a closer look",
+        "summary": "Attractive fabric-and-water staging and a promising shared-ground premise. The contextual prompt introduces the mechanic without removing control.",
+        "caveat": "Weight transfer was not successfully evaluated before a preview reload interrupted the sample; do not claim the companion crossing was completed. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "library-somebody-elses-landing-20261125",
+        "rank": 100,
+        "recommended": false
+      }
     },
     {
       "id": "someone-is-home",
@@ -42441,6 +45381,86 @@
       "imageSourceKind": "reviewed-existing-image"
     },
     {
+      "id": "tare-heavy-weather-traversal",
+      "title": "TARE — Heavy Weather Traversal",
+      "description": "Cross a gale-battered coast with a grappling cable, storm coat and ballast, then bring Oskar home.",
+      "kind": "game",
+      "genres": [
+        "Physics traversal",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "A/D or arrows move / trim sail",
+        "W jumps; W/S adjust tether length",
+        "Hold left click, E or J to grapple",
+        "Hold Space or right click to billow the coat",
+        "F releases ballast / attaches harness",
+        "R returns to checkpoint",
+        "Tab opens the rig manual"
+      ],
+      "firstDate": "2026-11-24T08:23:45.022Z",
+      "lastDate": "2026-11-24T08:23:45.022Z",
+      "featured": false,
+      "versions": [
+        {
+          "url": "https://qualiacology.com/arcade-games/tare-heavy-weather-traversal/",
+          "bytes": 126429,
+          "runtimeFileCount": 1,
+          "entrySha256": "3eee2f20425361210f95885de33227b10aaf24aaa973d2a5fe7daf3cbb88545c",
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "id": "website-tare-heavy-weather-traversal-20261130",
+          "title": "TARE — Heavy Weather Traversal",
+          "label": "Original Drive build — saved 2026-11-24",
+          "date": "2026-11-24T08:23:45.022Z",
+          "status": "untested",
+          "controls": [
+            "A/D or arrows move / trim sail",
+            "W jumps; W/S adjust tether length",
+            "Hold left click, E or J to grapple",
+            "Hold Space or right click to billow the coat",
+            "F releases ballast / attaches harness",
+            "R returns to checkpoint",
+            "Tab opens the rig manual"
+          ],
+          "originalEntrySha256": "244f06b09089974730758ce07844d9ac97123b83371060607891b2156471b2dd",
+          "notes": "Recovered original game; earlier catalog entries and builds are retained.",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "provenance": {
+            "type": "Google Drive",
+            "url": "https://drive.google.com/file/d/1fkOZe0XEP1U0lmfD3wYKk7CSa4JnZMv8/view?usp=drivesdk",
+            "originalSha256": "244f06b09089974730758ce07844d9ac97123b83371060607891b2156471b2dd",
+            "originalModifiedAt": "2026-11-23T01:21:47.992Z"
+          },
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-26T00:44:50.709Z",
+            "qaNote": "Start button entered the animated Leeward Quay scene. D movement, W jump, Space coat, click grapple and R checkpoint were exercised with visible player/camera changes. Tab opened the field rigging manual and closed it again. Opening traversal only; later stations, completion and touch/gamepad not tested. No page-code console errors observed."
+          },
+          "sourceVersionId": "collection-drive-tare-heavy-weather-traversal"
+        }
+      ],
+      "searchTerms": [
+        "tare-heavy-weather-traversal",
+        "TARE — Heavy Weather Traversal",
+        "Physics traversal",
+        "Adventure",
+        "Original Drive build — saved 2026-11-24"
+      ],
+      "imageUrl": "/assets/arcade/covers/tare-heavy-weather-traversal-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "TARE — Heavy Weather Traversal — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "preferredId": "website-tare-heavy-weather-traversal-20261130"
+    },
+    {
       "id": "temporary-people",
       "title": "TEMPORARY PEOPLE — a 3am drive up the Niantic coast",
       "description": "It's late. The Sound is on your right, the dune grass on your left, and the green Outback knows the way home. Keep it on the road, catch the chemistry that keeps you going, and slow down for the people glowing on the shoulder — you can't keep them, but you can be there as they pass.",
@@ -44558,6 +47578,79 @@
       "imageSourceKind": "reviewed-current-capture"
     },
     {
+      "id": "the-last-slice",
+      "title": "The Last Slice",
+      "description": "Catch the slices. Dodge the corks. At some point, the cake will object.",
+      "genres": [
+        "Arcade",
+        "Action"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Drag anywhere to slide your plate.",
+        "Keyboard: Left/Right arrows or A/D move; P pauses.",
+        "Click or tap I DESERVE DESSERT to begin; ANOTHER HELPING restarts."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-28T15:30:40.464366+00:00",
+      "lastDate": "2026-11-28T15:32:14.376443+00:00",
+      "featured": false,
+      "preferredId": "website-the-last-slice-20261130",
+      "versions": [
+        {
+          "id": "website-the-last-slice-20261130",
+          "title": "The Last Slice",
+          "label": "Saved November 2026 release",
+          "date": "2026-11-28T15:32:14.376443+00:00",
+          "url": "https://qualiacology.com/arcade-games/the-last-slice/",
+          "status": "untested",
+          "controls": [
+            "Drag anywhere to slide your plate.",
+            "Keyboard: Left/Right arrows or A/D move; P pauses.",
+            "Click or tap I DESERVE DESSERT to begin; ANOTHER HELPING restarts."
+          ],
+          "originalEntrySha256": "6be38c37b2a0321bd2793a4dce44c76c5ada9f0c135621770cef9fe980b1b7ce",
+          "notes": "Latest saved standalone release, with site metadata added. Gameplay source is unchanged; large embedded assets are externalized where needed for static hosting.",
+          "qaNote": "The packaged source has not been visually playtested at this public destination.",
+          "provenance": {
+            "type": "saved-release",
+            "filename": "last-slice.html",
+            "file_id": "file_0000000097e48212a4a3cba5b8cc9b67",
+            "library_file_id": "libfile_fde3_f-96797c34da20819187419ffbbc4831b4_a37675fcb1bc81918417404f64713c09",
+            "version_id": "1",
+            "created_at": "2026-11-28T15:30:40.464366+00:00",
+            "modified_at": "2026-11-28T15:32:14.376443+00:00",
+            "size_bytes": 26881,
+            "sha256": "6be38c37b2a0321bd2793a4dce44c76c5ada9f0c135621770cef9fe980b1b7ce"
+          },
+          "sourceQaNote": "No standalone source QA report was present in this recent inventory; source and visible text inspected only.",
+          "bytes": 27977,
+          "runtimeFileCount": 1,
+          "sizeBasis": "single-file",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "43cb13cee64c4d696c6879e81949fcda493aa7cb13073bc54bc706b2546438f2"
+        }
+      ],
+      "searchTerms": [
+        "the-last-slice",
+        "The Last Slice",
+        "Arcade",
+        "Action"
+      ],
+      "identityNote": "Standalone birthday-themed arcade mini-game. Visible text has no private biography or personal letter.",
+      "imageUrl": "/assets/arcade/covers/the-last-slice-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded title-screen screenshot",
+      "imageAlt": "The Last Slice — game screenshot",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "game-screenshot"
+    },
+    {
       "id": "the-long-october",
       "title": "The Long October",
       "description": "An endless first-person autumn forest. Follow the light, listen to the leaves, and stay as long as you like.",
@@ -46315,6 +49408,83 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "the-shore-we-made",
+      "title": "The Shore We Made",
+      "description": "Create a sheltered wake for a convoy of small boats. Recruit waiting launches, keep followers in calm water, ride the leaders’ draft, and bring all eighteen people into harbor.",
+      "kind": "game",
+      "genres": [
+        "Physics",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/up accelerates, S/down brakes or reverses, A/D or left/right steer.",
+        "Hold Space to spread the wings and make a wider sheltered wake. A wing-toggle option is available; P pauses.",
+        "Touch steering/spread controls and gamepad controls are implemented."
+      ],
+      "firstDate": "2026-11-25T03:07:50.669781+00:00",
+      "lastDate": "2026-11-26T00:41:32Z",
+      "featured": false,
+      "versions": [
+        {
+          "id": "website-the-shore-we-made-20261130",
+          "title": "The Shore We Made",
+          "label": "1.0.2 · current published Site v3",
+          "date": "2026-11-26T00:41:32Z",
+          "dateBasis": "Exact published v3 source commit timestamp.",
+          "url": "https://qualiacology.com/arcade-games/the-shore-we-made/",
+          "status": "untested",
+          "controls": [
+            "W/up accelerates, S/down brakes or reverses, A/D or left/right steer.",
+            "Hold Space to spread the wings and make a wider sheltered wake. A wing-toggle option is available; P pauses.",
+            "Touch steering/spread controls and gamepad controls are implemented."
+          ],
+          "originalEntrySha256": "bd6aeffafa37dfeebd10701896d0316af2e3c8486468e38d56bdf230e0b997d3",
+          "notes": "Current published Site v3 / game 1.0.2. The playable source, preserved offline HTML and source ZIP come from the exact published commit. Site metadata added and the debug source map omitted.",
+          "qaNote": "This packaged public destination has not been visually playtested. The supplied 1.0.2 standalone hash matches the source release manifest.",
+          "provenance": {
+            "type": "Sites",
+            "projectId": "appgprj_6b065106544c81918c110e5bd18eb928",
+            "publishedVersion": 3,
+            "sourceCommit": "b3d98778a973762767d2f2af19e95523352865c8",
+            "originalPlayUrl": "https://the-shore-we-made.qualiacology.chatgpt.site"
+          },
+          "bytes": 686270,
+          "runtimeFileCount": 4,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "entrySha256": "282ad6a0f8412cbaa727d00ad8d6c3b0c618037d67c714b910b886d245d6d051"
+        }
+      ],
+      "searchTerms": [
+        "the-shore-we-made",
+        "The Shore We Made"
+      ],
+      "preferredId": "website-the-shore-we-made-20261130",
+      "imageUrl": "/assets/arcade/covers/the-shore-we-made-v20261130.webp",
+      "imageKind": "screenshot",
+      "imageCaption": "Recorded published Site title screen · earlier v2",
+      "imageAlt": "The Shore We Made — game screenshot",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "game-screenshot",
+      "review": {
+        "verdict": "Promising slower voyage",
+        "summary": "Spread a calm wake to recruit boats, shape a safe line for followers, then borrow the leading boats’ draft. The reciprocal convoy system gives steering a social consequence, and everyone must physically reach the harbor to finish.",
+        "caveat": "The main uncertainty is escort pacing and whether the sheltered-water field is easy to read. Followers use navigation and automatic recovery behavior, so their apparent agency and the amount of waiting need an actual voyage test.",
+        "basis": "Source review · not played",
+        "checkedAt": "2026-11-25",
+        "versionId": "site-appgprj_6b065106544c81918c110e5bd18eb928-v2-20261125",
+        "recommended": false,
+        "rank": 100
+      },
+      "periodNote": "New published game or substantive update during November 11–25, 2026 (New York)."
     },
     {
       "id": "the-singing-dark",
@@ -51727,6 +54897,81 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "exact-title-graphic"
+    },
+    {
+      "id": "would-you-like-a-receipt",
+      "title": "Would You Like a Receipt?",
+      "description": "Swing receipt paper into merchandise during a forty-second checkout rush.",
+      "genres": [
+        "Score attack / physics"
+      ],
+      "controlKinds": [
+        "pointer",
+        "touch"
+      ],
+      "controls": [
+        "Move or drag the pointer to swing the paper",
+        "Flick fast to hit merchandise",
+        "Avoid red VOID stickers"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-24T03:37:54.248002+00:00",
+      "lastDate": "2026-11-24T03:37:54.248002+00:00",
+      "featured": false,
+      "preferredId": "website-would-you-like-a-receipt-20261130",
+      "versions": [
+        {
+          "id": "website-would-you-like-a-receipt-20261130",
+          "title": "Would You Like a Receipt?",
+          "label": "Original saved HTML · recovered November 25",
+          "date": "2026-11-24T03:37:54.248002+00:00",
+          "url": "https://qualiacology.com/arcade-games/would-you-like-a-receipt/",
+          "bytes": 26282,
+          "status": "untested",
+          "controls": [
+            "Move or drag the pointer to swing the paper",
+            "Flick fast to hit merchandise",
+            "Avoid red VOID stickers"
+          ],
+          "entrySha256": "cbf1edf801e67aca77189fe29b08d130deb554e6c1ba3921f1b40e90c67ee444",
+          "originalEntrySha256": "f0dd47709246d238557fd2c0c8c95b6b544f7f261cfae6c5fb0298382d2298e3",
+          "sizeBasis": "single-file",
+          "runtimeFileCount": 1,
+          "libraryFileId": "libfile_fde3_f-7ec9103285008191adc0d482cbf205c9_a37675fcb1bc81918417404f64713c09",
+          "originalFileUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-7ec9103285008191adc0d482cbf205c9_a37675fcb1bc81918417404f64713c09&account_id=personal",
+          "qaNote": "Runtime copied from the selected saved release, with site metadata and local packaging links adapted. This public destination has not been visually playtested.",
+          "notes": "Recovered original, byte-for-byte. The date is the saved-file date; original development may have started earlier.",
+          "sourceCheck": {
+            "status": "input-checked",
+            "checkedAt": "2026-11-25T16:57:43.086951+00:00",
+            "qaNote": "Observed: Started checkout; Dragged the receipt around the playfield; Hit merchandise; Score rose to $107.85; Observed a 4× chain; Timer advanced from 0:40 to 0:35. Partial round only. Red VOID penalties and end-of-round replay were not tested. Audio, physical touch, gamepads, endings and save persistence were not tested. Cloud timing was slow, so performance on the user’s device is not established."
+          },
+          "sourceVersionId": "library-would-you-like-a-receipt-20261125",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded."
+        }
+      ],
+      "searchTerms": [
+        "would-you-like-a-receipt",
+        "Would You Like a Receipt?",
+        "Score attack / physics"
+      ],
+      "imageUrl": "/assets/arcade/covers/would-you-like-a-receipt-v20261130.svg",
+      "imageKind": "title",
+      "imageCaption": "Title artwork · gameplay screenshot not yet captured",
+      "imageAlt": "Would You Like a Receipt? — title artwork",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "imageSourceKind": "exact-title-graphic",
+      "review": {
+        "verdict": "Quick arcade pick",
+        "summary": "The clearest immediate arcade payoff among the sampled games: one gesture, an expressive paper whip, readable scoring and chain feedback. Easy to understand and retry.",
+        "caveat": "Partial round only. Red VOID penalties and end-of-round replay were not tested. This cloud check does not establish timing or performance on your device.",
+        "basis": "Hands-on · short opening sample",
+        "checkedAt": "2026-11-25",
+        "versionId": "library-would-you-like-a-receipt-20261125",
+        "rank": 2,
+        "recommended": true
+      }
     },
     {
       "id": "wrongwild-100x",

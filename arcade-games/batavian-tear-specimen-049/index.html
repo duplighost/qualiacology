@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>BATAVIAN TEAR // SPECIMEN 049 | Qualiacology</title>
+<style>
+  :root {
+    --brass: #c89d54;
+    --brass-dim: #7a5d2e;
+    --soot: #090a0d;
+    --iron: #161920;
+    --paper: #e6dcc8;
+    --cyan-shear: #5ce1e6;
+    --molten: #ff6a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--soot);
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    color: var(--paper);
+    cursor: none;
+  }
+  #stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    background: #07080b;
+  }
+  canvas {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: block;
+  }
+  #sceneCanvas { z-index: 1; }
+  #glCanvas { z-index: 2; pointer-events: none; }
+  #uiLayer {
+    position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 24px;
+  }
+
+  /* Diegetic 1894 Optical & Metallurgical Instrument HUD */
+  .hud-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  .hud-top.visible { opacity: 1; }
+  .instrument-box {
+    background: linear-gradient(180deg, rgba(16,18,23,0.88), rgba(9,10,13,0.92));
+    border: 1px solid var(--brass-dim);
+    box-shadow: inset 0 0 0 1px rgba(200,157,84,0.14), 0 8px 24px rgba(0,0,0,0.65);
+    padding: 10px 14px;
+    min-width: 250px;
+    position: relative;
+  }
+  .instrument-box::before, .instrument-box::after {
+    content: ""; position: absolute; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--brass-dim); top: 5px;
+  }
+  .instrument-box::before { left: 5px; }
+  .instrument-box::after { right: 5px; }
+  .inst-label {
+    font-family: "Courier New", monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 5px;
+    display: flex; justify-content: space-between;
+  }
+  .mpa-readout {
+    font-family: "Courier New", monospace;
+    font-size: 20px; font-weight: bold; letter-spacing: 1px;
+    color: var(--paper); display: flex; align-items: baseline; gap: 8px;
+  }
+  .phase-tag {
+    font-size: 11px; padding: 2px 6px; letter-spacing: 1.5px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .bar-track {
+    width: 100%; height: 7px; background: #0c0d11;
+    border: 1px solid rgba(200,157,84,0.3); margin-top: 7px;
+    position: relative; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 50%;
+    transition: width 0.08s linear;
+  }
+  #stressBar {
+    background: linear-gradient(90deg, #5d6778 0%, #e8d87d 28%, #e35697 52%, #47c9e5 76%, #ffffff 100%);
+  }
+  #opticBar {
+    background: linear-gradient(90deg, #3c7899, #8ef4ff);
+  }
+  .charge-row {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    font-family: "Courier New", monospace; font-size: 10px; color: #b7ae9c;
+    letter-spacing: 1px;
+  }
+  .filament {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1px solid var(--brass-dim);
+    background: rgba(255,106,26,0.08);
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+    transition: all 0.2s ease;
+  }
+  .filament.lit {
+    background: radial-gradient(circle, #fff3c4 10%, #ff7b24 65%, #9e2a00 100%);
+    border-color: #ffd28a;
+    box-shadow: 0 0 10px #ff6a1a, 0 0 20px rgba(255,106,26,0.5);
+  }
+
+  .chamber-banner {
+    text-align: right;
+  }
+  .chamber-num {
+    font-family: "Courier New", monospace; font-size: 10px;
+    letter-spacing: 2.5px; color: var(--brass); text-transform: uppercase;
+  }
+  .chamber-name {
+    font-size: 17px; letter-spacing: 1px; color: var(--paper); margin-top: 2px;
+  }
+  .controls-mini {
+    font-family: "Courier New", monospace; font-size: 10px;
+    color: rgba(230,220,200,0.62); margin-top: 6px; line-height: 1.45;
+  }
+
+  /* Brass Etched Story Plaque */
+  .hud-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+  }
+  .plaque-card {
+    max-width: 540px;
+    background: linear-gradient(135deg, rgba(28,23,16,0.93), rgba(14,12,10,0.96));
+    border: 1px solid var(--brass);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75), inset 0 0 18px rgba(200,157,84,0.12);
+    padding: 13px 18px;
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .plaque-card.active {
+    transform: translateY(0); opacity: 1;
+  }
+  .plaque-head {
+    font-family: "Courier New", monospace; font-size: 10px;
+    letter-spacing: 2.2px; color: var(--brass); text-transform: uppercase;
+    margin-bottom: 5px; border-bottom: 1px solid rgba(200,157,84,0.25); padding-bottom: 4px;
+  }
+  .plaque-body {
+    font-size: 13.5px; line-height: 1.5; color: #efe6d5; font-style: italic;
+  }
+
+  /* Center Emergency / Arrest Prompt */
+  #arrestAlert {
+    position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
+    z-index: 5; pointer-events: none; text-align: center;
+    background: rgba(18, 6, 4, 0.9);
+    border: 1px solid #ff8c42;
+    box-shadow: 0 0 35px rgba(255, 94, 19, 0.55);
+    padding: 12px 24px; opacity: 0; transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  #arrestAlert.show {
+    opacity: 1; transform: translate(-50%, -50%) scale(1.02);
+  }
+  .alert-title {
+    font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 3px;
+    color: #ffae66; font-weight: bold;
+  }
+  .alert-sub {
+    font-family: "Courier New", monospace; font-size: 15px; color: #ffffff;
+    margin-top: 4px; letter-spacing: 1.5px;
+  }
+
+  /* Title & Ending Overlay Screens */
+  .overlay-screen {
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(12,15,22,0.45) 0%, rgba(6,7,10,0.88) 75%);
+    transition: opacity 0.65s ease;
+    cursor: default;
+  }
+  .overlay-screen.hidden {
+    opacity: 0; pointer-events: none;
+  }
+  .dossier-panel {
+    max-width: 680px; width: 92%;
+    background: linear-gradient(180deg, rgba(15,17,22,0.93), rgba(8,9,12,0.97));
+    border: 1px solid var(--brass);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.88), inset 0 0 0 1px rgba(200,157,84,0.2);
+    padding: 32px 36px;
+    text-align: left;
+  }
+  .inst-stamp {
+    font-family: "Courier New", monospace; font-size: 11px;
+    letter-spacing: 3px; color: var(--brass); text-transform: uppercase;
+  }
+  .main-title {
+    font-size: 42px; font-weight: normal; letter-spacing: 4px;
+    color: var(--paper); margin: 8px 0 4px;
+  }
+  .sub-title {
+    font-size: 14px; color: #b5ab99; font-style: italic; margin-bottom: 20px;
+  }
+  .physics-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin: 18px 0 22px;
+    border-top: 1px solid rgba(200,157,84,0.25);
+    border-bottom: 1px solid rgba(200,157,84,0.25);
+    padding: 16px 0;
+  }
+  .phys-item h4 {
+    font-family: "Courier New", monospace; font-size: 11px;
+    letter-spacing: 1.5px; color: var(--brass); margin-bottom: 4px;
+  }
+  .phys-item p {
+    font-size: 12.5px; line-height: 1.45; color: #d6ccb8;
+  }
+  .btn-row {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 10px;
+  }
+  button.brass-btn {
+    pointer-events: auto; cursor: pointer;
+    background: linear-gradient(180deg, #2b2317, #17120b);
+    color: #f4ead5;
+    border: 1px solid var(--brass);
+    padding: 12px 24px;
+    font-family: "Courier New", monospace;
+    font-size: 13px; font-weight: bold; letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.18s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  button.brass-btn:hover {
+    background: linear-gradient(180deg, #473822, #261d11);
+    box-shadow: 0 0 20px rgba(200,157,84,0.35);
+    transform: translateY(-1px);
+  }
+  button.brass-btn.secondary {
+    border-color: rgba(200,157,84,0.45);
+    color: #c5bba8;
+    font-size: 11.5px;
+  }
+  @media (max-width: 680px) {
+    .physics-grid { grid-template-columns: 1fr; }
+    .main-title { font-size: 28px; }
+    .dossier-panel { padding: 20px; }
+  }
+</style>
+
+<meta name="description" content="Guide a glass drop through five foundry chambers, ricocheting off hammers and protecting its fragile tail.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/batavian-tear-specimen-049/">
+<meta property="og:title" content="BATAVIAN TEAR // SPECIMEN 049">
+<meta property="og:description" content="Guide a glass drop through five foundry chambers, ricocheting off hammers and protecting its fragile tail.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/batavian-tear-specimen-049/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/batavian-tear-specimen-049-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sceneCanvas"></canvas>
+  <canvas id="glCanvas"></canvas>
+
+  <div id="arrestAlert">
+    <div class="alert-title">1,900 m/s FRACTURE WAVE IN TAIL!</div>
+    <div class="alert-sub">PRESS [E] OR [SPACE] TO FLASH-MELT NECK &amp; SEVER!</div>
+  </div>
+
+  <div id="uiLayer">
+    <div class="hud-top" id="hudTop">
+      <div class="instrument-box">
+        <div class="inst-label">
+          <span>INTERNAL STRESS MANOMETER</span>
+          <span id="tempReadout">24 °C</span>
+        </div>
+        <div class="mpa-readout">
+          <span id="mpaValue">480 MPa</span>
+          <span class="phase-tag" id="phaseTag">TEMPERED</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="stressBar"></div></div>
+        <div class="inst-label" style="margin-top:8px; margin-bottom:2px;">
+          <span>POLARISCOPE LENS [SHIFT / R-CLICK]</span>
+          <span id="parryCountLabel">0 PARRIES</span>
+        </div>
+        <div class="bar-track" style="height:4px;"><div class="bar-fill" id="opticBar"></div></div>
+        <div class="charge-row">
+          <span>NECK-SEVER FILAMENTS [E]:</span>
+          <div class="filament lit" id="fil0"></div>
+          <div class="filament" id="fil1"></div>
+          <div class="filament" id="fil2"></div>
+        </div>
+      </div>
+
+      <div class="instrument-box chamber-banner">
+        <div class="chamber-num" id="chamberNum">CHAMBER I OF V</div>
+        <div class="chamber-name" id="chamberName">The Drip &amp; The Quench</div>
+        <div class="controls-mini">
+          [MOUSE] Orient Head &bull; [WASD] Drift<br/>
+          [CLICK / SPACE] Ballistic Flick / Taffy-Tether<br/>
+          [R-CLICK / SHIFT] Polariscope Slow-Mo &bull; [E] Flash-Anneal<br/>
+          [R] Re-Drip Specimen
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="plaque-card" id="plaqueCard">
+        <div class="plaque-head" id="plaqueTitle">BRASS LOG PLATE // 01</div>
+        <div class="plaque-body" id="plaqueBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TITLE OVERLAY -->
+  <div class="overlay-screen" id="titleScreen">
+    <div class="dossier-panel">
+      <div class="inst-stamp">ROYAL METALLURGICAL STRESS INSTITUTE &bull; EST. 1894</div>
+      <h1 class="main-title">BATAVIAN TEAR</h1>
+      <div class="sub-title">Specimen #049 — A Study in 700 Megapascals of Bottled Tension</div>
+
+      <div class="physics-grid">
+        <div class="phys-item">
+          <h4>I. THE INVULNERABLE BROW</h4>
+          <p>While <b>Quenched</b>, your bulbous head holds 700 MPa of compression. Slam head-first into falling 40-ton Steam Hammers to dent steel, reset your Flick, and ricochet like a bullet.</p>
+        </div>
+        <div class="phys-item">
+          <h4>II. THE ACHILLES TAIL</h4>
+          <p>Your whip-thin glass tail holds extreme tension. Blunt walls slide harmlessly, but if cyan <b>Alligator Shears</b> nip your tail, a 1,900 m/s fracture wave races toward your head.</p>
+        </div>
+        <div class="phys-item">
+          <h4>III. ANNEALING &amp; QUENCHING</h4>
+          <p>Dive through orange <b>Glory-Hole Burners</b> (or press <b>[E]</b> with filament charge) to soften into molten taffy—letting blades pass harmlessly through your tail and squeezing through wire dies.</p>
+        </div>
+        <div class="phys-item">
+          <h4>IV. THE POLARISCOPE LENS</h4>
+          <p>Hold <b>[Right-Click]</b> or <b>[Shift]</b> to engage cross-polarized slow-motion, revealing live Michel-L&eacute;vy rainbow stress fringes inside your body and threading razor-tight shear gaps.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="brass-btn" id="startCampaignBtn">RELEASE SPECIMEN #049</button>
+        <button class="brass-btn secondary" id="startEndlessBtn">INFINITE CHIMNEY TRIAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENDING OVERLAY -->
+  <div class="overlay-screen hidden" id="endingScreen">
+    <div class="dossier-panel">
+      <div class="inst-stamp" id="endStamp">SPECIMEN #049 // UNCONFINED</div>
+      <h1 class="main-title" id="endTitle">ZERO MEGAPASCALS</h1>
+      <div class="sub-title" id="endSub">Above the foundry roof, warm dawn rain anneals the last locked-in tension without breaking you.</div>
+      <div class="physics-grid" id="endStatsGrid">
+        <div class="phys-item">
+          <h4>STEEL HAMMERS PARRIED</h4>
+          <p id="statParries" style="font-size:20px; color:#f4ead5; font-family:monospace;">0</p>
+        </div>
+        <div class="phys-item">
+          <h4>PEAK STRESS RECORDED</h4>
+          <p id="statPeakMpa" style="font-size:20px; color:#f4ead5; font-family:monospace;">0 MPa</p>
+        </div>
+        <div class="phys-item">
+          <h4>FRACTURE WAVES ARRESTED</h4>
+          <p id="statArrests" style="font-size:20px; color:#f4ead5; font-family:monospace;">0</p>
+        </div>
+        <div class="phys-item">
+          <h4>ELAPSED ASCENT TIME</h4>
+          <p id="statTime" style="font-size:20px; color:#f4ead5; font-family:monospace;">00:00</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="brass-btn" id="replayCampaignBtn">DRIP ANEW (CAMPAIGN)</button>
+        <button class="brass-btn secondary" id="playEndlessFromEndBtn">ENTER INFINITE CHIMNEY TRIAL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ============================================================================
+  // 1. PROCEDURAL INDUSTRIAL & SILICATE WEBAUDIO SYNTHESIZER (STRICTLY NO BELLS)
+  // ============================================================================
+  class FoundryAudio {
+    constructor() {
+      this.ctx = null;
+      this.ready = false;
+      this.noiseBuf = null;
+      this.furnaceGain = null;
+      this.bowGain = null;
+      this.bowOsc1 = null;
+      this.bowOsc2 = null;
+      this.bowFilter = null;
+      this.polarGain = null;
+      this.polarOscA = null;
+      this.polarOscB = null;
+    }
+
+    init() {
+      if (this.ready) {
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.ready = true;
+
+      // Create 2-second stochastic noise buffer for steam, draught, and dry silicate snaps
+      const sr = this.ctx.sampleRate;
+      this.noiseBuf = this.ctx.createBuffer(1, sr * 2, sr);
+      const data = this.noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < data.length; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + w * 0.18) * 0.9));
+      }
+
+      // Master compressor to keep heavy industrial transients punchy and clean
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.72;
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.ratio.value = 5;
+      this.master.connect(comp);
+      comp.connect(this.ctx.destination);
+
+      // Continuous Blast-Furnace Subterranean Draught
+      const draughtSrc = this.ctx.createBufferSource();
+      draughtSrc.buffer = this.noiseBuf;
+      draughtSrc.loop = true;
+      const draughtFilter = this.ctx.createBiquadFilter();
+      draughtFilter.type = "lowpass";
+      draughtFilter.frequency.value = 115;
+      this.furnaceGain = this.ctx.createGain();
+      this.furnaceGain.gain.value = 0.18;
+      draughtSrc.connect(draughtFilter);
+      draughtFilter.connect(this.furnaceGain);
+      this.furnaceGain.connect(this.master);
+      draughtSrc.start();
+      this.draughtFilter = draughtFilter;
+
+      // Bowed Rosin Cello-Chest Tension Drone (Sawtooth -> Dual Wood Formants, zero bells!)
+      this.bowOsc1 = this.ctx.createOscillator();
+      this.bowOsc2 = this.ctx.createOscillator();
+      this.bowOsc1.type = "sawtooth";
+      this.bowOsc2.type = "sawtooth";
+      this.bowOsc1.frequency.value = 65.41; // C2
+      this.bowOsc2.frequency.value = 98.00; // G2 fifth
+
+      this.bowFilter = this.ctx.createBiquadFilter();
+      this.bowFilter.type = "bandpass";
+      this.bowFilter.frequency.value = 210;
+      this.bowFilter.Q.value = 2.4;
+
+      this.bowGain = this.ctx.createGain();
+      this.bowGain.gain.value = 0.0;
+
+      this.bowOsc1.connect(this.bowFilter);
+      this.bowOsc2.connect(this.bowFilter);
+      this.bowFilter.connect(this.bowGain);
+      this.bowGain.connect(this.master);
+      this.bowOsc1.start();
+      this.bowOsc2.start();
+
+      // Polariscope Optical Stress Interference Hum (binaural beating proportional to MPa)
+      this.polarOscA = this.ctx.createOscillator();
+      this.polarOscB = this.ctx.createOscillator();
+      this.polarOscA.type = "triangle";
+      this.polarOscB.type = "triangle";
+      this.polarOscA.frequency.value = 110;
+      this.polarOscB.frequency.value = 114;
+      const pFilt = this.ctx.createBiquadFilter();
+      pFilt.type = "lowpass";
+      pFilt.frequency.value = 260;
+      this.polarGain = this.ctx.createGain();
+      this.polarGain.gain.value = 0;
+      this.polarOscA.connect(pFilt);
+      this.polarOscB.connect(pFilt);
+      pFilt.connect(this.polarGain);
+      this.polarGain.connect(this.master);
+      this.polarOscA.start();
+      this.polarOscB.start();
+    }
+
+    updateContinuous(speed, mpa, molten, polarMix, heatProx, skyOpenness) {
+      if (!this.ready) return;
+      const now = this.ctx.currentTime;
+      const normSpeed = Math.min(1, speed / 750);
+      const normStress = Math.min(1, mpa / 750);
+
+      // Draught responds to nearby furnaces or open rain wind
+      this.draughtFilter.frequency.setTargetAtTime(
+        skyOpenness > 0.5 ? 420 : 95 + heatProx * 380, now, 0.08
+      );
+      this.furnaceGain.gain.setTargetAtTime(
+        skyOpenness > 0.5 ? 0.11 : 0.14 + heatProx * 0.22, now, 0.08
+      );
+
+      // Bowed cello tension responds to velocity & stress
+      const targetBow = (0.015 + normSpeed * 0.085) * (1 - polarMix * 0.45);
+      this.bowGain.gain.setTargetAtTime(targetBow, now, 0.06);
+      const baseFreq = molten > 0.5 ? 55.0 : 65.41 + normStress * 22.0;
+      this.bowOsc1.frequency.setTargetAtTime(baseFreq, now, 0.08);
+      this.bowOsc2.frequency.setTargetAtTime(baseFreq * (molten > 0.5 ? 1.333 : 1.498), now, 0.08);
+      this.bowFilter.frequency.setTargetAtTime(160 + normSpeed * 420 + normStress * 180, now, 0.06);
+
+      // Polariscope optical beating
+      this.polarGain.gain.setTargetAtTime(polarMix * 0.075, now, 0.04);
+      this.polarOscB.frequency.setTargetAtTime(110 + 1.5 + normStress * 9.0, now, 0.05);
+    }
+
+    // Ballistic whip-snap propulsion
+    playFlick(molten) {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const f = this.ctx.createBiquadFilter();
+      f.type = "bandpass";
+      f.frequency.setValueAtTime(molten > 0.5 ? 320 : 950, t);
+      f.frequency.exponentialRampToValueAtTime(molten > 0.5 ? 140 : 2800, t + 0.09);
+      f.Q.value = 3.2;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      src.connect(f); f.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.12);
+    }
+
+    // Supersonic Head-Parry against 40-ton steel (dry crack + low anvil punch, ZERO ring/bell!)
+    playHeadParry(mpa) {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+
+      // 1. Cast-iron hydraulic thud
+      const osc = this.ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(135 + (mpa / 800) * 45, t);
+      osc.frequency.exponentialRampToValueAtTime(34, t + 0.14);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.55, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      osc.connect(og); og.connect(this.master);
+      osc.start(t); osc.stop(t + 0.16);
+
+      // 2. Dry ballistic steel-denting crack
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = "bandpass";
+      hp.frequency.setValueAtTime(2400, t);
+      hp.frequency.exponentialRampToValueAtTime(620, t + 0.07);
+      hp.Q.value = 1.8;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.48, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+      src.connect(hp); hp.connect(ng); ng.connect(this.master);
+      src.start(t); src.stop(t + 0.09);
+    }
+
+    // Cast-iron bulkhead shattering crunch
+    playIronBreak() {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(1400, t);
+      lp.frequency.exponentialRampToValueAtTime(120, t + 0.34);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.65, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      src.connect(lp); lp.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.38);
+    }
+
+    // Leidenfrost Brine Quench hiss
+    playQuench() {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(4200, t);
+      bp.frequency.exponentialRampToValueAtTime(520, t + 0.38);
+      bp.Q.value = 1.4;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.42, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.40);
+      src.connect(bp); bp.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.42);
+    }
+
+    // Glory-Hole Torch Melt whoomp
+    playMelt() {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = "bandpass";
+      lp.frequency.setValueAtTime(180, t);
+      lp.frequency.exponentialRampToValueAtTime(540, t + 0.12);
+      lp.frequency.exponentialRampToValueAtTime(140, t + 0.35);
+      lp.Q.value = 1.6;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.45, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      src.connect(lp); lp.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.38);
+    }
+
+    // Dry high-frequency capillary snap as fracture wave pops each tail node
+    playNodeCrack(nodeRatio) {
+      if (!this.ready) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 3200 + (1 - nodeRatio) * 4200;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.30, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      src.connect(hp); hp.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.032);
+    }
+
+    // Mechanical scissor snip telegraph
+    playShearSnip(distFactor) {
+      if (!this.ready || distFactor <= 0.02) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(3600, t);
+      bp.frequency.exponentialRampToValueAtTime(1300, t + 0.035);
+      bp.Q.value = 5.0;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.16 * distFactor, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      src.connect(bp); bp.connect(g); g.connect(this.master);
+      src.start(t); src.stop(t + 0.045);
+    }
+
+    playHammerSlam(distFactor) {
+      if (!this.ready || distFactor <= 0.02) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(85, t);
+      osc.frequency.exponentialRampToValueAtTime(28, t + 0.18);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.32 * distFactor, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.20);
+      osc.connect(g); g.connect(this.master);
+      osc.start(t); osc.stop(t + 0.21);
+    }
+  }
+
+  const audio = new FoundryAudio();
+
+  // ============================================================================
+  // 2. WEBGL OPTICAL SHADER COMPOSITOR (SNELL REFRACTION + PHOTOELASTIC FRINGES)
+  // ============================================================================
+  const sceneCanvas = document.getElementById("sceneCanvas");
+  const ctx = sceneCanvas.getContext("2d", { alpha: false });
+  const glCanvas = document.getElementById("glCanvas");
+
+  const NODE_COUNT = 18;
+  let gl = null;
+  let glProg = null;
+  let sceneTex = null;
+  let glUniforms = {};
+  let useWebGL = false;
+
+  function initWebGL() {
+    gl = glCanvas.getContext("webgl2", { alpha: false, antialias: false }) ||
+         glCanvas.getContext("webgl", { alpha: false, antialias: false });
+    if (!gl) {
+      glCanvas.style.display = "none";
+      return false;
+    }
+
+    const vsSource = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const fsSource = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_scene;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec3 u_nodes[${NODE_COUNT}];
+      uniform int u_activeNodes;
+      uniform float u_stress;       // 0.0 .. 1.0 (0..750 MPa)
+      uniform float u_molten;       // 0.0 .. 1.0
+      uniform float u_polariscope;  // 0.0 .. 1.0
+      uniform float u_fractureNode; // -1.0 if intact, else node index
+      uniform float u_warnNode;     // -1.0 if safe, else threatened tail node
+      uniform vec4 u_shock;         // xy = screen px, z = radius, w = strength
+      uniform vec4 u_bbox;          // minX, minY, maxX, maxY in screen px
+      uniform vec3 u_lensWin[2];    // circular background polariscope windows (x, y, r)
+      uniform float u_dropVisible;
+
+      // Michel-Levy spectral interference approximation for photoelasticity
+      vec3 photoelasticSpectrum(float retard) {
+        vec3 wl = vec3(0.65, 0.53, 0.45);
+        vec3 s = sin(3.14159265 * retard / wl);
+        return clamp(s * s, 0.0, 1.0);
+      }
+
+      // Distance & closest point parameter along segment AB
+      vec2 segDist(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p - a, ba = b - a;
+        float h = clamp(dot(pa, ba) / max(0.0001, dot(ba, ba)), 0.0, 1.0);
+        return vec2(length(pa - ba * h), h);
+      }
+
+      void main() {
+        vec2 fragPx = vec2(v_uv.x * u_res.x, (1.0 - v_uv.y) * u_res.y);
+        vec2 sampleUV = vec2(v_uv.x, 1.0 - v_uv.y);
+
+        // Radial shockwave refraction ring from ballistic head-parries
+        if (u_shock.w > 0.001) {
+          vec2 dv = fragPx - u_shock.xy;
+          float dist = length(dv);
+          float band = exp(-pow((dist - u_shock.z) * 0.032, 2.0));
+          vec2 dir = dist > 0.001 ? dv / dist : vec2(0.0);
+          sampleUV -= dir * band * u_shock.w * 0.028;
+        }
+
+        vec3 baseCol = texture2D(u_scene, clamp(sampleUV, 0.001, 0.999)).rgb;
+
+        // Check if pixel lies inside a Foundry Polariscope Inspection Window
+        float inWindow = 0.0;
+        for (int w = 0; w < 2; w++) {
+          if (u_lensWin[w].z > 1.0) {
+            float wd = length(fragPx - u_lensWin[w].xy) - u_lensWin[w].z;
+            inWindow = max(inWindow, clamp(1.0 - wd * 0.08, 0.0, 1.0));
+          }
+        }
+        float localPolar = clamp(u_polariscope + inWindow * 0.85, 0.0, 1.0);
+
+        // Subtle cross-polarized contrast when lens is active
+        if (u_polariscope > 0.01) {
+          float lum = dot(baseCol, vec3(0.299, 0.587, 0.114));
+          vec3 coolTint = mix(vec3(lum * 0.55, lum * 0.65, lum * 0.82), baseCol, 0.55);
+          baseCol = mix(baseCol, coolTint, u_polariscope * 0.5);
+        }
+
+        // Evaluate analytical smooth-capsule SDF of the Prince Rupert's Drop inside bounding box
+        if (u_dropVisible > 0.5 &&
+            fragPx.x >= u_bbox.x && fragPx.x <= u_bbox.z &&
+            fragPx.y >= u_bbox.y && fragPx.y <= u_bbox.w) {
+
+          float minD = 1000.0;
+          float bestR = 10.0;
+          float bestIdx = 0.0;
+          vec2 bestCenter = u_nodes[0].xy;
+
+          for (int i = 0; i < ${NODE_COUNT - 1}; i++) {
+            if (i + 1 >= u_activeNodes) break;
+            vec3 nA = u_nodes[i];
+            vec3 nB = u_nodes[i + 1];
+            vec2 dh = segDist(fragPx, nA.xy, nB.xy);
+            float r = mix(nA.z, nB.z, dh.y);
+            float d = dh.x - r;
+            if (d < minD) {
+              minD = d;
+              bestR = max(1.2, r);
+              bestIdx = float(i) + dh.y;
+              bestCenter = mix(nA.xy, nB.xy, dh.y);
+            }
+          }
+
+          if (minD < 1.8) {
+            float alpha = clamp(1.0 - smoothstep(-0.8, 1.2, minD), 0.0, 1.0);
+            vec2 radial = (fragPx - bestCenter) / bestR;
+            float r2 = clamp(dot(radial, radial), 0.0, 0.99);
+            float nz = sqrt(1.0 - r2);
+            vec3 normal = normalize(vec3(radial.x, radial.y, nz));
+            float thickness = nz * bestR; // True 3D glass thickness at this pixel!
+
+            // 1. Snell's Law RGB Chromatic Dispersion through optical soda-lime glass
+            vec2 refrOffset = normal.xy * (0.014 + thickness * 0.0011) * (1.0 - u_molten * 0.45);
+            vec3 refrCol;
+            refrCol.r = texture2D(u_scene, clamp(sampleUV - refrOffset * 0.88, 0.001, 0.999)).r;
+            refrCol.g = texture2D(u_scene, clamp(sampleUV - refrOffset * 1.00, 0.001, 0.999)).g;
+            refrCol.b = texture2D(u_scene, clamp(sampleUV - refrOffset * 1.14, 0.001, 0.999)).b;
+            // Slight soda-lime green-iron tint inside thick clear glass
+            refrCol *= mix(vec3(0.92, 0.99, 0.96), vec3(1.0), 1.0 - nz * 0.35);
+
+            // 2. Photoelastic Birefringence (Stress-Optic Law: Retardation ~ Stress * Thickness)
+            float spineFactor = 1.0 + sin(bestIdx * 0.85 - u_time * 3.0) * 0.12;
+            float tailAmplifier = 1.0 + bestIdx * 0.14;
+            float retard = u_stress * (thickness * 0.155) * tailAmplifier * spineFactor * (1.0 - u_molten);
+            vec3 fringeCol = photoelasticSpectrum(retard);
+            float fringeVis = (0.14 + localPolar * 0.80) * clamp(u_stress * 1.35, 0.0, 1.0) * (1.0 - u_molten);
+
+            vec3 glassCol = mix(refrCol, fringeCol * (0.55 + refrCol * 0.75), fringeVis);
+
+            // 3. Tail Shear Danger Fringe Warning
+            if (u_warnNode >= 0.0 && u_molten < 0.45) {
+              float wProx = exp(-pow((bestIdx - u_warnNode) * 0.55, 2.0));
+              float pulse = 0.55 + 0.45 * sin(u_time * 28.0);
+              glassCol = mix(glassCol, vec3(0.35, 0.98, 1.0), wProx * pulse * 0.78);
+            }
+
+            // 4. Molten 1,100 C Blackbody Incandescence
+            if (u_molten > 0.01) {
+              float coreHeat = pow(nz, 0.65);
+              float swirl = 0.5 + 0.5 * sin(bestIdx * 1.3 - u_time * 7.0 + radial.x * 3.0);
+              vec3 hotCore = mix(vec3(0.95, 0.22, 0.02), vec3(1.0, 0.82, 0.32), coreHeat * (0.75 + 0.25 * swirl));
+              glassCol = mix(glassCol, hotCore, u_molten * 0.92);
+            }
+
+            // 5. Supersonic Fracture Wavefront Blaze
+            if (u_fractureNode >= 0.0 && bestIdx >= u_fractureNode - 0.6) {
+              float crackWave = fract(sin(dot(fragPx, vec2(12.9898, 78.233))) * 43758.5453);
+              vec3 shatterGlow = mix(vec3(0.75, 0.96, 1.0), vec3(1.0, 1.0, 1.0), crackWave);
+              glassCol = mix(glassCol, shatterGlow, 0.92);
+            }
+
+            // 6. Fresnel Dual Specular Rim (Warm furnace below + Cold skylight above)
+            float fresnel = pow(1.0 - nz, 2.8);
+            float topSpec = pow(max(0.0, dot(normal, normalize(vec3(-0.35, -0.65, 0.68)))), 22.0);
+            float botRim  = max(0.0, normal.y) * fresnel;
+            glassCol += vec3(0.88, 0.95, 1.0) * (fresnel * 0.42 + topSpec * 0.85);
+            glassCol += vec3(1.0, 0.48, 0.14) * botRim * 0.45;
+
+            baseCol = mix(baseCol, glassCol, alpha);
+          }
+        }
+
+        // Subtle optical vignette
+        vec2 vc = v_uv - 0.5;
+        baseCol *= 1.0 - dot(vc, vc) * 0.32;
+
+        gl_FragColor = vec4(baseCol, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn("Shader warning:", gl.getShaderInfoLog(s));
+        return null;
+      }
+      return s;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vsSource);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSource);
+    if (!vs || !fs) {
+      glCanvas.style.display = "none";
+      return false;
+    }
+
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs);
+    gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+      glCanvas.style.display = "none";
+      return false;
+    }
+    gl.useProgram(glProg);
+
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(glProg, "a_pos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    sceneTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    const names = [
+      "u_scene", "u_res", "u_time", "u_activeNodes", "u_stress", "u_molten",
+      "u_polariscope", "u_fractureNode", "u_warnNode", "u_shock", "u_bbox", "u_dropVisible"
+    ];
+    for (const n of names) glUniforms[n] = gl.getUniformLocation(glProg, n);
+    glUniforms.u_nodes = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      glUniforms.u_nodes.push(gl.getUniformLocation(glProg, `u_nodes[${i}]`));
+    }
+    glUniforms.u_lensWin = [
+      gl.getUniformLocation(glProg, "u_lensWin[0]"),
+      gl.getUniformLocation(glProg, "u_lensWin[1]")
+    ];
+
+    useWebGL = true;
+    return true;
+  }
+
+  // ============================================================================
+  // 3. VIEWPORT & INPUT STATE
+  // ============================================================================
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+
+  function resize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    sceneCanvas.width = Math.floor(viewW * dpr);
+    sceneCanvas.height = Math.floor(viewH * dpr);
+    glCanvas.width = sceneCanvas.width;
+    glCanvas.height = sceneCanvas.height;
+    if (useWebGL) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  }
+  window.addEventListener("resize", resize);
+  initWebGL();
+  resize();
+
+  const keys = {};
+  const mouse = { x: viewW * 0.6, y: viewH * 0.5, left: false, right: false };
+
+  window.addEventListener("keydown", (e) => {
+    const k = e.code;
+    if (!keys[k]) {
+      keys[k] = true;
+      if (gameState === "PLAYING") {
+        if (k === "Space") { e.preventDefault(); handlePrimaryAction(); }
+        if (k === "KeyE" || k === "KeyQ" || k === "KeyF") { e.preventDefault(); triggerFlashAnneal(); }
+        if (k === "KeyR") { e.preventDefault(); respawnSpecimen(); }
+      }
+    }
+  });
+  window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener("mousedown", (e) => {
+    audio.init();
+    if (e.button === 0) {
+      mouse.left = true;
+      if (gameState === "PLAYING") handlePrimaryAction();
+    } else if (e.button === 2) {
+      mouse.right = true;
+    }
+  });
+  window.addEventListener("mouseup", (e) => {
+    if (e.button === 0) mouse.left = false;
+    if (e.button === 2) mouse.right = false;
+  });
+  window.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  // Touch support for mobile play
+  window.addEventListener("touchstart", (e) => {
+    audio.init();
+    if (e.touches.length > 0) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+      if (gameState === "PLAYING") handlePrimaryAction();
+    }
+  }, { passive: true });
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  // ============================================================================
+  // 4. PRINCE RUPERT'S DROP ANATOMY & VERLET PHYSICS MODEL
+  // ============================================================================
+  function baseRadiusForNode(i) {
+    // Authentic tadpole bulb-to-capillary profile of a Prince Rupert's Drop
+    if (i === 0) return 18.5;
+    if (i === 1) return 15.2;
+    if (i === 2) return 11.0;
+    if (i === 3) return 7.8;
+    const t = (i - 3) / (NODE_COUNT - 4);
+    return 6.6 * Math.pow(1 - t * 0.78, 1.35);
+  }
+
+  function segLengthForNode(i) {
+    if (i === 0) return 11.5;
+    if (i === 1) return 10.5;
+    return 9.2;
+  }
+
+  const drop = {
+    nodes: [],
+    activeNodes: NODE_COUNT,
+    vx: 0,
+    vy: 0,
+    aimAngle: 0,
+    mpa: 480,          // Internal stress (0 .. 800 MPa)
+    molten: 0,         // 0 = Tempered Solid, 1 = 1150 C Molten Gob
+    moltenTimer: 0,    // Remaining time before natural air cooling if flashed
+    polarEnergy: 1.0,  // Optic focus stamina
+    polarMix: 0.0,
+    filaments: 1,      // Thermal Arrest charges (max 3)
+    flickCd: 0,
+    invulnTimer: 0,
+    tetherHook: null,  // Active Punty-Iron tether while molten
+    fractureActive: false,
+    fractureIdx: -1,
+    fractureTimer: 0,
+    warnNode: -1,
+    dead: false,
+    respawnTimer: 0,
+    regrowAccum: 0
+  };
+
+  function resetDropAt(x, y, startMolten = false) {
+    drop.nodes = [];
+    drop.activeNodes = NODE_COUNT;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      drop.nodes.push({
+        x: x - i * 8,
+        y: y - i * 3,
+        px: x - i * 8,
+        py: y - i * 3,
+        r: baseRadiusForNode(i)
+      });
+    }
+    drop.vx = 0;
+    drop.vy = 0;
+    drop.mpa = startMolten ? 0 : 480;
+    drop.molten = startMolten ? 1.0 : 0.0;
+    drop.moltenTimer = startMolten ? 99 : 0;
+    drop.polarEnergy = 1.0;
+    drop.polarMix = 0.0;
+    drop.filaments = Math.max(1, drop.filaments);
+    drop.flickCd = 0;
+    drop.invulnTimer = 0.4;
+    drop.tetherHook = null;
+    drop.fractureActive = false;
+    drop.fractureIdx = -1;
+    drop.warnNode = -1;
+    drop.dead = false;
+    drop.respawnTimer = 0;
+    document.getElementById("arrestAlert").classList.remove("show");
+  }
+
+  // ============================================================================
+  // 5. FIVE-CHAMBER FOUNDRY CAMPAIGN + INFINITE CHIMNEY GENERATOR
+  // ============================================================================
+  let gameMode = "CAMPAIGN"; // "CAMPAIGN" | "ENDLESS"
+  let gameState = "TITLE";   // "TITLE" | "PLAYING" | "ENDING"
+  let currentChamberIdx = 0;
+  let chamber = null;
+
+  // Run telemetry
+  const stats = { parries: 0, peakMpa: 480, arrests: 0, startTime: 0, endlessHeight: 0 };
+
+  function buildCampaignChamber(idx) {
+    const C = {
+      idx,
+      name: "",
+      w: 2400,
+      h: 1200,
+      spawn: { x: 180, y: 260, startMolten: false },
+      walls: [],       // Solid blunt stone/iron geometry: {x, y, w, h}
+      dies: [],        // Wire-Mesh Extrusion Dies (passable ONLY when Molten!): {x, y, w, h}
+      gates: [],       // Breakable Cast-Iron Bulkheads: {x, y, w, h, reqMpa, broken}
+      vats: [],        // Brine Quench Vats / Cryo-Drafts: {x, y, w, h, type: 'vat'|'draft'}
+      burners: [],     // Glory-Hole Furnaces: {x, y, w, h}
+      hooks: [],       // Punty-Iron Taffy Hooks: {x, y}
+      hammers: [],     // Heavy Blunt Steam Rams / Pendulums (Head-Parry targets!)
+      shears: [],      // Sharp Cyan Alligator Shears / Rotary Slitters (Tail Hazards!)
+      windows: [],     // Giant Backlit Polariscope Inspection Windows: {x, y, r}
+      plaques: [],     // Etched Brass Story Logs: {x, y, title, text}
+      exitZone: null,  // {x, y, w, h}
+      skyOpenness: 0
+    };
+
+    const border = (w, h) => [
+      { x: -60, y: -60, w: w + 120, h: 90 },
+      { x: -60, y: h - 30, w: w + 120, h: 90 },
+      { x: -60, y: 0, w: 90, h: h },
+      { x: w - 30, y: 0, w: 90, h: h }
+    ];
+
+    if (idx === 0) {
+      // CHAMBER I: THE DRIP & THE QUENCH
+      C.name = "The Drip & The Quench";
+      C.w = 2450; C.h = 1050;
+      C.spawn = { x: 210, y: 150, startMolten: true };
+      C.walls.push(...border(C.w, C.h));
+      // Crucible chute & first quench basin
+      C.walls.push(
+        { x: 30, y: 30, w: 95, h: 520 },
+        { x: 310, y: 30, w: 90, h: 370 },
+        { x: 30, y: 780, w: 680, h: 250 },
+        { x: 710, y: 840, w: 950, h: 190 },
+        { x: 980, y: 30, w: 110, h: 460 },
+        { x: 1660, y: 760, w: 770, h: 270 },
+        { x: 1660, y: 30, w: 120, h: 450 }
+      );
+      // Brine Quench Vat right underneath crucible drop!
+      C.vats.push({ x: 130, y: 690, w: 480, h: 95, type: "vat" });
+      // Calibration Steam Hammer (teaches Head-Parry + Flick reset + breaking iron gate!)
+      C.hammers.push({
+        type: "piston", x: 1320, y: 180, w: 130, h: 110,
+        ax: 0, ay: 430, speed: 2.3, phase: 0.4
+      });
+      // Breakable 350 MPa Cast-Iron Bulkhead
+      C.gates.push({ x: 1675, y: 480, w: 90, h: 280, reqMpa: 350, broken: false });
+      C.windows.push({ x: 1320, y: 520, r: 210 });
+      C.plaques.push(
+        {
+          x: 520, y: 620,
+          title: "INSTITUTE LOG // SPECIMEN 049",
+          text: "Chief Glassmaker H. Vance: 'Forty-eight drops shattered on the inspection floor. Plunge #049 straight into cold brine—lock seven hundred megapascals into its brow and yield nothing to the hammer.'"
+        },
+        {
+          x: 1320, y: 770,
+          title: "CALIBRATION ANVIL // NOTE",
+          text: "Slam HEAD-FIRST [CLICK / SPACE] into heavy iron rams while Tempered to dent the steel, boost internal MPa, and shatter the 350 MPa test bulkhead ahead."
+        }
+      );
+      C.exitZone = { x: 2290, y: 460, w: 130, h: 300 };
+    }
+    else if (idx === 1) {
+      // CHAMBER II: THE DROP-HAMMER GALLERY
+      C.name = "The Drop-Hammer Gallery";
+      C.w = 2850; C.h = 1150;
+      C.spawn = { x: 170, y: 620, startMolten: false };
+      C.walls.push(...border(C.w, C.h));
+      C.walls.push(
+        { x: 30, y: 780, w: 520, h: 350 },
+        { x: 550, y: 960, w: 1650, h: 170 },
+        { x: 740, y: 30, w: 90, h: 330 },
+        { x: 1360, y: 30, w: 90, h: 330 },
+        { x: 2200, y: 750, w: 630, h: 380 },
+        { x: 2200, y: 30, w: 110, h: 430 }
+      );
+      // Slag burner pit below + Cryo-Draft before gate
+      C.burners.push({ x: 620, y: 890, w: 420, h: 70 });
+      C.vats.push({ x: 1780, y: 860, w: 360, h: 100, type: "vat" });
+      C.vats.push({ x: 260, y: 690, w: 220, h: 90, type: "vat" });
+
+      // Three rhythmic 40-Ton Drop-Hammers across the gallery
+      C.hammers.push(
+        { type: "piston", x: 640, y: 420, w: 120, h: 105, ax: 0, ay: 340, speed: 2.5, phase: 0.0 },
+        { type: "piston", x: 1120, y: 390, w: 125, h: 105, ax: 0, ay: 370, speed: 2.7, phase: 1.8 },
+        { type: "piston", x: 1640, y: 410, w: 125, h: 105, ax: 0, ay: 350, speed: 2.6, phase: 3.4 }
+      );
+
+      // First Alligator Shears guarding the upper gaps!
+      C.shears.push(
+        { type: "scissor", x: 910, y: 510, len: 92, angle: Math.PI * 0.5, speed: 2.8, phase: 0.5 },
+        { type: "scissor", x: 1440, y: 560, len: 96, angle: -Math.PI * 0.5, speed: 3.0, phase: 2.1 },
+        { type: "scissor", x: 1980, y: 530, len: 95, angle: Math.PI * 0.5, speed: 2.9, phase: 1.0 }
+      );
+
+      C.gates.push({ x: 2210, y: 460, w: 90, h: 290, reqMpa: 500, broken: false });
+      C.windows.push({ x: 960, y: 540, r: 220 }, { x: 1860, y: 540, r: 220 });
+      C.plaques.push(
+        {
+          x: 340, y: 690,
+          title: "ADMIRALTY TRIAL // NOV 12",
+          text: "Vance's Log: 'Look at #049 take forty tons on the brow without a scratch! So long as those cyan wire-shears never nip what trails behind it, it is practically immortal.'"
+        },
+        {
+          x: 1920, y: 790,
+          title: "OPTICAL POLARISCOPE // ADVISORY",
+          text: "Hold [RIGHT-CLICK] or [SHIFT] to engage Polariscope Slow-Motion and whip your fragile tail clear of cyan shear blades. If nipped, press [E] immediately to flash-sever your neck!"
+        }
+      );
+      C.exitZone = { x: 2690, y: 460, w: 130, h: 290 };
+    }
+    else if (idx === 2) {
+      // CHAMBER III: THE ANNEALING LEHR & EXTRUSION DIES
+      C.name = "The Annealing Lehr";
+      C.w = 2900; C.h = 1200;
+      C.spawn = { x: 180, y: 560, startMolten: false };
+      C.walls.push(...border(C.w, C.h));
+      C.walls.push(
+        { x: 30, y: 740, w: 520, h: 440 },
+        // Central Dividing Wall with Wire-Mesh Extrusion Die!
+        { x: 1120, y: 30, w: 110, h: 440 },
+        { x: 1120, y: 730, w: 110, h: 450 },
+        // Second chamber ledges
+        { x: 1230, y: 980, w: 980, h: 200 },
+        { x: 2210, y: 760, w: 670, h: 420 },
+        { x: 2210, y: 30, w: 110, h: 440 }
+      );
+
+      // Wire-Mesh Extrusion Die: solid glass bounces off; only SOFT MOLTEN glass passes!
+      C.dies.push({ x: 1130, y: 470, w: 90, h: 260 });
+
+      // Glory-Hole Furnaces before and inside the Lehr
+      C.burners.push(
+        { x: 600, y: 860, w: 460, h: 90 },
+        { x: 1320, y: 890, w: 380, h: 90 }
+      );
+      // Punty-Iron Taffy Hooks for molten slingshotting!
+      C.hooks.push(
+        { x: 830, y: 480 },
+        { x: 1520, y: 460 },
+        { x: 1820, y: 410 }
+      );
+      // Rotary Slitter Blades right inside the molten passage (harmless while molten!)
+      C.shears.push(
+        { type: "rotary", x: 1175, y: 530, r: 54, speed: 4.5 },
+        { type: "rotary", x: 1460, y: 630, r: 68, speed: -4.0 },
+        { type: "scissor", x: 2020, y: 540, len: 92, angle: Math.PI * 0.5, speed: 3.1, phase: 0.7 }
+      );
+
+      // Cryo-Draft Flue & Hammer on the far side to re-temper and smash out!
+      C.vats.push({ x: 1760, y: 580, w: 150, h: 390, type: "draft" });
+      C.hammers.push({
+        type: "piston", x: 2010, y: 220, w: 120, h: 105, ax: 0, ay: 220, speed: 2.8, phase: 1.1
+      });
+      C.gates.push({ x: 2220, y: 470, w: 90, h: 290, reqMpa: 520, broken: false });
+      C.windows.push({ x: 1840, y: 520, r: 210 });
+
+      C.plaques.push(
+        {
+          x: 430, y: 660,
+          title: "APPRENTICE'S MARGIN // LEHR 03",
+          text: "'Ever since his son left for the Hullworks, Vance quenches everything into ice. Says soft glass has no spine. Yet tempered glass cannot pass the wire Extrusion Die—you must bathe in orange flame, soften, and let the blades pass harmlessly through you.'"
+        },
+        {
+          x: 1690, y: 880,
+          title: "PUNTY-IRON &amp; QUENCH FLUE",
+          text: "While Molten, [CLICK / SPACE] near hot Punty-Rings to sling on viscous taffy strands—then plunge through the blue Cryo-Draft to re-temper your brow before the gate!"
+        }
+      );
+      C.exitZone = { x: 2740, y: 470, w: 130, h: 290 };
+    }
+    else if (idx === 3) {
+      // CHAMBER IV: THE POLARISCOPE GAUNTLET (700 MPa)
+      C.name = "The Polariscope Gauntlet";
+      C.w = 3050; C.h = 1250;
+      C.spawn = { x: 170, y: 820, startMolten: false };
+      C.walls.push(...border(C.w, C.h));
+      C.walls.push(
+        { x: 30, y: 960, w: 620, h: 270 },
+        { x: 920, y: 580, w: 110, h: 650 },
+        { x: 1620, y: 30, w: 110, h: 520 },
+        { x: 1620, y: 810, w: 110, h: 420 },
+        { x: 2380, y: 770, w: 650, h: 460 },
+        { x: 2380, y: 30, w: 110, h: 440 }
+      );
+
+      C.vats.push(
+        { x: 320, y: 880, w: 260, h: 85, type: "vat" },
+        { x: 1920, y: 960, w: 380, h: 110, type: "vat" }
+      );
+      C.burners.push({ x: 1140, y: 1080, w: 420, h: 90 });
+      C.dies.push({ x: 1630, y: 550, w: 90, h: 260 });
+      C.hooks.push({ x: 1340, y: 680 }, { x: 1860, y: 580 });
+
+      C.hammers.push(
+        { type: "piston", x: 680, y: 480, w: 120, h: 105, ax: 0, ay: 340, speed: 2.9, phase: 0.2 },
+        { type: "piston", x: 2040, y: 360, w: 125, h: 105, ax: 0, ay: 360, speed: 3.1, phase: 1.7 },
+        { type: "piston", x: 2220, y: 240, w: 120, h: 105, ax: 0, ay: 280, speed: 3.3, phase: 0.4 }
+      );
+
+      C.shears.push(
+        { type: "scissor", x: 975, y: 340, len: 98, angle: Math.PI * 0.5, speed: 3.2, phase: 0.0 },
+        { type: "rotary", x: 1350, y: 920, r: 66, speed: 4.6 },
+        { type: "scissor", x: 2130, y: 620, len: 96, angle: 0, speed: 3.4, phase: 1.5 }
+      );
+
+      C.gates.push({ x: 2390, y: 470, w: 95, h: 300, reqMpa: 650, broken: false });
+      C.windows.push({ x: 760, y: 520, r: 260 }, { x: 2120, y: 520, r: 270 });
+
+      C.plaques.push(
+        {
+          x: 520, y: 880,
+          title: "VANCE'S PRIVATE JOURNAL // FINAL ENTRY",
+          text: "'Under the great cross-polariscope I finally looked inside #049. Seven hundred megapascals pulling against itself in the dark. God forgive me—we were never making armor. We were bottling a scream and calling it strength.'"
+        }
+      );
+      C.exitZone = { x: 2890, y: 470, w: 130, h: 300 };
+    }
+    else {
+      // CHAMBER V: THE CONDENSER STACK & OPEN RAIN (VERTICAL CHIMNEY FINALE!)
+      C.name = "The Condenser Stack";
+      C.w = 1500; C.h = 3100;
+      C.spawn = { x: 750, y: 2860, startMolten: false };
+      // Open top above y = 420 for the dawn sky!
+      C.walls.push(
+        { x: -60, y: C.h - 40, w: C.w + 120, h: 100 },
+        { x: -60, y: 420, w: 310, h: C.h - 420 },
+        { x: C.w - 250, y: 420, w: 310, h: C.h - 420 },
+        // Internal chimney baffles
+        { x: 250, y: 2320, w: 320, h: 75 },
+        { x: 930, y: 1820, w: 320, h: 75 },
+        { x: 250, y: 1280, w: 420, h: 80 },
+        { x: 960, y: 1280, w: 290, h: 80 }
+      );
+
+      C.vats.push(
+        { x: 280, y: 2940, w: 340, h: 110, type: "vat" },
+        { x: 860, y: 1080, w: 340, h: 160, type: "draft" }
+      );
+      C.burners.push({ x: 900, y: 2950, w: 320, h: 100 }, { x: 300, y: 1620, w: 320, h: 80 });
+      C.dies.push({ x: 670, y: 1285, w: 290, h: 70 });
+      C.hooks.push({ x: 750, y: 1520 }, { x: 750, y: 2080 });
+
+      // Climbing Hammer Ladder to build 700+ MPa Super-Temper before the Skylight Seal!
+      C.hammers.push(
+        { type: "piston", x: 760, y: 2560, w: 135, h: 100, ax: 190, ay: 0, speed: 2.7, phase: 0.0 },
+        { type: "piston", x: 620, y: 2140, w: 135, h: 100, ax: 210, ay: 0, speed: 2.9, phase: 1.6 },
+        { type: "piston", x: 580, y: 980, w: 135, h: 100, ax: 230, ay: 0, speed: 3.1, phase: 0.5 },
+        { type: "piston", x: 840, y: 740, w: 140, h: 100, ax: -220, ay: 0, speed: 3.2, phase: 2.2 }
+      );
+
+      C.shears.push(
+        { type: "scissor", x: 760, y: 2340, len: 95, angle: 0, speed: 3.0, phase: 0.4 },
+        { type: "scissor", x: 690, y: 1840, len: 95, angle: Math.PI, speed: 3.1, phase: 1.9 },
+        { type: "rotary", x: 520, y: 1120, r: 58, speed: 4.5 },
+        { type: "scissor", x: 750, y: 600, len: 98, angle: 0, speed: 3.3, phase: 1.1 }
+      );
+
+      // Horizontal Skylight Crown Seal requiring 680 MPa!
+      C.gates.push({ x: 250, y: 420, w: 1000, h: 75, reqMpa: 680, broken: false });
+      C.windows.push({ x: 750, y: 1960, r: 260 }, { x: 750, y: 840, r: 270 });
+
+      C.plaques.push(
+        {
+          x: 750, y: 2890,
+          title: "CONDENSER CHIMNEY // CROWN SEAL",
+          text: "Ascend the main stack. Melt through the mid-stack draw-plate, re-quench in the upper cryo-draft, ricochet off the twin Master Pistons to reach 680+ MPa, and shatter the Foundry Skylight into open rain."
+        }
+      );
+      C.exitZone = { x: 150, y: 40, w: 1200, h: 280, isFinale: true };
+    }
+
+    return C;
+  }
+
+  // Procedural Infinite Vertical Chimney Mode
+  let endlessNextY = 0;
+  function buildEndlessChamber() {
+    const C = {
+      idx: 99,
+      name: "Infinite Chimney Trial",
+      w: 1460,
+      h: 40000,
+      spawn: { x: 730, y: 39650, startMolten: false },
+      walls: [
+        { x: -60, y: 39940, w: 1580, h: 120 },
+        { x: -60, y: -2000, w: 280, h: 43000 },
+        { x: 1240, y: -2000, w: 280, h: 43000 }
+      ],
+      dies: [], gates: [],
+      vats: [{ x: 260, y: 39820, w: 340, h: 110, type: "vat" }],
+      burners: [{ x: 860, y: 39820, w: 340, h: 110 }],
+      hooks: [], hammers: [], shears: [], windows: [],
+      plaques: [{
+        x: 730, y: 39720,
+        title: "INFINITE STRESS TRIAL // PROTOCOL",
+        text: "Climb endlessly up the test chimney. Every 600 meters of altitude tightens shear cadence and raises bulkhead MPa thresholds."
+      }],
+      exitZone: null,
+      skyOpenness: 0
+    };
+    endlessNextY = 39350;
+    extendEndlessUpTo(C, 36500);
+    return C;
+  }
+
+  function extendEndlessUpTo(C, targetY) {
+    while (endlessNextY > targetY) {
+      const y = endlessNextY;
+      const tier = Math.floor((39650 - y) / 1400);
+      const pat = Math.floor(Math.random() * 3);
+
+      if (pat === 0) {
+        // Twin Hammer + Scissor Climb
+        C.hammers.push({
+          type: "piston", x: 460 + Math.random() * 520, y: y - 80,
+          w: 130, h: 95, ax: 210, ay: 0, speed: 2.6 + Math.min(1.6, tier * 0.15), phase: Math.random() * 6
+        });
+        C.shears.push({
+          type: "scissor", x: 380 + Math.random() * 700, y: y - 280,
+          len: 92, angle: Math.random() > 0.5 ? 0 : Math.PI,
+          speed: 2.8 + Math.min(1.8, tier * 0.18), phase: Math.random() * 6
+        });
+        if (Math.random() < 0.45) C.windows.push({ x: 730, y: y - 180, r: 230 });
+        endlessNextY -= 460;
+      } else if (pat === 1) {
+        // Anneal Die + Re-Quench Draft
+        C.burners.push({ x: 250, y: y - 30, w: 320, h: 75 });
+        C.hooks.push({ x: 730, y: y - 160 });
+        C.walls.push({ x: 220, y: y - 320, w: 340, h: 70 }, { x: 900, y: y - 320, w: 340, h: 70 });
+        C.dies.push({ x: 560, y: y - 315, w: 340, h: 60 });
+        C.shears.push({ type: "rotary", x: 730, y: y - 285, r: 52, speed: 4.2 });
+        C.vats.push({ x: 840, y: y - 560, w: 320, h: 140, type: "draft" });
+        endlessNextY -= 640;
+      } else {
+        // MPa Bulkhead Check + Booster Hammer
+        C.vats.push({ x: 250, y: y - 40, w: 260, h: 120, type: "draft" });
+        C.hammers.push({
+          type: "piston", x: 680, y: y - 150, w: 135, h: 95,
+          ax: 200, ay: 0, speed: 3.0, phase: Math.random() * 5
+        });
+        const req = Math.min(720, 420 + tier * 45);
+        C.walls.push({ x: 220, y: y - 380, w: 340, h: 70 }, { x: 900, y: y - 380, w: 340, h: 70 });
+        C.gates.push({ x: 560, y: y - 380, w: 340, h: 70, reqMpa: req, broken: false });
+        endlessNextY -= 540;
+      }
+    }
+  }
+
+  // ============================================================================
+  // 6. CAMERA, PARTICLES, SHOCKWAVES & HITSTOP JUICE
+  // ============================================================================
+  const cam = { x: 0, y: 0, shake: 0, shakeX: 0, shakeY: 0 };
+  const shockwave = { x: 0, y: 0, r: 0, strength: 0 };
+  let hitstopTimer = 0;
+  let simTime = 0;
+  const particles = [];
+  const ironChunks = [];
+
+  function spawnParticles(x, y, count, opts) {
+    for (let i = 0; i < count; i++) {
+      if (particles.length > 420) particles.shift();
+      const ang = (opts.baseAngle ?? 0) + (Math.random() - 0.5) * (opts.spread ?? Math.PI * 2);
+      const spd = (opts.minSpd ?? 60) + Math.random() * ((opts.maxSpd ?? 340) - (opts.minSpd ?? 60));
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: (opts.life ?? 0.55) * (0.65 + Math.random() * 0.6),
+        maxLife: opts.life ?? 0.55,
+        size: (opts.size ?? 3.5) * (0.6 + Math.random() * 0.8),
+        color: opts.colors[Math.floor(Math.random() * opts.colors.length)],
+        grav: opts.grav ?? 380,
+        shard: !!opts.shard,
+        rot: Math.random() * 6.28,
+        vrot: (Math.random() - 0.5) * 14
+      });
+    }
+  }
+
+  function triggerShockwave(wx, wy, strength = 1.0) {
+    shockwave.x = wx;
+    shockwave.y = wy;
+    shockwave.r = 14;
+    shockwave.strength = strength;
+  }
+
+  // ============================================================================
+  // 7. PLAYER ACTIONS: FLICK, PUNTY-TETHER & EMERGENCY FRACTURE-ARREST
+  // ============================================================================
+  function worldMouse() {
+    return { x: mouse.x + cam.x, y: mouse.y + cam.y };
+  }
+
+  function handlePrimaryAction() {
+    if (drop.dead) return;
+
+    // During active supersonic tail fracture, Space/Click also acts as intuitive life-saving sever!
+    if (drop.fractureActive && drop.filaments > 0) {
+      triggerFlashAnneal();
+      return;
+    }
+
+    // Release active Punty-Hook tether with a slingshot boost!
+    if (drop.tetherHook) {
+      drop.tetherHook = null;
+      const wm = worldMouse();
+      const head = drop.nodes[0];
+      const ang = Math.atan2(wm.y - head.y, wm.x - head.x);
+      drop.vx += Math.cos(ang) * 280;
+      drop.vy += Math.sin(ang) * 280;
+      audio.playFlick(1.0);
+      return;
+    }
+
+    const head = drop.nodes[0];
+    const wm = worldMouse();
+    const ang = Math.atan2(wm.y - head.y, wm.x - head.x);
+
+    // While Molten, check if a Punty-Hook is in range to latch onto with a viscous taffy strand!
+    if (drop.molten > 0.45 && chamber) {
+      let bestH = null, bestD = 300;
+      for (const h of chamber.hooks) {
+        const d = Math.hypot(h.x - head.x, h.y - head.y);
+        if (d < bestD) { bestD = d; bestH = h; }
+      }
+      if (bestH) {
+        drop.tetherHook = bestH;
+        drop.vx += Math.cos(ang) * 210;
+        drop.vy += Math.sin(ang) * 210;
+        audio.playFlick(1.0);
+        spawnParticles(head.x, head.y, 10, {
+          minSpd: 50, maxSpd: 180, life: 0.35, size: 3.5,
+          colors: ["#ff8a2b", "#ffd07b"]
+        });
+        return;
+      }
+    }
+
+    // Ballistic Head-First Flick!
+    if (drop.flickCd <= 0) {
+      const power = drop.molten > 0.5 ? 560 : 720 + (drop.mpa / 800) * 140;
+      drop.vx = Math.cos(ang) * power;
+      drop.vy = Math.sin(ang) * power;
+      drop.flickCd = 0.48;
+      audio.playFlick(drop.molten);
+      spawnParticles(drop.nodes[3]?.x ?? head.x, drop.nodes[3]?.y ?? head.y, 9, {
+        baseAngle: ang + Math.PI, spread: 0.8, minSpd: 80, maxSpd: 240, life: 0.28, size: 2.8,
+        colors: drop.molten > 0.5 ? ["#ff7722", "#ffcc66"] : ["#bfefff", "#ffffff", "#e2b8ff"],
+        grav: 80
+      });
+    }
+  }
+
+  function triggerFlashAnneal() {
+    if (drop.dead) return;
+    if (drop.filaments <= 0) return;
+
+    drop.filaments--;
+    audio.playMelt();
+
+    if (drop.fractureActive) {
+      // REAL MATERIALS SCIENCE PAYOFF: Melting the neck arrests the 1,900 m/s fracture wave!
+      const severAt = Math.max(4, Math.min(drop.activeNodes - 1, Math.floor(drop.fractureIdx)));
+      for (let i = severAt; i < drop.activeNodes; i++) {
+        const n = drop.nodes[i];
+        spawnParticles(n.x, n.y, 7, {
+          minSpd: 90, maxSpd: 360, life: 0.65, size: 3.5, shard: true,
+          colors: ["#ffffff", "#8ef4ff", "#ff8ee0", "#ffe680"], grav: 320
+        });
+      }
+      drop.activeNodes = severAt;
+      drop.fractureActive = false;
+      drop.fractureIdx = -1;
+      drop.molten = 0.85;
+      drop.moltenTimer = 2.0;
+      drop.mpa = 80;
+      drop.invulnTimer = 0.75;
+      stats.arrests++;
+      hitstopTimer = 0.06;
+      cam.shake = 14;
+      triggerShockwave(drop.nodes[2].x, drop.nodes[2].y, 0.9);
+      document.getElementById("arrestAlert").classList.remove("show");
+    } else {
+      // Voluntary Flash-Soften to pass Extrusion Dies or survive unavoidable shear blades
+      drop.molten = 1.0;
+      drop.moltenTimer = 3.2;
+      drop.mpa = 0;
+      spawnParticles(drop.nodes[0].x, drop.nodes[0].y, 18, {
+        minSpd: 60, maxSpd: 240, life: 0.45, size: 4,
+        colors: ["#ff5500", "#ff9933", "#ffeeaa"], grav: -90
+      });
+    }
+  }
+
+  function startChamber(idx) {
+    currentChamberIdx = idx;
+    chamber = buildCampaignChamber(idx);
+    drop.filaments = Math.max(1, drop.filaments);
+    resetDropAt(chamber.spawn.x, chamber.spawn.y, chamber.spawn.startMolten);
+    cam.x = drop.nodes[0].x - viewW * 0.5;
+    cam.y = drop.nodes[0].y - viewH * 0.5;
+    particles.length = 0;
+    ironChunks.length = 0;
+    updateChamberBanner();
+  }
+
+  function respawnSpecimen() {
+    if (!chamber) return;
+    drop.filaments = Math.max(1, drop.filaments);
+    if (gameMode === "ENDLESS") {
+      chamber = buildEndlessChamber();
+      stats.endlessHeight = 0;
+    }
+    resetDropAt(chamber.spawn.x, chamber.spawn.y, chamber.spawn.startMolten);
+  }
+
+  function shatterEntireDrop() {
+    drop.dead = true;
+    drop.respawnTimer = 0.95;
+    drop.fractureActive = false;
+    drop.fractureIdx = -1;
+    document.getElementById("arrestAlert").classList.remove("show");
+    cam.shake = 22;
+    triggerShockwave(drop.nodes[0].x, drop.nodes[0].y, 1.3);
+    audio.playIronBreak();
+
+    for (let i = 0; i < drop.activeNodes; i++) {
+      const n = drop.nodes[i];
+      spawnParticles(n.x, n.y, 12, {
+        minSpd: 120, maxSpd: 580, life: 0.85, size: 3.8, shard: true,
+        colors: ["#ffffff", "#9beeff", "#f7a8ff", "#fff099"], grav: 420
+      });
+    }
+  }
+
+  // ============================================================================
+  // 8. GEOMETRY HELPERS & SUB-STEPPED SIMULATION LOOP
+  // ============================================================================
+  function distToSegment(px, py, ax, ay, bx, by) {
+    const vx = bx - ax, vy = by - ay;
+    const wx = px - ax, wy = py - ay;
+    const c1 = vx * wx + vy * wy;
+    if (c1 <= 0) return Math.hypot(px - ax, py - ay);
+    const c2 = vx * vx + vy * vy;
+    if (c2 <= c1) return Math.hypot(px - bx, py - by);
+    const b = c1 / c2;
+    return Math.hypot(px - (ax + b * vx), py - (ay + b * vy));
+  }
+
+  function resolveCircleRect(cx, cy, r, rx, ry, rw, rh) {
+    const nearX = Math.max(rx, Math.min(cx, rx + rw));
+    const nearY = Math.max(ry, Math.min(cy, ry + rh));
+    let dx = cx - nearX;
+    let dy = cy - nearY;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= r * r) return null;
+
+    if (d2 > 0.0001) {
+      const d = Math.sqrt(d2);
+      return { nx: dx / d, ny: dy / d, pen: r - d };
+    } else {
+      // Center inside rect: push out nearest edge
+      const left = cx - rx, right = (rx + rw) - cx;
+      const top = cy - ry, bot = (ry + rh) - cy;
+      const m = Math.min(left, right, top, bot);
+      if (m === left) return { nx: -1, ny: 0, pen: left + r };
+      if (m === right) return { nx: 1, ny: 0, pen: right + r };
+      if (m === top) return { nx: 0, ny: -1, pen: top + r };
+      return { nx: 0, ny: 1, pen: bot + r };
+    }
+  }
+
+  function getHammerRect(h, t) {
+    const s = Math.sin(t * h.speed + h.phase);
+    // Asymmetric hydraulic slam wave: quick heavy drop, brief hold, steady lift
+    const wave = Math.tanh(s * 2.2) * 0.5 + 0.5;
+    const prevWave = Math.tanh(Math.sin((t - 0.02) * h.speed + h.phase) * 2.2) * 0.5 + 0.5;
+    return {
+      x: h.x + h.ax * wave - h.w * 0.5,
+      y: h.y + h.ay * wave - h.h * 0.5,
+      w: h.w,
+      h: h.h,
+      cx: h.x + h.ax * wave,
+      cy: h.y + h.ay * wave,
+      wave,
+      justSlammed: wave > 0.94 && prevWave <= 0.94
+    };
+  }
+
+  function getShearSegments(sh, t) {
+    if (sh.type === "scissor") {
+      const open = (0.5 + 0.5 * Math.sin(t * sh.speed + sh.phase)) * 0.58 + 0.04;
+      const prevOpen = (0.5 + 0.5 * Math.sin((t - 0.025) * sh.speed + sh.phase)) * 0.58 + 0.04;
+      const a1 = sh.angle + open;
+      const a2 = sh.angle - open;
+      return {
+        justSnipped: open < 0.08 && prevOpen >= 0.08,
+        segs: [
+          { ax: sh.x, ay: sh.y, bx: sh.x + Math.cos(a1) * sh.len, by: sh.y + Math.sin(a1) * sh.len },
+          { ax: sh.x, ay: sh.y, bx: sh.x + Math.cos(a2) * sh.len, by: sh.y + Math.sin(a2) * sh.len }
+        ]
+      };
+    } else {
+      // Rotary Slitter Disc: 3 spinning carbide blades
+      const segs = [];
+      for (let k = 0; k < 3; k++) {
+        const a = t * sh.speed + (k * Math.PI * 2) / 3;
+        segs.push({
+          ax: sh.x - Math.cos(a) * sh.r,
+          ay: sh.y - Math.sin(a) * sh.r,
+          bx: sh.x + Math.cos(a) * sh.r,
+          by: sh.y + Math.sin(a) * sh.r
+        });
+      }
+      return { justSnipped: false, segs };
+    }
+  }
+
+  function stepSimulation(rawDt) {
+    if (!chamber) return;
+
+    if (hitstopTimer > 0) {
+      hitstopTimer -= rawDt;
+      cam.shake = Math.max(0, cam.shake - rawDt * 25);
+      return;
+    }
+
+    // Polariscope Slow-Motion Input (`Shift` or `Right-Click`)
+    const wantPolar = (keys["ShiftLeft"] || keys["ShiftRight"] || mouse.right) && !drop.dead && !drop.fractureActive;
+    if (wantPolar && drop.polarEnergy > 0.04) {
+      drop.polarMix = Math.min(1, drop.polarMix + rawDt * 7.5);
+      drop.polarEnergy = Math.max(0, drop.polarEnergy - rawDt * 0.32);
+    } else {
+      drop.polarMix = Math.max(0, drop.polarMix - rawDt * 6.0);
+      drop.polarEnergy = Math.min(1, drop.polarEnergy + rawDt * 0.24);
+    }
+
+    // Time dilation during Polariscope OR Emergency Fracture-Wave Slow-Mo!
+    let timeScale = 1.0 - drop.polarMix * 0.70;
+    if (drop.fractureActive) timeScale = 0.13;
+
+    const dt = rawDt * timeScale;
+    simTime += dt;
+
+    // Update shockwave & camera shake
+    if (shockwave.strength > 0.001) {
+      shockwave.r += rawDt * 920;
+      shockwave.strength *= Math.pow(0.04, rawDt);
+    }
+    if (cam.shake > 0.1) {
+      cam.shake *= Math.pow(0.015, rawDt);
+      cam.shakeX = (Math.random() - 0.5) * cam.shake * 2;
+      cam.shakeY = (Math.random() - 0.5) * cam.shake * 2;
+    } else {
+      cam.shake = 0; cam.shakeX = 0; cam.shakeY = 0;
+    }
+
+    // Step particles & broken cast-iron chunks
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      p.vy += p.grav * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+    }
+    for (let i = ironChunks.length - 1; i >= 0; i--) {
+      const c = ironChunks[i];
+      c.life -= dt;
+      if (c.life <= 0) { ironChunks.splice(i, 1); continue; }
+      c.vy += 680 * dt;
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.rot += c.vrot * dt;
+    }
+
+    if (drop.dead) {
+      drop.respawnTimer -= rawDt;
+      if (drop.respawnTimer <= 0) respawnSpecimen();
+      return;
+    }
+
+    drop.flickCd = Math.max(0, drop.flickCd - rawDt * (drop.polarMix > 0.2 ? 0.65 : 1.0));
+    drop.invulnTimer = Math.max(0, drop.invulnTimer - rawDt);
+
+    // Handle active 1,900 m/s Fracture Wave cascading from Tail -> Head!
+    if (drop.fractureActive) {
+      drop.fractureTimer += rawDt;
+      const stepInterval = 0.042; // ~0.55s real-time window across full tail to react!
+      while (drop.fractureTimer >= stepInterval) {
+        drop.fractureTimer -= stepInterval;
+        const idx = Math.floor(drop.fractureIdx);
+        if (idx >= 0 && idx < drop.activeNodes) {
+          const n = drop.nodes[idx];
+          audio.playNodeCrack(idx / NODE_COUNT);
+          spawnParticles(n.x, n.y, 5, {
+            minSpd: 70, maxSpd: 260, life: 0.4, size: 3.0, shard: true,
+            colors: ["#ffffff", "#8ef4ff", "#ffb8ff"], grav: 240
+          });
+        }
+        drop.fractureIdx -= 1;
+        if (drop.fractureIdx <= 2) {
+          shatterEntireDrop();
+          return;
+        }
+      }
+    }
+
+    const head = drop.nodes[0];
+    const wm = worldMouse();
+    drop.aimAngle = Math.atan2(wm.y - head.y, wm.x - head.x);
+
+    // WASD / Arrow Agile Air-Drift + Gentle Cursor Buoyancy
+    let ax = 0, ay = 0;
+    if (keys["KeyA"] || keys["ArrowLeft"]) ax -= 1;
+    if (keys["KeyD"] || keys["ArrowRight"]) ax += 1;
+    if (keys["KeyW"] || keys["ArrowUp"]) ay -= 1;
+    if (keys["KeyS"] || keys["ArrowDown"]) ay += 1;
+    if (ax !== 0 || ay !== 0) {
+      const len = Math.hypot(ax, ay);
+      ax /= len; ay /= len;
+    }
+
+    const thrust = drop.molten > 0.5 ? 1050 : 1220;
+    drop.vx += ax * thrust * dt;
+    drop.vy += ay * thrust * dt;
+
+    // Subtle gravity balanced for expressive aerial ricochets
+    const grav = chamber.skyOpenness > 0.5 ? 140 : 340;
+    drop.vy += grav * dt;
+
+    // Punty-Iron elastic taffy tether forces
+    if (drop.tetherHook) {
+      if (drop.molten < 0.35) {
+        drop.tetherHook = null;
+      } else {
+        const dx = drop.tetherHook.x - head.x;
+        const dy = drop.tetherHook.y - head.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 40) {
+          const pull = (d - 40) * 9.5;
+          drop.vx += (dx / d) * pull * dt;
+          drop.vy += (dy / d) * pull * dt;
+        }
+      }
+    }
+
+    // Aerodynamic drag
+    const drag = Math.pow(drop.molten > 0.5 ? 0.28 : 0.42, dt);
+    drop.vx *= drag;
+    drop.vy *= drag;
+
+    // Clamp peak speed
+    const maxSpd = 1280;
+    const curSpd = Math.hypot(drop.vx, drop.vy);
+    if (curSpd > maxSpd) {
+      drop.vx = (drop.vx / curSpd) * maxSpd;
+      drop.vy = (drop.vy / curSpd) * maxSpd;
+    }
+
+    // Natural cooling timer if Flash-Annealed outside a furnace
+    if (drop.molten > 0 && drop.moltenTimer > 0) {
+      drop.moltenTimer -= dt;
+      if (drop.moltenTimer <= 0) {
+        // Gentle air-cooling leaves low stress until quenched in brine
+        drop.molten = Math.max(0, drop.molten - dt * 0.7);
+        if (drop.molten < 0.1) { drop.molten = 0; drop.mpa = Math.max(drop.mpa, 220); }
+      }
+    }
+
+    // 8 Sub-steps for rock-solid Verlet spine & high-velocity head-parries!
+    const SUBS = 8;
+    const sdt = dt / SUBS;
+    const solidWalls = drop.molten > 0.48 ? chamber.walls : chamber.walls.concat(chamber.dies);
+
+    for (let s = 0; s < SUBS; s++) {
+      // Advance Head
+      head.px = head.x;
+      head.py = head.y;
+      head.x += drop.vx * sdt;
+      head.y += drop.vy * sdt;
+
+      // Advance Tail Nodes with fluid inertia + whip-tuck toward opposite of aim vector
+      for (let i = 1; i < drop.activeNodes; i++) {
+        const n = drop.nodes[i];
+        const vx = (n.x - n.px) * 0.988;
+        const vy = (n.y - n.py) * 0.988;
+        n.px = n.x;
+        n.py = n.y;
+        n.x += vx;
+        n.y += vy + grav * 0.35 * sdt * sdt;
+      }
+
+      // Spine Distance & Bending Stiffness Constraints (stiffer at higher MPa!)
+      const stretchMult = 1.0 + drop.molten * 0.35;
+      const bendStiff = drop.molten > 0.5 ? 0.08 : 0.24 + (drop.mpa / 800) * 0.26;
+
+      // Orient neck (node 1) gently behind head aim so flicking the cursor whips the tail!
+      if (drop.activeNodes > 1) {
+        const targetNeckX = head.x - Math.cos(drop.aimAngle) * segLengthForNode(0);
+        const targetNeckY = head.y - Math.sin(drop.aimAngle) * segLengthForNode(0);
+        drop.nodes[1].x += (targetNeckX - drop.nodes[1].x) * 0.16;
+        drop.nodes[1].y += (targetNeckY - drop.nodes[1].y) * 0.16;
+      }
+
+      for (let iter = 0; iter < 3; iter++) {
+        for (let i = 0; i < drop.activeNodes - 1; i++) {
+          const a = drop.nodes[i];
+          const b = drop.nodes[i + 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.0001;
+          const rest = segLengthForNode(i) * stretchMult;
+          const diff = (d - rest) / d;
+          if (i === 0) {
+            b.x -= dx * diff * 0.92;
+            b.y -= dy * diff * 0.92;
+          } else {
+            a.x += dx * diff * 0.45;
+            a.y += dy * diff * 0.45;
+            b.x -= dx * diff * 0.55;
+            b.y -= dy * diff * 0.55;
+          }
+        }
+        // Elastic whip straightness along spine
+        for (let i = 1; i < drop.activeNodes - 1; i++) {
+          const prev = drop.nodes[i - 1];
+          const cur = drop.nodes[i];
+          const next = drop.nodes[i + 1];
+          const midX = (prev.x + next.x) * 0.5;
+          const midY = (prev.y + next.y) * 0.5;
+          cur.x += (midX - cur.x) * bendStiff * 0.22;
+          cur.y += (midY - cur.y) * bendStiff * 0.22;
+        }
+      }
+
+      // Breakable Cast-Iron Bulkhead Collisions
+      for (const g of chamber.gates) {
+        if (g.broken) continue;
+        const col = resolveCircleRect(head.x, head.y, head.r, g.x, g.y, g.w, g.h);
+        if (col) {
+          const spd = Math.hypot(drop.vx, drop.vy);
+          if (drop.molten < 0.35 && drop.mpa >= g.reqMpa && spd > 360) {
+            // OBLITERATE THE CAST-IRON BULKHEAD!
+            g.broken = true;
+            hitstopTimer = 0.065;
+            cam.shake = 18;
+            triggerShockwave(head.x, head.y, 1.2);
+            audio.playIronBreak();
+            for (let k = 0; k < 14; k++) {
+              ironChunks.push({
+                x: g.x + Math.random() * g.w,
+                y: g.y + Math.random() * g.h,
+                w: 14 + Math.random() * 24,
+                h: 10 + Math.random() * 18,
+                vx: drop.vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 280,
+                vy: drop.vy * 0.3 - Math.random() * 260,
+                rot: Math.random() * 6,
+                vrot: (Math.random() - 0.5) * 12,
+                life: 1.6
+              });
+            }
+            spawnParticles(head.x, head.y, 26, {
+              minSpd: 120, maxSpd: 520, life: 0.6, size: 3.5,
+              colors: ["#ffcc66", "#ff8822", "#ffffff", "#9aa4b2"]
+            });
+          } else {
+            head.x += col.nx * col.pen;
+            head.y += col.ny * col.pen;
+            const vn = drop.vx * col.nx + drop.vy * col.ny;
+            if (vn < 0) {
+              drop.vx -= 1.65 * vn * col.nx;
+              drop.vy -= 1.65 * vn * col.ny;
+            }
+          }
+        }
+        // Push tail nodes out of unbroken gates
+        if (!g.broken) {
+          for (let i = 1; i < drop.activeNodes; i++) {
+            const n = drop.nodes[i];
+            const tc = resolveCircleRect(n.x, n.y, n.r, g.x, g.y, g.w, g.h);
+            if (tc) { n.x += tc.nx * tc.pen; n.y += tc.ny * tc.pen; }
+          }
+        }
+      }
+
+      // Solid Blunt Wall & Extrusion Die Collisions (Blunt walls NEVER break the tail!)
+      for (const w of solidWalls) {
+        const hc = resolveCircleRect(head.x, head.y, head.r, w.x, w.y, w.w, w.h);
+        if (hc) {
+          head.x += hc.nx * hc.pen;
+          head.y += hc.ny * hc.pen;
+          const vn = drop.vx * hc.nx + drop.vy * hc.ny;
+          if (vn < 0) {
+            const bounce = drop.molten > 0.5 ? 1.15 : 1.48;
+            drop.vx -= bounce * vn * hc.nx;
+            drop.vy -= bounce * vn * hc.ny;
+          }
+        }
+        for (let i = 1; i < drop.activeNodes; i++) {
+          const n = drop.nodes[i];
+          const tc = resolveCircleRect(n.x, n.y, n.r, w.x, w.y, w.w, w.h);
+          if (tc) { n.x += tc.nx * tc.pen; n.y += tc.ny * tc.pen; }
+        }
+      }
+    }
+
+    // Check Heavy Steam Drop-Hammers (Ballistic Head-Parry vs Molten Splat!)
+    for (const h of chamber.hammers) {
+      const hr = getHammerRect(h, simTime);
+      if (hr.justSlammed) {
+        const d = Math.hypot(hr.cx - head.x, hr.cy - head.y);
+        audio.playHammerSlam(Math.max(0, 1 - d / 1100));
+      }
+
+      const hc = resolveCircleRect(head.x, head.y, head.r + 3, hr.x, hr.y, hr.w, hr.h);
+      if (hc) {
+        if (drop.molten > 0.55 && drop.invulnTimer <= 0) {
+          // Soft molten gob gets flattened by 40-ton hammer!
+          spawnParticles(head.x, head.y, 32, {
+            minSpd: 100, maxSpd: 460, life: 0.7, size: 4.5,
+            colors: ["#ff5500", "#ff9922", "#ffd27d"]
+          });
+          drop.dead = true;
+          drop.respawnTimer = 0.85;
+          audio.playMelt();
+          cam.shake = 16;
+          return;
+        } else if (drop.invulnTimer <= 0.28) {
+          // COMPRESSIVE BALLISTIC HEAD-PARRY!
+          head.x += hc.nx * (hc.pen + 6);
+          head.y += hc.ny * (hc.pen + 6);
+
+          // Launch along cursor aim (biased away from hammer interior so you never stick)
+          let lx = Math.cos(drop.aimAngle);
+          let ly = Math.sin(drop.aimAngle);
+          if (lx * hc.nx + ly * hc.ny < -0.25) {
+            lx = hc.nx; ly = hc.ny;
+          }
+          const launchSpd = 820 + (drop.mpa / 800) * 140;
+          drop.vx = lx * launchSpd;
+          drop.vy = ly * launchSpd;
+
+          drop.mpa = Math.min(780, Math.max(420, drop.mpa + 145));
+          stats.peakMpa = Math.max(stats.peakMpa, Math.round(drop.mpa));
+          stats.parries++;
+          drop.filaments = Math.min(3, drop.filaments + 1);
+          drop.flickCd = 0; // INSTANT FLICK RESET FOR AIR COMBOS!
+          drop.invulnTimer = 0.34;
+          hitstopTimer = 0.048;
+          cam.shake = 15;
+          triggerShockwave(head.x, head.y, 1.0);
+          audio.playHeadParry(drop.mpa);
+
+          // Sparks of chipped STEEL flying off the hammer!
+          spawnParticles(head.x - hc.nx * head.r, head.y - hc.ny * head.r, 24, {
+            baseAngle: Math.atan2(hc.ny, hc.nx), spread: 1.5,
+            minSpd: 160, maxSpd: 580, life: 0.45, size: 3.0,
+            colors: ["#fff6d6", "#ffbe55", "#ff7722", "#ffffff"]
+          });
+        }
+      }
+      // Blunt hammer sides push tail nodes without shattering them
+      for (let i = 1; i < drop.activeNodes; i++) {
+        const n = drop.nodes[i];
+        const tc = resolveCircleRect(n.x, n.y, n.r, hr.x, hr.y, hr.w, hr.h);
+        if (tc) { n.x += tc.nx * tc.pen; n.y += tc.ny * tc.pen; }
+      }
+    }
+
+    // Check Sharp Cyan Shear Hazards against Vulnerable Tail (Nodes 3 .. activeNodes-1)
+    drop.warnNode = -1;
+    let closestShearDist = 999;
+    for (const sh of chamber.shears) {
+      const info = getShearSegments(sh, simTime);
+      if (info.justSnipped) {
+        const d = Math.hypot(sh.x - head.x, sh.y - head.y);
+        audio.playShearSnip(Math.max(0, 1 - d / 900));
+      }
+
+      for (const seg of info.segs) {
+        // Head is hardened compressive armor: deflects off shear blades!
+        const hd = distToSegment(head.x, head.y, seg.ax, seg.ay, seg.bx, seg.by);
+        if (hd < head.r + 3 && drop.molten < 0.45) {
+          const mx = (seg.ax + seg.bx) * 0.5, my = (seg.ay + seg.by) * 0.5;
+          const nx = (head.x - mx) / (Math.hypot(head.x - mx, head.y - my) || 1);
+          const ny = (head.y - my) / (Math.hypot(head.x - mx, head.y - my) || 1);
+          head.x += nx * 6; head.y += ny * 6;
+          drop.vx = nx * 420; drop.vy = ny * 420;
+        }
+
+        // Vulnerable Tensile Tail Check!
+        for (let i = 3; i < drop.activeNodes; i++) {
+          const n = drop.nodes[i];
+          const td = distToSegment(n.x, n.y, seg.ax, seg.ay, seg.bx, seg.by) - n.r;
+          if (td < 48 && td < closestShearDist) {
+            closestShearDist = td;
+            drop.warnNode = i;
+          }
+          if (td <= 1.5 && drop.invulnTimer <= 0 && !drop.fractureActive) {
+            if (drop.molten > 0.45) {
+              // Molten taffy tail lets blades pass harmlessly through with orange taffy sparks!
+              if (Math.random() < 0.35) {
+                spawnParticles(n.x, n.y, 2, {
+                  minSpd: 30, maxSpd: 110, life: 0.25, size: 2.5,
+                  colors: ["#ff8833", "#ffd480"], grav: 120
+                });
+              }
+            } else {
+              // TAIL NIPPED WHILE QUENCHED -> INITIATE 1,900 m/s FRACTURE WAVE!
+              drop.fractureActive = true;
+              drop.fractureIdx = i;
+              drop.fractureTimer = 0;
+              cam.shake = 10;
+              audio.playNodeCrack(i / NODE_COUNT);
+              if (drop.filaments > 0) {
+                document.getElementById("arrestAlert").classList.add("show");
+              }
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // Check Glory-Hole Burners (Annealing / Melting + Regrowing Tail + Arresting Fracture!)
+    let heatProx = 0;
+    for (const b of chamber.burners) {
+      const cx = b.x + b.w * 0.5, cy = b.y + b.h * 0.5;
+      const d = Math.hypot(cx - head.x, cy - head.y);
+      heatProx = Math.max(heatProx, Math.max(0, 1 - d / 550));
+
+      if (head.x + head.r > b.x && head.x - head.r < b.x + b.w &&
+          head.y + head.r > b.y - 24 && head.y - head.r < b.y + b.h) {
+        if (drop.molten < 0.6) audio.playMelt();
+        drop.molten = Math.min(1.0, drop.molten + rawDt * 5.0);
+        drop.moltenTimer = 4.2;
+        drop.mpa = Math.max(0, drop.mpa - rawDt * 900);
+
+        // Entering flame also arrests any active tail fracture immediately!
+        if (drop.fractureActive) {
+          drop.activeNodes = Math.max(5, Math.floor(drop.fractureIdx));
+          drop.fractureActive = false;
+          drop.fractureIdx = -1;
+          stats.arrests++;
+          document.getElementById("arrestAlert").classList.remove("show");
+        }
+
+        // Regrow severed tail segments in molten glass bath!
+        if (drop.activeNodes < NODE_COUNT) {
+          drop.regrowAccum += rawDt * 8;
+          while (drop.regrowAccum >= 1 && drop.activeNodes < NODE_COUNT) {
+            drop.regrowAccum -= 1;
+            const last = drop.nodes[drop.activeNodes - 1];
+            const idx = drop.activeNodes;
+            drop.nodes[idx] = {
+              x: last.x, y: last.y, px: last.x, py: last.y, r: baseRadiusForNode(idx)
+            };
+            drop.activeNodes++;
+          }
+        }
+      }
+    }
+
+    // Check Brine Quench Vats & Cryo-Draft Flues (Instant Temper Quench!)
+    for (const v of chamber.vats) {
+      if (head.x + head.r > v.x && head.x - head.r < v.x + v.w &&
+          head.y + head.r > v.y && head.y - head.r < v.y + v.h) {
+        if (drop.molten > 0.25 || drop.mpa < 450) {
+          if (drop.molten > 0.25) {
+            audio.playQuench();
+            spawnParticles(head.x, head.y, 20, {
+              minSpd: 50, maxSpd: 220, life: 0.55, size: 4.5,
+              colors: ["#dff8ff", "#ffffff", "#88d8f7"], grav: -180
+            });
+          }
+          drop.molten = 0;
+          drop.moltenTimer = 0;
+          drop.tetherHook = null;
+          drop.mpa = Math.max(drop.mpa, 520);
+          stats.peakMpa = Math.max(stats.peakMpa, Math.round(drop.mpa));
+        }
+        if (v.type === "vat") {
+          drop.vy -= 420 * dt; // Brine buoyancy
+        } else {
+          drop.vy -= 560 * dt; // Upward cryo-draft lift!
+        }
+      }
+    }
+
+    // Chamber V Finale: Open Dawn Sky Annealing Above the Broken Skylight!
+    if (chamber.exitZone && chamber.exitZone.isFinale && head.y < 430) {
+      chamber.skyOpenness = Math.min(1, (430 - head.y) / 240);
+      // Warm dawn rain gently anneals internal stress down toward 0 MPa without breaking!
+      drop.mpa = Math.max(0, drop.mpa - rawDt * 240);
+    } else {
+      chamber.skyOpenness = 0;
+    }
+
+    // Check Chamber Exit Transition
+    if (chamber.exitZone) {
+      const ez = chamber.exitZone;
+      if (head.x > ez.x && head.x < ez.x + ez.w && head.y > ez.y && head.y < ez.y + ez.h) {
+        if (ez.isFinale) {
+          showEndingScreen();
+          return;
+        } else {
+          startChamber(currentChamberIdx + 1);
+          return;
+        }
+      }
+    }
+
+    // Endless Chimney Procedural Extension & Altitude Score
+    if (gameMode === "ENDLESS") {
+      extendEndlessUpTo(chamber, head.y - 2200);
+      const alt = Math.max(0, Math.round((39650 - head.y) / 18));
+      if (alt > stats.endlessHeight) stats.endlessHeight = alt;
+    }
+
+    // Smooth predictive camera tracking
+    const lookX = head.x + drop.vx * 0.22 - viewW * 0.5;
+    const lookY = head.y + drop.vy * 0.18 - viewH * 0.5;
+    const maxCamX = Math.max(0, chamber.w - viewW);
+    const maxCamY = Math.max(0, chamber.h - viewH);
+    const clampedX = Math.max(0, Math.min(maxCamX, lookX));
+    const clampedY = Math.max(0, Math.min(maxCamY, lookY));
+    cam.x += (clampedX - cam.x) * Math.min(1, rawDt * 6.5);
+    cam.y += (clampedY - cam.y) * Math.min(1, rawDt * 6.5);
+
+    // Update Procedural Audio & Diegetic HUD
+    audio.updateContinuous(curSpd, drop.mpa, drop.molten, drop.polarMix, heatProx, chamber.skyOpenness);
+    updateHUD();
+  }
+
+  // ============================================================================
+  // 9. DIEGETIC HUD & BRASS PLAQUE UPDATES
+  // ============================================================================
+  const elMpa = document.getElementById("mpaValue");
+  const elTemp = document.getElementById("tempReadout");
+  const elPhase = document.getElementById("phaseTag");
+  const elStressBar = document.getElementById("stressBar");
+  const elOpticBar = document.getElementById("opticBar");
+  const elParries = document.getElementById("parryCountLabel");
+  const elFils = [
+    document.getElementById("fil0"),
+    document.getElementById("fil1"),
+    document.getElementById("fil2")
+  ];
+  const elPlaqueCard = document.getElementById("plaqueCard");
+  const elPlaqueTitle = document.getElementById("plaqueTitle");
+  const elPlaqueBody = document.getElementById("plaqueBody");
+
+  function updateChamberBanner() {
+    const numEl = document.getElementById("chamberNum");
+    const nameEl = document.getElementById("chamberName");
+    if (gameMode === "ENDLESS") {
+      numEl.textContent = "INFINITE TRIAL";
+      nameEl.textContent = "The Endless Chimney";
+    } else {
+      const romans = ["I", "II", "III", "IV", "V"];
+      numEl.textContent = `CHAMBER ${romans[currentChamberIdx]} OF V`;
+      nameEl.textContent = chamber.name;
+    }
+  }
+
+  function updateHUD() {
+    const mpaInt = Math.round(drop.mpa);
+    elMpa.textContent = `${mpaInt} MPa`;
+    const degC = Math.round(24 + drop.molten * 1096);
+    elTemp.textContent = `${degC} °C`;
+
+    if (drop.molten > 0.48) {
+      elPhase.textContent = "MOLTEN GOB";
+      elPhase.style.color = "#ff9d52";
+      elPhase.style.borderColor = "#ff7722";
+    } else if (mpaInt >= 650) {
+      elPhase.textContent = "SUPER-TEMPER";
+      elPhase.style.color = "#8ef4ff";
+      elPhase.style.borderColor = "#8ef4ff";
+    } else {
+      elPhase.textContent = "TEMPERED";
+      elPhase.style.color = "#e6dcc8";
+      elPhase.style.borderColor = "rgba(255,255,255,0.25)";
+    }
+
+    elStressBar.style.width = `${Math.min(100, (drop.mpa / 750) * 100)}%`;
+    elOpticBar.style.width = `${Math.round(drop.polarEnergy * 100)}%`;
+    elParries.textContent = gameMode === "ENDLESS"
+      ? `${stats.endlessHeight} m CLIMBED`
+      : `${stats.parries} PARRIES`;
+
+    for (let i = 0; i < 3; i++) {
+      elFils[i].classList.toggle("lit", i < drop.filaments);
+    }
+
+    // Proximity check for Brass Story Plaques
+    let nearPlaque = null;
+    if (chamber) {
+      const head = drop.nodes[0];
+      for (const p of chamber.plaques) {
+        if (Math.hypot(p.x - head.x, p.y - head.y) < 390) {
+          nearPlaque = p;
+          break;
+        }
+      }
+    }
+    if (nearPlaque) {
+      elPlaqueTitle.innerHTML = nearPlaque.title;
+      elPlaqueBody.innerHTML = nearPlaque.text;
+      elPlaqueCard.classList.add("active");
+    } else {
+      elPlaqueCard.classList.remove("active");
+    }
+  }
+
+  // ============================================================================
+  // 10. INDUSTRIAL BRUTALIST WORLD RENDERER + WEBGL OPTICAL PASS
+  // ============================================================================
+  function renderFrame() {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    const cx = cam.x + cam.shakeX;
+    const cy = cam.y + cam.shakeY;
+
+    // 1. Background Atmosphere (Foundry Soot vs Dawn Sky in Chamber V Finale)
+    const skyMix = chamber ? chamber.skyOpenness : 0;
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+    if (skyMix > 0.01) {
+      bgGrad.addColorStop(0, `rgb(${Math.round(14 + skyMix * 78)}, ${Math.round(18 + skyMix * 108)}, ${Math.round(26 + skyMix * 145)})`);
+      bgGrad.addColorStop(0.65, `rgb(${Math.round(18 + skyMix * 165)}, ${Math.round(19 + skyMix * 115)}, ${Math.round(24 + skyMix * 85)})`);
+      bgGrad.addColorStop(1, "#0d0f14");
+    } else {
+      bgGrad.addColorStop(0, "#0b0d12");
+      bgGrad.addColorStop(0.55, "#11141c");
+      bgGrad.addColorStop(1, "#090a0e");
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    // Parallax Distant Cast-Iron Girders & Volumetric Skylight Shafts
+    ctx.save();
+    const px = -(cx * 0.35) % 320;
+    ctx.fillStyle = "rgba(255, 224, 180, 0.028)";
+    for (let x = px - 320; x < viewW + 320; x += 320) {
+      ctx.beginPath();
+      ctx.moveTo(x + 60, 0);
+      ctx.lineTo(x + 150, 0);
+      ctx.lineTo(x + 290, viewH);
+      ctx.lineTo(x + 140, viewH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Iron truss columns
+      ctx.fillStyle = "rgba(6, 7, 10, 0.48)";
+      ctx.fillRect(x, 0, 26, viewH);
+      ctx.fillStyle = "rgba(255, 224, 180, 0.028)";
+    }
+    ctx.restore();
+
+    if (chamber) {
+      ctx.save();
+      ctx.translate(-cx, -cy);
+
+      // Chamber V Open Sky Dawn Rain above y = 450
+      if (chamber.exitZone && chamber.exitZone.isFinale) {
+        const skyG = ctx.createLinearGradient(0, 0, 0, 460);
+        skyG.addColorStop(0, "#6389ab");
+        skyG.addColorStop(0.55, "#d8a47f");
+        skyG.addColorStop(1, "#181a22");
+        ctx.fillStyle = skyG;
+        ctx.fillRect(0, 0, chamber.w, 460);
+
+        // Gentle falling dawn rain streaks
+        ctx.strokeStyle = "rgba(220, 240, 255, 0.32)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let r = 0; r < 65; r++) {
+          const rx = ((r * 97 + simTime * 90) % 1100) + 200;
+          const ry = ((r * 71 + simTime * 520) % 440);
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 5, ry + 20);
+        }
+        ctx.stroke();
+      }
+
+      // 2. Giant Backlit Polariscope Inspection Windows
+      for (const w of chamber.windows) {
+        const wg = ctx.createRadialGradient(w.x, w.y, w.r * 0.1, w.x, w.y, w.r);
+        wg.addColorStop(0, "rgba(88, 130, 168, 0.26)");
+        wg.addColorStop(0.75, "rgba(42, 66, 94, 0.16)");
+        wg.addColorStop(1, "rgba(12, 16, 24, 0.0)");
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cross-polarizer reticle & brass bezel
+        ctx.strokeStyle = "rgba(200, 157, 84, 0.35)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(140, 210, 255, 0.12)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(w.x - w.r, w.y); ctx.lineTo(w.x + w.r, w.y);
+        ctx.moveTo(w.x, w.y - w.r); ctx.lineTo(w.x, w.y + w.r);
+        ctx.stroke();
+      }
+
+      // 3. Brass Story Plaques Mounted on Foundry Masonry
+      for (const p of chamber.plaques) {
+        ctx.fillStyle = "#221b12";
+        ctx.strokeStyle = "#9c783c";
+        ctx.lineWidth = 2;
+        ctx.fillRect(p.x - 32, p.y - 22, 64, 44);
+        ctx.strokeRect(p.x - 32, p.y - 22, 64, 44);
+        ctx.fillStyle = "#c89d54";
+        for (let line = -10; line <= 10; line += 7) {
+          ctx.fillRect(p.x - 22, p.y + line, 44, 2);
+        }
+      }
+
+      // 4. Glory-Hole Furnaces (Roaring 1,150 C Burners)
+      for (const b of chamber.burners) {
+        const fg = ctx.createLinearGradient(b.x, b.y - 50, b.x, b.y + b.h);
+        fg.addColorStop(0, "rgba(255, 90, 10, 0)");
+        fg.addColorStop(0.45, "rgba(255, 110, 20, 0.45)");
+        fg.addColorStop(1, "#ffaa33");
+        ctx.fillStyle = fg;
+        ctx.fillRect(b.x, b.y - 50, b.w, b.h + 50);
+
+        // Animated flame tongues
+        ctx.fillStyle = "rgba(255, 210, 110, 0.72)";
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y + b.h);
+        for (let fx = 0; fx <= b.w; fx += 18) {
+          const h = 18 + Math.sin(simTime * 14 + fx * 0.11) * 14 + Math.cos(simTime * 9 - fx * 0.07) * 9;
+          ctx.lineTo(b.x + fx, b.y + b.h - b.h * 0.6 - h);
+        }
+        ctx.lineTo(b.x + b.w, b.y + b.h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 5. Brine Quench Vats & Cryo-Draft Flues
+      for (const v of chamber.vats) {
+        if (v.type === "vat") {
+          const vg = ctx.createLinearGradient(v.x, v.y, v.x, v.y + v.h);
+          vg.addColorStop(0, "rgba(72, 185, 224, 0.68)");
+          vg.addColorStop(1, "rgba(14, 48, 72, 0.92)");
+          ctx.fillStyle = vg;
+          ctx.fillRect(v.x, v.y, v.w, v.h);
+
+          // Brine surface wave
+          ctx.strokeStyle = "#b8f4ff";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let wx = 0; wx <= v.w; wx += 14) {
+            const wy = v.y + Math.sin(simTime * 5 + wx * 0.06) * 3;
+            if (wx === 0) ctx.moveTo(v.x + wx, wy); else ctx.lineTo(v.x + wx, wy);
+          }
+          ctx.stroke();
+        } else {
+          // Upward Cryo-Mist Draft Flue
+          const dg = ctx.createLinearGradient(v.x, v.y, v.x + v.w, v.y);
+          dg.addColorStop(0, "rgba(60, 175, 230, 0.06)");
+          dg.addColorStop(0.5, "rgba(120, 225, 255, 0.28)");
+          dg.addColorStop(1, "rgba(60, 175, 230, 0.06)");
+          ctx.fillStyle = dg;
+          ctx.fillRect(v.x, v.y, v.w, v.h);
+
+          ctx.strokeStyle = "rgba(180, 245, 255, 0.42)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const sx = v.x + ((k * 37) % Math.max(20, v.w - 16)) + 8;
+            const sy = v.y + v.h - ((simTime * 240 + k * 53) % v.h);
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx, sy - 24);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // 6. Wire-Mesh Extrusion Dies (Passable ONLY while Molten!)
+      for (const d of chamber.dies) {
+        ctx.fillStyle = "rgba(42, 24, 14, 0.72)";
+        ctx.fillRect(d.x, d.y, d.w, d.h);
+        ctx.strokeStyle = "#ff8833";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let y = d.y + 8; y < d.y + d.h; y += 12) {
+          ctx.moveTo(d.x, y); ctx.lineTo(d.x + d.w, y);
+        }
+        for (let x = d.x + 10; x < d.x + d.w; x += 14) {
+          ctx.moveTo(x, d.y); ctx.lineTo(x, d.y + d.h);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "#c89d54";
+        ctx.strokeRect(d.x, d.y, d.w, d.h);
+      }
+
+      // 7. Punty-Iron Taffy Hooks & Active Molten Strand
+      for (const h of chamber.hooks) {
+        ctx.strokeStyle = "#ff9a3d";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, 13, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255, 120, 30, 0.25)";
+        ctx.fill();
+      }
+      if (drop.tetherHook && !drop.dead) {
+        const head = drop.nodes[0];
+        ctx.strokeStyle = "#ff9429";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(head.x, head.y);
+        ctx.quadraticCurveTo(
+          (head.x + drop.tetherHook.x) * 0.5,
+          (head.y + drop.tetherHook.y) * 0.5 + 28,
+          drop.tetherHook.x, drop.tetherHook.y
+        );
+        ctx.stroke();
+      }
+
+      // 8. Breakable Cast-Iron Bulkheads with MPa Stamp
+      for (const g of chamber.gates) {
+        if (g.broken) continue;
+        const ready = drop.molten < 0.35 && drop.mpa >= g.reqMpa;
+        ctx.fillStyle = "#232730";
+        ctx.fillRect(g.x, g.y, g.w, g.h);
+        ctx.strokeStyle = ready ? "#8ef4ff" : "#9c783c";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(g.x + 2, g.y + 2, g.w - 4, g.h - 4);
+
+        // Stress fracture seams
+        ctx.strokeStyle = ready ? "rgba(142, 244, 255, 0.8)" : "rgba(255, 130, 60, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(g.x + g.w * 0.2, g.y + g.h * 0.3);
+        ctx.lineTo(g.x + g.w * 0.55, g.y + g.h * 0.5);
+        ctx.lineTo(g.x + g.w * 0.8, g.y + g.h * 0.68);
+        ctx.stroke();
+
+        ctx.fillStyle = ready ? "#8ef4ff" : "#e6dcc8";
+        ctx.font = "bold 12px Courier New, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(`${g.reqMpa} MPa`, g.x + g.w * 0.5, g.y + g.h * 0.5 - 6);
+      }
+
+      // 9. Solid Brutalist Foundry Masonry & Riveted Iron Plates
+      for (const w of chamber.walls) {
+        ctx.fillStyle = "#14171f";
+        ctx.fillRect(w.x, w.y, w.w, w.h);
+        ctx.strokeStyle = "#2b303d";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(w.x + 1, w.y + 1, w.w - 2, w.h - 2);
+      }
+
+      // 10. Heavy Blunt Steam Drop-Hammers (Head-Parry Anvils!)
+      for (const h of chamber.hammers) {
+        const hr = getHammerRect(h, simTime);
+        // Hydraulic piston shaft
+        ctx.strokeStyle = "#3a404d";
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(h.x, h.y);
+        ctx.lineTo(hr.cx, hr.cy);
+        ctx.stroke();
+
+        // Heavy cast-iron platen head with brass impact face
+        ctx.fillStyle = "#282d38";
+        ctx.fillRect(hr.x, hr.y, hr.w, hr.h);
+        ctx.strokeStyle = "#d4a459";
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(hr.x + 2, hr.y + 2, hr.w - 4, hr.h - 4);
+      }
+
+      // 11. Sharp Surgical-Cyan Shear Hazards (Tail Threats!)
+      for (const sh of chamber.shears) {
+        const info = getShearSegments(sh, simTime);
+        ctx.lineCap = "round";
+        for (const seg of info.segs) {
+          // Outer cyan surgical edge glow
+          ctx.strokeStyle = "rgba(92, 225, 230, 0.32)";
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(seg.ax, seg.ay);
+          ctx.lineTo(seg.bx, seg.by);
+          ctx.stroke();
+
+          // Razor carbide blade
+          ctx.strokeStyle = "#aefaff";
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(seg.ax, seg.ay);
+          ctx.lineTo(seg.bx, seg.by);
+          ctx.stroke();
+        }
+        // Crimson pivot rivet
+        ctx.fillStyle = "#ff4d4d";
+        ctx.beginPath();
+        ctx.arc(sh.x, sh.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 12. Chamber Exit Guiding Beacon
+      if (chamber.exitZone && !chamber.exitZone.isFinale) {
+        const ez = chamber.exitZone;
+        const eg = ctx.createLinearGradient(ez.x, ez.y, ez.x + ez.w, ez.y);
+        eg.addColorStop(0, "rgba(200, 157, 84, 0)");
+        eg.addColorStop(1, "rgba(255, 220, 150, 0.36)");
+        ctx.fillStyle = eg;
+        ctx.fillRect(ez.x, ez.y, ez.w, ez.h);
+      }
+
+      // 13. Flying Cast-Iron Bulkhead Chunks & Sparks/Shards
+      for (const c of ironChunks) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = "#2a2f3b";
+        ctx.strokeStyle = "#c89d54";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+        ctx.strokeRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+        ctx.restore();
+      }
+
+      for (const p of particles) {
+        const a = Math.max(0, p.life / p.maxLife);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shard) {
+          ctx.beginPath();
+          ctx.moveTo(-p.size * 1.4, 0);
+          ctx.lineTo(0, -p.size * 0.8);
+          ctx.lineTo(p.size * 1.5, p.size * 0.3);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+        }
+        ctx.restore();
+      }
+
+      // Canvas2D Optical Fallback for the Drop ONLY if WebGL is unavailable
+      if (!useWebGL && !drop.dead) {
+        for (let i = drop.activeNodes - 1; i >= 0; i--) {
+          const n = drop.nodes[i];
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = drop.molten > 0.5
+            ? `rgba(255, 130, 35, 0.88)`
+            : `hsla(${(i * 28 + drop.mpa * 0.5) % 360}, 85%, 72%, 0.72)`;
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+
+      // Subtle Aim Trajectory Reticle around Cursor in World
+      if (gameState === "PLAYING" && !drop.dead) {
+        const wm = worldMouse();
+        const head = drop.nodes[0];
+        ctx.strokeStyle = drop.flickCd <= 0 ? "rgba(230, 220, 200, 0.42)" : "rgba(230, 220, 200, 0.14)";
+        ctx.setLineDash([4, 6]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(head.x, head.y);
+        ctx.lineTo(head.x + Math.cos(drop.aimAngle) * 75, head.y + Math.sin(drop.aimAngle) * 75);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = drop.polarMix > 0.2 ? "#8ef4ff" : "#c89d54";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(wm.x, wm.y, 9 + drop.polarMix * 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // ==========================================================================
+    // UPLOAD SCENE TO WEBGL COMPOSITOR FOR REAL-TIME SNELL & PHOTOELASTIC PASS!
+    // ==========================================================================
+    if (useWebGL) {
+      gl.useProgram(glProg);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sceneCanvas);
+
+      gl.uniform1i(glUniforms.u_scene, 0);
+      gl.uniform2f(glUniforms.u_res, glCanvas.width, glCanvas.height);
+      gl.uniform1f(glUniforms.u_time, simTime);
+      gl.uniform1i(glUniforms.u_activeNodes, drop.activeNodes);
+      gl.uniform1f(glUniforms.u_stress, Math.min(1.0, drop.mpa / 720));
+      gl.uniform1f(glUniforms.u_molten, drop.molten);
+      gl.uniform1f(glUniforms.u_polariscope, drop.polarMix);
+      gl.uniform1f(glUniforms.u_fractureNode, drop.fractureActive ? drop.fractureIdx : -1.0);
+      gl.uniform1f(glUniforms.u_warnNode, drop.warnNode);
+      gl.uniform1f(glUniforms.u_dropVisible, drop.dead ? 0.0 : 1.0);
+
+      gl.uniform4f(
+        glUniforms.u_shock,
+        (shockwave.x - cx) * dpr,
+        (shockwave.y - cy) * dpr,
+        shockwave.r * dpr,
+        shockwave.strength
+      );
+
+      let minX = 99999, minY = 99999, maxX = -99999, maxY = -99999;
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const n = drop.nodes[Math.min(i, drop.nodes.length - 1)] || { x: 0, y: 0, r: 2 };
+        const sx = (n.x - cx) * dpr;
+        const sy = (n.y - cy) * dpr;
+        const sr = n.r * dpr;
+        gl.uniform3f(glUniforms.u_nodes[i], sx, sy, sr);
+        if (i < drop.activeNodes) {
+          minX = Math.min(minX, sx - sr - 6);
+          minY = Math.min(minY, sy - sr - 6);
+          maxX = Math.max(maxX, sx + sr + 6);
+          maxY = Math.max(maxY, sy + sr + 6);
+        }
+      }
+      gl.uniform4f(glUniforms.u_bbox, minX, minY, maxX, maxY);
+
+      for (let w = 0; w < 2; w++) {
+        const win = chamber && chamber.windows[w];
+        if (win) {
+          gl.uniform3f(glUniforms.u_lensWin[w], (win.x - cx) * dpr, (win.y - cy) * dpr, win.r * dpr);
+        } else {
+          gl.uniform3f(glUniforms.u_lensWin[w], 0, 0, 0);
+        }
+      }
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+  }
+
+  // ============================================================================
+  // 11. TITLE SHOWCASE, CAMPAIGN / ENDLESS LAUNCH & MASTER FRAME LOOP
+  // ============================================================================
+  const titleScreen = document.getElementById("titleScreen");
+  const endingScreen = document.getElementById("endingScreen");
+  const hudTop = document.getElementById("hudTop");
+
+  // Setup live interactive refractive Drop preview behind Title Dossier!
+  chamber = buildCampaignChamber(0);
+  resetDropAt(640, 420, false);
+  drop.mpa = 660;
+  drop.polarMix = 0.78;
+  cam.x = 640 - viewW * 0.5;
+  cam.y = 420 - viewH * 0.5;
+
+  function beginRun(mode) {
+    audio.init();
+    gameMode = mode;
+    gameState = "PLAYING";
+    stats.parries = 0;
+    stats.peakMpa = 480;
+    stats.arrests = 0;
+    stats.endlessHeight = 0;
+    stats.startTime = performance.now();
+    drop.filaments = 1;
+
+    titleScreen.classList.add("hidden");
+    endingScreen.classList.add("hidden");
+    hudTop.classList.add("visible");
+    document.body.style.cursor = "none";
+
+    if (mode === "ENDLESS") {
+      chamber = buildEndlessChamber();
+      resetDropAt(chamber.spawn.x, chamber.spawn.y, false);
+      cam.x = drop.nodes[0].x - viewW * 0.5;
+      cam.y = drop.nodes[0].y - viewH * 0.5;
+      updateChamberBanner();
+    } else {
+      startChamber(0);
+    }
+  }
+
+  function showEndingScreen() {
+    gameState = "ENDING";
+    document.body.style.cursor = "default";
+    hudTop.classList.remove("visible");
+    elPlaqueCard.classList.remove("active");
+    endingScreen.classList.remove("hidden");
+
+    const elapsed = Math.max(1, Math.floor((performance.now() - stats.startTime) / 1000));
+    const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const ss = String(elapsed % 60).padStart(2, "0");
+
+    document.getElementById("statParries").textContent = String(stats.parries);
+    document.getElementById("statPeakMpa").textContent = `${stats.peakMpa} MPa`;
+    document.getElementById("statArrests").textContent = String(stats.arrests);
+    document.getElementById("statTime").textContent = `${mm}:${ss}`;
+  }
+
+  document.getElementById("startCampaignBtn").addEventListener("click", () => beginRun("CAMPAIGN"));
+  document.getElementById("startEndlessBtn").addEventListener("click", () => beginRun("ENDLESS"));
+  document.getElementById("replayCampaignBtn").addEventListener("click", () => beginRun("CAMPAIGN"));
+  document.getElementById("playEndlessFromEndBtn").addEventListener("click", () => beginRun("ENDLESS"));
+
+  let lastTs = performance.now();
+  function loop(ts) {
+    const rawDt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+
+    if (gameState === "TITLE" || gameState === "ENDING") {
+      // Gentle figure-eight optical showcase behind menus
+      simTime += rawDt;
+      const cx0 = (chamber ? chamber.spawn.x : 500) + 220;
+      const cy0 = (chamber ? chamber.spawn.y : 400) + 220;
+      const head = drop.nodes[0];
+      head.px = head.x; head.py = head.y;
+      head.x = cx0 + Math.cos(simTime * 1.1) * 140;
+      head.y = cy0 + Math.sin(simTime * 2.2) * 55;
+      for (let i = 1; i < drop.activeNodes; i++) {
+        const a = drop.nodes[i - 1], b = drop.nodes[i];
+        const dx = b.x - a.x, dy = b.y - a.y + Math.sin(simTime * 4 + i * 0.5) * 0.8;
+        const d = Math.hypot(dx, dy) || 1;
+        const r = segLengthForNode(i - 1);
+        b.x = a.x + (dx / d) * r;
+        b.y = a.y + (dy / d) * r;
+      }
+      drop.polarMix = gameState === "ENDING" ? 0.15 : 0.78;
+      drop.mpa = gameState === "ENDING" ? 0 : 680;
+      cam.x = cx0 - viewW * 0.5;
+      cam.y = cy0 - viewH * 0.5;
+    } else {
+      stepSimulation(rawDt);
+    }
+
+    renderFrame();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

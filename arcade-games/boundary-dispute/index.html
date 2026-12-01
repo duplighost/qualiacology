@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10222d">
+ <title>BOUNDARY DISPUTE | Qualiacology</title>
+ 
+ <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+
+<meta name="description" content="Return the ball and redraw the court. Fast drives and held cuts move the dividing line through a six-rival circuit.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/boundary-dispute/">
+<meta property="og:title" content="BOUNDARY DISPUTE">
+<meta property="og:description" content="Return the ball and redraw the court. Fast drives and held cuts move the dividing line through a six-rival circuit.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/boundary-dispute/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/boundary-dispute-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+ <canvas id="game" tabindex="0" role="img" aria-label="Boundary Dispute court. Move with WASD or arrows. Hold Space to cut. Shift dashes. Escape pauses."></canvas>
+ <div id="grain" aria-hidden="true"></div>
+ <header id="hud" hidden>
+  <div class="match-label"><span id="court-number" class="eyebrow">COURT 01 / 06</span><strong id="opponent-name">NELL MERCER</strong></div>
+  <div class="scoreboard" aria-label="Match score"><div class="score-team"><span>YOU</span><b id="score-you">0</b></div><i>:</i><div class="score-team rival"><b id="score-them">0</b><span id="rival-short">NELL</span></div><small id="point-target">FIRST TO 3</small></div>
+  <div class="utility"><button id="mute-toggle" class="icon-button" aria-label="Mute sound" title="Mute sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 8c3 2 3 6 0 8"/></svg></button><button id="pause-toggle" class="icon-button" aria-label="Pause game" title="Pause (Escape)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+ </header>
+ <div id="territory" hidden><div class="territory-caption"><span>YOUR GROUND</span><b id="territory-value">50%</b></div><div class="territory-track"><i id="territory-fill"></i><span></span></div></div>
+ <div id="moment" class="moment" hidden aria-live="polite"><span id="moment-kicker"></span><strong id="moment-title"></strong><small id="moment-detail"></small></div>
+ <div id="hint" hidden><span class="hint-dot"></span><span id="hint-text">Move into the ball. Returns are automatic.</span></div>
+ <div id="controls" hidden><div class="keyboard-hint"><kbd>WASD</kbd> move <span> / </span><kbd>SPACE</kbd> cut <span> / </span><kbd>SHIFT</kbd> dash</div><div class="touch-hint">DRAG TO MOVE</div><div class="actions"><button id="dash-button" class="action-button dash" aria-label="Dash"><span class="action-mark">//</span><span>DASH</span><i id="dash-fill"></i></button><button id="cut-button" class="action-button cut" aria-label="Hold to cut"><span class="action-mark">╱</span><span>HOLD TO CUT</span></button></div></div>
+ <div id="joystick" aria-hidden="true"><i id="joystick-knob"></i></div>
+
+ <section id="menu" class="overlay menu-overlay">
+  <div class="brand"><span class="brand-mark">B/D</span><span>AN ORIGINAL COURT SPORT</span></div>
+  <div class="title-block"><p class="eyebrow">THE GROUND IS NEVER SETTLED.</p><h1>BOUNDARY<br><span>DISPUTE</span></h1><p class="tagline">Every return changes the court.</p><p class="premise">Drive for speed. Cut for territory.<br>Then defend the shape you made.</p><div class="menu-actions"><button id="start-button" class="primary">Enter the circuit</button><button id="practice-button" class="secondary">Free court</button></div><div class="text-links"><button id="rivals-button">The six rivals</button><button id="help-button">How to play</button><button id="settings-button">Settings</button></div><p id="continue-note" class="quiet"></p></div>
+  <div class="menu-foot"><span>SIX RIVALS. ONE CHANGING LINE.</span><span>KEYBOARD · TOUCH · CONTROLLER</span></div>
+ </section>
+
+ <section id="pause" class="overlay panel-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title"><div class="panel"><p class="eyebrow">TAKE YOUR TIME.</p><h2 id="pause-title">INTERVAL</h2><p>The court will be exactly where you left it.</p><button id="resume-button" class="primary">Back to the point</button><div class="button-row"><button id="retry-button" class="secondary">Restart match</button><button id="pause-settings" class="secondary">Settings</button></div><button id="home-button" class="text-button">Return to title</button></div></section>
+
+ <section id="help" class="overlay panel-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="panel wide"><p class="eyebrow">A SPORT WITH ONE DISAGREEMENT</p><h2 id="help-title">WHOSE SIDE?</h2><div class="rule-grid"><div><span class="rule-number">01</span><h3>Meet the ball.</h3><p>Move into its path. Your return is automatic. Meet it off-center or steer sideways at contact to angle your shot.</p></div><div><span class="rule-number">02</span><h3>Choose your return.</h3><p><b>Release CUT for a fast drive.</b> Hold CUT for a slower shot that claims and tilts the court. Extra ground gives you new angles; the slower ball gives your rival time.</p></div><div><span class="rule-number">03</span><h3>Keep moving.</h3><p>The white line limits the players, never the ball. If it sweeps past you, you have a moment to recover before a gentle return inside. Side walls reflect. A missed baseline scores.</p></div></div><div class="control-reference"><p><b>Keyboard</b> WASD / arrows · Space: hold CUT · Shift: dash · Escape: pause</p><p><b>Mouse</b> Hold and drag to move · Right button: hold CUT · Shift: dash</p><p><b>Touch</b> Drag anywhere on the court to move · Hold CUT · Tap DASH</p><p><b>Controller</b> Left stick · South button: CUT · East button: dash · Start: pause</p></div><button id="help-back" class="primary">Got it</button></div></section>
+
+ <section id="settings" class="overlay panel-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="panel"><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2 id="settings-title">YOUR GAME</h2><label class="setting">Difficulty<select id="difficulty"><option value="relaxed">Relaxed</option><option value="standard">Standard</option><option value="expert">Expert</option></select></label><p class="setting-note">Difficulty changes apply to your next match.</p><label class="setting">Music <input id="music-volume" type="range" min="0" max="100" value="65"></label><label class="setting">Court sounds <input id="sfx-volume" type="range" min="0" max="100" value="85"></label><label class="check-setting"><input type="checkbox" id="muted">Mute all sound</label><label class="check-setting"><input type="checkbox" id="reduced-motion">Reduced camera motion</label><button id="settings-back" class="primary">Save and return</button><p class="quiet">Progress and settings stay in this browser.</p></div></section>
+
+ <section id="rivals" class="overlay panel-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rivals-title"><div class="panel wide"><p class="eyebrow">THE CIRCUIT</p><h2 id="rivals-title">SIX WAYS TO WIN.</h2><div id="rivals-grid"></div><button id="rivals-back" class="secondary">Back</button></div></section>
+
+ <section id="result" class="overlay panel-overlay result-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="result-title"><div class="panel"><p id="result-kicker" class="eyebrow">COURT SETTLED</p><h2 id="result-title">YOUR POINT.</h2><div class="result-score"><b id="result-you">4</b><span>:</span><b id="result-them">2</b></div><p id="result-quote" class="quote"></p><div class="result-stats"><div><b id="result-rally">12</b><span>LONGEST RALLY</span></div><div><b id="result-returns">28</b><span>YOUR RETURNS</span></div><div><b id="result-cuts">8</b><span>YOUR CUTS</span></div></div><button id="next-button" class="primary">Next court</button><div class="button-row"><button id="rematch-button" class="secondary">Rematch</button><button id="result-home" class="secondary">Title</button></div></div></section>
+
+ <section id="ending" class="overlay panel-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ending-title"><div class="panel ending-panel"><p class="eyebrow">THE COMPLETE CIRCUIT</p><h2 id="ending-title">NOT AN INCH<br>CAME FREE.</h2><div id="ending-record" class="ending-record"></div><p id="ending-detail" class="ending-detail"></p><div id="circuit-results" class="circuit-results" aria-label="Your winning matches"></div><p class="quote">The line never stayed yours. You learned to play anyway.</p><button id="champion-rematch" class="primary">One more with the champion</button><div class="button-row"><button id="ending-practice" class="secondary">Free court</button><button id="ending-home" class="secondary">The six rivals</button></div><p class="quiet">Boundary Dispute · Original design, code, visuals and score.</p></div></section>
+ <section id="fatal" class="overlay panel-overlay" hidden role="alert"><div class="panel"><p class="eyebrow">PLAY WAS INTERRUPTED</p><h2>TIME OUT.</h2><p id="fatal-text"></p><button id="reload-button" class="primary">Reload the court</button></div></section>
+ <pre id="diagnostics" hidden aria-label="Game diagnostics"></pre>
+ <script type="module" src="game/main.js"></script>
+</body>
+</html>

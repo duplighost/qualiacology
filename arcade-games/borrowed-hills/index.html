@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#172e38">
+  
+  <title>Borrowed Hills | Qualiacology</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+
+<meta name="description" content="Ride a flexible coastal road with three other riders. Load the surface, release traveling waves, catch the movement others leave behind, and carve a line to the shore.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/borrowed-hills/">
+<meta property="og:title" content="Borrowed Hills">
+<meta property="og:description" content="Ride a flexible coastal road with three other riders. Load the surface, release traveling waves, catch the movement others leave behind, and carve a line to the shore.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/borrowed-hills/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/borrowed-hills-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="game" aria-label="Borrowed Hills game">
+    <div id="canvas-host"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div id="loading" class="loading-screen">
+      <div class="loading-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="eyebrow">BORROWED HILLS</p>
+      <p id="loading-status">Opening the coast</p>
+    </div>
+    <section id="title-screen" class="title-screen hidden" aria-label="Main menu">
+      <div class="title-shade" aria-hidden="true"></div>
+      <div class="title-content">
+        <p class="eyebrow title-eyebrow"><span></span> THE LAST SHIFT</p>
+        <h1><span>BORROWED</span><strong>HILLS</strong></h1>
+        <p class="title-line">The road moves because you do.</p>
+        <p class="title-description">Bend the road. Pass the lift.<br>Find your way home.</p>
+        <div class="title-actions">
+          <button id="ride-button" class="primary-button" type="button">Ride</button>
+          <button id="continue-button" class="secondary-button hidden" type="button">Continue</button>
+          <button id="title-settings" class="text-button" type="button">Settings</button>
+        </div>
+        <div class="title-controls desktop-only">
+          <span><kbd>W A S D</kbd> Carve &amp; push</span>
+          <span><kbd>SPACE</kbd> Hold, then release</span>
+        </div>
+        <div class="title-controls touch-only"><span>Left thumb to carve. Right thumb to load and release.</span></div>
+      </div>
+      <footer class="title-footer"><span>A SHORT JOURNEY. A SHARED ROAD.</span><span>HEADPHONES RECOMMENDED</span></footer>
+    </section>
+    <section id="hud" class="hud hidden" aria-label="Journey information">
+      <div class="chapter-block"><span class="eyebrow" id="chapter-kicker">HOMEWARD</span><h2 id="chapter-name">The return belt</h2><div class="route-line" aria-hidden="true"><i id="route-fill"></i></div></div>
+      <div class="top-controls"><div class="speed-block"><span id="speed-value">0</span><small>KM/H</small></div><button id="sound-button" class="icon-button" type="button" aria-label="Mute sound" title="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-waves" d="M17 8a7 7 0 0 1 0 8M20 5a11 11 0 0 1 0 14"/></svg></button><button id="pause-button" class="icon-button" type="button" aria-label="Pause game" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+      <div id="shared-status" class="shared-status"><span class="rider-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="shared-label">A shared road</span></div>
+      <div id="load-meter" class="load-meter" aria-hidden="true"><span id="load-word">LOAD THE ROAD</span><div><i id="load-fill"></i></div><small>Release to send it</small></div>
+      <div id="context-cue" class="context-cue" role="status"></div>
+      <div id="first-hint" class="first-hint"><span class="desktop-only">Hold <kbd>SPACE</kbd> to bend the road. Release to spring.</span><span class="touch-only">Hold LOAD to bend the road. Let go to spring.</span></div>
+      <div class="bottom-keys desktop-only"><span><kbd>SHIFT</kbd> Tuck</span><span><kbd>R</kbd> Recover</span><span><kbd>ESC</kbd> Pause</span></div>
+    </section>
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch controls">
+      <div id="steer-zone" class="steer-zone" role="group" aria-label="Drag to carve and push"><div id="stick-base" class="stick-base"><div id="stick-knob" class="stick-knob"></div></div><span>CARVE</span></div>
+      <button id="pump-button" class="pump-button" type="button" aria-label="Hold to load the road, release to spring"><svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 12c15 0 14 13 34 13S55 12 70 12"/><path d="M36 2v12"/></svg><span>LOAD</span></button>
+      <button id="tuck-button" class="tuck-button" type="button" aria-label="Hold to tuck for speed">TUCK</button>
+    </div>
+    <div id="modal-shade" class="modal-shade hidden"></div>
+    <section id="pause-panel" class="modal-panel hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <p class="eyebrow">BORROWED HILLS</p><h2 id="pause-title">Paused.</h2><p class="panel-intro">The coast can wait.</p>
+      <div class="menu-stack"><button id="resume-button" class="primary-button" type="button">Keep riding</button><button id="pause-settings" class="secondary-button" type="button">Settings</button><button id="postcard-button" class="text-button" type="button">Save a postcard</button><button id="recover-button" class="text-button" type="button">Return to the last safe span</button><button id="restart-button" class="text-button" type="button">Start a new journey</button><button id="return-title" class="text-button" type="button">Return to title</button></div>
+      <div class="controls-list"><div><kbd>W A S D</kbd><span>Push, brake &amp; carve</span></div><div><kbd>SPACE</kbd><span>Hold to load. Release to spring.</span></div><div><kbd>SHIFT</kbd><span>Tuck for speed</span></div><div><kbd>R</kbd><span>Return to the last safe span</span></div></div>
+      <p class="small-note">On touch: steer with the left thumb; load and release with the right. A controller's left stick and primary face button work too.</p>
+    </section>
+    <section id="settings-panel" class="modal-panel hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <p class="eyebrow">MAKE YOURSELF AT HOME</p><h2 id="settings-title">Settings.</h2>
+      <div class="settings-list"><label for="music-volume"><span>Music</span><output id="music-output">55%</output></label><input id="music-volume" type="range" min="0" max="100" value="55"><label for="effects-volume"><span>Coast &amp; movement</span><output id="effects-output">75%</output></label><input id="effects-volume" type="range" min="0" max="100" value="75"><label for="quality"><span>Visual quality</span></label><select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Performance</option></select><label class="check-label" for="reduced-motion"><input id="reduced-motion" type="checkbox"><span>Reduce camera motion</span></label><label class="check-label" for="show-hints"><input id="show-hints" type="checkbox" checked><span>Show control reminders</span></label></div>
+      <button id="settings-back" class="primary-button" type="button">Back</button><p class="small-note">Your settings stay on this device.</p>
+    </section>
+    <section id="finish-panel" class="finish-panel hidden" aria-labelledby="finish-title">
+      <p class="eyebrow">THE OTHER SHORE</p><h2 id="finish-title">You made it home.</h2><p id="finish-line" class="finish-line">There was a road between you.</p>
+      <div class="finish-stats"><div><strong id="finish-time">—</strong><span>JOURNEY</span></div><div><strong id="finish-given">0</strong><span>LIFTS GIVEN</span></div><div><strong id="finish-received">0</strong><span>LIFTS CAUGHT</span></div><div><strong id="finish-air">0s</strong><span>LONGEST AIR</span></div></div>
+      <div class="finish-actions"><button id="again-button" class="primary-button" type="button">Ride again</button><button id="keep-button" class="secondary-button" type="button">Stay a little</button></div>
+    </section>
+    <div id="recovery-shade" class="recovery-shade" aria-hidden="true"></div>
+    <div id="chapter-reveal" class="chapter-reveal" aria-hidden="true"><span></span><strong></strong></div>
+    <div id="fatal-error" class="fatal-error hidden" role="alert"><h1>The coast couldn't open.</h1><p id="error-detail"></p><button id="reload-button" class="primary-button" type="button">Try again</button></div>
+    <pre id="qa-panel" class="qa-panel hidden" aria-hidden="true"></pre>
+    <div id="screen-reader-status" class="sr-only" aria-live="polite"></div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172a35"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Grand Ride | Qualiacology</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+
+<meta name="description" content="Carve the promenade. Catch the air. Find your line.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/grand-ride/">
+<meta property="og:title" content="Grand Ride">
+<meta property="og:description" content="Carve the promenade. Catch the air. Find your line.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ride/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/grand-ride-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="game" aria-label="Grand Ride 3D game"></div>
+<div id="loading" class="screen"><div class="loading-mark">GR</div><p id="loading-copy">Opening the park…</p></div>
+<div id="vignette"></div>
+<header id="hud" hidden>
+ <div class="hud-left"><div class="wordmark">GRAND RIDE<span id="mode-label">PARK CIRCUIT</span></div><div id="gates" aria-label="Course progress"></div></div>
+ <div class="hud-center"><span id="next-label">THE PROMENADE</span><strong id="clock">0:00.00</strong></div>
+ <div class="hud-right"><button id="reset" class="icon-btn" aria-label="Return to checkpoint" title="Return to checkpoint (R)"><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 8M5 3v6h6"/></svg></button><button id="pause" class="icon-btn" aria-label="Pause game"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</header>
+<div id="ride-info" hidden><strong><span id="speed">0</span><small>KM/H</small></strong><span id="line-label">FIND YOUR LINE</span><div class="speed-track"><i id="speed-fill"></i></div></div>
+<canvas id="map" width="280" height="330" aria-label="Course map" hidden></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="touch-controls" hidden>
+ <div id="pad-zone" role="group" aria-label="Steering touch area"><div id="pad"><div class="pad-ring"></div><div id="pad-knob"></div><span class="pad-caption">HOLD TO RIDE · DRAG TO CARVE</span></div></div>
+ <div class="right-controls"><button id="brake" aria-label="Hold to brake"><span>BRAKE</span></button><button id="jump" aria-label="Hold to charge jump, release to jump"><svg class="charge-svg" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50"/><circle id="charge-ring" cx="55" cy="55" r="50"/></svg><svg class="jump-symbol" viewBox="0 0 48 48"><path d="M9 33Q24 9 39 33M7 38h34"/><path d="m33 29 6 4 2-8"/></svg><strong>JUMP</strong><small>HOLD · RELEASE</small></button></div>
+</div>
+<div id="tip" hidden><span class="touch-tip">Left thumb: hold to ride, drag to steer.<br>Right thumb: hold, then release to jump.</span><span class="key-tip">W / ↑ ride · A D / ← → carve · S / ↓ brake<br>Hold SPACE, then release to jump · R reset</span></div>
+<section id="title-screen" class="screen" hidden>
+ <div class="title-content"><p class="eyebrow">THE PARK IS YOURS.</p><h1>GRAND<br><em>RIDE</em><span class="title-star">✦</span></h1><p class="title-desc">Carve the promenade.<br>Catch the air. Find your line.</p><div class="title-actions"><button id="start" class="primary">Ride the circuit <span class="button-star">✦</span></button><button id="free-start" class="text-btn">Just let me skate</button></div><p class="opening-help">Touch or keyboard · Sound on for the ride</p></div>
+ <div class="title-footer"><span>A LITTLE PARK. A LOT OF MOMENTUM.</span><span>FIRST RIDE / 01</span></div>
+</section>
+<section id="pause-screen" class="screen modal-screen" hidden><div class="panel">
+ <p class="eyebrow">TAKE A BREATHER</p><h2>Parked.</h2><p id="pause-copy">Your run is waiting right here.</p>
+ <button id="resume" class="primary">Keep riding</button>
+ <div class="settings"><label class="setting-row"><span>Sound</span><button id="sound" class="pill" aria-pressed="true">On</button></label><label class="setting-row"><span>Steering</span><select id="steering"><option value="0.8">Gentle</option><option value="1" selected>Balanced</option><option value="1.2">Quick</option></select></label><label class="setting-row"><span>Graphics</span><select id="quality"><option value="auto" selected>Automatic</option><option value="high">Detailed</option><option value="low">Smooth</option></select></label></div>
+ <p class="controls-copy">Hold the left pad to push. Slide sideways to carve; slide down to slow. Hold JUMP to crouch, release to pop. Release the pad to coast.</p><p class="controls-copy keyboard-copy">Keyboard: W / arrows to ride and steer, S to brake, Space to jump, R to return, Esc to pause.</p>
+ <button id="checkpoint-return" class="checkpoint-btn">Return to checkpoint</button><div class="panel-bottom"><button id="restart" class="text-btn">Restart circuit</button><button id="free-ride" class="text-btn">Free ride</button></div>
+</div></section>
+<section id="finish-screen" class="screen modal-screen" hidden><div class="panel finish-panel"><p class="eyebrow">ONE GOOD LAP DESERVES ANOTHER</p><h2 id="finish-title">Nice line.</h2><div class="result-time" id="finish-time">0:00.00</div><p id="record-note">Your first circuit.</p><div class="result-grid"><div><strong id="finish-air">0.0s</strong><span>AIRTIME</span></div><div><strong id="finish-speed">0</strong><span>TOP KM/H</span></div><div><strong id="finish-resets">0</strong><span>RETURNS</span></div></div><button id="again" class="primary">Ride it again</button><button id="finish-free" class="text-btn">Explore the park</button></div></section>
+<div id="error-screen" class="screen modal-screen" hidden><div class="panel"><p class="eyebrow">THE GATE IS STUCK</p><h2 id="error-title">Couldn't open the park.</h2><p id="error-copy">Try opening this link in your phone's browser with WebGL enabled.</p><button id="reload" class="primary">Try again</button></div></div>
+<script>window.addEventListener('error',e=>{if(!window.__grandRideReady){document.querySelector('#loading').hidden=true;document.querySelector('#error-screen').hidden=false;document.querySelector('#error-copy').textContent='The game could not start. Try opening it in Chrome or Safari. '+(e.message||'');}});document.querySelector('#reload').onclick=()=>location.reload();</script>
+<script type="module" src="js/game.js"></script>
+</body></html>

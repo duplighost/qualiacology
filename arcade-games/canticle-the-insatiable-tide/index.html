@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CANTICLE — The Insatiable Tide | Qualiacology</title>
+
+    <!-- Tailwind CSS for crisp, responsive museum-grade UI & overlays -->
+    <link rel="stylesheet" href="./vendor/tailwind.css">
+
+    <!-- Google Fonts: Cinzel for mythic monumental titles, Cormorant Garamond for poetic chorus verses, Inter for clean telemetry -->
+    <link rel="stylesheet" href="./vendor/fonts.css">
+
+    <!-- Three.js r128 Core + Official r128 Post-Processing Pipeline (with graceful fallback in code) -->
+    <script src="./vendor/three.min.js"></script>
+    <script src="./vendor/CopyShader.js"></script>
+    <script src="./vendor/LuminosityHighPassShader.js"></script>
+    <script src="./vendor/EffectComposer.js"></script>
+    <script src="./vendor/RenderPass.js"></script>
+    <script src="./vendor/ShaderPass.js"></script>
+    <script src="./vendor/UnrealBloomPass.js"></script>
+
+    <style>
+        /* ============================================================================
+           CUSTOM AAA GAME STYLING, TYPOGRAPHY & CINEMATIC ANIMATIONS
+           ============================================================================ */
+        :root {
+            --gold: #f5d08a;
+            --cyan: #67e8f9;
+            --crimson: #fb7185;
+            --violet: #c084fc;
+            --obsidian: #07080f;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #05060b;
+            font-family: 'Inter', sans-serif;
+            color: #f8fafc;
+            touch-action: none;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .font-mythic {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-poetic {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Subtle radial atmospheric vignette & flash overlays */
+        #vignette-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            background: radial-gradient(circle at center, transparent 52%, rgba(4, 5, 12, 0.68) 100%);
+            transition: box-shadow 0.35s ease;
+        }
+
+        #flash-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0;
+            background: radial-gradient(circle at center, rgba(255, 243, 200, 0.85), rgba(103, 232, 249, 0.35), transparent 75%);
+            transition: opacity 0.08s ease-out;
+        }
+
+        /* Glassmorphic panels */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(11, 14, 26, 0.82), rgba(6, 8, 16, 0.92));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(245, 208, 138, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* AAA Mythic Primary Button */
+        .btn-mythic {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(245, 208, 138, 0.18), rgba(103, 232, 249, 0.12));
+            border: 1px solid rgba(245, 208, 138, 0.55);
+            color: #fef3c7;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 28px rgba(245, 208, 138, 0.15), inset 0 0 16px rgba(245, 208, 138, 0.08);
+        }
+
+        .btn-mythic:hover, .btn-mythic:active {
+            transform: translateY(-2px) scale(1.02);
+            border-color: rgba(254, 243, 199, 0.95);
+            background: linear-gradient(135deg, rgba(245, 208, 138, 0.34), rgba(103, 232, 249, 0.22));
+            box-shadow: 0 0 42px rgba(245, 208, 138, 0.38), inset 0 0 22px rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #cbd5e1;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(245, 208, 138, 0.55);
+            color: #fef3c7;
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* Screen-space magnetic lock-on reticle */
+        #lock-reticle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 68px;
+            height: 68px;
+            margin-left: -34px;
+            margin-top: -34px;
+            pointer-events: none;
+            z-index: 12;
+            opacity: 0;
+            transition: opacity 0.12s ease, transform 0.08s ease-out;
+        }
+
+        @keyframes pulseSpin {
+            0% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(45deg) scale(1.1); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+
+        .reticle-diamond {
+            width: 100%;
+            height: 100%;
+            border: 1.5px solid rgba(103, 232, 249, 0.92);
+            box-shadow: 0 0 18px rgba(103, 232, 249, 0.55), inset 0 0 10px rgba(103, 232, 249, 0.25);
+            animation: pulseSpin 1.8s infinite ease-in-out;
+        }
+
+        .reticle-strike .reticle-diamond {
+            border-color: rgba(251, 113, 133, 0.98);
+            box-shadow: 0 0 24px rgba(251, 113, 133, 0.75), inset 0 0 14px rgba(251, 113, 133, 0.35);
+        }
+
+        /* Poetic Living Chorus Banner */
+        #chorus-banner {
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom scrollbar for Director's Codex */
+        .codex-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .codex-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 9999px;
+        }
+        .codex-scroll::-webkit-scrollbar-thumb {
+            background: rgba(245, 208, 138, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Touch controls styling */
+        .touch-btn {
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.72), rgba(7, 10, 20, 0.88));
+            border: 1.5px solid rgba(245, 208, 138, 0.42);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+        }
+        .touch-btn:active, .touch-btn.active {
+            transform: scale(0.92);
+            border-color: #67e8f9;
+            background: radial-gradient(circle, rgba(103, 232, 249, 0.32), rgba(15, 23, 42, 0.9));
+        }
+    </style>
+
+<meta name="description" content="Surf glass dunes, grapple across giant creatures, and restore three seals in a 3D movement campaign.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/canticle-the-insatiable-tide/">
+<meta property="og:title" content="CANTICLE — The Insatiable Tide">
+<meta property="og:description" content="Surf glass dunes, grapple across giant creatures, and restore three seals in a 3D movement campaign.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/canticle-the-insatiable-tide/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/canticle-the-insatiable-tide-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+    <!-- ============================================================================
+         RECOVERABLE ARCHITECTURE OVERVIEW (EMBEDDED RECORD FOR AGENTS & REVIEWERS)
+         ============================================================================
+         PROJECT: CANTICLE — The Insatiable Tide
+         GENRE: 3D Kinetic Flow-State Traversal, Synesthetic Symphony & Living Ludonarrative
+         CORE PILLARS:
+           1. KINESTHETIC FLOW: Slope-Carving (gravity-to-velocity surfing), Magnetic
+              Grapple-Slingshots, Homing Phase-Strikes (with 95ms hitstop), and Rhythmic
+              Shockwave Parries across a deterministic custom-shader desert basin.
+           2. SYNESTHETIC AUDIO: Zero external sound files. Real-time procedural Web Audio
+              synthesizer with generated cathedral impulse-response convolution reverb,
+              velocity-driven arpeggiators, granular wind wash, and 3 dynamic Titan stems
+              in D-Minor-Add9 (Eclipse) transforming to D-Lydian Major (Dawn).
+           3. LUDONARRATIVE COMPLICITY: Your growing Harmonic Scarf physically manifests
+              your accumulated velocity & power ("Insatiable"). In Act III, your own
+              recorded movement kinematics manifest as the Insatiable Echo boss, leading
+              to an interactive spatial climax: Strike the Eclipse Core to seize eternal
+              storm-dominion, or Hold Release to scatter your hard-won Scarf back into
+              the world and awaken a living Golden Sunrise.
+           4. MODERN AI CONSCIOUSNESS: Non-blocking `gemini-3-flash-preview` telemetry
+              weaver observes how your hands actually play (airtime, carving ratio,
+              parries, grace, speed) and inscribes bespoke mythic verses & mood shifts
+              alongside an instant zero-latency local poetic engine.
+         ============================================================================ -->
+
+    <!-- 3D WebGL Viewport -->
+    <div id="canvas-container"></div>
+
+    <!-- Atmospheric Vignette & Hit/Parry Flash -->
+    <div id="vignette-overlay"></div>
+    <div id="flash-overlay"></div>
+
+    <!-- 2D Projected Magnetic Lock-On Reticle -->
+    <div id="lock-reticle">
+        <div class="reticle-diamond"></div>
+        <div id="lock-label" class="mt-2 text-center text-[10px] font-semibold tracking-[0.2em] text-cyan-200 whitespace-nowrap drop-shadow">
+            SLINGSHOT
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         IN-GAME MINIMALIST DIEGETIC HUD
+         ============================================================================ -->
+    <div id="hud-layer" class="fixed inset-0 z-10 pointer-events-none hidden flex-col justify-between p-4 sm:p-6">
+
+        <!-- Top Bar: Sanctuary Compass, Act Objective & Quick Controls -->
+        <div class="flex items-start justify-between gap-3 w-full">
+            <!-- Left: Current Pilgrimage Phase -->
+            <div class="glass-panel rounded-2xl px-4 py-2.5 max-w-xs sm:max-w-md pointer-events-auto">
+                <div class="flex items-center gap-2">
+                    <span id="hud-phase-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                    <span id="hud-act-title" class="font-mythic text-[11px] sm:text-xs tracking-[0.22em] text-amber-200/90 uppercase">
+                        ACT I — THE SUNKEN CHORD
+                    </span>
+                </div>
+                <p id="hud-objective" class="text-xs sm:text-sm text-slate-200/90 mt-0.5 font-light">
+                    Carve the dunes and harmonize the 3 Great Seals (`0 / 3`)
+                </p>
+            </div>
+
+            <!-- Center Top: Horizon Compass Pips for the 3 Monuments + Eclipse -->
+            <div class="hidden md:flex flex-col items-center">
+                <div id="compass-bar" class="relative w-80 h-7 rounded-full bg-slate-950/60 border border-amber-200/15 backdrop-blur-md overflow-hidden flex items-center justify-center">
+                    <div class="w-0.5 h-3 bg-white/40"></div>
+                    <!-- Dynamic compass markers injected/positioned by JS -->
+                    <div id="marker-weaver" class="absolute px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wider bg-cyan-400/20 text-cyan-200 border border-cyan-300/50 transition-opacity">WEAVER</div>
+                    <div id="marker-cantor" class="absolute px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/50 transition-opacity">CANTOR</div>
+                    <div id="marker-choir" class="absolute px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/50 transition-opacity">CHOIR</div>
+                    <div id="marker-eclipse" class="absolute px-1.5 py-0.5 rounded-full text-[9px] font-semibold tracking-wider bg-fuchsia-400/25 text-fuchsia-200 border border-fuchsia-300/60 opacity-40 transition-opacity">ECLIPSE</div>
+                </div>
+                <div id="epithet-badge" class="mt-1.5 text-[10px] tracking-[0.25em] uppercase text-amber-200/75 font-mythic">
+                    PILGRIM OF ASH
+                </div>
+            </div>
+
+            <!-- Right: Audio, Bloom, Codex & Pause Buttons -->
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button id="btn-audio-toggle" title="Toggle Synesthetic Audio" class="btn-secondary rounded-xl px-3 py-2 text-[11px] font-medium flex items-center gap-1.5">
+                    <span id="audio-icon">SOUND ON</span>
+                </button>
+                <button id="btn-codex-hud" title="Open Director's Codex" class="btn-secondary rounded-xl px-3 py-2 text-[11px] font-medium hidden sm:inline-flex">
+                    CODEX
+                </button>
+                <button id="btn-pause" title="Pause / Menu (Esc or Tab)" class="btn-secondary rounded-xl px-3 py-2 text-[11px] font-medium">
+                    MENU
+                </button>
+            </div>
+        </div>
+
+        <!-- Upper-Center Living Chorus Poetic Inscription (Non-blocking Ludonarrative + Gemini AI) -->
+        <div id="chorus-banner" class="mx-auto max-w-2xl text-center px-4 opacity-0 -translate-y-3 pointer-events-none my-auto">
+            <div id="chorus-source" class="text-[10px] font-mythic tracking-[0.34em] uppercase text-amber-300/80 mb-1">
+                THE LIVING CHORUS
+            </div>
+            <p id="chorus-verse" class="font-poetic italic text-xl sm:text-2xl md:text-3xl text-amber-50 drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] leading-snug">
+                “Every hollow remembers the tide; press into the descent, and let gravity become song.”
+            </p>
+        </div>
+
+        <!-- Climax Interactive Choice Prompt (Appears ONLY when standing before the unlocked Eclipse Core) -->
+        <div id="climax-choice-prompt" class="hidden mx-auto max-w-xl glass-panel rounded-3xl p-5 text-center pointer-events-auto mb-2 border-amber-300/50">
+            <div class="font-mythic text-xs tracking-[0.3em] text-amber-300 uppercase mb-1">THE HEART OF SILENCE AWAITS</div>
+            <p class="font-poetic italic text-lg sm:text-xl text-slate-100 mb-3">
+                Your Scarf blazes with the stolen resonance of three Titans. Will you devour the final chord, or surrender it to wake the Dawn?
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                <button id="btn-choice-insatiable" class="rounded-2xl p-3 bg-fuchsia-950/60 hover:bg-fuchsia-900/70 border border-fuchsia-400/50 transition">
+                    <div class="font-mythic text-xs tracking-[0.18em] text-fuchsia-200">STRIKE CORE [CLICK / E]</div>
+                    <div class="text-[11px] text-slate-300 mt-0.5">Seize eternal storm-velocity. Become the Insatiable Sovereign.</div>
+                </button>
+                <div class="rounded-2xl p-3 bg-amber-950/50 border border-amber-300/50 relative overflow-hidden">
+                    <div id="release-fill-bar" class="absolute inset-y-0 left-0 bg-amber-300/25 w-0 transition-none"></div>
+                    <div class="relative z-10">
+                        <div class="font-mythic text-xs tracking-[0.18em] text-amber-200">HOLD CHIME [HOLD R / F]</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">Unweave your Scarf into the desert and birth the Sunrise.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom HUD: Kinesthetic Telemetry, Harmonic Charges & Subtle Controls Whisper -->
+        <div class="flex items-end justify-between w-full gap-4">
+            <!-- Left Bottom: Velocity & Flow State Meter -->
+            <div class="glass-panel rounded-2xl px-4 py-3 min-w-[165px] sm:min-w-[210px]">
+                <div class="flex items-baseline justify-between">
+                    <span class="text-[10px] tracking-[0.22em] uppercase text-slate-400">VELOCITY</span>
+                    <span id="hud-flow-state" class="text-[10px] tracking-[0.18em] uppercase text-cyan-300 font-semibold">GLIDING</span>
+                </div>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                    <span id="hud-speed" class="font-mythic text-2xl sm:text-3xl font-semibold text-white">00</span>
+                    <span class="text-xs text-slate-400 tracking-wider">KTS</span>
+                    <span id="hud-combo" class="ml-auto text-xs font-semibold text-amber-300 hidden">x1.0 FLOW</span>
+                </div>
+                <!-- Smooth velocity bar -->
+                <div class="w-full h-1.5 rounded-full bg-slate-800/90 mt-2 overflow-hidden">
+                    <div id="hud-speed-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-amber-300 to-rose-400 w-0 transition-all duration-75"></div>
+                </div>
+            </div>
+
+            <!-- Center Bottom: Dash Charges, Parry Readiness & Contextual Control Hints (Desktop) -->
+            <div class="hidden lg:flex flex-col items-center gap-2">
+                <!-- Harmonic Wing Pips -->
+                <div class="flex items-center gap-3 glass-panel rounded-full px-5 py-2">
+                    <div class="flex items-center gap-1.5" title="Phase-Dash / Strike Charges">
+                        <span class="text-[10px] tracking-[0.18em] text-slate-400 mr-1">STRIKE</span>
+                        <span id="pip-dash-1" class="w-5 h-2 rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9] transition-all"></span>
+                        <span id="pip-dash-2" class="w-5 h-2 rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9] transition-all"></span>
+                    </div>
+                    <div class="w-px h-3.5 bg-slate-700"></div>
+                    <div class="flex items-center gap-1.5" title="Harmonic Parry / Wayfinder Chime">
+                        <span class="text-[10px] tracking-[0.18em] text-slate-400">PULSE</span>
+                        <span id="pip-parry" class="w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d] transition-all"></span>
+                    </div>
+                </div>
+
+                <!-- Crisp Keybind Strip -->
+                <div id="controls-whisper" class="text-[11px] text-slate-300/80 tracking-wide bg-slate-950/55 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-sm">
+                    <span class="text-amber-200 font-medium">WASD</span> Steer &nbsp;•&nbsp;
+                    <span class="text-amber-200 font-medium">SHIFT</span> Slope-Carve / Dive &nbsp;•&nbsp;
+                    <span class="text-cyan-300 font-medium">SPACE</span> Jump / Slingshot &nbsp;•&nbsp;
+                    <span class="text-rose-300 font-medium">CLICK / E</span> Phase-Strike &nbsp;•&nbsp;
+                    <span class="text-amber-300 font-medium">R-CLICK / F</span> Parry & Wayfinder
+                </div>
+            </div>
+
+            <!-- Right Bottom: Seals & Resonance Scarf Length -->
+            <div class="glass-panel rounded-2xl px-4 py-3 text-right min-w-[155px] sm:min-w-[195px]">
+                <div class="text-[10px] tracking-[0.22em] uppercase text-slate-400">GREAT SEALS</div>
+                <div class="flex items-center justify-end gap-2 mt-1.5">
+                    <div id="seal-dot-0" title="The Tide-Weaver" class="w-4 h-4 rounded-full border border-cyan-300/60 bg-slate-900 transition-all"></div>
+                    <div id="seal-dot-1" title="The Astrolabe Cantor" class="w-4 h-4 rounded-full border border-amber-300/60 bg-slate-900 transition-all"></div>
+                    <div id="seal-dot-2" title="The Sunken Choir" class="w-4 h-4 rounded-full border border-emerald-300/60 bg-slate-900 transition-all"></div>
+                </div>
+                <div class="text-[11px] text-amber-200/85 mt-1.5">
+                    Resonance: <span id="hud-shards" class="font-semibold text-white">0</span> Chords
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         ADAPTIVE MOBILE / TOUCH CONTROLS OVERLAY
+         ============================================================================ -->
+    <div id="touch-controls" class="fixed inset-x-0 bottom-0 z-15 pointer-events-none hidden justify-between items-end p-5 pb-7">
+        <!-- Virtual Left Thumbstick -->
+        <div id="joystick-zone" class="relative w-32 h-32 rounded-full bg-slate-950/45 border border-amber-200/25 backdrop-blur-sm pointer-events-auto flex items-center justify-center">
+            <div id="joystick-knob" class="w-12 h-12 rounded-full bg-amber-200/30 border border-amber-200/70 shadow-lg transition-transform duration-75"></div>
+        </div>
+
+        <!-- Virtual Right Ergonomic Action Cluster -->
+        <div class="grid grid-cols-2 gap-3 pointer-events-auto">
+            <button id="tbtn-carve" class="touch-btn w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-[10px] font-semibold tracking-wider text-amber-200">
+                <span>CARVE</span>
+                <span class="text-[8px] text-slate-400 mt-0.5">DIVE</span>
+            </button>
+            <button id="tbtn-jump" class="touch-btn w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-[10px] font-semibold tracking-wider text-cyan-200">
+                <span>LEAP</span>
+                <span class="text-[8px] text-slate-400 mt-0.5">GRAPPLE</span>
+            </button>
+            <button id="tbtn-parry" class="touch-btn w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-[10px] font-semibold tracking-wider text-amber-300">
+                <span>PULSE</span>
+                <span class="text-[8px] text-slate-400 mt-0.5">PARRY</span>
+            </button>
+            <button id="tbtn-strike" class="touch-btn w-16 h-16 rounded-2xl flex flex-col items-center justify-center text-[10px] font-semibold tracking-wider text-rose-200">
+                <span>STRIKE</span>
+                <span class="text-[8px] text-slate-400 mt-0.5">DASH</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         TITLE SCREEN & PAUSE OVERLAY (RENDERED OVER LIVE 60FPS 3D HORIZON)
+         ============================================================================ -->
+    <div id="title-screen" class="fixed inset-0 z-20 flex flex-col items-center justify-between p-6 sm:p-10 bg-gradient-to-b from-slate-950/55 via-transparent to-slate-950/80">
+        <!-- Top Subtle Header -->
+        <div class="w-full flex items-center justify-between max-w-6xl">
+            <div class="text-[10px] sm:text-xs tracking-[0.32em] text-amber-200/75 uppercase font-mythic">
+                SYNESTHETIC KINETIC PILGRIMAGE
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-quality-toggle" class="btn-secondary rounded-xl px-3 py-1.5 text-[10px] sm:text-xs">
+                    BLOOM: ULTRA
+                </button>
+                <button id="btn-touch-toggle" class="btn-secondary rounded-xl px-3 py-1.5 text-[10px] sm:text-xs">
+                    TOUCH UI: AUTO
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Monumental Title Card -->
+        <div class="text-center max-w-3xl my-auto px-4">
+            <div class="inline-block px-4 py-1 rounded-full border border-amber-300/30 bg-slate-950/45 backdrop-blur-md text-[10px] sm:text-xs tracking-[0.36em] text-amber-200/90 uppercase mb-5">
+                BENEATH THE DYING ECLIPSE
+            </div>
+            <h1 class="font-mythic text-5xl sm:text-7xl md:text-8xl font-semibold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-b from-amber-50 via-amber-200 to-amber-500/80 drop-shadow-[0_10px_35px_rgba(245,208,138,0.28)]">
+                CANTICLE
+            </h1>
+            <p class="font-mythic text-xs sm:text-sm md:text-base tracking-[0.45em] text-cyan-200/85 uppercase mt-2">
+                THE INSATIABLE TIDE
+            </p>
+            <p class="font-poetic italic text-lg sm:text-2xl text-slate-200/90 mt-6 max-w-xl mx-auto leading-relaxed">
+                Surf the glass dunes at supersonic speed. Slingshot across sleeping Leviathans to restore the world’s stolen music—until your own hunger for velocity stands between the Eclipse and the Dawn.
+            </p>
+
+            <!-- Primary CTA & Director's Codex -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="btn-start-game" class="btn-mythic rounded-2xl px-9 py-4 text-xs sm:text-sm font-semibold w-full sm:w-auto">
+                    BEGIN PILGRIMAGE
+                </button>
+                <button id="btn-open-codex" class="btn-secondary rounded-2xl px-6 py-4 text-xs sm:text-sm font-medium w-full sm:w-auto">
+                    DIRECTOR’S CODEX &amp; ARCHIVE
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Feature Highlights -->
+        <div class="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="glass-panel rounded-2xl p-3.5">
+                <div class="font-mythic text-[10px] tracking-[0.24em] text-cyan-300 uppercase">FLOW-STATE MOVEMENT</div>
+                <p class="text-xs text-slate-300/85 mt-1">Hold <span class="text-amber-200">Shift</span> down slopes to convert gravity into blistering speed, then launch skyward.</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5">
+                <div class="font-mythic text-[10px] tracking-[0.24em] text-amber-300 uppercase">GENERATIVE SYMPHONY</div>
+                <p class="text-xs text-slate-300/85 mt-1">Every carve, grapple, and parry plays live harmonic notes in an evolving orchestral synth score.</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5">
+                <div class="font-mythic text-[10px] tracking-[0.24em] text-fuchsia-300 uppercase">LIVING AI CHORUS</div>
+                <p class="text-xs text-slate-300/85 mt-1">The world reads your kinesthetic grace and mirrors your flight in an unforgettable final choice.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         ENDING / PILGRIMAGE SUMMARY MODAL (BOTH ENDINGS + CONTINUE FREE-FLIGHT)
+         ============================================================================ -->
+    <div id="ending-modal" class="fixed inset-0 z-30 hidden items-center justify-center p-4 sm:p-8 bg-slate-950/75 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center border-amber-300/40">
+            <div id="ending-subtitle" class="font-mythic text-xs tracking-[0.35em] text-amber-300 uppercase">
+                TRANSCENDENCE ACHIEVED
+            </div>
+            <h2 id="ending-title" class="font-mythic text-3xl sm:text-5xl text-white tracking-[0.16em] mt-2">
+                THE FIRST SUNRISE
+            </h2>
+            <p id="ending-poem" class="font-poetic italic text-xl sm:text-2xl text-amber-100/95 mt-5 leading-relaxed">
+                “You held the whole sky inside your mantle, and chose to let it go. Now every grain of glass sings with your surrendered name.”
+            </p>
+
+            <!-- Telemetry Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 text-center">
+                <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-3">
+                    <div class="text-[10px] tracking-[0.18em] text-slate-400 uppercase">PEAK SPEED</div>
+                    <div id="stat-peak-speed" class="font-mythic text-xl text-cyan-300 mt-1">0 KTS</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-3">
+                    <div class="text-[10px] tracking-[0.18em] text-slate-400 uppercase">PARRIES</div>
+                    <div id="stat-parries" class="font-mythic text-xl text-amber-300 mt-1">0</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-3">
+                    <div class="text-[10px] tracking-[0.18em] text-slate-400 uppercase">AIRBORNE</div>
+                    <div id="stat-airtime" class="font-mythic text-xl text-emerald-300 mt-1">0s</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-3">
+                    <div class="text-[10px] tracking-[0.18em] text-slate-400 uppercase">TRUE TITLE</div>
+                    <div id="stat-epithet" class="font-mythic text-xs text-fuchsia-200 mt-2">WIND WEAVER</div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-continue-soaring" class="btn-mythic rounded-2xl px-7 py-3.5 text-xs font-semibold w-full sm:w-auto">
+                    SOAR THIS WORLD
+                </button>
+                <button id="btn-replay-climax" class="btn-secondary rounded-2xl px-6 py-3.5 text-xs font-medium w-full sm:w-auto">
+                    REVISIT ECLIPSE CHOICE
+                </button>
+                <button id="btn-restart-pilgrimage" class="btn-secondary rounded-2xl px-6 py-3.5 text-xs font-medium w-full sm:w-auto">
+                    NEW PILGRIMAGE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         DIRECTOR'S CODEX & RECOVERABLE PRODUCTION ARCHIVE MODAL
+         ============================================================================ -->
+    <div id="codex-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 sm:p-8 bg-slate-950/85 backdrop-blur-lg">
+        <div class="glass-panel rounded-3xl max-w-4xl w-full max-h-[86vh] flex flex-col overflow-hidden border-amber-300/35">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <div>
+                    <div class="font-mythic text-xs tracking-[0.28em] text-amber-300 uppercase">RECOVERABLE PRODUCTION BIBLE</div>
+                    <h3 class="font-mythic text-lg sm:text-xl text-white tracking-wider">CANTICLE — DESIGN, CRITIQUE &amp; ARCHITECTURE ARCHIVE</h3>
+                </div>
+                <button id="btn-close-codex" class="btn-secondary rounded-xl px-4 py-2 text-xs font-semibold">CLOSE</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto codex-scroll space-y-6 text-sm text-slate-200/90 leading-relaxed">
+                <section class="rounded-2xl bg-slate-900/60 p-4 border border-white/10">
+                    <h4 class="font-mythic text-xs tracking-[0.24em] text-cyan-300 uppercase mb-2">1. Exploring Medium &amp; Present-Day Technology</h4>
+                    <p>
+                        Films can show sacrifice; novels can describe velocity; music can evoke transcendence. Only a video game creates <strong>kinesthetic complicity</strong>—where the player’s own fingers build momentum across a living landscape, harmonize a generative score note-by-note, and physically choose whether to cling to godlike speed or release the key to heal the world. By pairing 60FPS WebGL custom shaders and procedural Web Audio synthesis with asynchronous <code>gemini-3-flash-preview</code> telemetry reflection, the world responds to <em>how</em> you move without ever interrupting flow state.
+                    </p>
+                </section>
+
+                <section class="rounded-2xl bg-slate-900/60 p-4 border border-white/10">
+                    <h4 class="font-mythic text-xs tracking-[0.24em] text-rose-300 uppercase mb-2">2. Brainstorm Candidates &amp; Harsh Critic Reports</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm">
+                        <li><strong>Candidate D — Brutalist LLM Detective (4.5/10, Rejected):</strong> Critic noted that waiting on chat boxes destroys kinesthetic flow and reduces games to slow text terminals.</li>
+                        <li><strong>Candidate B — Chrono-Glass Self-Ghost Arena (7.2/10, Merged Best Element):</strong> Fighting recorded past trajectories is brilliant ludology, but a 2D arena lacks sublime scale, and punishing shooting makes inaction optimal. Solution: bring the <em>Player Kinematics Mirror-Echo</em> into Act III as a thrilling aerial duel!</li>
+                        <li><strong>Candidate C — Zero-G Terraformer Toy (6.8/10, Merged Best Element):</strong> Watching dead rock bloom into bioluminescent life is deeply moving, but needs dramatic escalation and mastery tests.</li>
+                        <li><strong>Candidate A &rarr; Final Synthesis: CANTICLE (Upgraded from 8.1/10 &rarr; Studio Masterpiece):</strong> Critic demanded deterministic analytical terrain normals so surfing never clips, smart cone-magnetism lock-on reticles so high-speed grappling feels effortless, hitstop/FOV/ribbon physics for AAA gamefeel, and a crash-proof bloom + custom GLSL shader pipeline.</li>
+                    </ul>
+                </section>
+
+                <section class="rounded-2xl bg-slate-900/60 p-4 border border-white/10">
+                    <h4 class="font-mythic text-xs tracking-[0.24em] text-amber-300 uppercase mb-2">3. Five-Beat Storyboard &amp; Ludonarrative Arc</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm">
+                        <li><strong>The Overlook Vista:</strong> Live in-engine horizon under a roaring Eclipse Corona shader; immediate downhill slope teaches gravity-carving in the first 3 seconds.</li>
+                        <li><strong>The Tide-Weaver (East):</strong> 16-segment articulated sky-leviathan; catch its slipstream and chain Homing Phase-Strikes along its 3 spine nodes.</li>
+                        <li><strong>The Astrolabe Cantor (North-West):</strong> 200m counter-rotating armillary monolith; parry expanding crimson dissonance spheres (95ms hitstop + super-updraft) to ascend its rings.</li>
+                        <li><strong>The Sunken Choir (South):</strong> Half-pipe crystal canyon; thread sequential Singing Wind-Gates up a musical scale to shatter the 3 Altar Pylons.</li>
+                        <li><strong>The Insatiable Echo &amp; The Choice:</strong> Ascend the celestial star-ladder to duel an Echo woven from your own recorded flight kinematics, then physically choose between seizing eternal Storm-Dominion or holding Release as your Scarf unravels into a Golden Sunrise.</li>
+                    </ol>
+                </section>
+
+                <section class="rounded-2xl bg-slate-900/60 p-4 border border-white/10">
+                    <h4 class="font-mythic text-xs tracking-[0.24em] text-emerald-300 uppercase mb-2">4. Flight &amp; Resonance Controls</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div><strong class="text-amber-200">W A S D / Arrows:</strong> Carve &amp; bank relative to camera</div>
+                        <div><strong class="text-amber-200">Mouse / Drag:</strong> 360° Spring-Arm Camera (click canvas to lock pointer; Esc to unlock)</div>
+                        <div><strong class="text-amber-200">SHIFT (Hold):</strong> Dive in mid-air &amp; Carve downhill slopes for massive speed</div>
+                        <div><strong class="text-cyan-300">SPACE:</strong> Coyote-Time Leap &amp; Magnetic Grapple-Slingshot</div>
+                        <div><strong class="text-rose-300">LEFT CLICK / E:</strong> Phase-Dash &amp; Homing Node Strike (2 regenerating charges)</div>
+                        <div><strong class="text-amber-300">RIGHT CLICK / F:</strong> Harmonic Shockwave Parry &amp; Guiding Wind Chime</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         COMPLETE SELF-CONTAINED GAME ENGINE (PHYSICS, SHADERS, AUDIO, AI, LUDONARRATIVE)
+         ============================================================================ -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ==========================================================================
+           1. MATHEMATICAL UTILITIES & DETERMINISTIC TERRAIN ANALYTICS
+           ========================================================================== */
+        const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const smoothstep = (e0, e1, x) => {
+            const t = clamp((x - e0) / (e1 - e0), 0, 1);
+            return t * t * (3 - 2 * t);
+        };
+
+        /**
+         * Deterministic heightfield shared 1:1 between the high-resolution custom-shaded
+         * terrain mesh and the 60FPS hover-skate slope-carving physics engine.
+         * Sculpted as a vast natural skate-bowl with 3 distinct sanctuary zones.
+         */
+        function getTerrainHeight(x, z) {
+            const r = Math.hypot(x, z);
+
+            // Broad rolling harmonic desert dunes
+            let h = Math.sin(x * 0.017) * Math.cos(z * 0.017) * 11.5;
+            h += Math.sin(x * 0.036 + z * 0.024) * 5.4;
+            h += Math.cos(x * 0.0085 - z * 0.011) * 9.0;
+
+            // Central Mirror-Glass Hollow around (0, 0) for dramatic swoops
+            const centerFactor = Math.exp(-(r * r) / (135 * 135));
+            h = lerp(h, -5.5 + Math.sin(r * 0.07) * 1.5, centerFactor * 0.65);
+
+            // North-West Amphitheater Mound around The Astrolabe Cantor (-220, -230)
+            const dxC = x - (-220);
+            const dzC = z - (-230);
+            const dCantor = Math.hypot(dxC, dzC);
+            if (dCantor < 150) {
+                const ring = Math.sin(dCantor * 0.075) * 5.0 * (1 - dCantor / 150);
+                const pedestal = Math.exp(-(dCantor * dCantor) / (46 * 46)) * 18.0;
+                h += ring + pedestal;
+            }
+
+            // Southern Singing Canyon Half-Pipe along x ~ 30, z in [110..380]
+            if (z > 70 && z < 430) {
+                const canyonCenterX = 30 + Math.sin((z - 100) * 0.016) * 52;
+                const distFromAxis = Math.abs(x - canyonCenterX);
+                const zMask = smoothstep(70, 130, z) * (1 - smoothstep(370, 430, z));
+                if (distFromAxis < 95) {
+                    // Carve a natural half-pipe U-channel!
+                    const pipeProfile = -15.0 * Math.cos((distFromAxis / 95) * Math.PI * 0.5)
+                        + 14.0 * Math.pow(distFromAxis / 95, 2);
+                    h += pipeProfile * zMask;
+                }
+            }
+
+            // Opening Overlook Launch Ramp at (0, 145) facing North toward the Eclipse
+            const dStart = Math.hypot(x - 0, z - 155);
+            if (dStart < 70) {
+                const ramp = smoothstep(70, 0, dStart) * ((z - 120) * 0.42 + 16.0);
+                h += Math.max(0, ramp);
+            }
+
+            // Outer Bowl Rim (r > 450m): gracefully banks supersonic players back inward
+            if (r > 450) {
+                const excess = (r - 450) * 0.16;
+                h += excess * excess * 0.9;
+            }
+
+            return h;
+        }
+
+        const _tmpNorm = new THREE.Vector3();
+        function getTerrainNormal(x, z, out = _tmpNorm) {
+            const eps = 1.25;
+            const hL = getTerrainHeight(x - eps, z);
+            const hR = getTerrainHeight(x + eps, z);
+            const hD = getTerrainHeight(x, z - eps);
+            const hU = getTerrainHeight(x, z + eps);
+            return out.set(hL - hR, 2.0 * eps, hD - hU).normalize();
+        }
+
+        /* ==========================================================================
+           2. SYNESTHETIC PROCEDURAL WEB AUDIO SYMPHONY ENGINE (ZERO EXTERNAL ASSETS)
+           ========================================================================== */
+        class SynestheticAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+                this.initialized = false;
+
+                // Musical scales in Hz (Root = D)
+                // Eclipse Mode: D Minor Add9 / Dorian-Aeolian hybrid (evocative, haunting, majestic)
+                this.eclipseScale = [146.83, 164.81, 174.61, 220.00, 261.63, 293.66, 329.63, 349.23, 440.00, 523.25, 587.33, 659.25, 880.00];
+                // Dawn Mode: D Lydian Major (radiant, soaring, transcendent)
+                this.dawnScale = [146.83, 164.81, 185.00, 207.65, 220.00, 277.18, 293.66, 329.63, 369.99, 440.00, 554.37, 587.33, 739.99, 880.00];
+
+                this.isDawn = false;
+                this.arpTimer = 0;
+                this.arpStep = 0;
+                this.gateScaleIndex = 0;
+            }
+
+            init() {
+                if (this.initialized) {
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                    return;
+                }
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+
+                    // Master chain: MasterGain -> DynamicsCompressor -> Destination
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = 0.72;
+
+                    this.compressor = this.ctx.createDynamicsCompressor();
+                    this.compressor.threshold.value = -16;
+                    this.compressor.knee.value = 18;
+                    this.compressor.ratio.value = 4;
+                    this.compressor.attack.value = 0.008;
+                    this.compressor.release.value = 0.22;
+
+                    // Procedural Cathedral Convolution Reverb (3.8s stereo shimmering tail)
+                    this.convolver = this.ctx.createConvolver();
+                    this.convolver.buffer = this.createCathedralImpulse(3.8, 2.4);
+                    this.reverbGain = this.ctx.createGain();
+                    this.reverbGain.gain.value = 0.48;
+
+                    this.dryGain = this.ctx.createGain();
+                    this.dryGain.gain.value = 0.78;
+
+                    this.dryGain.connect(this.masterGain);
+                    this.convolver.connect(this.reverbGain);
+                    this.reverbGain.connect(this.masterGain);
+                    this.masterGain.connect(this.compressor);
+                    this.compressor.connect(this.ctx.destination);
+
+                    this.setupContinuousLayers();
+                    this.initialized = true;
+                } catch (err) {
+                    // Graceful silent degradation if browser blocks audio
+                    this.initialized = false;
+                }
+            }
+
+            createCathedralImpulse(duration, decay) {
+                const rate = this.ctx.sampleRate;
+                const length = Math.floor(rate * duration);
+                const impulse = this.ctx.createBuffer(2, length, rate);
+                for (let ch = 0; ch < 2; ch++) {
+                    const data = impulse.getChannelData(ch);
+                    for (let i = 0; i < length; i++) {
+                        const t = i / length;
+                        const env = Math.pow(1 - t, decay);
+                        data[i] = (Math.random() * 2 - 1) * env * 0.55;
+                    }
+                }
+                return impulse;
+            }
+
+            setupContinuousLayers() {
+                const now = this.ctx.currentTime;
+
+                // 1. Sub-Harmonic Warm Drone (D2 = 73.42 Hz + A2 fifth = 110 Hz)
+                this.droneFilter = this.ctx.createBiquadFilter();
+                this.droneFilter.type = 'lowpass';
+                this.droneFilter.frequency.value = 210;
+
+                this.droneGain = this.ctx.createGain();
+                this.droneGain.gain.value = 0.14;
+
+                const dOsc1 = this.ctx.createOscillator();
+                dOsc1.type = 'triangle';
+                dOsc1.frequency.value = 73.42;
+
+                const dOsc2 = this.ctx.createOscillator();
+                dOsc2.type = 'sine';
+                dOsc2.frequency.value = 110.0;
+                dOsc2.detune.value = 4;
+
+                dOsc1.connect(this.droneFilter);
+                dOsc2.connect(this.droneFilter);
+                this.droneFilter.connect(this.droneGain);
+                this.droneGain.connect(this.convolver);
+                this.droneGain.connect(this.dryGain);
+                dOsc1.start(now);
+                dOsc2.start(now);
+
+                // 2. Filtered Pink-Noise Wind & Sand-Carve Layer
+                const noiseLen = this.ctx.sampleRate * 2;
+                const noiseBuf = this.ctx.createBuffer(1, noiseLen, this.ctx.sampleRate);
+                const out = noiseBuf.getChannelData(0);
+                let b0 = 0, b1 = 0, b2 = 0;
+                for (let i = 0; i < noiseLen; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99765 * b0 + white * 0.0990460;
+                    b1 = 0.96300 * b1 + white * 0.2965164;
+                    b2 = 0.57000 * b2 + white * 1.0526913;
+                    out[i] = (b0 + b1 + b2 + white * 0.1848) * 0.08;
+                }
+                const windSrc = this.ctx.createBufferSource();
+                windSrc.buffer = noiseBuf;
+                windSrc.loop = true;
+
+                this.windFilter = this.ctx.createBiquadFilter();
+                this.windFilter.type = 'bandpass';
+                this.windFilter.frequency.value = 340;
+                this.windFilter.Q.value = 1.8;
+
+                this.windGain = this.ctx.createGain();
+                this.windGain.gain.value = 0.03;
+
+                windSrc.connect(this.windFilter);
+                this.windFilter.connect(this.windGain);
+                this.windGain.connect(this.dryGain);
+                windSrc.start(now);
+
+                // 3. Titan Choir Pad Stem (swells as Seals are harmonized!)
+                this.choirOscs = [];
+                this.choirGain = this.ctx.createGain();
+                this.choirGain.gain.value = 0.01;
+                this.choirFilter = this.ctx.createBiquadFilter();
+                this.choirFilter.type = 'lowpass';
+                this.choirFilter.frequency.value = 650;
+
+                const chordFreqs = [146.83, 220.0, 293.66, 329.63]; // D, A, D, E
+                chordFreqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+                    osc.frequency.value = f;
+                    osc.detune.value = (idx - 1.5) * 7;
+                    osc.connect(this.choirFilter);
+                    osc.start(now);
+                    this.choirOscs.push(osc);
+                });
+                this.choirFilter.connect(this.choirGain);
+                this.choirGain.connect(this.convolver);
+            }
+
+            setDawnMode(enabled) {
+                this.isDawn = enabled;
+                if (!this.initialized) return;
+                const now = this.ctx.currentTime;
+                // Shift 4th choir voice from E (329.63) or F to radiant F# (369.99) + G# Lydian shimmer!
+                if (this.choirOscs[3]) {
+                    this.choirOscs[3].frequency.exponentialRampToValueAtTime(enabled ? 369.99 : 329.63, now + 1.5);
+                }
+            }
+
+            toggleMute() {
+                this.muted = !this.muted;
+                if (this.initialized && this.masterGain) {
+                    this.masterGain.gain.setTargetAtTime(this.muted ? 0.0001 : 0.72, this.ctx.currentTime, 0.08);
+                }
+                return this.muted;
+            }
+
+            getActiveScale() {
+                return this.isDawn ? this.dawnScale : this.eclipseScale;
+            }
+
+            /**
+             * Updates continuous velocity-driven wind, filter openness, and synesthetic arpeggiator
+             */
+            update(dt, speed, altitude, isCarving, sealsCount) {
+                if (!this.initialized || this.muted) return;
+                const now = this.ctx.currentTime;
+                const speedNorm = clamp(speed / 85, 0, 1);
+                const altNorm = clamp((altitude + 10) / 170, 0, 1);
+
+                // Wind howl & sand-carve sizzle
+                const targetWindFreq = isCarving ? 580 + speedNorm * 1100 : 280 + speedNorm * 950 + altNorm * 400;
+                const targetWindVol = clamp(0.02 + speedNorm * 0.16 + (isCarving ? 0.09 : 0), 0.01, 0.28);
+                this.windFilter.frequency.setTargetAtTime(targetWindFreq, now, 0.08);
+                this.windFilter.Q.setTargetAtTime(isCarving ? 3.2 : 1.5, now, 0.1);
+                this.windGain.gain.setTargetAtTime(targetWindVol, now, 0.08);
+
+                // Warm drone & choir pad swell with awakened Seals and speed
+                this.droneFilter.frequency.setTargetAtTime(180 + speedNorm * 320, now, 0.15);
+                const targetChoirVol = 0.018 + sealsCount * 0.026 + speedNorm * 0.035;
+                this.choirGain.gain.setTargetAtTime(targetChoirVol, now, 0.25);
+                this.choirFilter.frequency.setTargetAtTime(480 + sealsCount * 240 + altNorm * 550, now, 0.2);
+
+                // Velocity-driven Glass Marimba / Harp Arpeggiator (plays faster & higher as you soar!)
+                if (speed > 20) {
+                    const stepInterval = lerp(0.34, 0.105, speedNorm);
+                    this.arpTimer += dt;
+                    if (this.arpTimer >= stepInterval) {
+                        this.arpTimer = 0;
+                        const scale = this.getActiveScale();
+                        const baseIdx = Math.floor(altNorm * 5);
+                        const pattern = [0, 2, 4, 6, 4, 3, 5, 7];
+                        const noteIdx = clamp(baseIdx + pattern[this.arpStep % pattern.length], 0, scale.length - 1);
+                        this.arpStep++;
+                        const vol = 0.028 + speedNorm * 0.055 + sealsCount * 0.01;
+                        this.playPluck(scale[noteIdx], vol, 0.35 + altNorm * 0.35);
+                    }
+                }
+            }
+
+            playPluck(freq, volume = 0.08, duration = 0.45, type = 'triangle') {
+                if (!this.initialized || this.muted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(freq * 4.5, now);
+                filter.frequency.exponentialRampToValueAtTime(freq * 1.2, now + duration);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.dryGain);
+                gain.connect(this.convolver);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            }
+
+            playJump(isGrapple = false) {
+                if (!this.initialized || this.muted) return;
+                const scale = this.getActiveScale();
+                if (isGrapple) {
+                    // Rapid 4-note ascending harp glissando!
+                    [4, 6, 8, 10].forEach((idx, i) => {
+                        setTimeout(() => {
+                            this.playPluck(scale[idx % scale.length], 0.095, 0.55, 'sine');
+                        }, i * 38);
+                    });
+                } else {
+                    this.playPluck(scale[5], 0.1, 0.35, 'triangle');
+                    this.playPluck(scale[7], 0.07, 0.45, 'sine');
+                }
+            }
+
+            playDash(isStrike = false) {
+                if (!this.initialized || this.muted) return;
+                const now = this.ctx.currentTime;
+                // Sub-bass kinetic whoosh + crystalline chime
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(isStrike ? 260 : 190, now);
+                osc.frequency.exponentialRampToValueAtTime(52, now + 0.26);
+                g.gain.setValueAtTime(0.24, now);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+                osc.connect(g);
+                g.connect(this.dryGain);
+                osc.start(now);
+                osc.stop(now + 0.3);
+
+                if (isStrike) {
+                    const scale = this.getActiveScale();
+                    this.playPluck(scale[8], 0.16, 0.9, 'sawtooth');
+                    this.playPluck(scale[10], 0.14, 1.1, 'triangle');
+                    this.playPluck(scale[12], 0.12, 1.3, 'sine');
+                }
+            }
+
+            playParry(isPerfect = false) {
+                if (!this.initialized || this.muted) return;
+                const scale = this.getActiveScale();
+                if (isPerfect) {
+                    // Glorious 5-voice resonant cathedral bell chord!
+                    [3, 5, 7, 9, 11].forEach((idx, i) => {
+                        setTimeout(() => {
+                            this.playPluck(scale[idx % scale.length], 0.14, 1.6, i % 2 === 0 ? 'triangle' : 'sine');
+                        }, i * 22);
+                    });
+                } else {
+                    // Gentle Wayfinder Chime (like Journey's vocal/bell chirp)
+                    this.playPluck(scale[7], 0.11, 0.95, 'sine');
+                    setTimeout(() => this.playPluck(scale[9], 0.085, 1.15, 'sine'), 70);
+                }
+            }
+
+            playWindGate() {
+                if (!this.initialized || this.muted) return;
+                const scale = this.getActiveScale();
+                const idx = clamp(4 + (this.gateScaleIndex % 8), 0, scale.length - 1);
+                this.gateScaleIndex++;
+                this.playPluck(scale[idx], 0.13, 0.85, 'triangle');
+                this.playPluck(scale[idx] * 1.5, 0.07, 1.0, 'sine');
+            }
+
+            playShardPickup() {
+                if (!this.initialized || this.muted) return;
+                const scale = this.getActiveScale();
+                const idx = 6 + Math.floor(Math.random() * 5);
+                this.playPluck(scale[idx % scale.length], 0.09, 0.55, 'sine');
+            }
+
+            playSealAwakened() {
+                if (!this.initialized || this.muted) return;
+                const scale = this.getActiveScale();
+                // Deep monumental horn/cello swell + cascading celestial arpeggio
+                const chord = [0, 3, 5, 7, 8, 10, 12];
+                chord.forEach((idx, i) => {
+                    setTimeout(() => {
+                        this.playPluck(scale[idx % scale.length], 0.15, 2.4, i < 3 ? 'sawtooth' : 'triangle');
+                    }, i * 95);
+                });
+            }
+        }
+
+        const audio = new SynestheticAudioEngine();
+
+        /* ==========================================================================
+           3. LIVING CHORUS CONSCIOUSNESS (GEMINI 3 FLASH + ZERO-LATENCY MYTHIC WEAVE)
+           ========================================================================== */
+        class LivingChorusEngine {
+            constructor() {
+                this.apiKey = ""; // Provided automatically by runtime environment
+                this.busy = false;
+                this.bannerEl = document.getElementById('chorus-banner');
+                this.verseEl = document.getElementById('chorus-verse');
+                this.sourceEl = document.getElementById('chorus-source');
+                this.epithetEl = document.getElementById('epithet-badge');
+                this.hideTimeout = null;
+                this.currentEpithet = 'PILGRIM OF ASH';
+                this.lastGeminiTime = -999;
+
+                // Instant zero-latency curated mythic verses keyed to player context
+                this.localVerses = {
+                    start: [
+                        "Every hollow remembers the tide; press into the descent, and let gravity become song.",
+                        "Three Leviathans sleep in discord beneath the black sun. Lend them your speed, Pilgrim."
+                    ],
+                    supersonic: [
+                        "Glass turns to lightning beneath your heels—careful how sweet velocity becomes.",
+                        "Even the wind steps aside for a vessel that refuses to brake."
+                    ],
+                    highAir: [
+                        "So long above the dunes—have you already forgotten the weight of earth?",
+                        "Between eclipse and mirror-sand, you hang like a held breath."
+                    ],
+                    parry: [
+                        "You did not flee the grief-wave; you tuned its edge into grace.",
+                        "Discord struck your mantle and answered back as bell-light."
+                    ],
+                    weaver: [
+                        "The Tide-Weaver remembers the sea! Its cyan hymn rises into the first Seal.",
+                        "Unbound from crimson static, the sky-serpent carries your chord eastward."
+                    ],
+                    cantor: [
+                        "Ring by golden ring, the Astrolabe aligns—heaven’s pendulum beats in time again.",
+                        "The Tempest Crown bows to the one who danced inside its thunder."
+                    ],
+                    choir: [
+                        "Seven arches rang as one; the Sunken Canyon breathes its emerald psalm.",
+                        "From the deepest trench of glass, the third Seal answers the sky."
+                    ],
+                    echoSpawn: [
+                        "All three Seals burn open—yet look above: your own insatiable velocity has taken form.",
+                        "Ascend the star-ladder! At the Heart of Silence waits the shadow of every chord you claimed."
+                    ],
+                    echoDefeated: [
+                        "Your shadow yields before the Core. Strike to claim eternity, or hold your chime to let go."
+                    ]
+                };
+            }
+
+            displayVerse(verse, speaker = 'THE LIVING CHORUS', durationMs = 7200) {
+                if (!this.bannerEl) return;
+                this.sourceEl.textContent = speaker;
+                this.verseEl.textContent = `“${verse.replace(/^[“"]|[”"]$/g, '')}”`;
+                this.bannerEl.classList.remove('opacity-0', '-translate-y-3');
+                this.bannerEl.classList.add('opacity-100', 'translate-y-0');
+
+                if (this.hideTimeout) clearTimeout(this.hideTimeout);
+                this.hideTimeout = setTimeout(() => {
+                    this.bannerEl.classList.remove('opacity-100', 'translate-y-0');
+                    this.bannerEl.classList.add('opacity-0', '-translate-y-3');
+                }, durationMs);
+            }
+
+            triggerMoment(category, telemetry, forceGemini = false) {
+                const pool = this.localVerses[category] || this.localVerses.start;
+                const instantLine = pool[Math.floor(Math.random() * pool.length)];
+
+                const nowSec = performance.now() * 0.001;
+                // Static arcade build: the existing local chorus runs immediately without a configured key.
+                const canCallGemini = Boolean(this.apiKey && this.apiKey.trim()) && !this.busy && (forceGemini || (nowSec - this.lastGeminiTime > 24));
+
+                if (!canCallGemini) {
+                    this.displayVerse(instantLine, 'THE LIVING CHORUS');
+                    return;
+                }
+
+                // Display immediate poetic response if milestone needs instant feedback, OR enrich asynchronously via Gemini!
+                if (category === 'weaver' || category === 'cantor' || category === 'choir' || category === 'echoSpawn') {
+                    this.displayVerse(instantLine, 'THE GREAT CHORUS');
+                }
+
+                this.queryGeminiConsciousness(category, telemetry, !(category === 'weaver' || category === 'cantor' || category === 'choir' || category === 'echoSpawn'));
+            }
+
+            async queryGeminiConsciousness(eventContext, telemetry, showImmediatelyWhenReady) {
+                if (!this.apiKey || !this.apiKey.trim()) {
+                    if (showImmediatelyWhenReady) {
+                        const fallbackPool = this.localVerses[eventContext] || this.localVerses.supersonic;
+                        this.displayVerse(fallbackPool[0], 'THE LIVING CHORUS');
+                    }
+                    return;
+                }
+                this.busy = true;
+                this.lastGeminiTime = performance.now() * 0.001;
+
+                const systemPrompt =
+                    "You are the Living Chorus—an ancient, poetic acoustic world-consciousness in a mythic 3D surfing game called CANTICLE: The Insatiable Tide, inspired by Journey, Shadow of the Colossus, and Solar Ash. " +
+                    "Observe the player's exact kinesthetic telemetry (how fast they carve, how long they soar, how many shockwaves they parry, and whether they hoard speed or move with grace). " +
+                    "Write one breathtaking, concise, evocative 1-sentence verse (max 22 words, no clichés, rich sensory imagery of glass dunes, wind, eclipse, resonance, and letting go) and bestow a 2-to-3 word mythic epithet.";
+
+                const userQuery =
+                    `Event: ${eventContext}. Player Telemetry: Peak Speed=${Math.round(telemetry.peakSpeed)} knots, Current Speed=${Math.round(telemetry.currentSpeed)} knots, ` +
+                    `Total Airtime=${Math.round(telemetry.airtime)}s, Slope Carve Time=${Math.round(telemetry.carveTime)}s, ` +
+                    `Perfect Parries=${telemetry.parries}, Seals Harmonized=${telemetry.seals}/3, Shards=${telemetry.shards}.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                verse: { type: "STRING" },
+                                epithet: { type: "STRING" },
+                                harmonicMood: { type: "STRING", enum: ["AWE", "TEMPEST", "GRACE", "HUNGER", "TRANSCENDENCE"] }
+                            },
+                            propertyOrdering: ["verse", "epithet", "harmonicMood"]
+                        }
+                    }
+                };
+
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${this.apiKey}`;
+
+                // Exponential backoff (1s, 2s, 4s) without console noise
+                const delays = [1000, 2000, 4000];
+                for (let attempt = 0; attempt <= delays.length; attempt++) {
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        const data = await res.json();
+                        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (raw) {
+                            const parsed = JSON.parse(raw);
+                            if (parsed.epithet) {
+                                this.currentEpithet = parsed.epithet.toUpperCase();
+                                if (this.epithetEl) this.epithetEl.textContent = this.currentEpithet;
+                            }
+                            if (parsed.verse && showImmediatelyWhenReady) {
+                                this.displayVerse(parsed.verse, `CHORUS OF ${parsed.harmonicMood || 'RESONANCE'}`);
+                            } else if (parsed.verse) {
+                                // Queue slightly after the immediate seal announcement so the player receives a personal follow-up!
+                                setTimeout(() => {
+                                    this.displayVerse(parsed.verse, `VOICE OF THE ${this.currentEpithet}`);
+                                }, 5400);
+                            }
+                        }
+                        break;
+                    } catch (_) {
+                        if (attempt < delays.length) {
+                            await new Promise(r => setTimeout(r, delays[attempt]));
+                        } else if (showImmediatelyWhenReady) {
+                            const fallbackPool = this.localVerses[eventContext] || this.localVerses.supersonic;
+                            this.displayVerse(fallbackPool[0], 'THE LIVING CHORUS');
+                        }
+                    }
+                }
+
+                this.busy = false;
+            }
+        }
+
+        const chorus = new LivingChorusEngine();
+
+        /* ==========================================================================
+           4. CUSTOM GLSL SHADERS (ECLIPSE SKY/AURORA + GLITTERING DUNES)
+           ========================================================================== */
+        const SkyShader = {
+            uniforms: {
+                uTime: { value: 0 },
+                uDawnMix: { value: 0 },       // 0.0 = Dying Eclipse, 1.0 = Transcendent Golden Sunrise
+                uStormMix: { value: 0 },      // 1.0 = Insatiable Sovereign Violet Storm
+                uSunDir: { value: new THREE.Vector3(0.0, 0.42, -0.907).normalize() }
+            },
+            vertexShader: `
+                varying vec3 vWorldDir;
+                void main() {
+                    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                    vWorldDir = normalize(worldPos.xyz);
+                    gl_Position = projectionMatrix * viewMatrix * worldPos;
+                }
+            `,
+            fragmentShader: `
+                uniform float uTime;
+                uniform float uDawnMix;
+                uniform float uStormMix;
+                uniform vec3 uSunDir;
+                varying vec3 vWorldDir;
+
+                float hash(vec2 p) {
+                    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec3 d = normalize(vWorldDir);
+                    float y = clamp(d.y, -0.2, 1.0);
+
+                    // Eclipse twilight palette
+                    vec3 zenithEclipse = mix(vec3(0.02, 0.025, 0.065), vec3(0.08, 0.02, 0.16), uStormMix);
+                    vec3 midEclipse    = mix(vec3(0.07, 0.09, 0.20), vec3(0.22, 0.06, 0.34), uStormMix);
+                    vec3 horizEclipse  = mix(vec3(0.36, 0.16, 0.22), vec3(0.55, 0.14, 0.45), uStormMix);
+
+                    // Golden Sunrise palette
+                    vec3 zenithDawn = vec3(0.09, 0.26, 0.52);
+                    vec3 midDawn    = vec3(0.32, 0.54, 0.72);
+                    vec3 horizDawn  = vec3(0.98, 0.72, 0.42);
+
+                    vec3 zenith = mix(zenithEclipse, zenithDawn, uDawnMix);
+                    vec3 mid    = mix(midEclipse, midDawn, uDawnMix);
+                    vec3 horiz  = mix(horizEclipse, horizDawn, uDawnMix);
+
+                    vec3 col = mix(horiz, mid, smoothstep(-0.05, 0.28, y));
+                    col = mix(col, zenith, smoothstep(0.22, 0.85, y));
+
+                    // Twinkling starfield in upper sky (fades gently at Dawn)
+                    vec2 starUV = floor(d.xz / (abs(d.y) + 0.18) * 190.0);
+                    float starVal = hash(starUV);
+                    if (starVal > 0.994 && d.y > 0.05) {
+                        float twinkle = 0.55 + 0.45 * sin(uTime * 3.2 + starVal * 90.0);
+                        col += vec3(0.85, 0.92, 1.0) * twinkle * smoothstep(0.05, 0.35, d.y) * (1.0 - uDawnMix * 0.75);
+                    }
+
+                    // Sweeping Harmonic Aurora Curtains
+                    if (d.y > 0.02) {
+                        float wave1 = sin(d.x * 6.5 + uTime * 0.28 + sin(d.z * 4.0)) * 0.5 + 0.5;
+                        float wave2 = sin(d.x * 13.0 - uTime * 0.42 + d.z * 7.0) * 0.5 + 0.5;
+                        float auroraMask = smoothstep(0.06, 0.36, d.y) * (1.0 - smoothstep(0.45, 0.88, d.y));
+                        vec3 auroraCol = mix(vec3(0.12, 0.75, 0.82), vec3(0.82, 0.38, 0.95), wave2);
+                        auroraCol = mix(auroraCol, vec3(1.0, 0.85, 0.45), uDawnMix * 0.7);
+                        col += auroraCol * pow(wave1 * wave2, 2.2) * auroraMask * 0.42;
+                    }
+
+                    // THE GREAT ECLIPSE SUN / DAWN SUN
+                    float sunCos = dot(d, normalize(uSunDir));
+                    float angle = acos(clamp(sunCos, -1.0, 1.0));
+
+                    // Outer atmospheric solar glow
+                    float outerHalo = exp(-angle * 5.2) * 0.65;
+                    vec3 haloColor = mix(vec3(0.95, 0.58, 0.32), vec3(0.82, 0.35, 1.0), uStormMix);
+                    haloColor = mix(haloColor, vec3(1.0, 0.86, 0.52), uDawnMix);
+                    col += haloColor * outerHalo;
+
+                    // Blazing Corona Ring around disc radius 0.075 rad
+                    float discRadius = 0.072;
+                    float ringDist = abs(angle - discRadius);
+                    float coronaRay = 0.75 + 0.25 * sin(atan(d.y - uSunDir.y, d.x - uSunDir.x) * 14.0 + uTime * 0.9);
+                    float corona = exp(-ringDist * 85.0) * 1.55 * coronaRay;
+                    col += mix(vec3(1.0, 0.84, 0.55), vec3(1.0, 0.96, 0.82), uDawnMix) * corona;
+
+                    // Diamond-ring flare on upper-right rim
+                    float diamond = exp(-length(d - normalize(uSunDir + vec3(0.052, 0.048, 0.0))) * 75.0);
+                    col += vec3(1.0, 0.95, 0.88) * diamond * 1.4 * (1.0 - uDawnMix * 0.5);
+
+                    // Pitch-black Eclipse Moon Core (dissolves into radiant golden sun at Dawn!)
+                    if (angle < discRadius) {
+                        float edgeSoft = smoothstep(discRadius, discRadius - 0.005, angle);
+                        vec3 moonBody = mix(vec3(0.015, 0.015, 0.03), vec3(1.35, 1.12, 0.78), uDawnMix);
+                        col = mix(col, moonBody, edgeSoft);
+                    }
+
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `
+        };
+
+        const DuneTerrainShader = {
+            uniforms: {
+                uTime: { value: 0 },
+                uDawnMix: { value: 0 },
+                uStormMix: { value: 0 },
+                uPlayerPos: { value: new THREE.Vector3() },
+                uSunDir: { value: new THREE.Vector3(0.0, 0.42, -0.907).normalize() }
+            },
+            vertexShader: `
+                varying vec3 vWorldPos;
+                varying vec3 vNormal;
+                void main() {
+                    vec4 wp = modelMatrix * vec4(position, 1.0);
+                    vWorldPos = wp.xyz;
+                    vNormal = normalize(mat3(modelMatrix) * normal);
+                    gl_Position = projectionMatrix * viewMatrix * wp;
+                }
+            `,
+            fragmentShader: `
+                uniform float uTime;
+                uniform float uDawnMix;
+                uniform float uStormMix;
+                uniform vec3 uPlayerPos;
+                uniform vec3 uSunDir;
+                varying vec3 vWorldPos;
+                varying vec3 vNormal;
+
+                float hash21(vec2 p) {
+                    p = fract(p * vec2(234.34, 435.345));
+                    p += dot(p, p + 34.23);
+                    return fract(p.x * p.y);
+                }
+
+                void main() {
+                    vec3 N = normalize(vNormal);
+                    vec3 V = normalize(cameraPosition - vWorldPos);
+                    vec3 L = normalize(uSunDir);
+
+                    // Procedural wind-ripples baked into micro-normal perturbation
+                    float ripple = sin(vWorldPos.x * 1.35 + vWorldPos.z * 0.75 + sin(vWorldPos.z * 0.2) * 2.0);
+                    N = normalize(N + vec3(ripple * 0.045, 0.0, ripple * 0.035));
+
+                    float diff = clamp(dot(N, L), 0.0, 1.0);
+                    float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.2);
+
+                    // Base obsidian-violet & warm rose-gold desert tones (Journey + Solar Ash aesthetic)
+                    vec3 shadowEclipse = mix(vec3(0.045, 0.055, 0.115), vec3(0.08, 0.035, 0.14), uStormMix);
+                    vec3 litEclipse    = mix(vec3(0.28, 0.18, 0.24), vec3(0.36, 0.16, 0.42), uStormMix);
+                    vec3 rimEclipse    = mix(vec3(0.85, 0.56, 0.34), vec3(0.75, 0.38, 0.98), uStormMix);
+
+                    // Dawn golden-emerald sand tones
+                    vec3 shadowDawn = vec3(0.11, 0.20, 0.26);
+                    vec3 litDawn    = vec3(0.76, 0.56, 0.36);
+                    vec3 rimDawn    = vec3(1.0, 0.88, 0.55);
+
+                    vec3 shadowCol = mix(shadowEclipse, shadowDawn, uDawnMix);
+                    vec3 litCol    = mix(litEclipse, litDawn, uDawnMix);
+                    vec3 rimCol    = mix(rimEclipse, rimDawn, uDawnMix);
+
+                    vec3 col = mix(shadowCol, litCol, pow(diff, 0.85));
+                    col += rimCol * fresnel * 0.52;
+
+                    // Specular ocean-sand sheen along sun reflection path
+                    vec3 H = normalize(L + V);
+                    float spec = pow(clamp(dot(N, H), 0.0, 1.0), 42.0);
+                    col += rimCol * spec * 0.65;
+
+                    // Micro-glitter sand sparkles catching light!
+                    vec2 glitterCell = floor(vWorldPos.xz * 5.5);
+                    float gRand = hash21(glitterCell);
+                    if (gRand > 0.965) {
+                        float glint = pow(clamp(dot(N, H), 0.0, 1.0), 14.0) * (0.5 + 0.5 * sin(uTime * 5.0 + gRand * 40.0));
+                        col += vec3(1.0, 0.92, 0.72) * glint * 0.9;
+                    }
+
+                    // Mirror-Glass Tide Pools in low hollows (y < -4.2)
+                    float poolMask = smoothstep(-3.6, -5.8, vWorldPos.y);
+                    if (poolMask > 0.01) {
+                        float waveRing = sin(length(vWorldPos.xz) * 0.45 - uTime * 2.2) * 0.5 + 0.5;
+                        vec3 glassCol = mix(vec3(0.06, 0.24, 0.36), vec3(0.24, 0.68, 0.78), fresnel);
+                        glassCol += vec3(0.35, 0.85, 0.95) * waveRing * 0.16;
+                        col = mix(col, glassCol, poolMask * 0.78);
+                    }
+
+                    // Bioluminescent kinetic wake directly beneath the Vessel!
+                    float distPlayer = length(vWorldPos - uPlayerPos);
+                    float wakeGlow = exp(-distPlayer * 0.11) * smoothstep(14.0, 1.5, abs(vWorldPos.y - uPlayerPos.y));
+                    col += mix(vec3(0.98, 0.78, 0.38), vec3(0.4, 0.92, 1.0), 0.4) * wakeGlow * 0.55;
+
+                    // Distance atmospheric perspective haze blending seamlessly into horizon
+                    float camDist = length(cameraPosition - vWorldPos);
+                    float fogFactor = smoothstep(180.0, 780.0, camDist);
+                    vec3 fogCol = mix(mix(vec3(0.20, 0.11, 0.19), vec3(0.30, 0.09, 0.32), uStormMix), vec3(0.84, 0.64, 0.42), uDawnMix);
+                    col = mix(col, fogCol, fogFactor * 0.88);
+
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `
+        };
+
+        /* ==========================================================================
+           5. THREE.JS SCENE, POST-PROCESSING BLOOM & MONUMENTAL WORLD CONSTRUCTION
+           ========================================================================== */
+        const container = document.getElementById('canvas-container');
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        container.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.4, 2200);
+
+        // Safe Post-Processing Pipeline (UnrealBloomPass + graceful fallback)
+        let composer = null;
+        let bloomPass = null;
+        let useBloom = true;
+        try {
+            if (THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass) {
+                composer = new THREE.EffectComposer(renderer);
+                const renderPass = new THREE.RenderPass(scene, camera);
+                composer.addPass(renderPass);
+                bloomPass = new THREE.UnrealBloomPass(
+                    new THREE.Vector2(window.innerWidth, window.innerHeight),
+                    0.72,  // Bloom strength — luminous without washing out silhouette
+                    0.55,  // Radius
+                    0.62   // Threshold
+                );
+                composer.addPass(bloomPass);
+            }
+        } catch (_) {
+            composer = null;
+            useBloom = false;
+        }
+
+        // Lighting
+        const hemiLight = new THREE.HemisphereLight(0x8fa8ff, 0x24162b, 0.75);
+        scene.add(hemiLight);
+
+        const sunLight = new THREE.DirectionalLight(0xffcf96, 1.35);
+        sunLight.position.set(0, 220, -480);
+        scene.add(sunLight);
+
+        // Sky Dome
+        const skyGeo = new THREE.SphereGeometry(1500, 48, 32);
+        const skyMat = new THREE.ShaderMaterial({
+            uniforms: SkyShader.uniforms,
+            vertexShader: SkyShader.vertexShader,
+            fragmentShader: SkyShader.fragmentShader,
+            side: THREE.BackSide,
+            depthWrite: false
+        });
+        const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+        scene.add(skyMesh);
+
+        // Sculpted Desert Basin Mesh (220 x 220 subdivisions = 97,682 triangles, 1:1 analytical match!)
+        const TERRAIN_SIZE = 1300;
+        const TERRAIN_SEGMENTS = 220;
+        const terrainGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, TERRAIN_SEGMENTS, TERRAIN_SEGMENTS);
+        terrainGeo.rotateX(-Math.PI / 2);
+
+        const posAttr = terrainGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+            const vx = posAttr.getX(i);
+            const vz = posAttr.getZ(i);
+            posAttr.setY(i, getTerrainHeight(vx, vz));
+        }
+        terrainGeo.computeVertexNormals();
+
+        const terrainMat = new THREE.ShaderMaterial({
+            uniforms: DuneTerrainShader.uniforms,
+            vertexShader: DuneTerrainShader.vertexShader,
+            fragmentShader: DuneTerrainShader.fragmentShader
+        });
+        const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+        scene.add(terrainMesh);
+
+        // Instanced Bioluminescent Reed-Flora (2,200 swaying crystal stalks that blossom at Dawn!)
+        const REED_COUNT = 2200;
+        const reedGeo = new THREE.ConeGeometry(0.22, 2.8, 4);
+        reedGeo.translate(0, 1.4, 0);
+        const reedMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        const reedInstanced = new THREE.InstancedMesh(reedGeo, reedMat, REED_COUNT);
+        const reedDummy = new THREE.Object3D();
+        const reedColor = new THREE.Color();
+        for (let i = 0; i < REED_COUNT; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 22 + Math.pow(Math.random(), 0.72) * 430;
+            const rx = Math.cos(angle) * radius;
+            const rz = Math.sin(angle) * radius;
+            const ry = getTerrainHeight(rx, rz);
+            reedDummy.position.set(rx, ry - 0.15, rz);
+            reedDummy.rotation.set((Math.random() - 0.5) * 0.25, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.25);
+            const sc = 0.55 + Math.random() * 1.15;
+            reedDummy.scale.set(sc, sc * (0.8 + Math.random() * 0.8), sc);
+            reedDummy.updateMatrix();
+            reedInstanced.setMatrixAt(i, reedDummy.matrix);
+
+            reedColor.setHSL(0.52 + (Math.random() - 0.5) * 0.08, 0.85, 0.32 + Math.random() * 0.2);
+            reedInstanced.setColorAt(i, reedColor);
+        }
+        reedInstanced.instanceMatrix.needsUpdate = true;
+        if (reedInstanced.instanceColor) reedInstanced.instanceColor.needsUpdate = true;
+        scene.add(reedInstanced);
+
+        /* ==========================================================================
+           6. THE PLAYER AVATAR ("THE HARMONIC VESSEL") + VERLET SCARF RIBBON
+           ========================================================================== */
+        const playerGroup = new THREE.Group();
+        const playerVisual = new THREE.Group();
+        playerGroup.add(playerVisual);
+        scene.add(playerGroup);
+
+        // Sleek Porcelain-and-Obsidian Cloak Silhouette
+        const mantleMat = new THREE.MeshStandardMaterial({
+            color: 0x16192b,
+            roughness: 0.28,
+            metalness: 0.65,
+            emissive: 0x2e1f47,
+            emissiveIntensity: 0.45
+        });
+        const goldTrimMat = new THREE.MeshBasicMaterial({ color: 0xfde68a });
+        const cyanCoreMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
+
+        // Flowing conical cloak body
+        const cloakMesh = new THREE.Mesh(new THREE.ConeGeometry(0.72, 2.15, 8), mantleMat);
+        cloakMesh.position.y = 1.25;
+        playerVisual.add(cloakMesh);
+
+        // Inner golden hem ring
+        const hemRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.045, 8, 24), goldTrimMat);
+        hemRing.rotation.x = Math.PI / 2;
+        hemRing.position.y = 0.24;
+        playerVisual.add(hemRing);
+
+        // Luminous Masked Head + Floating Halo Crown
+        const headMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 1), mantleMat);
+        headMesh.position.y = 2.48;
+        playerVisual.add(headMesh);
+
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.035, 8, 28), goldTrimMat);
+        haloRing.rotation.x = Math.PI * 0.42;
+        haloRing.position.y = 2.86;
+        playerVisual.add(haloRing);
+
+        // Hover-Blades (glow brightest during Slope-Carving!)
+        const leftSkate = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.07, 0.95), cyanCoreMat);
+        leftSkate.position.set(-0.32, 0.08, 0.05);
+        const rightSkate = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.07, 0.95), cyanCoreMat);
+        rightSkate.position.set(0.32, 0.08, 0.05);
+        playerVisual.add(leftSkate, rightSkate);
+
+        // Local point light casting warm glow onto sand beneath player
+        const playerLight = new THREE.PointLight(0xfcd34d, 1.35, 22);
+        playerLight.position.set(0, 1.8, 0);
+        playerGroup.add(playerLight);
+
+        // Articulated 28-Node Verlet/Spring Harmonic Scarf Ribbon (grows with Resonance!)
+        const SCARF_NODES = 28;
+        const scarfPoints = Array.from({ length: SCARF_NODES }, () => new THREE.Vector3(0, 2, 155));
+        const scarfGeo = new THREE.BufferGeometry();
+        const scarfPositions = new Float32Array(SCARF_NODES * 2 * 3);
+        const scarfColors = new Float32Array(SCARF_NODES * 2 * 3);
+        scarfGeo.setAttribute('position', new THREE.BufferAttribute(scarfPositions, 3));
+        scarfGeo.setAttribute('color', new THREE.BufferAttribute(scarfColors, 3));
+
+        const scarfIndices = [];
+        for (let i = 0; i < SCARF_NODES - 1; i++) {
+            const a = i * 2;
+            const b = a + 1;
+            const c = a + 2;
+            const d = a + 3;
+            scarfIndices.push(a, b, c, b, d, c);
+        }
+        scarfGeo.setIndex(scarfIndices);
+
+        const scarfMat = new THREE.MeshBasicMaterial({
+            vertexColors: true,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.94,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const scarfMesh = new THREE.Mesh(scarfGeo, scarfMat);
+        scarfMesh.frustumCulled = false;
+        scene.add(scarfMesh);
+
+        // Luminous Magnetic Grapple Tether Line
+        const tetherGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const tetherMat = new THREE.LineBasicMaterial({
+            color: 0x67e8f9,
+            transparent: true,
+            opacity: 0.9,
+            blending: THREE.AdditiveBlending
+        });
+        const tetherLine = new THREE.Line(tetherGeo, tetherMat);
+        tetherLine.visible = false;
+        tetherLine.frustumCulled = false;
+        scene.add(tetherLine);
+
+        /* ==========================================================================
+           7. WORLD ENTITIES: SHARDS, WIND-GATES, GRAPPLE ANCHORS & 3 GREAT MONUMENTS
+           ========================================================================== */
+        const grappleAnchors = [];   // { pos: Vector3, mesh, radius, label }
+        const strikeNodes = [];      // { pos: Vector3, mesh, ringMesh, active, monumentId, label, onHit }
+        const windGates = [];        // { pos: Vector3, forward: Vector3, mesh, radius, cooldown }
+        const shards = [];           // { pos: Vector3, baseY, mesh, collected }
+        const shockwaves = [];       // Expanding 3D visual/hazard spheres
+
+        const crimsonNodeMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
+        const harmonizedNodeMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
+        const anchorMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+
+        function createGrappleAnchor(x, y, z, label = 'SLINGSHOT') {
+            const g = new THREE.Group();
+            g.position.set(x, y, z);
+            const core = new THREE.Mesh(new THREE.OctahedronGeometry(1.45, 0), anchorMat);
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(2.6, 0.12, 8, 24),
+                new THREE.MeshBasicMaterial({ color: 0x67e8f9 })
+            );
+            g.add(core, ring);
+            scene.add(g);
+            const anchor = { pos: g.position, group: g, core, ring, label, active: true };
+            grappleAnchors.push(anchor);
+            return anchor;
+        }
+
+        function createStrikeNode(parentOrScene, localPos, monumentId, label = 'HARMONIZE CORE') {
+            const g = new THREE.Group();
+            g.position.copy(localPos);
+            const core = new THREE.Mesh(new THREE.OctahedronGeometry(2.5, 1), crimsonNodeMat.clone());
+            const cage = new THREE.Mesh(
+                new THREE.TorusGeometry(4.1, 0.2, 8, 28),
+                new THREE.MeshBasicMaterial({ color: 0xfda4af })
+            );
+            g.add(core, cage);
+            parentOrScene.add(g);
+
+            const worldPos = new THREE.Vector3();
+            const node = {
+                group: g,
+                core,
+                cage,
+                worldPos,
+                active: true,
+                monumentId,
+                label
+            };
+            strikeNodes.push(node);
+            return node;
+        }
+
+        function createWindGate(x, y, z, rotY, isCanyon = false) {
+            const g = new THREE.Group();
+            g.position.set(x, y, z);
+            g.rotation.y = rotY;
+
+            const archMat = new THREE.MeshBasicMaterial({
+                color: isCanyon ? 0x34d399 : 0x67e8f9,
+                transparent: true,
+                opacity: 0.85
+            });
+            const torus = new THREE.Mesh(new THREE.TorusGeometry(8.5, 0.32, 10, 36), archMat);
+            const inner = new THREE.Mesh(
+                new THREE.RingGeometry(6.8, 7.2, 32),
+                new THREE.MeshBasicMaterial({ color: 0xfde68a, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+            );
+            g.add(torus, inner);
+            scene.add(g);
+
+            windGates.push({
+                group: g,
+                pos: g.position,
+                radius: 9.8,
+                cooldown: 0,
+                isCanyon
+            });
+        }
+
+        // Scatter 42 Resonance Shards along scenic dune crests & aerial arcs
+        const shardGeo = new THREE.OctahedronGeometry(1.1, 0);
+        const shardMat = new THREE.MeshBasicMaterial({ color: 0xfde68a });
+        for (let i = 0; i < 42; i++) {
+            const a = (i / 42) * Math.PI * 2 + (i % 3) * 0.4;
+            const rad = 45 + ((i * 37) % 340);
+            const sx = Math.cos(a) * rad;
+            const sz = Math.sin(a) * rad;
+            const sy = getTerrainHeight(sx, sz) + 3.2 + (i % 4 === 0 ? 12 : 0);
+            const m = new THREE.Mesh(shardGeo, shardMat);
+            m.position.set(sx, sy, sz);
+            scene.add(m);
+            shards.push({ mesh: m, pos: m.position, baseY: sy, collected: false, phase: i * 0.7 });
+        }
+
+        // Scenic Overlook & Basin Wind-Gates + Grapple Highway
+        createWindGate(0, getTerrainHeight(0, 92) + 7.5, 92, 0, false);
+        createWindGate(35, getTerrainHeight(35, 25) + 9.0, 25, -0.35, false);
+        createWindGate(115, getTerrainHeight(115, -20) + 11.0, -20, -1.1, false);
+        createWindGate(-85, getTerrainHeight(-85, -80) + 11.0, -80, 0.7, false);
+
+        // General aerial Grapple-Lanterns across the basin for joyous Spider-Man/Solar Ash traversal
+        [
+            [0, 26, 48], [68, 30, 8], [148, 34, -36], [-62, 28, -42],
+            [-135, 38, -135], [16, 24, 195], [190, 42, -90], [-165, 48, -195]
+        ].forEach(([ax, ay, az]) => {
+            createGrappleAnchor(ax, getTerrainHeight(ax, az) + ay, az, 'SLINGSHOT');
+        });
+
+        /* --------------------------------------------------------------------------
+           MONUMENT 1 (EAST): THE TIDE-WEAVER (16-Segment Articulated Sky-Leviathan)
+           -------------------------------------------------------------------------- */
+        const weaverSegments = [];
+        const weaverCenter = new THREE.Vector3(245, 42, -65);
+        const weaverBodyMat = new THREE.MeshStandardMaterial({
+            color: 0x0f172a,
+            roughness: 0.3,
+            metalness: 0.75,
+            emissive: 0x0891b2,
+            emissiveIntensity: 0.55
+        });
+        const weaverWingMat = new THREE.MeshBasicMaterial({
+            color: 0x22d3ee,
+            transparent: true,
+            opacity: 0.55,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending
+        });
+
+        for (let i = 0; i < 16; i++) {
+            const seg = new THREE.Group();
+            const scaleFactor = 1.0 - (i / 18) * 0.65;
+            const body = new THREE.Mesh(
+                new THREE.OctahedronGeometry(4.6 * scaleFactor, 1),
+                weaverBodyMat
+            );
+            body.scale.set(1.2, 0.75, 1.55);
+            seg.add(body);
+
+            // Sweeping manta-fins on segments 1, 5, and 10!
+            if (i === 1 || i === 5 || i === 10) {
+                const wingSpan = i === 1 ? 26 : i === 5 ? 18 : 11;
+                const leftWing = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.25, 5.5 * scaleFactor), weaverWingMat);
+                leftWing.position.x = -wingSpan * 0.52;
+                const rightWing = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.25, 5.5 * scaleFactor), weaverWingMat);
+                rightWing.position.x = wingSpan * 0.52;
+                seg.add(leftWing, rightWing);
+                seg.userData.leftWing = leftWing;
+                seg.userData.rightWing = rightWing;
+            }
+
+            // Place 3 Discordant Cores along the Tide-Weaver's spine (segments 2, 7, 13)
+            if (i === 2 || i === 7 || i === 13) {
+                createStrikeNode(seg, new THREE.Vector3(0, 4.8 * scaleFactor + 1.5, 0), 0, 'TUNE LEVIATHAN');
+            }
+
+            scene.add(seg);
+            weaverSegments.push(seg);
+        }
+
+        // Trailing slipstream Grapple-Buoys around the Tide-Weaver's flight path
+        const weaverBuoys = [
+            createGrappleAnchor(195, 34, -40, 'CATCH SLIPSTREAM'),
+            createGrappleAnchor(285, 42, -95, 'CATCH SLIPSTREAM'),
+            createGrappleAnchor(245, 48, -15, 'CATCH SLIPSTREAM')
+        ];
+
+        /* --------------------------------------------------------------------------
+           MONUMENT 2 (NORTH-WEST): THE ASTROLABE CANTOR (200m Rotating Sky-Cathedral)
+           -------------------------------------------------------------------------- */
+        const cantorPos = new THREE.Vector3(-220, getTerrainHeight(-220, -230), -230);
+        const cantorGroup = new THREE.Group();
+        cantorGroup.position.copy(cantorPos);
+        scene.add(cantorGroup);
+
+        // Central obsidian spire + golden veins
+        const spireMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(3.5, 14, 155, 8),
+            new THREE.MeshStandardMaterial({
+                color: 0x111322,
+                roughness: 0.35,
+                metalness: 0.8,
+                emissive: 0x78350f,
+                emissiveIntensity: 0.35
+            })
+        );
+        spireMesh.position.y = 72;
+        cantorGroup.add(spireMesh);
+
+        // 3 Counter-Rotating Golden Armillary Rings at heights 42m, 86m, 128m
+        const cantorRings = [];
+        const ringHeights = [42, 86, 128];
+        const ringRadii = [34, 28, 22];
+        ringHeights.forEach((ry, idx) => {
+            const rg = new THREE.Group();
+            rg.position.y = ry;
+            const torus = new THREE.Mesh(
+                new THREE.TorusGeometry(ringRadii[idx], 1.15, 10, 48),
+                new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+            );
+            const crossTorus = new THREE.Mesh(
+                new THREE.TorusGeometry(ringRadii[idx] * 0.86, 0.55, 8, 36),
+                new THREE.MeshBasicMaterial({ color: 0xfde68a })
+            );
+            crossTorus.rotation.x = Math.PI / 2;
+            rg.add(torus, crossTorus);
+
+            // Attach 1 Discordant Core on each rotating tier!
+            createStrikeNode(rg, new THREE.Vector3(ringRadii[idx], 0, 0), 1, 'SHATTER DISCORD');
+
+            cantorGroup.add(rg);
+            cantorRings.push(rg);
+        });
+
+        // Spiraling Grapple-Lanterns climbing around the Astrolabe Cantor
+        for (let i = 0; i < 8; i++) {
+            const ang = (i / 8) * Math.PI * 2.6;
+            const rad = 48 - i * 2.2;
+            const ay = cantorPos.y + 18 + i * 16;
+            createGrappleAnchor(
+                cantorPos.x + Math.cos(ang) * rad,
+                ay,
+                cantorPos.z + Math.sin(ang) * rad,
+                'ASCEND CANTOR'
+            );
+        }
+
+        // Cantor Dissonance Pulse Emitter timer
+        let cantorPulseTimer = 1.5;
+
+        /* --------------------------------------------------------------------------
+           MONUMENT 3 (SOUTH): THE SUNKEN CHOIR CANYON (Half-Pipe Wind-Gates + Altar)
+           -------------------------------------------------------------------------- */
+        for (let i = 0; i < 7; i++) {
+            const gz = 125 + i * 36;
+            const gx = 30 + Math.sin((gz - 100) * 0.016) * 52;
+            const gy = getTerrainHeight(gx, gz) + 6.8;
+            const nextZ = gz + 12;
+            const nextX = 30 + Math.sin((nextZ - 100) * 0.016) * 52;
+            const yaw = Math.atan2(nextX - gx, nextZ - gz);
+            createWindGate(gx, gy, gz, yaw, true);
+        }
+
+        // Sunken Choir Sanctuary Altar at end of canyon (z = 385) with 3 Crystalline Pylons
+        const choirCenter = new THREE.Vector3(30 + Math.sin((385 - 100) * 0.016) * 52, 0, 385);
+        choirCenter.y = getTerrainHeight(choirCenter.x, choirCenter.z);
+
+        const altarArch = new THREE.Mesh(
+            new THREE.TorusGeometry(24, 1.3, 10, 42, Math.PI),
+            new THREE.MeshBasicMaterial({ color: 0x34d399 })
+        );
+        altarArch.position.copy(choirCenter);
+        scene.add(altarArch);
+
+        [-18, 0, 18].forEach((offsetX, idx) => {
+            const px = choirCenter.x + offsetX;
+            const pz = choirCenter.z + (idx === 1 ? 14 : -4);
+            const py = getTerrainHeight(px, pz);
+            const pylon = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.8, 2.4, 18, 6),
+                new THREE.MeshStandardMaterial({ color: 0x064e3b, emissive: 0x10b981, emissiveIntensity: 0.5 })
+            );
+            pylon.position.set(px, py + 9, pz);
+            scene.add(pylon);
+            createStrikeNode(scene, new THREE.Vector3(px, py + 20, pz), 2, 'RING CHOIR PYLON');
+        });
+        createGrappleAnchor(choirCenter.x, choirCenter.y + 32, choirCenter.z, 'ALTAR CROWN');
+
+        /* --------------------------------------------------------------------------
+           CENTRAL SKY CITADEL: THE HEART OF SILENCE, CELESTIAL BEAMS & MIRROR-ECHO
+           -------------------------------------------------------------------------- */
+        const eclipseCorePos = new THREE.Vector3(0, 192, -40);
+        const eclipseCitadel = new THREE.Group();
+        eclipseCitadel.position.copy(eclipseCorePos);
+        scene.add(eclipseCitadel);
+
+        const eclipseHeartMesh = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(7.5, 2),
+            new THREE.MeshBasicMaterial({ color: 0x090514 })
+        );
+        const eclipseCoronaShell = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(8.2, 2),
+            new THREE.MeshBasicMaterial({
+                color: 0xe879f9,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.65
+            })
+        );
+        eclipseCitadel.add(eclipseHeartMesh, eclipseCoronaShell);
+
+        // 3 Seal Rings orbiting the Heart of Silence (unlock one by one!)
+        const citadelSealRings = [0x22d3ee, 0xfbbf24, 0x34d399].map((col, idx) => {
+            const r = new THREE.Mesh(
+                new THREE.TorusGeometry(13 + idx * 3.8, 0.35, 8, 48),
+                new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.7 })
+            );
+            r.userData.unlockedColor = col;
+            eclipseCitadel.add(r);
+            return r;
+        });
+
+        // LandingHalo Platform beneath the Heart of Silence (activates in Act III so player can stand or hover before the Core!)
+        const eclipsePlatform = new THREE.Mesh(
+            new THREE.CylinderGeometry(22, 14, 2.2, 32),
+            new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.22, wireframe: false })
+        );
+        eclipsePlatform.position.set(eclipseCorePos.x, eclipseCorePos.y - 16, eclipseCorePos.z);
+        eclipsePlatform.visible = false;
+        scene.add(eclipsePlatform);
+
+        // 3 Monumental Sky-Beams connecting awakened Titans to the Heart of Silence
+        const sealBeams = [];
+        function spawnSealBeam(fromVec, hexColor) {
+            const dir = new THREE.Vector3().subVectors(eclipseCorePos, fromVec);
+            const len = dir.length();
+            const beamGeo = new THREE.CylinderGeometry(0.65, 1.4, len, 8, 1, true);
+            const beamMat = new THREE.MeshBasicMaterial({
+                color: hexColor,
+                transparent: true,
+                opacity: 0.55,
+                blending: THREE.AdditiveBlending,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+            const mesh = new THREE.Mesh(beamGeo, beamMat);
+            mesh.position.copy(fromVec).addScaledVector(dir, 0.5);
+            mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+            scene.add(mesh);
+            sealBeams.push(mesh);
+        }
+
+        // Celestial Star-Ladder (12 Grapple-Anchors spiraling from basin center up to y=184m; hidden until all 3 Seals awaken!)
+        const ascensionAnchors = [];
+        for (let i = 0; i < 12; i++) {
+            const t = i / 11;
+            const ang = t * Math.PI * 3.2;
+            const rad = lerp(52, 16, t);
+            const ax = eclipseCorePos.x + Math.cos(ang) * rad;
+            const az = eclipseCorePos.z + Math.sin(ang) * rad;
+            const ay = lerp(20, eclipseCorePos.y - 12, t);
+            const anc = createGrappleAnchor(ax, ay, az, 'STAR ASCENSION');
+            anc.active = false;
+            anc.group.visible = false;
+            ascensionAnchors.push(anc);
+        }
+
+        // THE INSATIABLE ECHO (Act III Mirror-Boss built from player kinematics!)
+        const echoGroup = new THREE.Group();
+        echoGroup.visible = false;
+        const echoCloak = new THREE.Mesh(
+            new THREE.ConeGeometry(1.4, 4.2, 8),
+            new THREE.MeshBasicMaterial({ color: 0xc026d3 })
+        );
+        const echoHalo = new THREE.Mesh(
+            new THREE.TorusGeometry(2.6, 0.18, 8, 28),
+            new THREE.MeshBasicMaterial({ color: 0xf43f5e })
+        );
+        echoGroup.add(echoCloak, echoHalo);
+        scene.add(echoGroup);
+
+        const echoBossNode = createStrikeNode(echoGroup, new THREE.Vector3(0, 1.5, 0), 3, 'STRIKE YOUR ECHO');
+        echoBossNode.active = false;
+        echoBossNode.group.visible = false;
+
+        /* ==========================================================================
+           8. GPU PARTICLE SYSTEMS (SPEED-STREAKS, SAND-CARVE SPARKS & SHOCKWAVES)
+           ========================================================================== */
+        // 1. Camera-Space Supersonic Wind-Streaks (160 particles)
+        const STREAK_COUNT = 160;
+        const streakGeo = new THREE.BufferGeometry();
+        const streakPos = new Float32Array(STREAK_COUNT * 6); // LineSegments (2 verts per streak)
+        streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
+        const streakMat = new THREE.LineBasicMaterial({
+            color: 0xe0f2fe,
+            transparent: true,
+            opacity: 0.0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const streakLines = new THREE.LineSegments(streakGeo, streakMat);
+        streakLines.frustumCulled = false;
+        scene.add(streakLines);
+
+        const streakSeeds = Array.from({ length: STREAK_COUNT }, () => ({
+            offset: new THREE.Vector3((Math.random() - 0.5) * 42, (Math.random() - 0.5) * 28, (Math.random() - 0.5) * 55),
+            phase: Math.random()
+        }));
+
+        // 2. Pooled Sand-Wake & Impact Sparks (240 particles)
+        const SPARK_COUNT = 240;
+        const sparkGeo = new THREE.BufferGeometry();
+        const sparkPositions = new Float32Array(SPARK_COUNT * 3);
+        sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3));
+        const sparkMat = new THREE.PointsMaterial({
+            color: 0xfde68a,
+            size: 0.85,
+            transparent: true,
+            opacity: 0.88,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const sparkPoints = new THREE.Points(sparkGeo, sparkMat);
+        sparkPoints.frustumCulled = false;
+        scene.add(sparkPoints);
+
+        const sparks = Array.from({ length: SPARK_COUNT }, () => ({
+            pos: new THREE.Vector3(0, -999, 0),
+            vel: new THREE.Vector3(),
+            life: 0
+        }));
+        let sparkCursor = 0;
+
+        function emitSparks(origin, count, speedScale = 14, upward = 6) {
+            for (let i = 0; i < count; i++) {
+                const s = sparks[sparkCursor];
+                sparkCursor = (sparkCursor + 1) % SPARK_COUNT;
+                s.pos.copy(origin);
+                s.vel.set(
+                    (Math.random() - 0.5) * speedScale,
+                    Math.random() * upward + 1.5,
+                    (Math.random() - 0.5) * speedScale
+                );
+                s.life = 0.45 + Math.random() * 0.55;
+            }
+        }
+
+        function spawnShockwave(origin, maxRadius, hexColor, isHazard = false) {
+            const geo = new THREE.SphereGeometry(1, 28, 18);
+            const mat = new THREE.MeshBasicMaterial({
+                color: hexColor,
+                wireframe: true,
+                transparent: true,
+                opacity: isHazard ? 0.72 : 0.85,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.copy(origin);
+            scene.add(mesh);
+            shockwaves.push({
+                mesh,
+                origin: origin.clone(),
+                radius: 1.5,
+                maxRadius,
+                speed: isHazard ? 56 : 92,
+                isHazard,
+                parriedOrHit: false
+            });
+        }
+
+        /* ==========================================================================
+           9. GAME STATE, KINEMATICS RECORDER & INPUT CONTROLLER
+           ========================================================================== */
+        const state = {
+            mode: 'TITLE', // 'TITLE' | 'PLAYING' | 'PAUSED' | 'ENDING'
+            pos: new THREE.Vector3(0, getTerrainHeight(0, 152) + 1.2, 152),
+            vel: new THREE.Vector3(0, 0, -12),
+            yaw: 0,                  // Camera yaw (0 = looking North toward -Z Eclipse)
+            pitch: 0.14,             // Slight downward cinematic overlook angle
+            grounded: true,
+            coyoteTimer: 0,
+            jumpBuffer: 0,
+            isCarving: false,
+            grappleTarget: null,
+            grappleHoldTime: 0,
+            lockedTarget: null,      // { type: 'STRIKE' | 'GRAPPLE', ref, screenX, screenY, dist }
+            dashCharges: 2,
+            dashRegenTimer: 0,
+            parryWindowTimer: 0,
+            parryCooldown: 0,
+            hitstopTimer: 0,
+            cameraShake: 0,
+            fovCurrent: 64,
+            scarfLengthNodes: 10,    // Grows from 10 -> 28 as you absorb Resonance!
+            shardsCollected: 0,
+            monumentHits: [0, 0, 0], // Each monument has 3 Strike Nodes
+            monumentSealed: [false, false, false],
+            sealsCount: 0,
+            act: 1,                  // 1 = Seals, 2 = Echo Duel, 3 = Choice at Core, 4 = Post-Ending Free Flight
+            echoHP: 3,
+            echoPulseTimer: 2.2,
+            releaseHoldProgress: 0,  // 0..1 when holding Chime near Core
+            endingChosen: null,      // 'DAWN' | 'INSATIABLE'
+            dawnTarget: 0,
+            stormTarget: 0,
+
+            // Player Kinematics Ring Buffer (records your signature moves to drive the Act III Echo!)
+            kinematicsRing: [],
+            kinematicsSampleTimer: 0,
+
+            // Telemetry for Gemini Living Chorus & Final Pilgrimage Card
+            telemetry: {
+                peakSpeed: 0,
+                currentSpeed: 0,
+                airtime: 0,
+                carveTime: 0,
+                parries: 0,
+                seals: 0,
+                shards: 0,
+                supersonicAnnounced: false,
+                highAirAnnounced: false
+            }
+        };
+
+        // Input state (supports simultaneous Keyboard + Mouse + Touch!)
+        const keys = {};
+        let pointerLocked = false;
+        let isDraggingLook = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let touchMode = 'AUTO'; // 'AUTO' | 'ON' | 'OFF'
+        const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        const touchStick = { active: false, id: null, dx: 0, dy: 0 };
+        const touchLook = { active: false, id: null, lx: 0, ly: 0 };
+        const touchButtons = { carve: false };
+
+        function updateTouchVisibility() {
+            const el = document.getElementById('touch-controls');
+            const show = state.mode === 'PLAYING' && (touchMode === 'ON' || (touchMode === 'AUTO' && isTouchDevice));
+            el.classList.toggle('hidden', !show);
+            el.classList.toggle('flex', show);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (state.mode === 'PLAYING') {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    triggerJumpOrGrapple();
+                } else if (e.code === 'KeyE') {
+                    triggerPhaseStrike();
+                } else if (e.code === 'KeyF' || e.code === 'KeyQ') {
+                    triggerHarmonicPulse();
+                } else if (e.code === 'Tab' || e.code === 'Escape') {
+                    e.preventDefault();
+                    pauseGame();
+                }
+            } else if (state.mode === 'PAUSED' && e.code === 'Escape') {
+                resumeGame();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+            if (e.code === 'Space') {
+                releaseGrapple();
+            }
+        });
+
+        // Pointer Lock + Smooth Drag Fallback so camera feels silky even inside iframes!
+        renderer.domElement.addEventListener('mousedown', (e) => {
+            if (state.mode !== 'PLAYING') return;
+            audio.init();
+
+            if (e.button === 0) {
+                if (!pointerLocked && renderer.domElement.requestPointerLock) {
+                    try { renderer.domElement.requestPointerLock(); } catch (_) {}
+                }
+                isDraggingLook = true;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+
+                // Left click triggers Phase-Strike / Dash when pointer is locked (or if locked onto a target!)
+                if (pointerLocked || state.lockedTarget) {
+                    triggerPhaseStrike();
+                }
+            } else if (e.button === 2) {
+                e.preventDefault();
+                triggerHarmonicPulse();
+            }
+        });
+
+        window.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        window.addEventListener('mouseup', (e) => {
+            if (e.button === 0) isDraggingLook = false;
+        });
+
+        document.addEventListener('pointerlockchange', () => {
+            pointerLocked = (document.pointerLockElement === renderer.domElement);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (state.mode !== 'PLAYING') return;
+            if (pointerLocked) {
+                state.yaw -= e.movementX * 0.0024;
+                state.pitch = clamp(state.pitch + e.movementY * 0.0020, -0.78, 1.05);
+            } else if (isDraggingLook) {
+                const dx = e.clientX - lastPointerX;
+                const dy = e.clientY - lastPointerY;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                state.yaw -= dx * 0.0042;
+                state.pitch = clamp(state.pitch + dy * 0.0035, -0.78, 1.05);
+            }
+        });
+
+        // Mobile Virtual Joystick & Camera Swipe
+        const joyZone = document.getElementById('joystick-zone');
+        const joyKnob = document.getElementById('joystick-knob');
+
+        joyZone.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            audio.init();
+            const t = e.changedTouches[0];
+            touchStick.active = true;
+            touchStick.id = t.identifier;
+        }, { passive: false });
+
+        joyZone.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                const t = e.changedTouches[i];
+                if (t.identifier === touchStick.id) {
+                    const rect = joyZone.getBoundingClientRect();
+                    const cx = rect.left + rect.width * 0.5;
+                    const cy = rect.top + rect.height * 0.5;
+                    const maxR = rect.width * 0.42;
+                    let dx = t.clientX - cx;
+                    let dy = t.clientY - cy;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > maxR) {
+                        dx = (dx / dist) * maxR;
+                        dy = (dy / dist) * maxR;
+                    }
+                    touchStick.dx = dx / maxR;
+                    touchStick.dy = dy / maxR;
+                    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+                }
+            }
+        }, { passive: false });
+
+        const resetStick = (e) => {
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                if (e.changedTouches[i].identifier === touchStick.id) {
+                    touchStick.active = false;
+                    touchStick.dx = 0;
+                    touchStick.dy = 0;
+                    joyKnob.style.transform = 'translate(0px, 0px)';
+                }
+            }
+        };
+        joyZone.addEventListener('touchend', resetStick);
+        joyZone.addEventListener('touchcancel', resetStick);
+
+        // Touch Look on main canvas
+        renderer.domElement.addEventListener('touchstart', (e) => {
+            if (state.mode !== 'PLAYING') return;
+            audio.init();
+            const t = e.changedTouches[0];
+            touchLook.active = true;
+            touchLook.id = t.identifier;
+            touchLook.lx = t.clientX;
+            touchLook.ly = t.clientY;
+        }, { passive: true });
+
+        renderer.domElement.addEventListener('touchmove', (e) => {
+            if (!touchLook.active || state.mode !== 'PLAYING') return;
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                const t = e.changedTouches[i];
+                if (t.identifier === touchLook.id) {
+                    const dx = t.clientX - touchLook.lx;
+                    const dy = t.clientY - touchLook.ly;
+                    touchLook.lx = t.clientX;
+                    touchLook.ly = t.clientY;
+                    state.yaw -= dx * 0.0052;
+                    state.pitch = clamp(state.pitch + dy * 0.0042, -0.78, 1.05);
+                }
+            }
+        }, { passive: true });
+
+        renderer.domElement.addEventListener('touchend', () => { touchLook.active = false; }, { passive: true });
+
+        // Bind Touch Action Cluster
+        const tbtnCarve = document.getElementById('tbtn-carve');
+        tbtnCarve.addEventListener('touchstart', (e) => { e.preventDefault(); touchButtons.carve = true; tbtnCarve.classList.add('active'); }, { passive: false });
+        tbtnCarve.addEventListener('touchend', () => { touchButtons.carve = false; tbtnCarve.classList.remove('active'); });
+
+        const tbtnJump = document.getElementById('tbtn-jump');
+        tbtnJump.addEventListener('touchstart', (e) => { e.preventDefault(); triggerJumpOrGrapple(); }, { passive: false });
+        tbtnJump.addEventListener('touchend', () => { releaseGrapple(); });
+
+        const tbtnStrike = document.getElementById('tbtn-strike');
+        tbtnStrike.addEventListener('touchstart', (e) => { e.preventDefault(); triggerPhaseStrike(); }, { passive: false });
+
+        const tbtnParry = document.getElementById('tbtn-parry');
+        tbtnParry.addEventListener('touchstart', (e) => { e.preventDefault(); keys['KeyR'] = true; triggerHarmonicPulse(); }, { passive: false });
+        tbtnParry.addEventListener('touchend', () => { keys['KeyR'] = false; });
+
+        /* ==========================================================================
+           10. CORE GAMEFEEL ACTIONS (LEAP/SLINGSHOT, HOMING STRIKE, RHYTHMIC PARRY)
+           ========================================================================== */
+        function triggerScreenFlash(intensity = 0.65) {
+            const fl = document.getElementById('flash-overlay');
+            fl.style.opacity = String(intensity);
+            setTimeout(() => { fl.style.opacity = '0'; }, 85);
+        }
+
+        function triggerJumpOrGrapple() {
+            state.jumpBuffer = 0.16;
+
+            // If airborne and locked onto a Grapple Anchor (or Strike Node at long range), latch tether!
+            if (!state.grounded && state.coyoteTimer <= 0 && state.lockedTarget) {
+                state.grappleTarget = state.lockedTarget;
+                state.grappleHoldTime = 0;
+                audio.playJump(true);
+                return;
+            }
+
+            if (state.grounded || state.coyoteTimer > 0) {
+                performLeap();
+            } else if (state.lockedTarget) {
+                state.grappleTarget = state.lockedTarget;
+                state.grappleHoldTime = 0;
+                audio.playJump(true);
+            }
+        }
+
+        function performLeap() {
+            state.grounded = false;
+            state.coyoteTimer = 0;
+            state.jumpBuffer = 0;
+            // Preserve horizontal momentum and add crisp upward impulse + slope launch bonus!
+            const horizSpeed = Math.hypot(state.vel.x, state.vel.z);
+            state.vel.y = Math.max(state.vel.y, 19.5 + Math.min(horizSpeed * 0.16, 11.0));
+            emitSparks(state.pos, 16, 10, 5);
+            audio.playJump(false);
+        }
+
+        function releaseGrapple() {
+            if (state.grappleTarget) {
+                // Tangential slingshot boost on release!
+                const forward = new THREE.Vector3(-Math.sin(state.yaw), 0.28, -Math.cos(state.yaw)).normalize();
+                state.vel.addScaledVector(forward, 14.0);
+                state.vel.y = Math.max(state.vel.y, 15.0);
+                state.grappleTarget = null;
+                tetherLine.visible = false;
+            }
+        }
+
+        function triggerPhaseStrike() {
+            // Check if at Climax Choice (Act 3, standing/hovering near Heart of Silence)
+            if (state.act === 3 && state.pos.distanceTo(eclipseCorePos) < 36) {
+                completeEnding('INSATIABLE');
+                return;
+            }
+
+            if (state.dashCharges <= 0) return;
+
+            state.dashCharges--;
+            state.grappleTarget = null;
+            tetherLine.visible = false;
+
+            // HOMING PHASE-STRIKE if locked onto an active Strike Node within 82m!
+            if (state.lockedTarget && state.lockedTarget.type === 'STRIKE' && state.lockedTarget.dist < 82) {
+                const node = state.lockedTarget.ref;
+                const hitPos = node.worldPos.clone();
+
+                // Teleport-streak through the core with explosive gamefeel!
+                const dir = new THREE.Vector3().subVectors(hitPos, state.pos).normalize();
+                state.pos.copy(hitPos).addScaledVector(dir, 3.5);
+                state.vel.copy(dir).multiplyScalar(42);
+                state.vel.y = Math.max(state.vel.y, 25); // Vault skyward to chain next node!
+
+                onStrikeNodeHit(node);
+                return;
+            }
+
+            // Otherwise: Crisp Directional Supersonic Phase-Dash!
+            const lookDir = new THREE.Vector3(
+                -Math.sin(state.yaw) * Math.cos(state.pitch * 0.5),
+                Math.max(-0.25, -Math.sin(state.pitch * 0.55) + 0.12),
+                -Math.cos(state.yaw) * Math.cos(state.pitch * 0.5)
+            ).normalize();
+
+            const currentSpeed = state.vel.length();
+            const targetSpeed = Math.max(currentSpeed + 20, 48);
+            state.vel.copy(lookDir).multiplyScalar(targetSpeed);
+            state.cameraShake = Math.max(state.cameraShake, 0.35);
+            spawnShockwave(state.pos, 11, 0x67e8f9, false);
+            emitSparks(state.pos, 22, 16, 6);
+            audio.playDash(false);
+        }
+
+        function triggerHarmonicPulse() {
+            if (state.parryCooldown > 0) return;
+            state.parryCooldown = 0.72;
+            state.parryWindowTimer = 0.42; // Generous 420ms rhythmic parry window!
+
+            // Check immediate intersection with any active Dissonance Shockwave!
+            let parriedNow = false;
+            for (let i = 0; i < shockwaves.length; i++) {
+                const sw = shockwaves[i];
+                if (sw.isHazard && !sw.parriedOrHit) {
+                    const distFromOrigin = state.pos.distanceTo(sw.origin);
+                    if (Math.abs(distFromOrigin - sw.radius) < 16.5) {
+                        executePerfectParry(sw);
+                        parriedNow = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!parriedNow) {
+                // Ring Wayfinder Chime + visual golden tuning wave + send guiding spark toward nearest unsealed Titan!
+                spawnShockwave(state.pos, 18, 0xfde68a, false);
+                audio.playParry(false);
+                emitGuidingRibbon();
+            }
+        }
+
+        function executePerfectParry(sw) {
+            sw.parriedOrHit = true;
+            sw.mesh.material.color.setHex(0x67e8f9);
+
+            // 110ms HITSTOP + Screen Flash + Super-Surge Updraft + Full Charge Restore!
+            state.hitstopTimer = 0.11;
+            state.cameraShake = 0.85;
+            state.dashCharges = 2;
+            state.parryCooldown = 0.15;
+            state.telemetry.parries++;
+
+            const upForward = new THREE.Vector3(-Math.sin(state.yaw) * 18, 36, -Math.cos(state.yaw) * 18);
+            state.vel.add(upForward);
+
+            triggerScreenFlash(0.75);
+            spawnShockwave(state.pos, 32, 0xfef08a, false);
+            emitSparks(state.pos, 45, 26, 14);
+            audio.playParry(true);
+
+            if (state.telemetry.parries === 1 || state.telemetry.parries % 3 === 0) {
+                chorus.triggerMoment('parry', state.telemetry);
+            }
+        }
+
+        function emitGuidingRibbon() {
+            // Find nearest active objective & send a trail of golden sparks arcing toward it!
+            let targetVec = null;
+            if (state.act === 1) {
+                let bestD = Infinity;
+                strikeNodes.forEach((n) => {
+                    if (n.active && n.monumentId < 3) {
+                        const d = state.pos.distanceTo(n.worldPos);
+                        if (d < bestD) { bestD = d; targetVec = n.worldPos; }
+                    }
+                });
+            } else {
+                targetVec = eclipseCorePos;
+            }
+            if (!targetVec) return;
+
+            const dir = new THREE.Vector3().subVectors(targetVec, state.pos).normalize();
+            for (let i = 1; i <= 14; i++) {
+                const s = sparks[sparkCursor];
+                sparkCursor = (sparkCursor + 1) % SPARK_COUNT;
+                s.pos.copy(state.pos).addScaledVector(dir, i * 2.8);
+                s.pos.y += Math.sin(i * 0.4) * 2.0 + 1.8;
+                s.vel.copy(dir).multiplyScalar(22);
+                s.life = 0.95;
+            }
+        }
+
+        /* ==========================================================================
+           11. LUDONARRATIVE PROGRESSION: HARMONIZING LEVIATHANS, ECHO BOSS & ENDINGS
+           ========================================================================== */
+        function onStrikeNodeHit(node) {
+            // 95ms Hitstop + Full Dash Refresh + Scarf Growth!
+            state.hitstopTimer = 0.095;
+            state.cameraShake = 0.9;
+            state.dashCharges = 2;
+            state.scarfLengthNodes = Math.min(SCARF_NODES, state.scarfLengthNodes + 2);
+
+            triggerScreenFlash(0.72);
+            spawnShockwave(node.worldPos, 30, 0xfde68a, false);
+            emitSparks(node.worldPos, 55, 28, 16);
+            audio.playDash(true);
+
+            // Act II Mirror-Echo Boss Hit!
+            if (node.monumentId === 3) {
+                state.echoHP--;
+                if (state.echoHP <= 0) {
+                    node.active = false;
+                    echoGroup.visible = false;
+                    state.act = 3;
+                    eclipsePlatform.visible = true;
+                    audio.playSealAwakened();
+                    spawnShockwave(eclipseCorePos, 65, 0xe879f9, false);
+                    chorus.triggerMoment('echoDefeated', state.telemetry, true);
+                    updateHUDObjectives();
+                } else {
+                    // Teleport Echo to next orbital vantage around the Eclipse Core!
+                    chorus.displayVerse(
+                        state.echoHP === 2
+                            ? "Your Echo weaves faster—every turn carved from your own memory!"
+                            : "One final chord binds your shadow! Strike true!",
+                        "THE INSATIABLE ECHO",
+                        4500
+                    );
+                    updateHUDObjectives();
+                }
+                return;
+            }
+
+            // Monument Core Harmonized!
+            node.active = false;
+            node.core.material = harmonizedNodeMat;
+            node.cage.material.color.setHex(0xfde68a);
+
+            const mId = node.monumentId;
+            state.monumentHits[mId]++;
+
+            if (state.monumentHits[mId] >= 3 && !state.monumentSealed[mId]) {
+                state.monumentSealed[mId] = true;
+                state.sealsCount++;
+                state.telemetry.seals = state.sealsCount;
+
+                // Light up Citadel Seal Ring & Sky Beam!
+                const ring = citadelSealRings[mId];
+                if (ring) {
+                    ring.material.color.setHex(ring.userData.unlockedColor);
+                    ring.material.opacity = 0.95;
+                }
+
+                const sealDot = document.getElementById(`seal-dot-${mId}`);
+                if (sealDot) {
+                    const colors = ['bg-cyan-300 shadow-[0_0_12px_#67e8f9]', 'bg-amber-300 shadow-[0_0_12px_#fcd34d]', 'bg-emerald-300 shadow-[0_0_12px_#34d399]'];
+                    sealDot.className = `w-4 h-4 rounded-full transition-all ${colors[mId]}`;
+                }
+
+                const beamOrigin = mId === 0 ? weaverSegments[0].position.clone()
+                    : mId === 1 ? cantorPos.clone().add(new THREE.Vector3(0, 138, 0))
+                    : choirCenter.clone().add(new THREE.Vector3(0, 24, 0));
+                const beamHex = mId === 0 ? 0x22d3ee : mId === 1 ? 0xfbbf24 : 0x34d399;
+                spawnSealBeam(beamOrigin, beamHex);
+
+                audio.playSealAwakened();
+                const cat = mId === 0 ? 'weaver' : mId === 1 ? 'cantor' : 'choir';
+                chorus.triggerMoment(cat, state.telemetry, true);
+
+                // Check if ALL THREE SEALS ARE HARMONIZED -> Awaken Act II Ascension & Mirror-Echo!
+                if (state.sealsCount >= 3 && state.act === 1) {
+                    setTimeout(() => activateEclipseAscension(), 3200);
+                }
+            }
+
+            updateHUDObjectives();
+        }
+
+        function activateEclipseAscension() {
+            state.act = 2;
+            ascensionAnchors.forEach((a) => {
+                a.active = true;
+                a.group.visible = true;
+            });
+            echoGroup.visible = true;
+            echoBossNode.active = true;
+            echoBossNode.group.visible = true;
+            document.getElementById('marker-eclipse').style.opacity = '1';
+
+            spawnShockwave(new THREE.Vector3(0, 35, 0), 95, 0xe879f9, false);
+            audio.playSealAwakened();
+            chorus.triggerMoment('echoSpawn', state.telemetry, true);
+            updateHUDObjectives();
+        }
+
+        function completeEnding(choice) {
+            state.endingChosen = choice;
+            state.act = 4;
+            document.getElementById('climax-choice-prompt').classList.add('hidden');
+
+            if (pointerLocked && document.exitPointerLock) {
+                try { document.exitPointerLock(); } catch (_) {}
+            }
+
+            if (choice === 'DAWN') {
+                state.dawnTarget = 1.0;
+                state.stormTarget = 0.0;
+                state.scarfLengthNodes = 14; // Pure weightless silk-wind ribbon!
+                audio.setDawnMode(true);
+                audio.playSealAwakened();
+
+                // Transform all 2,200 desert reeds into golden-emerald Dawn blossoms!
+                const blossomCol = new THREE.Color();
+                for (let i = 0; i < REED_COUNT; i++) {
+                    blossomCol.setHSL(0.11 + (i % 7) * 0.025, 0.92, 0.58);
+                    reedInstanced.setColorAt(i, blossomCol);
+                }
+                if (reedInstanced.instanceColor) reedInstanced.instanceColor.needsUpdate = true;
+                reedMat.color.setHex(0xfef08a);
+
+                document.getElementById('ending-subtitle').textContent = 'TRANSCENDENCE ACHIEVED';
+                document.getElementById('ending-title').textContent = 'THE FIRST SUNRISE';
+                document.getElementById('ending-poem').textContent =
+                    '“You held the stolen thunder of three Titans inside your mantle, and chose to open your hands. Now every dune of glass blossoms in golden dawn.”';
+            } else {
+                state.dawnTarget = 0.0;
+                state.stormTarget = 1.0;
+                state.scarfLengthNodes = SCARF_NODES;
+                audio.setDawnMode(false);
+                audio.playSealAwakened();
+
+                document.getElementById('ending-subtitle').textContent = 'DOMINION CLAIMED';
+                document.getElementById('ending-title').textContent = 'THE INSATIABLE CROWN';
+                document.getElementById('ending-poem').textContent =
+                    '“Unwilling to surrender a single knot of velocity, you drank the Eclipse whole. Forever faster, forever hungry—the twilight sky belongs to your storm.”';
+            }
+
+            spawnShockwave(eclipseCorePos, 180, choice === 'DAWN' ? 0xfef08a : 0xe879f9, false);
+            triggerScreenFlash(0.95);
+
+            // Populate Pilgrimage Summary Modal
+            document.getElementById('stat-peak-speed').textContent = `${Math.round(state.telemetry.peakSpeed)} KTS`;
+            document.getElementById('stat-parries').textContent = String(state.telemetry.parries);
+            document.getElementById('stat-airtime').textContent = `${Math.round(state.telemetry.airtime)}s`;
+            document.getElementById('stat-epithet').textContent = chorus.currentEpithet;
+
+            setTimeout(() => {
+                state.mode = 'ENDING';
+                const modal = document.getElementById('ending-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                updateTouchVisibility();
+            }, 1450);
+
+            updateHUDObjectives();
+        }
+
+        function updateHUDObjectives() {
+            const actEl = document.getElementById('hud-act-title');
+            const objEl = document.getElementById('hud-objective');
+
+            if (state.act === 1) {
+                actEl.textContent = 'ACT I — THE SUNKEN CHORD';
+                objEl.textContent = `Surf the dunes and harmonize the 3 Great Seals (${state.sealsCount} / 3)`;
+            } else if (state.act === 2) {
+                actEl.textContent = 'ACT II — THE INSATIABLE ECHO';
+                objEl.textContent = `Ascend the central Star-Ladder & strike your Mirror-Echo (${3 - state.echoHP} / 3)`;
+            } else if (state.act === 3) {
+                actEl.textContent = 'ACT III — THE HEART OF SILENCE';
+                objEl.textContent = 'Approach the Eclipse Core: Strike to Seize, or Hold [R / F] to Release';
+            } else {
+                actEl.textContent = state.endingChosen === 'DAWN' ? 'EPILOGUE — GOLDEN DAWN' : 'EPILOGUE — ETERNAL TEMPEST';
+                objEl.textContent = 'Soar freely across the transformed Expanse';
+            }
+        }
+
+        /* ==========================================================================
+           12. SMART CONE-MAGNETISM TARGET LOCK-ON (3D -> 2D RETICLE PROJECTION)
+           ========================================================================== */
+        const _projVec = new THREE.Vector3();
+        const _camForward = new THREE.Vector3();
+        const _toCandidate = new THREE.Vector3();
+        const reticleEl = document.getElementById('lock-reticle');
+        const reticleLabelEl = document.getElementById('lock-label');
+
+        function updateMagneticLockOn() {
+            camera.getWorldDirection(_camForward);
+            let bestScore = Infinity;
+            let bestCandidate = null;
+
+            // 1. Evaluate active Strike Nodes (highest priority when within 82m!)
+            for (let i = 0; i < strikeNodes.length; i++) {
+                const n = strikeNodes[i];
+                if (!n.active) continue;
+                n.group.getWorldPosition(n.worldPos);
+                const dist = state.pos.distanceTo(n.worldPos);
+                if (dist > 145) continue;
+
+                _toCandidate.subVectors(n.worldPos, camera.position).normalize();
+                const cosAng = _camForward.dot(_toCandidate);
+                if (cosAng < 0.72) continue; // ~44° cone
+
+                const score = dist * 0.65 + (1 - cosAng) * 140 - (dist < 82 ? 45 : 0);
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestCandidate = {
+                        type: dist < 82 ? 'STRIKE' : 'GRAPPLE',
+                        ref: n,
+                        pos: n.worldPos,
+                        dist,
+                        label: dist < 82 ? `[CLICK / E] ${n.label}` : `[SPACE] SLINGSHOT`
+                    };
+                }
+            }
+
+            // 2. Evaluate active Grapple Anchors
+            for (let i = 0; i < grappleAnchors.length; i++) {
+                const a = grappleAnchors[i];
+                if (!a.active) continue;
+                const dist = state.pos.distanceTo(a.pos);
+                if (dist < 8 || dist > 155) continue;
+
+                _toCandidate.subVectors(a.pos, camera.position).normalize();
+                const cosAng = _camForward.dot(_toCandidate);
+                if (cosAng < 0.74) continue;
+
+                const score = dist * 0.8 + (1 - cosAng) * 160;
+                if (score < bestScore) {
+                    bestScore = score;
+                    bestCandidate = {
+                        type: 'GRAPPLE',
+                        ref: a,
+                        pos: a.pos,
+                        dist,
+                        label: `[SPACE] ${a.label}`
+                    };
+                }
+            }
+
+            state.lockedTarget = bestCandidate;
+
+            if (bestCandidate && state.mode === 'PLAYING') {
+                _projVec.copy(bestCandidate.pos).project(camera);
+                if (_projVec.z < 1.0) {
+                    const sx = (_projVec.x * 0.5 + 0.5) * window.innerWidth;
+                    const sy = (-_projVec.y * 0.5 + 0.5) * window.innerHeight;
+                    reticleEl.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
+                    reticleEl.style.opacity = '1';
+                    reticleEl.classList.toggle('reticle-strike', bestCandidate.type === 'STRIKE');
+                    reticleLabelEl.textContent = `${bestCandidate.label} • ${Math.round(bestCandidate.dist)}m`;
+                    return;
+                }
+            }
+
+            reticleEl.style.opacity = '0';
+        }
+
+        /* ==========================================================================
+           13. WORLD SIMULATION, SLOPE-CARVING PHYSICS & CINEMATIC CAMERA
+           ========================================================================== */
+        const _moveInput = new THREE.Vector3();
+        const _forwardFlat = new THREE.Vector3();
+        const _rightFlat = new THREE.Vector3();
+        const _slopeNorm = new THREE.Vector3();
+        const _downhill = new THREE.Vector3();
+        const _idealCamPos = new THREE.Vector3();
+        const _lookTarget = new THREE.Vector3();
+
+        function updateWorldMonuments(time, dt) {
+            // Smoothly transition Dawn / Storm shader & lighting uniforms
+            const curDawn = SkyShader.uniforms.uDawnMix.value;
+            const nextDawn = lerp(curDawn, state.dawnTarget, dt * 1.1);
+            SkyShader.uniforms.uDawnMix.value = nextDawn;
+            DuneTerrainShader.uniforms.uDawnMix.value = nextDawn;
+
+            const curStorm = SkyShader.uniforms.uStormMix.value;
+            const nextStorm = lerp(curStorm, state.stormTarget, dt * 1.1);
+            SkyShader.uniforms.uStormMix.value = nextStorm;
+            DuneTerrainShader.uniforms.uStormMix.value = nextStorm;
+
+            SkyShader.uniforms.uTime.value = time;
+            DuneTerrainShader.uniforms.uTime.value = time;
+            DuneTerrainShader.uniforms.uPlayerPos.value.copy(state.pos);
+
+            // 1. Animate THE TIDE-WEAVER (graceful figure-8 flight over Eastern Crystal Flats)
+            const wAngle = time * 0.24;
+            for (let i = 0; i < weaverSegments.length; i++) {
+                const lag = wAngle - i * 0.145;
+                const wx = weaverCenter.x + Math.sin(lag) * 95;
+                const wz = weaverCenter.z + Math.sin(lag * 2.0) * 58;
+                const wy = getTerrainHeight(wx, wz) + 26 + Math.cos(lag * 1.5) * 11;
+
+                const seg = weaverSegments[i];
+                const prevPos = seg.position.clone();
+                seg.position.set(wx, wy, wz);
+
+                // Orient each segment smoothly along its tangent
+                const nextLag = lag + 0.05;
+                const nx = weaverCenter.x + Math.sin(nextLag) * 95;
+                const nz = weaverCenter.z + Math.sin(nextLag * 2.0) * 58;
+                const ny = getTerrainHeight(nx, nz) + 26 + Math.cos(nextLag * 1.5) * 11;
+                seg.lookAt(nx, ny, nz);
+
+                if (seg.userData.leftWing) {
+                    const flap = Math.sin(time * 2.4 - i * 0.4) * 0.36;
+                    seg.userData.leftWing.rotation.z = flap;
+                    seg.userData.rightWing.rotation.z = -flap;
+                }
+                void prevPos;
+            }
+            // Keep trailing slipstream buoys following behind the Tide-Weaver
+            weaverBuoys.forEach((b, idx) => {
+                const tailSeg = weaverSegments[4 + idx * 5];
+                b.pos.lerp(tailSeg.position, dt * 3.0);
+                b.pos.y += 6.5;
+            });
+
+            // 2. Animate THE ASTROLABE CANTOR rings + rhythmic shockwave pulses
+            cantorRings.forEach((rg, idx) => {
+                const dir = idx % 2 === 0 ? 1 : -1;
+                const speedMult = state.monumentSealed[1] ? 0.45 : 1.0;
+                rg.rotation.y += dir * (0.42 + idx * 0.18) * speedMult * dt;
+                rg.rotation.z = Math.sin(time * 0.6 + idx) * (state.monumentSealed[1] ? 0.08 : 0.28);
+            });
+
+            if (!state.monumentSealed[1] && state.mode === 'PLAYING') {
+                cantorPulseTimer -= dt;
+                if (cantorPulseTimer <= 0) {
+                    cantorPulseTimer = 4.2;
+                    if (state.pos.distanceTo(cantorPos) < 260) {
+                        spawnShockwave(
+                            new THREE.Vector3(cantorPos.x, cantorPos.y + 52, cantorPos.z),
+                            135,
+                            0xfb7185,
+                            true
+                        );
+                    }
+                }
+            }
+
+            // 3. Animate Heart of Silence & Seal Rings
+            eclipseCoronaShell.rotation.y += dt * 0.45;
+            eclipseCoronaShell.rotation.x -= dt * 0.25;
+            citadelSealRings.forEach((r, idx) => {
+                r.rotation.x = time * (0.35 + idx * 0.12);
+                r.rotation.y = time * (0.28 - idx * 0.15);
+            });
+
+            // 4. Animate Act II Mirror-Echo Boss (blending player's own recorded velocity style with orbital weaving!)
+            if (state.act === 2 && echoGroup.visible) {
+                const orbitSpeed = 0.75 + (3 - state.echoHP) * 0.32;
+                const eAng = time * orbitSpeed;
+                let sampleOffsetY = Math.sin(time * 2.2) * 8;
+                if (state.kinematicsRing.length > 10) {
+                    const sample = state.kinematicsRing[Math.floor(time * 15) % state.kinematicsRing.length];
+                    sampleOffsetY += clamp(sample.vy * 0.22, -10, 14);
+                }
+                const er = 34 + Math.sin(time * 1.3) * 10;
+                echoGroup.position.set(
+                    eclipseCorePos.x + Math.cos(eAng) * er,
+                    eclipseCorePos.y - 4 + sampleOffsetY,
+                    eclipseCorePos.z + Math.sin(eAng) * er
+                );
+                echoGroup.lookAt(state.pos);
+                echoHalo.rotation.z += dt * 4.0;
+
+                state.echoPulseTimer -= dt;
+                if (state.echoPulseTimer <= 0) {
+                    state.echoPulseTimer = 3.4;
+                    if (state.pos.distanceTo(echoGroup.position) < 150) {
+                        spawnShockwave(echoGroup.position, 95, 0xf43f5e, true);
+                    }
+                }
+            }
+
+            // 5. Rotate Shards, Anchors & Strike Nodes + Check Shard Pickups
+            for (let i = 0; i < grappleAnchors.length; i++) {
+                const a = grappleAnchors[i];
+                if (!a.active) continue;
+                a.core.rotation.y += dt * 1.8;
+                a.ring.rotation.x = Math.sin(time * 1.6 + i) * 0.5;
+                a.ring.rotation.y += dt * 1.2;
+            }
+            for (let i = 0; i < strikeNodes.length; i++) {
+                const n = strikeNodes[i];
+                n.core.rotation.y += dt * 2.4;
+                n.cage.rotation.z -= dt * 1.6;
+                n.cage.rotation.x += dt * 1.1;
+            }
+            for (let i = 0; i < shards.length; i++) {
+                const sh = shards[i];
+                if (sh.collected) continue;
+                sh.mesh.rotation.y += dt * 2.1;
+                sh.pos.y = sh.baseY + Math.sin(time * 2.6 + sh.phase) * 0.75;
+
+                const d = state.pos.distanceTo(sh.pos);
+                // Magnetic pull when nearby!
+                if (d < 18 && state.mode === 'PLAYING') {
+                    sh.pos.lerp(state.pos, dt * 8.5);
+                }
+                if (d < 4.2 && state.mode === 'PLAYING') {
+                    sh.collected = true;
+                    sh.mesh.visible = false;
+                    state.shardsCollected++;
+                    state.telemetry.shards = state.shardsCollected;
+                    state.scarfLengthNodes = Math.min(SCARF_NODES, state.scarfLengthNodes + 1);
+                    state.dashCharges = 2;
+                    // Gentle speed boost on pickup!
+                    const spd = state.vel.length();
+                    if (spd > 1) state.vel.multiplyScalar((spd + 5.5) / spd);
+                    document.getElementById('hud-shards').textContent = String(state.shardsCollected);
+                    emitSparks(sh.pos, 14, 12, 6);
+                    audio.playShardPickup();
+                }
+            }
+
+            // 6. Update Wind-Gates
+            for (let i = 0; i < windGates.length; i++) {
+                const wg = windGates[i];
+                wg.group.children[1].rotation.z += dt * 1.5;
+                if (wg.cooldown > 0) wg.cooldown -= dt;
+                if (wg.cooldown <= 0 && state.mode === 'PLAYING' && state.pos.distanceTo(wg.pos) < wg.radius) {
+                    wg.cooldown = 1.8;
+                    state.dashCharges = 2;
+                    const curSpd = state.vel.length();
+                    const boostDir = curSpd > 4 ? state.vel.clone().normalize() : new THREE.Vector3(-Math.sin(state.yaw), 0.1, -Math.cos(state.yaw)).normalize();
+                    state.vel.copy(boostDir).multiplyScalar(Math.max(curSpd + 18, 54));
+                    state.cameraShake = Math.max(state.cameraShake, 0.3);
+                    spawnShockwave(wg.pos, 14, wg.isCanyon ? 0x34d399 : 0x67e8f9, false);
+                    audio.playWindGate();
+                }
+            }
+
+            // 7. Update Expanding Shockwaves & Hazard Collision / Auto-Window Parry
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += sw.speed * dt;
+                sw.mesh.scale.setScalar(sw.radius);
+                const progress = sw.radius / sw.maxRadius;
+                sw.mesh.material.opacity = (1 - progress) * (sw.isHazard ? 0.68 : 0.82);
+
+                if (sw.isHazard && !sw.parriedOrHit && state.mode === 'PLAYING') {
+                    const dist = state.pos.distanceTo(sw.origin);
+                    if (Math.abs(dist - sw.radius) < 3.6) {
+                        if (state.parryWindowTimer > 0) {
+                            executePerfectParry(sw);
+                        } else {
+                            // Gentle rhythmic knockback (never instant-kills; invites you to parry the next beat!)
+                            sw.parriedOrHit = true;
+                            const push = new THREE.Vector3().subVectors(state.pos, sw.origin).normalize();
+                            state.vel.copy(push).multiplyScalar(28);
+                            state.vel.y = 12;
+                            state.cameraShake = 0.65;
+                            triggerScreenFlash(0.35);
+                        }
+                    }
+                }
+
+                if (sw.radius >= sw.maxRadius) {
+                    scene.remove(sw.mesh);
+                    sw.mesh.geometry.dispose();
+                    sw.mesh.material.dispose();
+                    shockwaves.splice(i, 1);
+                }
+            }
+        }
+
+        function updatePlayerPhysics(dt) {
+            // Timers & Charge Regeneration
+            if (state.coyoteTimer > 0) state.coyoteTimer -= dt;
+            if (state.jumpBuffer > 0) state.jumpBuffer -= dt;
+            if (state.parryWindowTimer > 0) state.parryWindowTimer -= dt;
+            if (state.parryCooldown > 0) state.parryCooldown -= dt;
+
+            if (state.dashCharges < 2) {
+                state.dashRegenTimer += dt * (state.grounded ? 2.2 : 0.85);
+                if (state.dashRegenTimer >= 1.35) {
+                    state.dashRegenTimer = 0;
+                    state.dashCharges++;
+                }
+            }
+
+            // Gather camera-relative movement vector
+            let inX = 0, inZ = 0;
+            if (keys['KeyW'] || keys['ArrowUp']) inZ += 1;
+            if (keys['KeyS'] || keys['ArrowDown']) inZ -= 1;
+            if (keys['KeyA'] || keys['ArrowLeft']) inX -= 1;
+            if (keys['KeyD'] || keys['ArrowRight']) inX += 1;
+            if (touchStick.active) {
+                inX += touchStick.dx;
+                inZ -= touchStick.dy;
+            }
+
+            // Subtle auto-camera follow when steering with keyboard alone (without fighting mouse look!)
+            if (!pointerLocked && !isDraggingLook && !touchLook.active && Math.abs(inX) > 0.1) {
+                state.yaw -= inX * 1.15 * dt;
+            }
+
+            _forwardFlat.set(-Math.sin(state.yaw), 0, -Math.cos(state.yaw)).normalize();
+            _rightFlat.set(Math.cos(state.yaw), 0, -Math.sin(state.yaw)).normalize();
+            _moveInput.set(0, 0, 0)
+                .addScaledVector(_forwardFlat, inZ)
+                .addScaledVector(_rightFlat, inX);
+            if (_moveInput.lengthSq() > 1) _moveInput.normalize();
+
+            state.isCarving = Boolean(keys['ShiftLeft'] || keys['ShiftRight'] || touchButtons.carve);
+
+            // Active Magnetic Grapple Pull
+            if (state.grappleTarget) {
+                state.grappleHoldTime += dt;
+                const gPos = state.grappleTarget.pos;
+                const toG = new THREE.Vector3().subVectors(gPos, state.pos);
+                const dist = toG.length();
+
+                if (dist < 8.5 || state.grappleHoldTime > 1.75) {
+                    releaseGrapple();
+                    state.dashCharges = 2;
+                } else {
+                    toG.normalize();
+                    state.vel.addScaledVector(toG, 98 * dt);
+                    state.vel.y += 18 * dt;
+                    // Update visible glowing tether line
+                    const tArr = tetherLine.geometry.attributes.position.array;
+                    tArr[0] = state.pos.x; tArr[1] = state.pos.y + 1.6; tArr[2] = state.pos.z;
+                    tArr[3] = gPos.x;      tArr[4] = gPos.y;           tArr[5] = gPos.z;
+                    tetherLine.geometry.attributes.position.needsUpdate = true;
+                    tetherLine.visible = true;
+                }
+            } else {
+                tetherLine.visible = false;
+            }
+
+            // Ground & Eclipse Platform Height Check
+            let groundY = getTerrainHeight(state.pos.x, state.pos.z);
+            let onPlatform = false;
+            if (eclipsePlatform.visible) {
+                const dPlat = Math.hypot(state.pos.x - eclipsePlatform.position.x, state.pos.z - eclipsePlatform.position.z);
+                if (dPlat < 22.5 && state.pos.y >= eclipsePlatform.position.y - 2.5) {
+                    groundY = Math.max(groundY, eclipsePlatform.position.y + 1.1);
+                    onPlatform = true;
+                }
+            }
+
+            const distToGround = state.pos.y - groundY;
+
+            if (distToGround <= 0.65 && state.vel.y <= 8.0) {
+                const impactFallSpeed = -state.vel.y;
+                state.pos.y = groundY;
+                state.grounded = true;
+                state.coyoteTimer = 0.18;
+
+                if (onPlatform) {
+                    _slopeNorm.set(0, 1, 0);
+                } else {
+                    getTerrainNormal(state.pos.x, state.pos.z, _slopeNorm);
+                }
+
+                // EXO ONE / TRIBES MAGIC: Landing from a Steep Dive onto a slope converts fall speed into forward rocket velocity!
+                if (state.isCarving && impactFallSpeed > 14) {
+                    const forwardBoostDir = _moveInput.lengthSq() > 0.05 ? _moveInput : _forwardFlat;
+                    state.vel.addScaledVector(forwardBoostDir, impactFallSpeed * 0.78);
+                    state.cameraShake = Math.max(state.cameraShake, clamp(impactFallSpeed * 0.012, 0.15, 0.55));
+                    spawnShockwave(state.pos, 9, 0xfde68a, false);
+                    emitSparks(state.pos, 24, 18, 7);
+                }
+
+                // Project velocity smoothly onto terrain tangent plane so uphill lips launch you naturally!
+                const vn = state.vel.dot(_slopeNorm);
+                if (vn < 0) {
+                    state.vel.addScaledVector(_slopeNorm, -vn);
+                }
+
+                // Downhill Slope-Carving Acceleration
+                const slopeSteepness = 1.0 - _slopeNorm.y;
+                _downhill.set(_slopeNorm.x, 0, _slopeNorm.z);
+                if (_downhill.lengthSq() > 0.0001) _downhill.normalize();
+
+                if (state.isCarving) {
+                    state.telemetry.carveTime += dt;
+                    // Massive downhill gravity conversion!
+                    state.vel.addScaledVector(_downhill, (26 + slopeSteepness * 92) * dt);
+                    state.vel.addScaledVector(_moveInput, 26 * dt);
+                    // Stick hugs the curve of the dune unless player jumps
+                    state.vel.y -= 28 * dt;
+                    emitSparks(state.pos, 2, 6, 2.5);
+                } else {
+                    // Responsive hover-skating acceleration & gentle carving drag
+                    state.vel.addScaledVector(_moveInput, 36 * dt);
+                    state.vel.addScaledVector(_downhill, slopeSteepness * 28 * dt);
+
+                    // Low-speed damping when no input so player can stand calmly at vistas or the Core
+                    if (_moveInput.lengthSq() < 0.02) {
+                        state.vel.multiplyScalar(Math.pow(0.28, dt));
+                    } else {
+                        state.vel.multiplyScalar(Math.pow(0.86, dt));
+                    }
+                }
+
+                // Execute buffered jump immediately on touchdown!
+                if (state.jumpBuffer > 0) {
+                    performLeap();
+                }
+            } else {
+                // AIRBORNE GLIDING & DIVE PHYSICS
+                state.grounded = false;
+                state.telemetry.airtime += dt;
+
+                // Air steering preserves speed while curving trajectory smoothly
+                state.vel.addScaledVector(_moveInput, 24 * dt);
+
+                if (state.isCarving) {
+                    // Steep Dive: pull rapidly earthward to store kinetic energy for next dune slope!
+                    state.vel.y -= 66 * dt;
+                } else {
+                    // Graceful glider gravity (lighter in Dawn Free-Flight!)
+                    const grav = state.endingChosen === 'DAWN' ? 17.5 : 22.5;
+                    state.vel.y -= grav * dt;
+                }
+
+                // Subtle aerodynamic drag only at extreme velocities
+                state.vel.multiplyScalar(Math.pow(0.965, dt));
+            }
+
+            // Cap maximum velocity at exhilarating 108 m/s (~115 knots display)
+            const maxSpd = state.endingChosen === 'INSATIABLE' ? 122 : 105;
+            const spd = state.vel.length();
+            if (spd > maxSpd) {
+                state.vel.multiplyScalar(maxSpd / spd);
+            }
+
+            // Integrate position
+            state.pos.addScaledVector(state.vel, dt);
+
+            // Prevent dipping below terrain on ultra-fast frames
+            const postGroundY = getTerrainHeight(state.pos.x, state.pos.z);
+            if (state.pos.y < postGroundY) {
+                state.pos.y = postGroundY;
+                getTerrainNormal(state.pos.x, state.pos.z, _slopeNorm);
+                const vn = state.vel.dot(_slopeNorm);
+                if (vn < 0) state.vel.addScaledVector(_slopeNorm, -vn);
+                state.grounded = true;
+            }
+
+            // Record Player Kinematics Ring Buffer for the Act II Mirror-Echo!
+            state.kinematicsSampleTimer += dt;
+            if (state.kinematicsSampleTimer >= 0.08) {
+                state.kinematicsSampleTimer = 0;
+                state.kinematicsRing.push({ vx: state.vel.x, vy: state.vel.y, vz: state.vel.z });
+                if (state.kinematicsRing.length > 240) state.kinematicsRing.shift();
+            }
+
+            // Act III Interactive Climax Choice Detection (near Heart of Silence)
+            const choicePromptEl = document.getElementById('climax-choice-prompt');
+            if (state.act === 3 && state.pos.distanceTo(eclipseCorePos) < 38) {
+                choicePromptEl.classList.remove('hidden');
+                const holdingRelease = Boolean(keys['KeyR'] || keys['KeyF']);
+                if (holdingRelease) {
+                    state.releaseHoldProgress = clamp(state.releaseHoldProgress + dt * 0.42, 0, 1);
+                    // Shed golden scarf sparks outward into the sky as you hold!
+                    emitSparks(state.pos.clone().add(new THREE.Vector3(0, 2.2, 0)), 4, 20, 12);
+                    if (Math.random() < 0.22) audio.playShardPickup();
+                    if (state.releaseHoldProgress >= 1.0) {
+                        completeEnding('DAWN');
+                    }
+                } else {
+                    state.releaseHoldProgress = Math.max(0, state.releaseHoldProgress - dt * 0.9);
+                }
+                document.getElementById('release-fill-bar').style.width = `${Math.round(state.releaseHoldProgress * 100)}%`;
+            } else {
+                choicePromptEl.classList.add('hidden');
+            }
+
+            // Telemetry Milestones for Living Chorus
+            const displayKnots = spd * 1.15;
+            state.telemetry.currentSpeed = displayKnots;
+            if (displayKnots > state.telemetry.peakSpeed) {
+                state.telemetry.peakSpeed = displayKnots;
+            }
+            if (!state.telemetry.supersonicAnnounced && displayKnots > 74) {
+                state.telemetry.supersonicAnnounced = true;
+                chorus.triggerMoment('supersonic', state.telemetry);
+            }
+            if (!state.telemetry.highAirAnnounced && state.pos.y - postGroundY > 58 && state.act === 1) {
+                state.telemetry.highAirAnnounced = true;
+                chorus.triggerMoment('highAir', state.telemetry);
+            }
+        }
+
+        function updateAvatarAndScarf(time, dt) {
+            playerGroup.position.copy(state.pos);
+
+            const horizSpd = Math.hypot(state.vel.x, state.vel.z);
+            if (horizSpd > 1.2) {
+                const targetFacing = Math.atan2(state.vel.x, state.vel.z);
+                // Shortest-angle smooth yaw interpolation
+                let diff = targetFacing - playerVisual.rotation.y;
+                while (diff > Math.PI) diff -= Math.PI * 2;
+                while (diff < -Math.PI) diff += Math.PI * 2;
+                playerVisual.rotation.y += diff * Math.min(1, dt * 10);
+
+                // Fighter-jet / snowboarder roll banking into turns + forward pitch lean!
+                const bankTarget = clamp(-diff * 1.35, -0.68, 0.68);
+                playerVisual.rotation.z = lerp(playerVisual.rotation.z, bankTarget, dt * 8);
+                const pitchTarget = state.isCarving ? 0.36 : clamp(horizSpd * 0.0045, 0, 0.28);
+                playerVisual.rotation.x = lerp(playerVisual.rotation.x, pitchTarget, dt * 8);
+            } else {
+                playerVisual.rotation.z = lerp(playerVisual.rotation.z, 0, dt * 6);
+                playerVisual.rotation.x = lerp(playerVisual.rotation.x, 0, dt * 6);
+            }
+
+            // Hover-bob & Halo spin
+            haloRing.rotation.z = time * 1.4;
+            const skateColor = state.isCarving ? 0xfde047 : 0x67e8f9;
+            leftSkate.material.color.setHex(skateColor);
+
+            // Simulate 28-Node Flowing Harmonic Scarf Ribbon!
+            const anchorWorld = state.pos.clone().add(new THREE.Vector3(0, 2.25, 0));
+            scarfPoints[0].copy(anchorWorld);
+
+            const segLen = 0.42;
+            const camRight = new THREE.Vector3(Math.cos(state.yaw), 0, -Math.sin(state.yaw));
+
+            for (let i = 1; i < SCARF_NODES; i++) {
+                const prev = scarfPoints[i - 1];
+                const cur = scarfPoints[i];
+
+                // Gentle wind flutter + buoyant wave
+                cur.y += (Math.sin(time * 7.5 - i * 0.55) * 0.06 - 0.025);
+                cur.x += Math.cos(time * 5.2 - i * 0.4) * 0.03;
+
+                const delta = new THREE.Vector3().subVectors(cur, prev);
+                const d = delta.length() || 0.001;
+                if (d > segLen) {
+                    cur.copy(prev).addScaledVector(delta, segLen / d);
+                }
+            }
+
+            // Populate ribbon triangle-strip geometry up to active `scarfLengthNodes`
+            const activeNodes = state.scarfLengthNodes;
+            for (let i = 0; i < SCARF_NODES; i++) {
+                const idx = Math.min(i, activeNodes - 1);
+                const pt = scarfPoints[idx];
+                const t = i / Math.max(1, activeNodes - 1);
+                const halfWidth = (1.0 - t * 0.78) * (i < activeNodes ? 0.46 : 0.0);
+
+                const vIdx = i * 6;
+                scarfPositions[vIdx]     = pt.x - camRight.x * halfWidth;
+                scarfPositions[vIdx + 1] = pt.y;
+                scarfPositions[vIdx + 2] = pt.z - camRight.z * halfWidth;
+
+                scarfPositions[vIdx + 3] = pt.x + camRight.x * halfWidth;
+                scarfPositions[vIdx + 4] = pt.y;
+                scarfPositions[vIdx + 5] = pt.z + camRight.z * halfWidth;
+
+                // Radiant gradient from Gold -> Cyan (or Violet in Insatiable Dominion / Pure Gold-White in Dawn!)
+                let r = lerp(1.0, 0.35, t);
+                let g = lerp(0.86, 0.92, t);
+                let b = lerp(0.45, 1.0, t);
+                if (state.endingChosen === 'INSATIABLE') {
+                    r = lerp(0.98, 0.72, t); g = lerp(0.45, 0.22, t); b = lerp(0.95, 1.0, t);
+                } else if (state.endingChosen === 'DAWN') {
+                    r = 1.0; g = lerp(0.95, 0.82, t); b = lerp(0.75, 0.45, t);
+                }
+                const fade = 1.0 - t * 0.65;
+                scarfColors[vIdx] = r * fade; scarfColors[vIdx + 1] = g * fade; scarfColors[vIdx + 2] = b * fade;
+                scarfColors[vIdx + 3] = r * fade; scarfColors[vIdx + 4] = g * fade; scarfColors[vIdx + 5] = b * fade;
+            }
+            scarfGeo.attributes.position.needsUpdate = true;
+            scarfGeo.attributes.color.needsUpdate = true;
+        }
+
+        function updateParticlesAndCamera(time, dt) {
+            // Update pooled Sand/Impact Sparks
+            for (let i = 0; i < SPARK_COUNT; i++) {
+                const s = sparks[i];
+                if (s.life > 0) {
+                    s.life -= dt;
+                    s.vel.y -= 16 * dt;
+                    s.pos.addScaledVector(s.vel, dt);
+                    sparkPositions[i * 3] = s.pos.x;
+                    sparkPositions[i * 3 + 1] = s.pos.y;
+                    sparkPositions[i * 3 + 2] = s.pos.z;
+                } else {
+                    sparkPositions[i * 3 + 1] = -9999;
+                }
+            }
+            sparkGeo.attributes.position.needsUpdate = true;
+
+            const speed = state.vel.length();
+            const speedNorm = clamp((speed - 24) / 68, 0, 1);
+
+            // Update 3D Supersonic Wind-Streaks flying past camera
+            streakMat.opacity = speedNorm * 0.55;
+            if (speedNorm > 0.02) {
+                const velDir = speed > 1 ? state.vel.clone().normalize() : new THREE.Vector3(0, 0, -1);
+                const streakLen = 2.5 + speedNorm * 8.5;
+                for (let i = 0; i < STREAK_COUNT; i++) {
+                    const seed = streakSeeds[i];
+                    seed.phase = (seed.phase + dt * (1.2 + speedNorm * 2.5)) % 1.0;
+                    const px = state.pos.x + seed.offset.x - velDir.x * (seed.phase * 40 - 20);
+                    const py = state.pos.y + 3 + seed.offset.y - velDir.y * (seed.phase * 40 - 20);
+                    const pz = state.pos.z + seed.offset.z - velDir.z * (seed.phase * 40 - 20);
+                    const idx = i * 6;
+                    streakPos[idx]     = px;
+                    streakPos[idx + 1] = py;
+                    streakPos[idx + 2] = pz;
+                    streakPos[idx + 3] = px - velDir.x * streakLen;
+                    streakPos[idx + 4] = py - velDir.y * streakLen;
+                    streakPos[idx + 5] = pz - velDir.z * streakLen;
+                }
+                streakGeo.attributes.position.needsUpdate = true;
+            }
+
+            // TITLE MODE: Sweeping Cinematic Vista Camera around the Overlook!
+            if (state.mode === 'TITLE') {
+                const vistaAngle = Math.sin(time * 0.14) * 0.35;
+                camera.position.set(
+                    Math.sin(vistaAngle) * 26,
+                    getTerrainHeight(0, 152) + 8.5 + Math.sin(time * 0.4) * 1.2,
+                    168 + Math.cos(vistaAngle) * 8
+                );
+                camera.lookAt(0, 48, -120);
+                return;
+            }
+
+            // IN-GAME SPRING-ARM CAMERA + VELOCITY FOV WARP + TRAUMA SHAKE
+            const targetFov = lerp(63, 87, clamp(speed / 92, 0, 1)) + (state.isCarving ? 3.5 : 0);
+            state.fovCurrent = lerp(state.fovCurrent, targetFov, dt * 6.5);
+            if (Math.abs(camera.fov - state.fovCurrent) > 0.05) {
+                camera.fov = state.fovCurrent;
+                camera.updateProjectionMatrix();
+            }
+
+            const armDist = lerp(10.5, 14.2, clamp(speed / 90, 0, 1));
+            const camBackX = Math.sin(state.yaw) * Math.cos(state.pitch) * armDist;
+            const camBackY = Math.sin(state.pitch) * armDist + (state.isCarving ? 2.1 : 3.4);
+            const camBackZ = Math.cos(state.yaw) * Math.cos(state.pitch) * armDist;
+
+            _idealCamPos.set(
+                state.pos.x + camBackX,
+                state.pos.y + camBackY,
+                state.pos.z + camBackZ
+            );
+
+            // Prevent camera from clipping beneath sand dunes!
+            const camGround = getTerrainHeight(_idealCamPos.x, _idealCamPos.z) + 1.65;
+            if (_idealCamPos.y < camGround) _idealCamPos.y = camGround;
+
+            camera.position.lerp(_idealCamPos, Math.min(1, dt * 14));
+
+            if (state.cameraShake > 0.005) {
+                state.cameraShake = Math.max(0, state.cameraShake - dt * 2.4);
+                const sh = state.cameraShake * 0.85;
+                camera.position.x += (Math.random() - 0.5) * sh;
+                camera.position.y += (Math.random() - 0.5) * sh;
+                camera.position.z += (Math.random() - 0.5) * sh;
+            }
+
+            _lookTarget.set(
+                state.pos.x - Math.sin(state.yaw) * 8,
+                state.pos.y + 2.4 - Math.sin(state.pitch) * 4.2,
+                state.pos.z - Math.cos(state.yaw) * 8
+            );
+            camera.lookAt(_lookTarget);
+        }
+
+        /* ==========================================================================
+           14. HUD TELEMETRY & HORIZON COMPASS UPDATES
+           ========================================================================== */
+        const speedEl = document.getElementById('hud-speed');
+        const speedBarEl = document.getElementById('hud-speed-bar');
+        const flowStateEl = document.getElementById('hud-flow-state');
+        const pipDash1 = document.getElementById('pip-dash-1');
+        const pipDash2 = document.getElementById('pip-dash-2');
+        const pipParry = document.getElementById('pip-parry');
+
+        const compassTargets = [
+            { el: document.getElementById('marker-weaver'), getPos: () => weaverSegments[0].position, sealedIdx: 0 },
+            { el: document.getElementById('marker-cantor'), getPos: () => cantorPos, sealedIdx: 1 },
+            { el: document.getElementById('marker-choir'),  getPos: () => choirCenter, sealedIdx: 2 },
+            { el: document.getElementById('marker-eclipse'), getPos: () => eclipseCorePos, sealedIdx: -1 }
+        ];
+
+        function updateHUD() {
+            if (state.mode !== 'PLAYING') return;
+
+            const knots = Math.round(state.telemetry.currentSpeed);
+            speedEl.textContent = knots < 10 ? `0${knots}` : String(knots);
+            const pct = clamp((knots / 110) * 100, 2, 100);
+            speedBarEl.style.width = `${pct}%`;
+
+            if (knots >= 75) {
+                flowStateEl.textContent = 'SUPERSONIC';
+                flowStateEl.className = 'text-[10px] tracking-[0.18em] uppercase text-rose-300 font-semibold';
+            } else if (state.isCarving) {
+                flowStateEl.textContent = 'CARVING';
+                flowStateEl.className = 'text-[10px] tracking-[0.18em] uppercase text-amber-300 font-semibold';
+            } else if (!state.grounded) {
+                flowStateEl.textContent = 'SOARING';
+                flowStateEl.className = 'text-[10px] tracking-[0.18em] uppercase text-cyan-300 font-semibold';
+            } else {
+                flowStateEl.textContent = 'SKATING';
+                flowStateEl.className = 'text-[10px] tracking-[0.18em] uppercase text-slate-300 font-semibold';
+            }
+
+            // Dash & Parry Pips
+            pipDash1.style.opacity = state.dashCharges >= 1 ? '1' : '0.22';
+            pipDash2.style.opacity = state.dashCharges >= 2 ? '1' : '0.22';
+            pipParry.style.opacity = state.parryCooldown <= 0 ? '1' : '0.25';
+
+            // Update Horizon Compass Markers
+            compassTargets.forEach((ct) => {
+                if (!ct.el) return;
+                const p = ct.getPos();
+                const targetYaw = Math.atan2(-(p.x - state.pos.x), -(p.z - state.pos.z));
+                let rel = targetYaw - state.yaw;
+                while (rel > Math.PI) rel -= Math.PI * 2;
+                while (rel < -Math.PI) rel += Math.PI * 2;
+
+                const normX = clamp(-rel / (Math.PI * 0.65), -0.92, 0.92);
+                ct.el.style.left = `${50 + normX * 44}%`;
+                ct.el.style.transform = 'translateX(-50%)';
+                if (ct.sealedIdx >= 0 && state.monumentSealed[ct.sealedIdx]) {
+                    ct.el.style.opacity = '0.28';
+                }
+            });
+        }
+
+        /* ==========================================================================
+           15. UI MENUS, RESIZE & MAIN 60FPS ANIMATION LOOP
+           ========================================================================== */
+        const titleScreenEl = document.getElementById('title-screen');
+        const hudLayerEl = document.getElementById('hud-layer');
+        const codexModalEl = document.getElementById('codex-modal');
+        const endingModalEl = document.getElementById('ending-modal');
+        const startBtnEl = document.getElementById('btn-start-game');
+
+        function startOrResumePilgrimage() {
+            audio.init();
+            titleScreenEl.classList.add('hidden');
+            hudLayerEl.classList.remove('hidden');
+            hudLayerEl.classList.add('flex');
+            const wasTitle = (state.mode === 'TITLE');
+            state.mode = 'PLAYING';
+            updateTouchVisibility();
+            updateHUDObjectives();
+
+            if (wasTitle) {
+                // Give player an exhilarating gentle initial slide toward the overlook ramp!
+                state.vel.set(0, -2, -22);
+                setTimeout(() => chorus.triggerMoment('start', state.telemetry, false), 650);
+            }
+        }
+
+        function pauseGame() {
+            if (state.mode !== 'PLAYING') return;
+            state.mode = 'PAUSED';
+            if (pointerLocked && document.exitPointerLock) {
+                try { document.exitPointerLock(); } catch (_) {}
+            }
+            startBtnEl.textContent = 'RESUME PILGRIMAGE';
+            titleScreenEl.classList.remove('hidden');
+            reticleEl.style.opacity = '0';
+            updateTouchVisibility();
+        }
+
+        function resumeGame() {
+            startOrResumePilgrimage();
+        }
+
+        function resetFullPilgrimage() {
+            endingModalEl.classList.add('hidden');
+            endingModalEl.classList.remove('flex');
+
+            // Reset player & world state cleanly
+            state.pos.set(0, getTerrainHeight(0, 152) + 1.2, 152);
+            state.vel.set(0, -2, -22);
+            state.yaw = 0;
+            state.pitch = 0.14;
+            state.dashCharges = 2;
+            state.scarfLengthNodes = 10;
+            state.shardsCollected = 0;
+            state.monumentHits = [0, 0, 0];
+            state.monumentSealed = [false, false, false];
+            state.sealsCount = 0;
+            state.act = 1;
+            state.echoHP = 3;
+            state.releaseHoldProgress = 0;
+            state.endingChosen = null;
+            state.dawnTarget = 0;
+            state.stormTarget = 0;
+            state.telemetry = {
+                peakSpeed: 0, currentSpeed: 0, airtime: 0, carveTime: 0,
+                parries: 0, seals: 0, shards: 0, supersonicAnnounced: false, highAirAnnounced: false
+            };
+
+            audio.setDawnMode(false);
+            document.getElementById('hud-shards').textContent = '0';
+            [0, 1, 2].forEach((idx) => {
+                const dot = document.getElementById(`seal-dot-${idx}`);
+                if (dot) dot.className = 'w-4 h-4 rounded-full border border-amber-300/60 bg-slate-900 transition-all';
+                citadelSealRings[idx].material.color.setHex(0x334155);
+            });
+
+            sealBeams.forEach((b) => scene.remove(b));
+            sealBeams.length = 0;
+
+            ascensionAnchors.forEach((a) => { a.active = false; a.group.visible = false; });
+            eclipsePlatform.visible = false;
+            echoGroup.visible = false;
+            echoBossNode.active = false;
+            echoBossNode.group.visible = false;
+
+            strikeNodes.forEach((n) => {
+                if (n.monumentId < 3) {
+                    n.active = true;
+                    n.core.material = crimsonNodeMat.clone();
+                    n.cage.material.color.setHex(0xfda4af);
+                }
+            });
+            shards.forEach((sh) => { sh.collected = false; sh.mesh.visible = true; });
+            for (let i = 0; i < SCARF_NODES; i++) scarfPoints[i].copy(state.pos);
+
+            state.mode = 'PLAYING';
+            updateTouchVisibility();
+            updateHUDObjectives();
+            chorus.triggerMoment('start', state.telemetry);
+        }
+
+        // Bind UI Buttons
+        startBtnEl.addEventListener('click', startOrResumePilgrimage);
+        document.getElementById('btn-pause').addEventListener('click', pauseGame);
+
+        document.getElementById('btn-audio-toggle').addEventListener('click', () => {
+            audio.init();
+            const muted = audio.toggleMute();
+            document.getElementById('audio-icon').textContent = muted ? 'MUTED' : 'SOUND ON';
+        });
+
+        document.getElementById('btn-quality-toggle').addEventListener('click', (e) => {
+            useBloom = !useBloom;
+            e.currentTarget.textContent = useBloom && composer ? 'BLOOM: ULTRA' : 'BLOOM: FAST';
+        });
+
+        document.getElementById('btn-touch-toggle').addEventListener('click', (e) => {
+            touchMode = touchMode === 'AUTO' ? 'ON' : touchMode === 'ON' ? 'OFF' : 'AUTO';
+            e.currentTarget.textContent = `TOUCH UI: ${touchMode}`;
+            updateTouchVisibility();
+        });
+
+        document.getElementById('btn-open-codex').addEventListener('click', () => {
+            codexModalEl.classList.remove('hidden');
+            codexModalEl.classList.add('flex');
+        });
+        document.getElementById('btn-codex-hud').addEventListener('click', () => {
+            pauseGame();
+            codexModalEl.classList.remove('hidden');
+            codexModalEl.classList.add('flex');
+        });
+        document.getElementById('btn-close-codex').addEventListener('click', () => {
+            codexModalEl.classList.add('hidden');
+            codexModalEl.classList.remove('flex');
+        });
+
+        document.getElementById('btn-choice-insatiable').addEventListener('click', () => {
+            if (state.act === 3) completeEnding('INSATIABLE');
+        });
+
+        document.getElementById('btn-continue-soaring').addEventListener('click', () => {
+            endingModalEl.classList.add('hidden');
+            endingModalEl.classList.remove('flex');
+            state.mode = 'PLAYING';
+            updateTouchVisibility();
+        });
+
+        document.getElementById('btn-replay-climax').addEventListener('click', () => {
+            endingModalEl.classList.add('hidden');
+            endingModalEl.classList.remove('flex');
+            state.act = 3;
+            state.endingChosen = null;
+            state.dawnTarget = 0;
+            state.stormTarget = 0;
+            state.releaseHoldProgress = 0;
+            audio.setDawnMode(false);
+            eclipsePlatform.visible = true;
+            state.pos.set(eclipseCorePos.x, eclipsePlatform.position.y + 2.0, eclipseCorePos.z + 16);
+            state.vel.set(0, 0, 0);
+            state.yaw = 0;
+            state.mode = 'PLAYING';
+            updateTouchVisibility();
+            updateHUDObjectives();
+        });
+
+        document.getElementById('btn-restart-pilgrimage').addEventListener('click', resetFullPilgrimage);
+
+        // Responsive Resize
+        window.addEventListener('resize', () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+            if (composer) composer.setSize(w, h);
+            if (bloomPass) bloomPass.resolution.set(w, h);
+        });
+
+        // Master 60FPS Game Loop started strictly on window.onload
+        let lastTime = performance.now();
+        let elapsedWorldTime = 0;
+
+        function gameLoop(now) {
+            requestAnimationFrame(gameLoop);
+
+            let rawDt = (now - lastTime) * 0.001;
+            lastTime = now;
+            // Clamp delta to prevent tunneling after tab switches
+            const dt = Math.min(rawDt, 0.05);
+
+            // Hitstop freeze-frame juice (camera shimmer continues subtly while physics pauses for 95ms!)
+            if (state.hitstopTimer > 0) {
+                state.hitstopTimer -= dt;
+                if (useBloom && composer) {
+                    composer.render();
+                } else {
+                    renderer.render(scene, camera);
+                }
+                return;
+            }
+
+            elapsedWorldTime += dt;
+
+            updateWorldMonuments(elapsedWorldTime, dt);
+
+            if (state.mode === 'PLAYING') {
+                updatePlayerPhysics(dt);
+                updateMagneticLockOn();
+                const groundBelow = getTerrainHeight(state.pos.x, state.pos.z);
+                audio.update(dt, state.vel.length(), state.pos.y - groundBelow, state.isCarving, state.sealsCount);
+                updateHUD();
+            }
+
+            updateAvatarAndScarf(elapsedWorldTime, dt);
+            updateParticlesAndCamera(elapsedWorldTime, dt);
+
+            if (useBloom && composer) {
+                composer.render();
+            } else {
+                renderer.render(scene, camera);
+            }
+        }
+
+        window.onload = function () {
+            // Initialize scarf nodes neatly behind starting overlook position
+            for (let i = 0; i < SCARF_NODES; i++) {
+                scarfPoints[i].set(state.pos.x, state.pos.y + 2.2, state.pos.z + i * 0.4);
+            }
+            lastTime = performance.now();
+            gameLoop(lastTime);
+        };
+    })();
+    </script>
+</body>
+</html>

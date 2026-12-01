@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">PUSH LUCK 2 — Second Wind</title>
+  <desc id="desc">Typographic title artwork in the game's dark teal, cream, peach and gold palette.</desc>
+  <rect width="800" height="450" fill="#142f39"/>
+  <text x="54" y="61" fill="#ffc57d" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="800" letter-spacing="4">SECOND WIND</text>
+  <path d="M54 86H747M54 389H747" stroke="#fff3dc" stroke-opacity=".35" stroke-width="2"/>
+  <g font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-style="italic" letter-spacing="-7">
+    <text x="48" y="213" fill="#fff3dc" font-size="129">PUSH</text>
+    <text x="48" y="335" fill="#ff9468" font-size="129">LUCK</text>
+    <text x="585" y="334" fill="#fff3dc" font-size="240">2</text>
+  </g>
+  <path d="M594 118H746" stroke="#ff9468" stroke-width="7"/>
+</svg>

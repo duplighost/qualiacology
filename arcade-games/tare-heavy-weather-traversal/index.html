@@ -1,0 +1,3627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>TARE — Heavy Weather Traversal | Qualiacology</title>
+<style>
+  :root {
+    --ochre: #d99b26;
+    --ochre-bright: #f2be54;
+    --flare: #e24a36;
+    --slate-dark: #141a1e;
+    --slate-mid: #232c32;
+    --salt: #e5e2d7;
+    --chalk: rgba(232, 229, 218, 0.86);
+    --brass: #b7924f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101518;
+    font-family: "Courier New", Courier, monospace;
+    color: var(--salt);
+  }
+
+  #gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+  }
+
+  /* Cinematic Letterbox & Subtle Vignette */
+  #vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(16,21,24,0) 58%, rgba(10,14,17,0.68) 100%);
+    z-index: 4;
+  }
+
+  /* Title Overlay */
+  #titleOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 5vw, 56px);
+    background: linear-gradient(90deg, rgba(14,19,22,0.86) 0%, rgba(14,19,22,0.45) 52%, rgba(14,19,22,0.12) 100%);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #titleOverlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .brand-block {
+    max-width: 560px;
+    margin-top: 4vh;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  h1.game-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(64px, 10vw, 118px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 0.92;
+    color: var(--salt);
+    text-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(16px, 2vw, 21px);
+    line-height: 1.55;
+    color: rgba(229, 226, 215, 0.84);
+    max-width: 490px;
+  }
+
+  .manifest-card {
+    margin-top: 26px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--ochre);
+    background: rgba(18, 24, 28, 0.72);
+    backdrop-filter: blur(6px);
+    font-size: 12.5px;
+    line-height: 1.68;
+    color: rgba(229, 226, 215, 0.88);
+  }
+
+  .manifest-card strong {
+    color: var(--ochre-bright);
+    font-weight: 700;
+  }
+
+  .start-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 2vh;
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: 1.5px solid var(--ochre);
+    background: rgba(217, 155, 38, 0.16);
+    color: var(--salt);
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-primary:hover {
+    background: var(--ochre);
+    color: #121619;
+    transform: translateY(-1px);
+  }
+
+  .controls-strip {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: rgba(229, 226, 215, 0.72);
+    line-height: 1.65;
+  }
+
+  .keycap {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid rgba(229, 226, 215, 0.36);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ochre-bright);
+    font-size: 10.5px;
+    border-radius: 2px;
+  }
+
+  /* Top Right Utility Bar */
+  #topHud {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 12;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .hud-btn {
+    background: rgba(18, 24, 28, 0.72);
+    border: 1px solid rgba(183, 146, 79, 0.42);
+    color: rgba(229, 226, 215, 0.85);
+    padding: 7px 12px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.18s, background 0.18s;
+  }
+
+  .hud-btn:hover {
+    border-color: var(--ochre-bright);
+    background: rgba(34, 44, 52, 0.88);
+  }
+
+  /* Zone Banner */
+  #zoneBanner {
+    position: fixed;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.85s ease;
+  }
+
+  #zoneBanner.visible {
+    opacity: 1;
+  }
+
+  #zoneBanner .zone-code {
+    font-size: 10.5px;
+    letter-spacing: 0.36em;
+    color: var(--ochre);
+    text-transform: uppercase;
+  }
+
+  #zoneBanner .zone-name {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3.2vw, 34px);
+    letter-spacing: 0.12em;
+    color: var(--salt);
+    margin-top: 4px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+  }
+
+  /* Dev / Telemetry & Controls Drawer */
+  #ledgerDrawer {
+    position: fixed;
+    top: 56px;
+    right: 22px;
+    width: min(410px, calc(100vw - 44px));
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    z-index: 25;
+    background: rgba(15, 20, 24, 0.94);
+    border: 1px solid rgba(183, 146, 79, 0.55);
+    padding: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    display: none;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.75);
+  }
+
+  #ledgerDrawer.open {
+    display: block;
+  }
+
+  #ledgerDrawer h3 {
+    font-family: Georgia, serif;
+    color: var(--ochre-bright);
+    letter-spacing: 0.1em;
+    font-size: 15px;
+    margin-bottom: 8px;
+    margin-top: 14px;
+  }
+
+  #ledgerDrawer h3:first-child {
+    margin-top: 0;
+  }
+
+  .warp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Ending Screen */
+  #endingOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 22;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+    background: radial-gradient(circle at 50% 45%, rgba(28, 34, 36, 0.52), rgba(10, 14, 17, 0.9));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+  }
+
+  #endingOverlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #endingOverlay h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 68px);
+    letter-spacing: 0.18em;
+    color: var(--salt);
+    margin-bottom: 14px;
+  }
+
+  #endingOverlay p.poem {
+    font-family: Georgia, serif;
+    font-style: italic;
+    max-width: 560px;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.7;
+    color: rgba(235, 228, 210, 0.88);
+    margin-bottom: 26px;
+  }
+
+  #endingStats {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ochre-bright);
+    margin-bottom: 28px;
+    line-height: 1.9;
+    text-transform: uppercase;
+  }
+</style>
+
+<meta name="description" content="Cross a gale-battered coast with a grappling cable, storm coat and ballast, then bring Oskar home.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/tare-heavy-weather-traversal/">
+<meta property="og:title" content="TARE — Heavy Weather Traversal">
+<meta property="og:description" content="Cross a gale-battered coast with a grappling cable, storm coat and ballast, then bring Oskar home.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/tare-heavy-weather-traversal/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/tare-heavy-weather-traversal-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+<div id="vignette"></div>
+
+<!-- Top Utility Buttons -->
+<div id="topHud">
+  <button class="hud-btn" id="btnMute" title="Toggle Audio [M]">SOUND: ON</button>
+  <button class="hud-btn" id="btnRespawn" title="Return to Last Shelter [R]">LEE CHECKPOINT [R]</button>
+  <button class="hud-btn" id="btnDrawer" title="Field Manual & Telemetry [TAB]">RIG MANUAL [TAB]</button>
+</div>
+
+<!-- Zone Transition Title -->
+<div id="zoneBanner">
+  <div class="zone-code" id="zoneCode">STATION 01</div>
+  <div class="zone-name" id="zoneName">THE LEEWARD QUAY</div>
+</div>
+
+<!-- Field Manual & Chapter Select Drawer -->
+<div id="ledgerDrawer">
+  <h3>FIELD RIGGING MANUAL</h3>
+  <p><strong>A/D</strong> or <strong>Arrows</strong>: Lean &amp; stride on stone; trim sail pitch in air.<br/>
+     <strong>W / S</strong>: Winch cable IN / pay cable OUT while tethered; jump from ground (<strong>W</strong>).<br/>
+     <strong>LEFT-CLICK (Hold)</strong> or <strong>E / J</strong>: Fire pneumatic gaff-hook into rock or iron mooring rings. Hold to ride taut cable.<br/>
+     <strong>SPACE</strong> or <strong>RIGHT-CLICK (Hold)</strong>: Billow oiled Reef-Coat. While tethered, wind lifts you skyward along the arc! Release both near top of arc to <strong>Slingshot</strong> upwind.<br/>
+     <strong>F</strong>: Unbuckle ballast at counterweight locks / clip tandem harness at Station 4.</p>
+
+  <h3>AERODYNAMIC TELEMETRY</h3>
+  <div id="telemetryReadout" style="color: #b9c4c2; font-size: 11.5px;">Initializing aneroid sensors...</div>
+
+  <h3>JUMP TO STATION (PRACTICE / INSPECT)</h3>
+  <div class="warp-grid">
+    <button class="hud-btn" data-warp="0">1. Leeward Quay</button>
+    <button class="hud-btn" data-warp="1">2. Salt Viaduct</button>
+    <button class="hud-btn" data-warp="2">3. Brine Sluice</button>
+    <button class="hud-btn" data-warp="3">4. Venturi Scarp</button>
+    <button class="hud-btn" data-warp="4">5. Crest (Oskar)</button>
+    <button class="hud-btn" data-warp="5">6. Tandem Gale</button>
+  </div>
+
+  <h3>LUDOLOGY NOTE</h3>
+  <p style="color: rgba(229,226,215,0.74);">Every stone pier casts an authentic Westward lee shadow. Upwind (Eastward), mass keeps your crampons planted; shedding lead pouches makes you lighter and launches you higher, at the cost of ground grip. On the return with Oskar, your coat becomes a drogue brake and your gaff becomes an arrestor wire.</p>
+</div>
+
+<!-- Title Screen -->
+<div id="titleOverlay">
+  <div class="brand-block">
+    <div class="eyebrow">THE FETCH // BAROMETRIC GALE 134 KT E&rarr;W</div>
+    <h1 class="game-title">TARE</h1>
+    <p class="subtitle">Nothing lighter than a hundredweight walks East against the Roaring Eternal. You wear six pouches of lead shot, an oiled canvas storm-coat, and an iron gaff. Oskar has no ballast left at Station 4.</p>
+    <div class="manifest-card">
+      <strong>HOW TO FIGHT A 130-KNOT HEADWIND:</strong><br/>
+      1. <strong>REST IN THE LEE</strong> — Behind every limestone pier and rusted tank, the howling gale drops silent.<br/>
+      2. <strong>KITE THE CABLE</strong> — Hold <span class="keycap">LEFT-CLICK</span> (or <span class="keycap">E</span>) to anchor into rock or iron, then hold <span class="keycap">SPACE</span> / <span class="keycap">RIGHT-CLICK</span> to billow your coat and rocket upward on taut steel.<br/>
+      3. <strong>REEF &amp; KNIFE</strong> — Release both at the peak of your arc to tuck tight and slingshot far upwind.
+    </div>
+  </div>
+
+  <div class="start-row">
+    <button class="btn-primary" id="btnStart">STEP OUT OF THE LEE</button>
+    <div class="controls-strip">
+      MOVE <span class="keycap">A</span> <span class="keycap">D</span> &nbsp;|&nbsp;
+      JUMP / WINCH <span class="keycap">W</span> <span class="keycap">S</span> &nbsp;|&nbsp;
+      GAFF HOOK <span class="keycap">LMB</span> or <span class="keycap">E</span> &nbsp;|&nbsp;
+      BILLOW COAT <span class="keycap">SPACE</span> or <span class="keycap">RMB</span> &nbsp;|&nbsp;
+      RIG ACTION <span class="keycap">F</span>
+    </div>
+  </div>
+</div>
+
+<!-- Ending Screen -->
+<div id="endingOverlay">
+  <div class="eyebrow">HARBOR LEE // MV SHEARWATER DECK</div>
+  <h2>TARE WEIGHT ZERO</h2>
+  <p class="poem">You stepped out carrying six pouches of dead lead to hold yourself to the earth. You came home light as sailcloth, anchored to a living man.</p>
+  <div id="endingStats"></div>
+  <button class="btn-primary" id="btnReplay">WALK THE FETCH AGAIN</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ============================================================================
+  // 1. MATH & DETERMINISTIC UTILITIES
+  // ============================================================================
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const hypot = Math.hypot;
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ============================================================================
+  // 2. PHYSICAL-MODELING WEBAUDIO ENGINE (ZERO SAMPLES, ZERO BELLS/CHIMES)
+  // ============================================================================
+  class PhysicalAudioEngine {
+    constructor() {
+      this.ctx = null;
+      this.muted = false;
+      this.initialized = false;
+      this.master = null;
+
+      // Continuous synth nodes
+      this.windGainL = null;
+      this.windGainR = null;
+      this.windFilterLow = null;
+      this.windFilterShear = null;
+      this.windWhistleFilter = null;
+      this.windWhistleGain = null;
+
+      // Bowed steel cable voice
+      this.cableOsc1 = null;
+      this.cableOsc2 = null;
+      this.cableFilter = null;
+      this.cableGain = null;
+
+      // Weathered bowed cello / tagelharpa drone
+      this.droneOsc1 = null;
+      this.droneOsc2 = null;
+      this.droneSub = null;
+      this.droneFormant1 = null;
+      this.droneFormant2 = null;
+      this.droneGain = null;
+      this.chordIndex = 0;
+      this.chordTimer = 0;
+
+      // Noise buffer cache
+      this.noiseBuffer = null;
+      this.lastStepSound = 0;
+      this.lastRatchetSound = 0;
+      this.lastSkidSound = 0;
+      this.foghornTimer = 2.0;
+    }
+
+    init() {
+      if (this.initialized) {
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.initialized = true;
+
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.78;
+
+      // Subtle compressor so gusts + horn + cable never clip harshly
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.008;
+      comp.release.value = 0.18;
+      this.master.connect(comp);
+      comp.connect(this.ctx.destination);
+
+      // Generate 4-second pink-ish / brown-textured noise buffer
+      const sr = this.ctx.sampleRate;
+      const len = sr * 4;
+      this.noiseBuffer = this.ctx.createBuffer(2, len, sr);
+      const rng = mulberry32(99173);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = this.noiseBuffer.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = rng() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+      }
+
+      // 1) BOUNDARY-LAYER WIND SYNTH
+      const windSrc = this.ctx.createBufferSource();
+      windSrc.buffer = this.noiseBuffer;
+      windSrc.loop = true;
+
+      this.windFilterLow = this.ctx.createBiquadFilter();
+      this.windFilterLow.type = 'lowpass';
+      this.windFilterLow.frequency.value = 240;
+      this.windFilterLow.Q.value = 0.8;
+
+      this.windFilterShear = this.ctx.createBiquadFilter();
+      this.windFilterShear.type = 'bandpass';
+      this.windFilterShear.frequency.value = 680;
+      this.windFilterShear.Q.value = 1.6;
+
+      this.windWhistleFilter = this.ctx.createBiquadFilter();
+      this.windWhistleFilter.type = 'bandpass';
+      this.windWhistleFilter.frequency.value = 1150;
+      this.windWhistleFilter.Q.value = 7.5;
+
+      this.windGainL = this.ctx.createGain();
+      this.windGainL.gain.value = 0.18;
+      this.windGainR = this.ctx.createGain();
+      this.windGainR.gain.value = 0.08;
+      this.windWhistleGain = this.ctx.createGain();
+      this.windWhistleGain.gain.value = 0.01;
+
+      windSrc.connect(this.windFilterLow);
+      this.windFilterLow.connect(this.windGainL);
+      this.windGainL.connect(this.master);
+
+      windSrc.connect(this.windFilterShear);
+      this.windFilterShear.connect(this.windGainR);
+      this.windGainR.connect(this.master);
+
+      windSrc.connect(this.windWhistleFilter);
+      this.windWhistleFilter.connect(this.windWhistleGain);
+      this.windWhistleGain.connect(this.master);
+      windSrc.start();
+
+      // 2) TAUT STEEL HAWSER BOWED-STRING SYNTH
+      this.cableOsc1 = this.ctx.createOscillator();
+      this.cableOsc2 = this.ctx.createOscillator();
+      this.cableOsc1.type = 'sawtooth';
+      this.cableOsc2.type = 'triangle';
+      this.cableOsc1.frequency.value = 75;
+      this.cableOsc2.frequency.value = 150.4;
+
+      this.cableFilter = this.ctx.createBiquadFilter();
+      this.cableFilter.type = 'bandpass';
+      this.cableFilter.frequency.value = 220;
+      this.cableFilter.Q.value = 4.2;
+
+      this.cableGain = this.ctx.createGain();
+      this.cableGain.gain.value = 0.0;
+
+      this.cableOsc1.connect(this.cableFilter);
+      this.cableOsc2.connect(this.cableFilter);
+      this.cableFilter.connect(this.cableGain);
+      this.cableGain.connect(this.master);
+      this.cableOsc1.start();
+      this.cableOsc2.start();
+
+      // 3) BOWED WEATHERED CELLO / WOOD-BODY DRONE SCORE (Zero bells, raw rosin strings)
+      this.droneOsc1 = this.ctx.createOscillator();
+      this.droneOsc2 = this.ctx.createOscillator();
+      this.droneSub = this.ctx.createOscillator();
+      this.droneOsc1.type = 'sawtooth';
+      this.droneOsc2.type = 'sawtooth';
+      this.droneSub.type = 'triangle';
+
+      this.droneOsc1.frequency.value = 65.41; // C2
+      this.droneOsc2.frequency.value = 98.00; // G2
+      this.droneSub.frequency.value = 32.70;  // C1
+
+      // Wooden cello body formant resonators
+      this.droneFormant1 = this.ctx.createBiquadFilter();
+      this.droneFormant1.type = 'lowpass';
+      this.droneFormant1.frequency.value = 340;
+      this.droneFormant1.Q.value = 2.1;
+
+      this.droneFormant2 = this.ctx.createBiquadFilter();
+      this.droneFormant2.type = 'peaking';
+      this.droneFormant2.frequency.value = 195;
+      this.droneFormant2.gain.value = 7;
+      this.droneFormant2.Q.value = 1.8;
+
+      this.droneGain = this.ctx.createGain();
+      this.droneGain.gain.value = 0.0;
+
+      this.droneOsc1.connect(this.droneFormant1);
+      this.droneOsc2.connect(this.droneFormant1);
+      this.droneSub.connect(this.droneFormant2);
+      this.droneFormant1.connect(this.droneFormant2);
+      this.droneFormant2.connect(this.droneGain);
+      this.droneGain.connect(this.master);
+
+      this.droneOsc1.start();
+      this.droneOsc2.start();
+      this.droneSub.start();
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+      if (this.master && this.ctx) {
+        this.master.gain.setTargetAtTime(this.muted ? 0 : 0.78, this.ctx.currentTime, 0.06);
+      }
+      return this.muted;
+    }
+
+    update(dt, telemetry) {
+      if (!this.initialized || !this.ctx || this.muted) return;
+      const now = this.ctx.currentTime;
+
+      // Telemetry: windKnots (0..165), inLee (0..1), cableTension (0..1.5), cableLen, altitudeNorm (0..1), speedNorm (0..1), act3 (bool), nearHarbor (0..1)
+      const windNorm = clamp(telemetry.windKnots / 150, 0, 1.25);
+      const shelter = clamp(telemetry.inLee, 0, 1);
+
+      // Lee occlusion dramatically muffles high-frequency wind howl into deep overhead rumble
+      const lowFreq = lerp(135, 1100, Math.pow(windNorm, 1.3)) * lerp(1.0, 0.24, shelter);
+      const shearFreq = lerp(310, 2450, windNorm) * lerp(1.0, 0.28, shelter);
+      const lowGain = lerp(0.08, 0.42, windNorm) * lerp(1.0, 0.42, shelter);
+      const shearGain = lerp(0.01, 0.24, Math.pow(windNorm, 1.5)) * lerp(1.0, 0.08, shelter);
+      const whistleGain = lerp(0.0, 0.048, clamp((windNorm - 0.55) * 1.8, 0, 1)) * (1 - shelter);
+
+      this.windFilterLow.frequency.setTargetAtTime(clamp(lowFreq, 80, 4000), now, 0.08);
+      this.windFilterShear.frequency.setTargetAtTime(clamp(shearFreq, 180, 5000), now, 0.08);
+      this.windWhistleFilter.frequency.setTargetAtTime(920 + windNorm * 680 + telemetry.speedNorm * 320, now, 0.12);
+
+      this.windGainL.gain.setTargetAtTime(lowGain, now, 0.08);
+      this.windGainR.gain.setTargetAtTime(shearGain, now, 0.08);
+      this.windWhistleGain.gain.setTargetAtTime(whistleGain, now, 0.1);
+
+      // Taut steel cable resonance (f rises with sqrt(T))
+      const tNorm = clamp(telemetry.cableTension, 0, 1.5);
+      if (tNorm > 0.02) {
+        const lenFactor = Math.pow(clamp(telemetry.cableLen / 200, 0.4, 2.2), -0.38);
+        const fBase = (64 + Math.sqrt(tNorm) * 148) * lenFactor;
+        this.cableOsc1.frequency.setTargetAtTime(fBase, now, 0.035);
+        this.cableOsc2.frequency.setTargetAtTime(fBase * 2.012, now, 0.035);
+        this.cableFilter.frequency.setTargetAtTime(fBase * 3.1, now, 0.04);
+        this.cableGain.gain.setTargetAtTime(clamp(tNorm * 0.095, 0, 0.13), now, 0.04);
+      } else {
+        this.cableGain.gain.setTargetAtTime(0.0, now, 0.05);
+      }
+
+      // Bowed Cello Score — swells during high kite flight & Act III tandem rescue
+      const chords = telemetry.act3
+        ? [
+            [65.41, 98.00, 32.70],  // C2 - G2
+            [77.78, 116.54, 38.89], // Eb2 - Bb2
+            [87.31, 130.81, 43.65], // F2 - C3
+            [98.00, 146.83, 49.00]  // G2 - D3
+          ]
+        : [
+            [65.41, 98.00, 32.70],  // C2 - G2
+            [58.27, 87.31, 29.14],  // Bb1 - F2
+            [65.41, 103.83, 32.70], // C2 - Ab2
+            [73.42, 110.00, 36.71]  // D2 - A2
+          ];
+
+      this.chordTimer += dt;
+      if (this.chordTimer > 6.5) {
+        this.chordTimer = 0;
+        this.chordIndex = (this.chordIndex + 1) % chords.length;
+        const ch = chords[this.chordIndex];
+        this.droneOsc1.frequency.setTargetAtTime(ch[0], now, 1.4);
+        this.droneOsc2.frequency.setTargetAtTime(ch[1] * 1.003, now, 1.4);
+        this.droneSub.frequency.setTargetAtTime(ch[2], now, 1.4);
+      }
+
+      const soarIntensity = clamp(
+        telemetry.altitudeNorm * 0.65 + telemetry.speedNorm * 0.45 + (telemetry.act3 ? 0.52 : 0),
+        0,
+        1
+      );
+      this.droneFormant1.frequency.setTargetAtTime(220 + soarIntensity * 460, now, 0.35);
+      this.droneGain.gain.setTargetAtTime(soarIntensity * 0.115, now, 0.45);
+
+      // Distant low brass tugboat foghorn near Harbor Quay
+      if (telemetry.nearHarbor > 0.08) {
+        this.foghornTimer -= dt;
+        if (this.foghornTimer <= 0) {
+          this.foghornTimer = 11 + Math.random() * 5;
+          this.playFoghorn(telemetry.nearHarbor * 0.13);
+        }
+      }
+    }
+
+    // Sailcloth snap when billowing coat in moving air
+    playCanvasSnap(intensity = 1) {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+      const v = clamp(intensity, 0.25, 1.3);
+
+      // Noise whip
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(520, now);
+      bp.frequency.exponentialRampToValueAtTime(190, now + 0.16);
+      bp.Q.value = 1.4;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.28 * v, now + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.master);
+      src.start(now, Math.random() * 2, 0.22);
+
+      // Low canvas membrane thud (90Hz -> 42Hz)
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(98, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.22 * v, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(og);
+      og.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    // Pneumatic air-valve hiss when firing gaff hook
+    playPneumaticFire() {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const hp = this.ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime(2400, now);
+      hp.frequency.exponentialRampToValueAtTime(750, now + 0.11);
+      hp.Q.value = 2.0;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      src.connect(hp);
+      hp.connect(g);
+      g.connect(this.master);
+      src.start(now, Math.random() * 2, 0.14);
+
+      // Mechanical piston thump
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(58, now + 0.07);
+      const og = this.ctx.createGain();
+      og.gain.setValueAtTime(0.2, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(og);
+      og.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    }
+
+    // Heavy cast-iron bite (damped non-ringing clank — strictly NOT a bell!)
+    playGaffBite(isIron = false) {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+
+      // Short damped impact transient
+      const osc = this.ctx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(isIron ? 290 : 185, now);
+      osc.frequency.exponentialRampToValueAtTime(isIron ? 115 : 68, now + 0.055);
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = isIron ? 1100 : 620;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.07);
+
+      // Stone crunch grit
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = isIron ? 1650 : 980;
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.16, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(this.master);
+      src.start(now, Math.random() * 2, 0.06);
+    }
+
+    // Apex Slingshot Burst — deep aerodynamic boom + taut whip release
+    playApexSlingshot() {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(142, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.26);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.3);
+
+      this.playCanvasSnap(1.15);
+    }
+
+    // Hobnail boot footstep or skid
+    playBootStep(heavy = 0.5) {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+      if (now - this.lastStepSound < 0.09) return;
+      this.lastStepSound = now;
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 720 + Math.random() * 360;
+      bp.Q.value = 1.9;
+
+      const g = this.ctx.createGain();
+      const vol = clamp(0.05 + heavy * 0.09, 0.04, 0.18);
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.master);
+      src.start(now, Math.random() * 2.5, 0.07);
+    }
+
+    playWinchTick() {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+      if (now - this.lastRatchetSound < 0.055) return;
+      this.lastRatchetSound = now;
+
+      const osc = this.ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.018);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.025);
+    }
+
+    playBallastDrop() {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+      // Heavy lead-shot canvas thud + iron gate clunk
+      const osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(112, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.36, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    }
+
+    // Tugboat low brass foghorn (55Hz + 82.4Hz fifth)
+    playFoghorn(vol = 0.12) {
+      if (!this.initialized || this.muted) return;
+      const now = this.ctx.currentTime;
+      const o1 = this.ctx.createOscillator();
+      const o2 = this.ctx.createOscillator();
+      o1.type = 'sawtooth';
+      o2.type = 'sawtooth';
+      o1.frequency.value = 55.0;
+      o2.frequency.value = 55.35;
+
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 230;
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.45);
+      g.gain.setValueAtTime(vol, now + 1.6);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.9);
+
+      o1.connect(lp);
+      o2.connect(lp);
+      lp.connect(g);
+      g.connect(this.master);
+      o1.start(now);
+      o2.start(now);
+      o1.stop(now + 3.0);
+      o2.stop(now + 3.0);
+    }
+  }
+
+  const audio = new PhysicalAudioEngine();
+
+  // ============================================================================
+  // 3. HANDCRAFTED CONTINUOUS WORLD ARCHITECTURE (7,800px / ~355m SEAMLESS)
+  // ============================================================================
+  // Coordinate system:
+  //   +X = EAST (Upwind toward Station 4 Crest)
+  //   -X = WEST (Downwind toward Harbor & MV Shearwater)
+  //   +Y = DOWN (Sea level / Salt Abyss at y = 980; High Crest around y = -820)
+
+  const solids = [];       // Collidable & grappleable blocks/ramps
+  const bollards = [];     // Dedicated iron mooring rings (unbreakable, magnetic snap)
+  const shelters = [];     // Checkpoints inside lee shadows with storm lamps & chalk
+  const gates = [];        // Counterweight sluice gates opened by unbuckling ballast
+  const chalkNotes = [];   // Diegetic grease-pencil stencils on sheltered concrete/stone
+  const flags = [];        // Verlet tattered wind-streamers mounted on iron poles
+  const flares = [];       // Red magnesium storm flares streaming smoke Westward
+  const droppedPouches = []; // Persistent physical pouches left in the world
+
+  function addBlock(x, y, w, h, mat = 'limestone', opts = {}) {
+    solids.push({
+      x, y, w, h,
+      mat, // 'limestone' | 'concrete' | 'iron' | 'rotten' | 'timber'
+      slope: opts.slope || 0, // 0 = flat box; 1 = rises left->right; -1 = drops left->right
+      castsLee: opts.castsLee !== false,
+      rotten: mat === 'rotten',
+      gateId: opts.gateId || null,
+      baseY: y,
+      openOffsetY: opts.openOffsetY || 0,
+      seed: Math.floor((x * 13 + y * 7) & 0xffff)
+    });
+  }
+
+  function addBollard(x, y, label = '') {
+    bollards.push({ x, y, label });
+  }
+
+  function addShelter(id, x, y, zoneCode, zoneName) {
+    shelters.push({ id, x, y, zoneCode, zoneName });
+  }
+
+  function addChalk(x, y, line1, line2 = '') {
+    chalkNotes.push({ x, y, line1, line2 });
+  }
+
+  function addFlag(x, y, len = 46, color = '#c98821') {
+    const nodes = [];
+    for (let i = 0; i < 7; i++) {
+      nodes.push({ x: x - i * (len / 6), y, ox: x - i * (len / 6), oy: y });
+    }
+    flags.push({ x, y, seg: len / 6, color, nodes });
+  }
+
+  function addFlare(x, y) {
+    flares.push({ x, y, phase: Math.random() * 10 });
+  }
+
+  function buildWorld() {
+    solids.length = 0;
+    bollards.length = 0;
+    shelters.length = 0;
+    gates.length = 0;
+    chalkNotes.length = 0;
+    flags.length = 0;
+    flares.length = 0;
+
+    // -------------------------------------------------------------------------
+    // ZONE 1: THE LEEWARD QUAY (x: 40 .. 1520)
+    // -------------------------------------------------------------------------
+    // Tugboat MV Shearwater hull deck in western harbor lee
+    addBlock(40, 560, 290, 90, 'iron', { castsLee: false });
+    // Harbor concrete quay & massive Harbor Sea-Wall (casts deep initial lee!)
+    addBlock(310, 540, 390, 460, 'concrete');
+    addBlock(570, 360, 130, 185, 'concrete'); // Tall breakwater wall shielding the start!
+
+    addShelter(0, 470, 540, 'STATION 01', 'THE LEEWARD QUAY');
+    addChalk(430, 475, 'STN 4 CREST: OSKAR', 'NO BALLAST — BRING HARNESS');
+    addFlare(575, 356);
+    addFlag(690, 320, 48, '#b8422e');
+
+    // Beyond the breakwater: First exposed limestone causeway & ridge step
+    addBlock(700, 540, 360, 460, 'limestone');
+    addChalk(770, 585, 'HOLD [SPACE] IN UPDRAFT', 'OR [RMB] TO BILLOW COAT');
+
+    // Sloped updraft ramp + high cliff shelf (teaches ridge lift + coat billow!)
+    addBlock(1040, 450, 190, 550, 'limestone', { slope: 1 }); // rises from 540 to 450
+    // Tall pier casting calm lee alcove + vertical step
+    addBlock(1220, 270, 95, 190, 'concrete'); // Overhead pier block with lee on left!
+    addBlock(1220, 450, 280, 550, 'limestone');
+    addBollard(1235, 315); // First iron bollard!
+    addChalk(1135, 420, 'GAFF [LMB] + COAT [SPACE]', 'RELEASE AT TOP TO SLINGSHOT');
+
+    // First broken causeway chasm (x: 1500 -> 1770, 270px gap!)
+    addBollard(1485, 305);
+    addFlag(1495, 415, 42, '#d99b26');
+
+    // -------------------------------------------------------------------------
+    // ZONE 2: THE SALT-PAN VIADUCT (x: 1770 .. 3480)
+    // -------------------------------------------------------------------------
+    // Landing deck & Pier 1
+    addBlock(1770, 410, 340, 590, 'limestone');
+    addBlock(1970, 220, 115, 195, 'limestone'); // Massive viaduct pier 1 (safe lee on West face)
+    addShelter(1, 1915, 410, 'STATION 02', 'THE SALT-PAN VIADUCT');
+    addChalk(1855, 355, 'SANDSTONE SHEARS UNDER LOAD', 'LISTEN TO THE CABLE PITCH');
+
+    // Viaduct Arch Span 1 (high arch overhead creates Venturi tunnel underneath, or kite OVER it!)
+    addBlock(2180, 170, 180, 75, 'rotten');     // Rotten sandstone arch — groans & sparks!
+    addBollard(2080, 240);
+
+    // Mid-island Pier 2 across salt chasm
+    addBlock(2390, 380, 250, 620, 'limestone');
+    addBlock(2510, 190, 105, 195, 'limestone'); // Pier 2 lee wall
+    addBollard(2610, 210);
+    addFlare(2515, 186);
+
+    // Chained aerial viaduct spans (x: 2640 -> 3220 — exhilarating twin-swing chasm!)
+    addBlock(2830, 135, 130, 68, 'rotten');     // Suspended sandstone keystone
+    addBollard(2895, 203);                      // Iron tie-rod bolted beneath arch
+    addBlock(3050, 95, 125, 65, 'rotten');      // Second high arch keystone
+
+    // Viaduct East Abutment
+    addBlock(3220, 310, 310, 690, 'limestone');
+    addBlock(3410, 120, 120, 195, 'concrete');  // Tall bunker bulkhead
+    addFlag(3420, 82, 52, '#d99b26');
+
+    // -------------------------------------------------------------------------
+    // ZONE 3: BRINE TANK-FARM & COUNTERWEIGHT SLUICE (x: 3530 .. 5160)
+    // -------------------------------------------------------------------------
+    addBlock(3530, 290, 430, 710, 'concrete');
+    addShelter(2, 3610, 290, 'STATION 03', 'BRINE TANK-FARM & SLUICE');
+
+    // Giant rusted cylindrical brine tank 1 (casts wide lee shadow)
+    addBlock(3810, 85, 150, 210, 'iron');
+    addBollard(3955, 115);
+
+    // Elevated iron catwalk & Tank 2 across boiling brine pit
+    addBlock(4140, 220, 340, 780, 'concrete');
+    addBlock(4270, 15, 160, 210, 'iron');       // Brine Tank 2
+    addBollard(4425, 45);
+
+    // Counterweight Sluice Chimney (x: 4480 .. 5120)
+    addBlock(4480, 200, 440, 800, 'concrete');
+    // Overhead sluice tower shaft + movable iron flood-gate blocking the upper chimney!
+    addBlock(4760, -290, 150, 295, 'concrete'); // Upper shaft right wall
+    addBlock(4760, 5, 95, 195, 'iron', { gateId: 'sluice1', openOffsetY: -185 });
+
+    gates.push({
+      id: 'sluice1',
+      x: 4685,
+      y: 200,
+      pouchesNeeded: 2,
+      targetMaxPouches: 4,
+      opened: false,
+      anim: 0,
+      prompt: 'UNBUCKLE 2 BALLAST POUCHES [F]'
+    });
+    addChalk(4545, 145, 'COUNTERWEIGHT JAMMED', 'SHED 2 LEAD POUCHES [F]');
+
+    // High chimney exit ledges (requires lighter 92kg kite lift to soar up y: 200 -> -290!)
+    addBollard(4620, 25);
+    addBollard(4745, -145);
+    addBlock(4910, -240, 290, 1240, 'limestone'); // High plateau at y = -240!
+    addFlare(4935, -244);
+
+    // -------------------------------------------------------------------------
+    // ZONE 4: THE VENTURI SCARP (x: 5200 .. 6920)
+    // -------------------------------------------------------------------------
+    addBlock(5200, -240, 260, 1240, 'limestone');
+    addBlock(5340, -420, 110, 185, 'concrete'); // Wind-baffle wall 1
+    addShelter(3, 5285, -240, 'STATION 04-W', 'THE VENTURI SCARP');
+    addChalk(5215, -295, 'SQUALL PULSES AHEAD', 'HUG IRON BAFFLES');
+
+    // Steep Venturi slate climb!
+    addBlock(5460, -350, 260, 1350, 'limestone', { slope: 1 }); // rises -240 -> -350
+    addBollard(5690, -490);
+
+    // Baffle Island 1 across deep scarp rent
+    addBlock(5890, -390, 260, 1390, 'limestone');
+    addBlock(6020, -575, 110, 190, 'iron');     // Iron wind-baffle 2
+    addBollard(6125, -550);
+    addFlag(6030, -615, 54, '#e24a36');
+
+    // Second Counterweight Draw-Span before the 95m Summit Gorge!
+    addBlock(6150, -390, 290, 1390, 'concrete');
+    addBlock(6345, -585, 88, 195, 'iron', { gateId: 'sluice2', openOffsetY: -190 });
+    gates.push({
+      id: 'sluice2',
+      x: 6275,
+      y: -390,
+      pouchesNeeded: 2,
+      targetMaxPouches: 2,
+      opened: false,
+      anim: 0,
+      prompt: 'SHED 2 BALLAST POUCHES [F]'
+    });
+    addChalk(6170, -445, '95M GORGE TO SUMMIT', 'DROP WEIGHT TO FLY [F]');
+
+    // Mid-gorge hanging iron anemometer gantry (dramatic super-slingshot relay!)
+    addBlock(6615, -670, 110, 58, 'iron');
+    addBollard(6670, -610);
+
+    // -------------------------------------------------------------------------
+    // ZONE 5: STATION 4 — THE ANEMOMETER CREST (x: 6920 .. 7680)
+    // -------------------------------------------------------------------------
+    addBlock(6920, -560, 740, 1560, 'limestone');
+    // Sloped summit approach
+    addBlock(6920, -630, 220, 90, 'limestone', { slope: 1 });
+    addBlock(7140, -630, 520, 90, 'concrete');
+
+    // Sheared brick & iron Anemometer Tower casting calm summit lee on its West side?
+    // Wait: wind blows East->West, so tower wall on the EAST (x: 7440) shields Oskar at x: 7360!
+    addBlock(7430, -860, 155, 235, 'concrete'); // Massive Eastward tower wall shielding x < 7430!
+    addBlock(7290, -860, 145, 42, 'iron', { castsLee: false }); // Partial roof overhang
+
+    addShelter(4, 7330, -630, 'STATION 04', 'THE ANEMOMETER CREST');
+    addFlare(7435, -864);
+    addFlag(7575, -905, 58, '#d99b26');
+    addChalk(7305, -685, 'GIVE BALLAST & CLIP TANDEM [F]', 'THEN LEAP WEST INTO THE GALE');
+
+    // Also add high skyway arrestor bollards for the thrilling Act III Westward Return!
+    addBollard(6420, -760);
+    addBollard(5780, -690);
+    addBollard(5060, -490);
+    addBollard(4350, -210);
+    addBollard(3620, -80);
+    addBollard(2740, -40);
+    addBollard(1990, 60);
+    addBollard(1180, 150);
+    addBollard(620, 220);
+  }
+
+  // Terrain surface Y query at world X (finds highest top surface near reference Y)
+  function getSurfaceAt(x, refY = -9999) {
+    let bestY = Infinity;
+    let bestBlock = null;
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (x >= b.x && x <= b.x + b.w) {
+        let topY = b.y;
+        if (b.slope === 1) {
+          const t = clamp((x - b.x) / b.w, 0, 1);
+          topY = lerp(b.y + 90, b.y, t);
+        } else if (b.slope === -1) {
+          const t = clamp((x - b.x) / b.w, 0, 1);
+          topY = lerp(b.y, b.y + 90, t);
+        }
+        if (topY >= refY - 28 && topY < bestY) {
+          bestY = topY;
+          bestBlock = b;
+        }
+      }
+    }
+    return { y: bestY, block: bestBlock };
+  }
+
+  // ============================================================================
+  // 4. REAL-TIME SPATIAL AERODYNAMIC FLOW FIELD
+  // ============================================================================
+  const worldState = {
+    time: 0,
+    squallPhase: 0,
+    act3: false,        // True once Oskar is clipped onto tandem harness!
+    endingComplete: false,
+    stormBreak: 0,      // 0 -> 1 golden sunlight break as you bring Oskar near harbor
+    slingshotCount: 0,
+    maxSpeedKnots: 0,
+    startTime: 0
+  };
+
+  // Returns { wx, wy, knots, leeFactor, gustPulse } at world (x, y)
+  // Remember: Wind blows EAST -> WEST, so base wx is NEGATIVE!
+  function sampleWind(x, y) {
+    // Base gale escalates from 98 kt at Quay -> 148 kt at Summit, and 152 kt in Act III
+    const eastProgress = clamp((x - 400) / 6800, 0, 1);
+    let baseKnots = lerp(96, 146, eastProgress);
+    if (worldState.act3) {
+      baseKnots = lerp(115, 154, clamp((x - 500) / 6500, 0, 1));
+    }
+
+    // Travelling Venturi squall waves (sweep East -> West at 950 px/s!)
+    const waveCoord = (x + worldState.time * 920) * 0.0026;
+    const squallEnv = eastProgress > 0.52 || worldState.act3
+      ? Math.pow(0.5 + 0.5 * Math.sin(waveCoord), 4.0)
+      : 0.15 * (0.5 + 0.5 * Math.sin(waveCoord));
+    baseKnots += squallEnv * (eastProgress > 0.6 ? 32 : 12);
+
+    // Harbor calm buffer around tugboat (x < 570)
+    if (x < 570) {
+      const harborCalm = smoothstep(260, 570, x);
+      baseKnots *= lerp(0.18, 1.0, harborCalm);
+    }
+
+    // Altitude boundary-layer shear above local ground
+    const surf = getSurfaceAt(x, y - 400);
+    const heightAboveGround = surf.y < Infinity ? clamp(surf.y - y, 0, 900) : 450;
+    const boundaryScale = clamp(0.66 + 0.34 * Math.log(1 + heightAboveGround / 65), 0.62, 1.38);
+
+    // Lee Shadow Wake behind every solid block (Westward wake since wind goes Left!)
+    let leeFactor = 0;
+    let updraft = 0;
+
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (!b.castsLee) continue;
+
+      // Westward wake: point is to the LEFT of b.x (between b.x - wakeLen and b.x + 12)
+      const wakeLen = clamp(b.h * 1.45, 110, 340);
+      if (x < b.x + 14 && x > b.x - wakeLen) {
+        // Taper top of wake downward slightly along distance
+        const dist = clamp(b.x - x, 0, wakeLen);
+        const wakeFrac = 1 - dist / wakeLen;
+        const wakeTop = b.y + dist * 0.24;
+        const wakeBot = b.y + b.h;
+        if (y > wakeTop && y < wakeBot) {
+          const edgeSoft = Math.min(clamp((y - wakeTop) / 28, 0, 1), clamp((wakeBot - y) / 24, 0, 1));
+          const strength = wakeFrac * edgeSoft * 0.92;
+          if (strength > leeFactor) leeFactor = strength;
+        }
+      }
+
+      // Slope & Windward Lip Updraft Deflection (wind hitting East face or rising Westward over lip)
+      if (x > b.x - 95 && x < b.x + b.w + 95 && y > b.y - 190 && y < b.y + 90) {
+        if (b.slope === 1) {
+          // Slope rises West->East; East->West wind flows down it unless near crest
+          updraft -= 65;
+        }
+        // Strong upward ridge deflection over upper-left (leeward) & upper-right lips!
+        const dxLip = x - (b.x + b.w);
+        if (Math.abs(dxLip) < 95 && y < b.y + 60 && y > b.y - 185) {
+          const lipFactor = (1 - Math.abs(dxLip) / 95) * (1 - clamp((b.y - y) / 185, 0, 1));
+          updraft -= 310 * lipFactor; // Negative Y = Strong upward lift column!
+        }
+        const dxWestLip = x - b.x;
+        if (Math.abs(dxWestLip) < 85 && y < b.y + 30 && y > b.y - 165) {
+          const lipFactor = (1 - Math.abs(dxWestLip) / 85) * (1 - clamp((b.y - y) / 165, 0, 1));
+          updraft -= 260 * lipFactor;
+        }
+      }
+
+      // Venturi acceleration *under* overhead arches!
+      if (x >= b.x - 20 && x <= b.x + b.w + 20 && y >= b.y + b.h && y <= b.y + b.h + 190) {
+        baseKnots *= 1.24;
+      }
+    }
+
+    const effectiveKnots = baseKnots * boundaryScale * (1 - leeFactor * 0.9);
+    const knotsToPx = 7.8; // 100 kt ~ 780 px/s airflow
+    let wx = -effectiveKnots * knotsToPx;
+    let wy = updraft * (1 - leeFactor * 0.7);
+
+    // Subtle clockwise recirculation swirl deep inside calm lee wakes
+    if (leeFactor > 0.45) {
+      wx += leeFactor * 55;
+      wy += Math.sin(worldState.time * 2.2 + x * 0.03) * 24 * leeFactor;
+    }
+
+    return {
+      wx,
+      wy,
+      knots: effectiveKnots,
+      leeFactor,
+      gustPulse: squallEnv
+    };
+  }
+
+  // ============================================================================
+  // 5. PLAYER RIG ("MAREN"), VERLET COAT, GAFF CABLE, & OSKAR TANDEM PHYSICS
+  // ============================================================================
+  const player = {
+    x: 470,
+    y: 500,
+    vx: 0,
+    vy: 0,
+    w: 22,
+    h: 40,
+    onGround: false,
+    groundSlope: 0,
+    groundMat: 'concrete',
+    coyoteTimer: 0,
+    jumpBuffer: 0,
+    facing: 1,       // +1 East, -1 West
+    stridePhase: 0,
+    leanAngle: 0,
+    skidding: false,
+
+    // Ballast & Reef-Coat state
+    pouches: 6,      // 6 -> 4 -> 2 -> 0 (given to Oskar)
+    reef: 0,         // 0 = tucked tight, 1 = full billowed sail
+    reefTarget: 0,
+
+    // Pneumatic Gaff-Winch state
+    hookState: 'idle', // 'idle' | 'flying' | 'latched'
+    hookX: 0,
+    hookY: 0,
+    hookVX: 0,
+    hookVY: 0,
+    cableLen: 180,
+    cableTension: 0,
+    hookIsIron: false,
+    hookBlock: null,
+    rottenTimer: 0,
+    apexReady: false,
+
+    // Verlet Cape/Coat nodes (10 nodes for expressive billowing canvas)
+    coatNodes: [],
+    // Cable visual wave nodes
+    cablePhase: 0,
+
+    // Checkpoint tracking
+    lastShelterId: 0,
+    respawnFade: 0
+  };
+
+  // Oskar NPC / Tandem partner at Station 4 (x: 7355, y: -670)
+  const oskar = {
+    x: 7355,
+    y: -670,
+    vx: 0,
+    vy: 0,
+    onGround: true,
+    tethered: false,
+    pouches: 0,
+    stridePhase: 0,
+    leanAngle: 0
+  };
+
+  function initCoatNodes() {
+    player.coatNodes = [];
+    for (let i = 0; i < 8; i++) {
+      player.coatNodes.push({
+        x: player.x - i * 6,
+        y: player.y - 22 + i * 3,
+        ox: player.x - i * 6,
+        oy: player.y - 22 + i * 3
+      });
+    }
+  }
+
+  function getPlayerMass() {
+    // 52 kg base rig + 10 kg per lead-shot pouch
+    return 52 + player.pouches * 10;
+  }
+
+  // ============================================================================
+  // 6. INPUT & SMART MAGNETIC TARGETING
+  // ============================================================================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const camera = {
+    x: 520,
+    y: 380,
+    zoom: 1.0,
+    shake: 0,
+    shakeX: 0,
+    shakeY: 0
+  };
+
+  const input = {
+    left: false,
+    right: false,
+    up: false,
+    down: false,
+    coat: false,
+    gaff: false,
+    gaffJustPressed: false,
+    gaffJustReleased: false,
+    interactJustPressed: false,
+    mouseX: viewW * 0.65,
+    mouseY: viewH * 0.38,
+    usingMouse: false,
+    started: false
+  };
+
+  function screenToWorld(sx, sy) {
+    return {
+      x: camera.x + (sx - viewW * 0.5) / camera.zoom,
+      y: camera.y + (sy - viewH * 0.5) / camera.zoom
+    };
+  }
+
+  // Finds best magnetic bollard or raycast target for effortless flow-state aiming
+  function computeAimTarget() {
+    const shoulderX = player.x;
+    const shoulderY = player.y - 24;
+    const maxRange = 540;
+
+    let aimDirX, aimDirY;
+    if (input.usingMouse) {
+      const mw = screenToWorld(input.mouseX, input.mouseY);
+      const dx = mw.x - shoulderX;
+      const dy = mw.y - shoulderY;
+      const d = hypot(dx, dy) || 1;
+      aimDirX = dx / d;
+      aimDirY = dy / d;
+
+      // Magnetic snap to nearby iron bollards near cursor or within generous cone
+      let bestBollard = null;
+      let bestScore = Infinity;
+      for (let i = 0; i < bollards.length; i++) {
+        const b = bollards[i];
+        const bdx = b.x - shoulderX;
+        const bdy = b.y - shoulderY;
+        const dist = hypot(bdx, bdy);
+        if (dist > maxRange || dist < 32) continue;
+        const cursorDist = hypot(b.x - mw.x, b.y - mw.y);
+        const dot = (bdx / dist) * aimDirX + (bdy / dist) * aimDirY;
+        if (cursorDist < 125 || dot > 0.90) {
+          const score = cursorDist - dot * 60;
+          if (score < bestScore) {
+            bestScore = score;
+            bestBollard = b;
+          }
+        }
+      }
+      if (bestBollard) {
+        const bdx = bestBollard.x - shoulderX;
+        const bdy = bestBollard.y - shoulderY;
+        const dist = hypot(bdx, bdy) || 1;
+        return {
+          dirX: bdx / dist,
+          dirY: bdy / dist,
+          snapBollard: bestBollard
+        };
+      }
+    } else {
+      // Keyboard-only smart auto-aim: picks best forward/upward bollard, or 52-deg forward-up angle
+      const preferDir = worldState.act3 ? 0.35 : 1; // In Act III downwind, slight rearward/upward arrestor bias!
+      let bestB = null;
+      let bestS = -Infinity;
+      for (let i = 0; i < bollards.length; i++) {
+        const b = bollards[i];
+        const bdx = b.x - shoulderX;
+        const bdy = b.y - shoulderY;
+        const dist = hypot(bdx, bdy);
+        if (dist > maxRange || dist < 45) continue;
+        // Prefer anchors above player and in travel direction
+        const score = (-bdy * 1.2) + (worldState.act3 ? bdx * 0.25 : bdx * 0.95) - dist * 0.35;
+        if (score > bestS && bdy < 60) {
+          bestS = score;
+          bestB = b;
+        }
+      }
+      if (bestB) {
+        const d = hypot(bestB.x - shoulderX, bestB.y - shoulderY) || 1;
+        return { dirX: (bestB.x - shoulderX) / d, dirY: (bestB.y - shoulderY) / d, snapBollard: bestB };
+      }
+      const f = input.left ? -1 : input.right ? 1 : (worldState.act3 ? 0.4 : 1);
+      const d = hypot(f * 0.72, -0.72);
+      aimDirX = (f * 0.72) / d;
+      aimDirY = -0.72 / d;
+    }
+
+    return { dirX: aimDirX, dirY: aimDirY, snapBollard: null };
+  }
+
+  // ============================================================================
+  // 7. COLLISION & GAFF RAY/POINT INTERSECTION
+  // ============================================================================
+  function pointInSolid(px, py) {
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) {
+        if (b.slope === 1) {
+          const topY = lerp(b.y + 90, b.y, clamp((px - b.x) / b.w, 0, 1));
+          if (py >= topY) return b;
+        } else if (b.slope === -1) {
+          const topY = lerp(b.y, b.y + 90, clamp((px - b.x) / b.w, 0, 1));
+          if (py >= topY) return b;
+        } else {
+          return b;
+        }
+      }
+    }
+    return null;
+  }
+
+  // Resolves character capsule/box against solid blocks & sloped ramps cleanly
+  function resolveBodyCollision(ent, halfW, height) {
+    ent.onGround = false;
+    ent.groundSlope = 0;
+
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (ent.x + halfW <= b.x || ent.x - halfW >= b.x + b.w) continue;
+
+      if (b.slope !== 0) {
+        // Sloped top surface
+        const sampleX = clamp(ent.x, b.x, b.x + b.w);
+        const t = (sampleX - b.x) / b.w;
+        const slopeTop = b.slope === 1 ? lerp(b.y + 90, b.y, t) : lerp(b.y, b.y + 90, t);
+        if (ent.y >= slopeTop - 6 && ent.y - height < b.y + b.h && ent.vy >= -90) {
+          if (ent.y <= slopeTop + 34) {
+            ent.y = slopeTop;
+            if (ent.vy > 0) ent.vy = 0;
+            ent.onGround = true;
+            ent.groundSlope = b.slope === 1 ? -90 / b.w : 90 / b.w;
+            ent.groundMat = b.mat;
+          }
+        }
+        continue;
+      }
+
+      // Standard axis-aligned block
+      const left = ent.x - halfW;
+      const right = ent.x + halfW;
+      const top = ent.y - height;
+      const bottom = ent.y;
+
+      if (right > b.x && left < b.x + b.w && bottom > b.y && top < b.y + b.h) {
+        const penTop = bottom - b.y;
+        const penBot = (b.y + b.h) - top;
+        const penLeft = right - b.x;
+        const penRight = (b.x + b.w) - left;
+        const minPen = Math.min(penTop, penBot, penLeft, penRight);
+
+        if (minPen === penTop && ent.vy >= -40) {
+          if (ent.vy > 280 && ent === player) {
+            camera.shake = Math.max(camera.shake, clamp((ent.vy - 280) / 550, 0, 0.55));
+            audio.playBootStep(0.95);
+            spawnDustBurst(ent.x, ent.y, 8, '#d9d5c5');
+          }
+          ent.y = b.y;
+          ent.vy = 0;
+          ent.onGround = true;
+          ent.groundMat = b.mat;
+        } else if (minPen === penBot && ent.vy < 0) {
+          ent.y = b.y + b.h + height;
+          ent.vy = 20;
+        } else if (minPen === penLeft) {
+          // Allow smooth 18px ledge step-up so boots never snag awkwardly on lips!
+          if (bottom - b.y <= 20 && ent.vy >= -60) {
+            ent.y = b.y;
+            ent.vy = 0;
+            ent.onGround = true;
+          } else {
+            ent.x = b.x - halfW;
+            if (ent.vx > 0) ent.vx *= 0.15;
+          }
+        } else if (minPen === penRight) {
+          if (bottom - b.y <= 20 && ent.vy >= -60) {
+            ent.y = b.y;
+            ent.vy = 0;
+            ent.onGround = true;
+          } else {
+            ent.x = b.x + b.w + halfW;
+            if (ent.vx < 0) {
+              // High-speed Westward crash hazard in Act III (> 880 px/s into East face!)
+              if (worldState.act3 && ent === player && ent.vx < -960) {
+                triggerRespawn();
+                return;
+              }
+              ent.vx *= 0.15;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ============================================================================
+  // 8. ADVECTED SPINDRIFT & SPARK PARTICLE ENGINE
+  // ============================================================================
+  const windParticles = [];
+  const fxParticles = [];
+  const shockwaves = [];
+
+  function initWindParticles() {
+    windParticles.length = 0;
+    const rng = mulberry32(42119);
+    for (let i = 0; i < 620; i++) {
+      windParticles.push({
+        x: camera.x + (rng() - 0.5) * 2100,
+        y: camera.y + (rng() - 0.5) * 1300,
+        size: 1.0 + rng() * 2.3,
+        alpha: 0.14 + rng() * 0.42,
+        speedMul: 0.72 + rng() * 0.58,
+        chaff: rng() > 0.84 // Warm salt-grass chaff vs crisp white spindrift streak
+      });
+    }
+  }
+
+  function spawnSparkBurst(x, y, count = 10, color = '#f5a142') {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 60 + Math.random() * 260;
+      fxParticles.push({
+        x, y,
+        vx: Math.cos(ang) * spd - 90,
+        vy: Math.sin(ang) * spd - 70,
+        life: 0.25 + Math.random() * 0.35,
+        maxLife: 0.55,
+        size: 1.6 + Math.random() * 2.2,
+        color,
+        spark: true
+      });
+    }
+  }
+
+  function spawnDustBurst(x, y, count = 8, color = '#d9d5c8') {
+    for (let i = 0; i < count; i++) {
+      fxParticles.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y: y - Math.random() * 8,
+        vx: -80 - Math.random() * 190,
+        vy: -25 - Math.random() * 95,
+        life: 0.3 + Math.random() * 0.35,
+        maxLife: 0.65,
+        size: 2.5 + Math.random() * 4.5,
+        color,
+        spark: false
+      });
+    }
+  }
+
+  // ============================================================================
+  // 9. ZONE BANNERS, CHECKPOINTS & INTERACTIONS
+  // ============================================================================
+  let bannerTimeout = null;
+  function showZoneBanner(code, name) {
+    const el = document.getElementById('zoneBanner');
+    document.getElementById('zoneCode').textContent = code;
+    document.getElementById('zoneName').textContent = name;
+    el.classList.add('visible');
+    if (bannerTimeout) clearTimeout(bannerTimeout);
+    bannerTimeout = setTimeout(() => el.classList.remove('visible'), 3600);
+  }
+
+  function triggerRespawn() {
+    if (player.respawnFade > 0.1) return;
+    player.respawnFade = 1.0;
+    camera.shake = 0.65;
+    const sh = shelters[player.lastShelterId] || shelters[0];
+    player.x = sh.x;
+    player.y = sh.y - 2;
+    player.vx = 0;
+    player.vy = 0;
+    player.hookState = 'idle';
+    player.cableTension = 0;
+
+    if (worldState.act3) {
+      oskar.x = player.x + 36;
+      oskar.y = player.y;
+      oskar.vx = 0;
+      oskar.vy = 0;
+    }
+    initCoatNodes();
+  }
+
+  function warpToStation(idx) {
+    worldState.endingComplete = false;
+    document.getElementById('endingOverlay').classList.remove('visible');
+
+    if (idx === 5) {
+      // Warp directly into Act III Tandem Launch at Station 4!
+      idx = 4;
+      const sh = shelters[4];
+      player.lastShelterId = 4;
+      player.x = sh.x - 40;
+      player.y = sh.y - 2;
+      player.vx = 0;
+      player.vy = 0;
+      player.pouches = 0;
+      oskar.pouches = 2;
+      oskar.tethered = true;
+      oskar.x = sh.x + 10;
+      oskar.y = sh.y - 2;
+      oskar.vx = 0;
+      oskar.vy = 0;
+      worldState.act3 = true;
+      // Open both sluices for clean world state
+      gates.forEach(g => { g.opened = true; g.anim = 1; });
+      showZoneBanner('ACT III — TANDEM DESCENT', 'RIDE THE GALE TO HARBOR');
+    } else {
+      const sh = shelters[clamp(idx, 0, shelters.length - 1)];
+      player.lastShelterId = sh.id;
+      player.x = sh.x;
+      player.y = sh.y - 2;
+      player.vx = 0;
+      player.vy = 0;
+      player.hookState = 'idle';
+      worldState.act3 = false;
+      oskar.tethered = false;
+      oskar.pouches = 0;
+      oskar.x = 7355;
+      oskar.y = -632;
+
+      if (idx <= 2) {
+        player.pouches = 6;
+        gates.forEach(g => { g.opened = false; g.anim = 0; });
+      } else if (idx === 3) {
+        player.pouches = 4;
+        gates[0].opened = true; gates[0].anim = 1;
+        gates[1].opened = false; gates[1].anim = 0;
+      } else if (idx === 4) {
+        player.pouches = 2;
+        gates.forEach(g => { g.opened = true; g.anim = 1; });
+      }
+      showZoneBanner(sh.zoneCode, sh.zoneName);
+    }
+
+    camera.x = player.x;
+    camera.y = player.y - 60;
+    initCoatNodes();
+  }
+
+  function handleRigInteract() {
+    // 1) Check Counterweight Sluice Gates
+    for (let i = 0; i < gates.length; i++) {
+      const g = gates[i];
+      if (!g.opened && hypot(player.x - g.x, player.y - g.y) < 125) {
+        const dropCount = Math.max(0, player.pouches - g.targetMaxPouches);
+        for (let k = 0; k < dropCount; k++) {
+          droppedPouches.push({
+            x: g.x - 10 + k * 14,
+            y: g.y - 8
+          });
+        }
+        player.pouches = Math.min(player.pouches, g.targetMaxPouches);
+        g.opened = true;
+        audio.playBallastDrop();
+        camera.shake = 0.45;
+        spawnSparkBurst(g.x + 65, g.y - 90, 16, '#f2be54');
+        return;
+      }
+    }
+
+    // 2) Check Oskar at Station 4 Crest!
+    if (!worldState.act3 && hypot(player.x - oskar.x, player.y - oskar.y) < 130) {
+      oskar.pouches = Math.max(2, player.pouches);
+      player.pouches = 0; // Maren gives all remaining ballast to Oskar!
+      oskar.tethered = true;
+      worldState.act3 = true;
+      player.lastShelterId = 4;
+      audio.playBallastDrop();
+      camera.shake = 0.5;
+      shockwaves.push({ x: oskar.x, y: oskar.y - 25, r: 8, maxR: 150, alpha: 0.9, color: '#f2be54' });
+      showZoneBanner('TARE WEIGHT ZERO', 'BRING OSKAR WEST TO THE TUGBOAT');
+    }
+  }
+
+  // ============================================================================
+  // 10. SUB-STEPPED CONTINUUM PHYSICS LOOP
+  // ============================================================================
+  const GRAVITY = 540; // px/s^2
+
+  function stepPhysics(dt) {
+    worldState.time += dt;
+    if (player.respawnFade > 0) player.respawnFade = Math.max(0, player.respawnFade - dt * 1.9);
+
+    // Animate counterweight iron sluice gates smoothly
+    for (let i = 0; i < gates.length; i++) {
+      const g = gates[i];
+      if (g.opened && g.anim < 1) {
+        g.anim = Math.min(1, g.anim + dt * 1.25);
+        for (let j = 0; j < solids.length; j++) {
+          if (solids[j].gateId === g.id) {
+            solids[j].y = solids[j].baseY + solids[j].openOffsetY * smoothstep(0, 1, g.anim);
+          }
+        }
+      }
+    }
+
+    // Check shelter checkpoints automatically on entry
+    for (let i = 0; i < shelters.length; i++) {
+      const sh = shelters[i];
+      if (hypot(player.x - sh.x, player.y - sh.y) < 115) {
+        if (player.lastShelterId !== sh.id && !worldState.act3) {
+          player.lastShelterId = sh.id;
+          showZoneBanner(sh.zoneCode, sh.zoneName);
+        }
+      }
+    }
+
+    // Coat reefing state + canvas snap sound trigger
+    const prevReef = player.reefTarget;
+    player.reefTarget = input.coat ? 1 : 0;
+    if (player.reefTarget === 1 && prevReef === 0) {
+      const wSample = sampleWind(player.x, player.y - 24);
+      const relSpd = hypot(wSample.wx - player.vx, wSample.wy - player.vy);
+      if (relSpd > 260) {
+        audio.playCanvasSnap(clamp(relSpd / 850, 0.35, 1.25));
+      }
+    }
+    player.reef = lerp(player.reef, player.reefTarget, clamp(dt * 14, 0, 1));
+
+    // Fire Gaff Hook
+    if (input.gaffJustPressed) {
+      const aim = computeAimTarget();
+      player.hookState = 'flying';
+      player.hookX = player.x;
+      player.hookY = player.y - 24;
+      const launchSpd = 2350;
+      player.hookVX = aim.dirX * launchSpd + player.vx * 0.2;
+      player.hookVY = aim.dirY * launchSpd + player.vy * 0.2;
+      player.hookSnapBollard = aim.snapBollard;
+      player.rottenTimer = 0;
+      audio.playPneumaticFire();
+    }
+
+    // Release Gaff Hook -> Check for Apex Slingshot Boost!
+    if (input.gaffJustReleased && player.hookState !== 'idle') {
+      if (player.hookState === 'latched') {
+        const dx = player.x - player.hookX;
+        const dy = player.y - player.hookY;
+        // Sweet spot: above or high on the arc with taut cable & upward/upwind momentum!
+        if (!worldState.act3 && dy < 25 && (player.vy < -110 || player.cableTension > 0.42)) {
+          // APEX SLINGSHOT! Convert stored elastic cable energy into crisp Eastward-upward dart impulse!
+          player.vx = Math.max(player.vx + 310, 560 + (6 - player.pouches) * 32);
+          player.vy = Math.min(player.vy - 145, -240);
+          worldState.slingshotCount++;
+          audio.playApexSlingshot();
+          camera.shake = Math.max(camera.shake, 0.38);
+          shockwaves.push({
+            x: player.x,
+            y: player.y - 22,
+            r: 6,
+            maxR: 92,
+            alpha: 0.92,
+            color: '#f2be54'
+          });
+          spawnSparkBurst(player.hookX, player.hookY, 10, '#f2be54');
+        } else if (worldState.act3 && player.cableTension > 0.35) {
+          // Clean arrestor release pop
+          player.vy = Math.min(player.vy - 95, -160);
+        }
+      }
+      player.hookState = 'idle';
+      player.cableTension = 0;
+    }
+
+    if (input.interactJustPressed) {
+      handleRigInteract();
+    }
+
+    // Jump buffer & Coyote time
+    if (input.up && player.hookState !== 'latched') {
+      player.jumpBuffer = 0.12;
+    } else {
+      player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
+    }
+
+    // 4x Sub-stepping for ultra-stable rope, wind, and tandem dynamics
+    const subSteps = 4;
+    const sdt = dt / subSteps;
+
+    for (let step = 0; step < subSteps; step++) {
+      const mass = getPlayerMass(); // 52 .. 112 kg
+      const massRatio = 100 / mass; // >1 when lighter!
+      const wind = sampleWind(player.x, player.y - 24);
+
+      // Update flying hook projectile
+      if (player.hookState === 'flying') {
+        const prevHX = player.hookX;
+        const prevHY = player.hookY;
+        player.hookX += player.hookVX * sdt;
+        player.hookY += player.hookVY * sdt;
+
+        // Check snap bollard first
+        let latched = false;
+        for (let bIdx = 0; bIdx < bollards.length; bIdx++) {
+          const bol = bollards[bIdx];
+          if (hypot(player.hookX - bol.x, player.hookY - bol.y) < 30) {
+            player.hookX = bol.x;
+            player.hookY = bol.y;
+            player.hookState = 'latched';
+            player.hookIsIron = true;
+            player.hookBlock = null;
+            player.cableLen = clamp(hypot(player.x - bol.x, (player.y - 22) - bol.y), 48, 520);
+            audio.playGaffBite(true);
+            spawnSparkBurst(bol.x, bol.y, 12, '#ffd27d');
+            latched = true;
+            break;
+          }
+        }
+
+        // Ray-march 3 sub-samples along hook flight segment against solid geometry
+        if (!latched) {
+          for (let s = 1; s <= 3; s++) {
+            const tx = lerp(prevHX, player.hookX, s / 3);
+            const ty = lerp(prevHY, player.hookY, s / 3);
+            const hitBlock = pointInSolid(tx, ty);
+            if (hitBlock) {
+              player.hookX = tx;
+              player.hookY = ty;
+              player.hookState = 'latched';
+              player.hookIsIron = hitBlock.mat === 'iron';
+              player.hookBlock = hitBlock;
+              player.cableLen = clamp(hypot(player.x - tx, (player.y - 22) - ty), 48, 520);
+              audio.playGaffBite(player.hookIsIron);
+              spawnSparkBurst(tx, ty, 9, player.hookIsIron ? '#ffd27d' : '#e6dfd0');
+              latched = true;
+              break;
+            }
+          }
+        }
+
+        // Max cable range retract
+        if (!latched && hypot(player.hookX - player.x, player.hookY - (player.y - 22)) > 555) {
+          player.hookState = 'idle';
+        }
+      }
+
+      // Ground coyote & jump execution
+      if (player.onGround) {
+        player.coyoteTimer = 0.11;
+      } else {
+        player.coyoteTimer = Math.max(0, player.coyoteTimer - sdt);
+      }
+
+      if (player.jumpBuffer > 0 && player.coyoteTimer > 0 && player.hookState !== 'latched') {
+        player.vy = -345 - (112 - mass) * 0.9;
+        player.onGround = false;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        audio.playBootStep(0.8);
+        spawnDustBurst(player.x, player.y, 6);
+      }
+
+      // -----------------------------------------------------------------------
+      // AERODYNAMIC & LOCOMOTION FORCES
+      // -----------------------------------------------------------------------
+      const relWX = wind.wx - player.vx;
+      const relWY = wind.wy - player.vy;
+      const relSpd = hypot(relWX, relWY) + 0.001;
+
+      let fx = 0;
+      let fy = GRAVITY * mass;
+
+      // 1) Ground Stride &Hobnail Crampon Friction
+      const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+      if (moveDir !== 0) player.facing = moveDir;
+
+      player.skidding = false;
+      if (player.onGround) {
+        // Crampon grip scales with total normal weight (mass)!
+        const targetWalkSpeed = moveDir * (worldState.act3 ? 285 : 235);
+        const cramponGrip = (mass / 112) * (player.reef < 0.3 ? 1.0 : 0.35);
+
+        // Wind drag on ground
+        const groundDragCoeff = lerp(0.032, 0.24, player.reef);
+        const windPushX = relWX * Math.abs(relWX) * 0.00055 * groundDragCoeff * 100;
+        fx += windPushX;
+
+        // Updraft lift when billowing coat near a cliff lip on ground
+        if (player.reef > 0.3 && wind.wy < -40) {
+          fy += wind.wy * 1.9 * player.reef * 100;
+        }
+
+        // Leg drive vs wind shear
+        if (moveDir !== 0) {
+          const driveStrength = 1650 * (0.58 + 0.42 * cramponGrip);
+          fx += (targetWalkSpeed - player.vx) * driveStrength * 0.085;
+        } else {
+          // Planted crampons resist sliding up to static threshold proportional to ballast!
+          const maxHoldWind = 72 + player.pouches * 14.5; // 6 pouches holds 159kt; 2 pouches holds 101kt!
+          if (wind.knots > maxHoldWind || player.reef > 0.45) {
+            player.skidding = true;
+            fx -= player.vx * 180;
+            if (Math.random() < 0.28) {
+              spawnSparkBurst(player.x + (Math.random() - 0.5) * 10, player.y - 2, 1, '#f0b865');
+            }
+          } else {
+            player.vx *= Math.pow(0.0004, sdt);
+          }
+        }
+      } else {
+        // 2) Airborne Aerodynamics (Tucked Dart vs. Billowed Parafoil/Kite!)
+        // Subtle air trim with A/D
+        fx += moveDir * 19500 * sdt * 60 * 0.016;
+
+        if (player.reef < 0.25) {
+          // TUCKED DART: very low drag -> slices cleanly upwind preserving slingshot momentum!
+          fx += relWX * 0.16 * 62;
+          fy += relWY * 0.12 * 62;
+        } else {
+          // BILLOWED SAILCLOTH
+          if (player.hookState === 'latched' && !worldState.act3) {
+            // TETHERED TRACTION KITE!
+            // East->West wind hitting angled sail converts into strong SKYWARD LIFT + arc tension!
+            const dx = player.x - player.hookX;
+            const dy = (player.y - 22) - player.hookY;
+            const dist = hypot(dx, dy) || 1;
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            // Clockwise upward tangent (from bottom/left of anchor sweeping UP over the top!)
+            // Wait: if player is left/below anchor (nx < 0, ny > 0), upward-right tangent is (ny, -nx) -> (+, +)?
+            // Check signs carefully:
+            // Suppose anchor = (0,0), player = (-100, +100) [below-left, +Y is down].
+            // nx = -0.707, ny = +0.707.
+            // To swing UPWARD toward (-141, 0) and then (0, -141) [above anchor, Y negative]:
+            // Tangent pointing UP and UPWIND (clockwise in screen coords where +Y is down):
+            // tCW = (-ny, nx) = (-0.707, -0.707) -> left & UP! Then at (-141, 0), nx=-1, ny=0 -> tCW = (0, -1) -> straight UP!
+            // Then at (-100, -100) [above-left], nx=-0.707, ny=-0.707 -> tCW = (+0.707, -0.707) -> EASTWARD & UP!
+            // YES!! Verify that math: (-ny, nx) sweeps smoothly from below-left -> West-high -> straight over top -> Eastward-upwind!
+            const tx = -ny;
+            const ty = nx;
+
+            const kitePower = clamp(Math.abs(wind.wx) / 720, 0.35, 1.55) * player.reef;
+            // Strong upward & clockwise kite traction along the cable arc!
+            fx += (tx * 68000 + wind.wx * 18) * kitePower * 0.95;
+            fy += (ty * 76000 - 34000) * kitePower;
+          } else if (worldState.act3) {
+            // ACT III DOWNWIND DROGUE PARACHUTE BRAKE + GLIDE LIFT!
+            // If hurtling Westward faster than safe speed, billowing coat brakes horizontal speed & adds parachute lift!
+            fx += (wind.wx * 0.58 - player.vx) * 290 * player.reef;
+            const glideLift = clamp(Math.abs(player.vx) * 0.62, 0, 440);
+            fy -= glideLift * mass * player.reef * 0.92;
+            if (player.vy > 95) {
+              fy -= (player.vy - 95) * 320 * player.reef; // Parachute terminal descent brake
+            }
+          } else {
+            // Untethered open coat in Acts I-II: rides updrafts strongly + catches tailwind
+            fx += relWX * 1.45 * 75 * player.reef;
+            fy += (relWY * 2.1 - 145) * 78 * player.reef;
+            if (player.vy > 120) {
+              fy -= (player.vy - 120) * 260 * player.reef;
+            }
+          }
+        }
+      }
+
+      // Integrate velocity & position
+      player.vx += (fx / mass) * sdt;
+      player.vy += (fy / mass) * sdt;
+
+      // Clamp extreme velocities for numerical cleanliness
+      player.vx = clamp(player.vx, -1350, 1150);
+      player.vy = clamp(player.vy, -980, 980);
+
+      player.x += player.vx * sdt;
+      player.y += player.vy * sdt;
+
+      // -----------------------------------------------------------------------
+      // PNEUMATIC CABLE CONSTRAINT & WINCHING
+      // -----------------------------------------------------------------------
+      if (player.hookState === 'latched') {
+        // Move hook with moving sluice gate if attached to one
+        if (player.hookBlock && player.hookBlock.gateId) {
+          player.hookState = 'idle';
+        }
+
+        // Winch reel IN (W) or pay OUT (S)
+        if (input.up) {
+          player.cableLen = Math.max(46, player.cableLen - 255 * sdt);
+          audio.playWinchTick();
+          // Subtle radial pull boost when winching in
+          const dx = player.hookX - player.x;
+          const dy = player.hookY - (player.y - 22);
+          const d = hypot(dx, dy) || 1;
+          player.vx += (dx / d) * 210 * sdt;
+          player.vy += (dy / d) * 210 * sdt;
+        } else if (input.down) {
+          player.cableLen = Math.min(540, player.cableLen + 260 * sdt);
+          audio.playWinchTick();
+        }
+
+        const shoulderY = player.y - 22;
+        const dx = player.x - player.hookX;
+        const dy = shoulderY - player.hookY;
+        const dist = hypot(dx, dy) || 0.001;
+
+        if (dist > player.cableLen) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const stretch = dist - player.cableLen;
+
+          // Position projection onto taut radius
+          player.x = player.hookX + nx * player.cableLen;
+          player.y = player.hookY + ny * player.cableLen + 22;
+
+          // Remove outward radial velocity (with slight arrestor damping in Act III)
+          const vDotN = player.vx * nx + player.vy * ny;
+          if (vDotN > 0) {
+            const bounce = worldState.act3 ? 0.0 : 0.04;
+            player.vx -= (1 + bounce) * vDotN * nx;
+            player.vy -= (1 + bounce) * vDotN * ny;
+
+            // Act III arrestor brake feel when hooking behind you!
+            if (worldState.act3 && dx < -15) {
+              player.vx *= Math.pow(0.28, sdt);
+            }
+          }
+
+          const rawTension = clamp((vDotN / 420) + (stretch / 18) + player.reef * 0.52, 0.08, 1.5);
+          player.cableTension = lerp(player.cableTension, rawTension, 0.28);
+
+          // Rotten sandstone anchor shear mechanic!
+          if (player.hookBlock && player.hookBlock.rotten) {
+            const loadRate = 0.35 + player.cableTension * 0.42 * (mass / 100);
+            player.rottenTimer += sdt * loadRate;
+            if (player.rottenTimer > 1.15 && Math.random() < 0.32) {
+              spawnSparkBurst(player.hookX, player.hookY, 2, '#f08c3a');
+            }
+            if (player.rottenTimer >= 2.25) {
+              // Anchor shears out of rotten sandstone!
+              spawnDustBurst(player.hookX, player.hookY, 14, '#c7b293');
+              spawnSparkBurst(player.hookX, player.hookY, 12, '#e86f38');
+              audio.playGaffBite(false);
+              camera.shake = Math.max(camera.shake, 0.42);
+              player.hookState = 'idle';
+              player.cableTension = 0;
+            }
+          }
+        } else {
+          player.cableTension = lerp(player.cableTension, 0.04, 0.15);
+        }
+      } else {
+        player.cableTension = lerp(player.cableTension, 0, 0.25);
+      }
+
+      // Resolve Maren terrain collisions
+      resolveBodyCollision(player, 10, 40);
+
+      // -----------------------------------------------------------------------
+      // OSKAR TANDEM COUNTERWEIGHT PHYSICS (ACT III)
+      // -----------------------------------------------------------------------
+      if (oskar.tethered) {
+        const oMass = 104; // Oskar carries Maren's heavy lead ballast apron!
+        const oWind = sampleWind(oskar.x, oskar.y - 22);
+        const oRelWX = oWind.wx - oskar.vx;
+        const oRelWY = oWind.wy - oskar.vy;
+
+        let ofx = oRelWX * 0.32 * 55;
+        let ofy = GRAVITY * oMass + oRelWY * 0.18 * 45;
+
+        // If Maren billows coat as drogue/glider, tandem harness shares lift so Oskar flies smoothly with her!
+        if (!oskar.onGround && player.reef > 0.3) {
+          ofy -= 330 * oMass * player.reef;
+        }
+
+        oskar.vx += (ofx / oMass) * sdt;
+        oskar.vy += (ofy / oMass) * sdt;
+        oskar.x += oskar.vx * sdt;
+        oskar.y += oskar.vy * sdt;
+
+        // Coupled 88px braided tandem strop constraint (two-body weighted Mass-Spring-Projection!)
+        const stropLen = 86;
+        const tdx = oskar.x - player.x;
+        const tdy = (oskar.y - 20) - (player.y - 20);
+        const tDist = hypot(tdx, tdy) || 0.001;
+
+        if (tDist > stropLen) {
+          const tnx = tdx / tDist;
+          const tny = tdy / tDist;
+          const diff = tDist - stropLen;
+          const totalM = mass + oMass;
+          const wPlayer = oMass / totalM; // Player is lighter -> pulled more strongly by ballasted Oskar!
+          const wOskar = mass / totalM;
+
+          player.x += tnx * diff * wPlayer;
+          player.y += tny * diff * wPlayer;
+          oskar.x -= tnx * diff * wOskar;
+          oskar.y -= tny * diff * wOskar;
+
+          const relVX = oskar.vx - player.vx;
+          const relVY = oskar.vy - player.vy;
+          const relVN = relVX * tnx + relVY * tny;
+          if (relVN > 0) {
+            player.vx += tnx * relVN * wPlayer * 0.88;
+            player.vy += tny * relVN * wPlayer * 0.88;
+            oskar.vx -= tnx * relVN * wOskar * 0.88;
+            oskar.vy -= tny * relVN * wOskar * 0.88;
+          }
+        }
+
+        resolveBodyCollision(oskar, 10, 39);
+        if (oskar.onGround) {
+          oskar.vx *= Math.pow(0.05, sdt);
+        }
+      }
+
+      // World boundaries & Salt Abyss check
+      if (player.x < 55) {
+        player.x = 55;
+        if (player.vx < 0) player.vx = 0;
+      }
+      if (player.x > 7640) {
+        player.x = 7640;
+        if (player.vx > 0) player.vx = 0;
+      }
+      if (player.y > 760 || (oskar.tethered && oskar.y > 790)) {
+        triggerRespawn();
+        break;
+      }
+    }
+
+    // Track max speed & Act III Harbor Finale Victory!
+    const currentSpeedKnots = Math.round(hypot(player.vx, player.vy) / 7.8);
+    if (currentSpeedKnots > worldState.maxSpeedKnots) {
+      worldState.maxSpeedKnots = currentSpeedKnots;
+    }
+
+    if (worldState.act3) {
+      // Storm breaks into warm golden sunlight as you carry Oskar past the Viaduct toward Harbor!
+      worldState.stormBreak = clamp(1 - (player.x - 450) / 3800, 0, 1);
+
+      // Safe arrival on MV Shearwater deck or Harbor Quay lee (x < 560, y < 590)!
+      if (!worldState.endingComplete && player.x < 545 && player.y <= 575 && player.onGround) {
+        worldState.endingComplete = true;
+        audio.playFoghorn(0.24);
+        const elapsedSec = Math.max(1, Math.round((performance.now() - worldState.startTime) / 1000));
+        const mins = Math.floor(elapsedSec / 60);
+        const secs = String(elapsedSec % 60).padStart(2, '0');
+        document.getElementById('endingStats').innerHTML =
+          `CROSSING TIME: ${mins}:${secs} &nbsp;//&nbsp; APEX SLINGSHOTS: ${worldState.slingshotCount} &nbsp;//&nbsp; PEAK AIRSPEED: ${worldState.maxSpeedKnots} KT`;
+        document.getElementById('endingOverlay').classList.add('visible');
+      }
+    } else {
+      worldState.stormBreak = 0;
+    }
+
+    // Stride animation & boot audio
+    if (player.onGround && Math.abs(player.vx) > 18) {
+      player.stridePhase += Math.abs(player.vx) * dt * 0.048;
+      if (Math.sin(player.stridePhase) > 0.92) {
+        audio.playBootStep(clamp(getPlayerMass() / 112, 0.3, 1.0));
+      }
+    }
+    if (oskar.tethered && oskar.onGround && Math.abs(oskar.vx) > 18) {
+      oskar.stridePhase += Math.abs(oskar.vx) * dt * 0.046;
+    }
+
+    // Body lean into local wind & acceleration
+    const wHead = sampleWind(player.x, player.y - 26);
+    const targetLean = player.onGround
+      ? clamp((-wHead.wx / 1150) * 0.42 + player.vx * 0.0007, -0.45, 0.58)
+      : clamp(player.vx * 0.00085, -0.65, 0.65);
+    player.leanAngle = lerp(player.leanAngle, targetLean, clamp(dt * 9, 0, 1));
+
+    // Update Verlet Mustard-Ochre Reef-Coat
+    updateVerletCoat(dt, wHead);
+    // Update Verlet Signal Flags
+    updateVerletFlags(dt);
+    // Update Wind & FX Particles
+    updateParticles(dt);
+
+    // Update Audio Engine with live physics telemetry
+    const surf = getSurfaceAt(player.x, player.y - 20);
+    const altAboveGround = surf.y < Infinity ? clamp((surf.y - player.y) / 360, 0, 1) : 0.8;
+    audio.update(dt, {
+      windKnots: wHead.knots,
+      inLee: wHead.leeFactor,
+      cableTension: player.cableTension,
+      cableLen: player.cableLen,
+      altitudeNorm: altAboveGround,
+      speedNorm: clamp(hypot(player.vx, player.vy) / 850, 0, 1),
+      act3: worldState.act3,
+      nearHarbor: clamp(1 - (player.x - 180) / 950, 0, 1)
+    });
+
+    // Clear edge-triggered input flags
+    input.gaffJustPressed = false;
+    input.gaffJustReleased = false;
+    input.interactJustPressed = false;
+  }
+
+  function updateVerletCoat(dt, wind) {
+    const nodes = player.coatNodes;
+    if (!nodes.length) return;
+    // Pin node 0 to Maren's collar/shoulders
+    const collarX = player.x + Math.sin(player.leanAngle) * 10;
+    const collarY = player.y - 31;
+    nodes[0].x = collarX;
+    nodes[0].y = collarY;
+
+    const segLen = lerp(5.2, 9.8, player.reef);
+    const flutter = 1 + player.reef * 1.8;
+
+    for (let i = 1; i < nodes.length; i++) {
+      const n = nodes[i];
+      const vx = (n.x - n.ox) * 0.86;
+      const vy = (n.y - n.oy) * 0.86;
+      n.ox = n.x;
+      n.oy = n.y;
+
+      const wave = Math.sin(worldState.time * 26 - i * 0.9) * 18 * flutter * (1 - wind.leeFactor * 0.8);
+      const ax = (wind.wx - player.vx * 0.65) * lerp(0.018, 0.055, player.reef);
+      const ay = (GRAVITY * lerp(0.38, -0.15, player.reef)) + wave + wind.wy * 0.03;
+
+      n.x += vx + ax * dt;
+      n.y += vy + ay * dt;
+    }
+
+    // Distance constraints (3 iterations)
+    for (let iter = 0; iter < 3; iter++) {
+      nodes[0].x = collarX;
+      nodes[0].y = collarY;
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i - 1];
+        const b = nodes[i];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = hypot(dx, dy) || 0.001;
+        const diff = (d - segLen) / d;
+        if (i === 1) {
+          b.x -= dx * diff;
+          b.y -= dy * diff;
+        } else {
+          a.x += dx * diff * 0.35;
+          a.y += dy * diff * 0.35;
+          b.x -= dx * diff * 0.65;
+          b.y -= dy * diff * 0.65;
+        }
+      }
+    }
+  }
+
+  function updateVerletFlags(dt) {
+    for (let f = 0; f < flags.length; f++) {
+      const fl = flags[f];
+      if (Math.abs(fl.x - camera.x) > 1500) continue;
+      const w = sampleWind(fl.x, fl.y);
+      fl.nodes[0].x = fl.x;
+      fl.nodes[0].y = fl.y;
+      for (let i = 1; i < fl.nodes.length; i++) {
+        const n = fl.nodes[i];
+        const vx = (n.x - n.ox) * 0.88;
+        const vy = (n.y - n.oy) * 0.88;
+        n.ox = n.x;
+        n.oy = n.y;
+        const snap = Math.sin(worldState.time * 32 - i * 1.1 + f) * 26;
+        n.x += vx + w.wx * 0.042 * dt;
+        n.y += vy + (80 + snap + w.wy * 0.03) * dt;
+      }
+      for (let iter = 0; iter < 3; iter++) {
+        fl.nodes[0].x = fl.x;
+        fl.nodes[0].y = fl.y;
+        for (let i = 1; i < fl.nodes.length; i++) {
+          const a = fl.nodes[i - 1];
+          const b = fl.nodes[i];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = hypot(dx, dy) || 1;
+          const diff = (d - fl.seg) / d;
+          b.x -= dx * diff;
+          b.y -= dy * diff;
+        }
+      }
+    }
+  }
+
+  function updateParticles(dt) {
+    const spanX = (viewW / camera.zoom) * 0.72 + 280;
+    const spanY = (viewH / camera.zoom) * 0.72 + 240;
+
+    for (let i = 0; i < windParticles.length; i++) {
+      const p = windParticles[i];
+      const w = sampleWind(p.x, p.y);
+      p.x += w.wx * p.speedMul * dt;
+      p.y += (w.wy * p.speedMul + 18) * dt;
+
+      // Wrap seamlessly around active camera frustum
+      if (p.x < camera.x - spanX) {
+        p.x = camera.x + spanX - Math.random() * 60;
+        p.y = camera.y + (Math.random() - 0.5) * spanY * 2;
+      } else if (p.x > camera.x + spanX) {
+        p.x = camera.x - spanX + Math.random() * 60;
+      }
+      if (p.y < camera.y - spanY) p.y = camera.y + spanY;
+      if (p.y > camera.y + spanY) p.y = camera.y - spanY;
+    }
+
+    // Emit horizontal crimson smoke from emergency magnesium flares
+    for (let i = 0; i < flares.length; i++) {
+      const fl = flares[i];
+      if (Math.abs(fl.x - camera.x) < 1300 && Math.random() < 0.65) {
+        const w = sampleWind(fl.x, fl.y - 8);
+        fxParticles.push({
+          x: fl.x,
+          y: fl.y - 4,
+          vx: w.wx * 0.55 + (Math.random() - 0.5) * 40,
+          vy: -25 + (Math.random() - 0.5) * 35,
+          life: 0.55 + Math.random() * 0.5,
+          maxLife: 1.05,
+          size: 3.5 + Math.random() * 6,
+          color: Math.random() < 0.35 ? '#f26a4b' : 'rgba(215, 92, 74, 0.52)',
+          spark: false
+        });
+      }
+    }
+
+    for (let i = fxParticles.length - 1; i >= 0; i--) {
+      const p = fxParticles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        fxParticles.splice(i, 1);
+        continue;
+      }
+      if (p.spark) {
+        p.vy += 380 * dt;
+      } else {
+        p.size += 8 * dt;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const s = shockwaves[i];
+      s.r += (s.maxR - s.r) * clamp(dt * 9, 0, 1);
+      s.alpha -= dt * 2.4;
+      if (s.alpha <= 0) shockwaves.splice(i, 1);
+    }
+  }
+
+  // ============================================================================
+  // 11. PREDICTIVE CINEMATIC CAMERA
+  // ============================================================================
+  function updateCamera(dt) {
+    if (!input.started) {
+      // Dramatic title framing on the Harbor Breakwater edge where calm meets the 100kt gale
+      camera.x = lerp(camera.x, 650, dt * 2);
+      camera.y = lerp(camera.y, 435, dt * 2);
+      camera.zoom = lerp(camera.zoom, clamp(viewW / 1280, 0.82, 1.15), dt * 2);
+      return;
+    }
+
+    const speed = hypot(player.vx, player.vy);
+    const wHere = sampleWind(player.x, player.y - 24);
+
+    // Look ahead in movement/travel direction so high-speed slingshots never fly blind!
+    const lookX = clamp(player.vx * 0.36 + (worldState.act3 ? -120 : 85), -320, 340);
+    const lookY = clamp(player.vy * 0.22 - 48, -190, 110);
+
+    const targetX = player.x + lookX;
+    const targetY = player.y + lookY;
+
+    camera.x = lerp(camera.x, targetX, clamp(dt * 5.2, 0, 1));
+    camera.y = lerp(camera.y, targetY, clamp(dt * 4.8, 0, 1));
+
+    // Dynamic zoom: intimate (1.08x) inside calm shelters, sweeping wide (0.72x) at high flight speeds!
+    const baseScale = clamp(viewW / 1380, 0.72, 1.12);
+    const dynamicZoom = player.hookState === 'latched' || speed > 360
+      ? lerp(0.95, 0.72, clamp((speed - 220) / 680, 0, 1))
+      : lerp(0.96, 1.07, wHere.leeFactor);
+
+    camera.zoom = lerp(camera.zoom, baseScale * dynamicZoom, clamp(dt * 2.6, 0, 1));
+
+    if (camera.shake > 0) {
+      camera.shake = Math.max(0, camera.shake - dt * 2.3);
+      const mag = camera.shake * camera.shake * 16;
+      camera.shakeX = (Math.random() - 0.5) * mag;
+      camera.shakeY = (Math.random() - 0.5) * mag;
+    } else {
+      camera.shakeX = 0;
+      camera.shakeY = 0;
+    }
+  }
+
+  // ============================================================================
+  // 12. ART-DIRECTED ATMOSPHERIC RENDERER (TURNER / PLAYDEAD PALETTE)
+  // ============================================================================
+  function render() {
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    const sb = worldState.stormBreak; // 0 = slate storm, 1 = golden harbor break
+
+    // 1) VOLUMETRIC SKY GRADIENT
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+    skyGrad.addColorStop(0.0, sb > 0.05 ? lerpHex('#192229', '#2b3238', sb) : '#192229');
+    skyGrad.addColorStop(0.48, sb > 0.05 ? lerpHex('#394850', '#69665c', sb) : '#394850');
+    skyGrad.addColorStop(0.82, sb > 0.05 ? lerpHex('#8b9694', '#cfa96e', sb) : '#8b9694');
+    skyGrad.addColorStop(1.0, sb > 0.05 ? lerpHex('#b9beb5', '#ebd09a', sb) : '#b9beb5');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    // 2) DIAGONAL CREPUSCULAR STORM-LIGHT SHAFTS
+    ctx.save();
+    const rayAlpha = lerp(0.065, 0.20, sb);
+    for (let r = 0; r < 5; r++) {
+      const rx = ((r * 340 - camera.x * 0.09 + worldState.time * 14) % (viewW + 500)) - 250;
+      const rayGrad = ctx.createLinearGradient(rx, 0, rx - 260, viewH);
+      rayGrad.addColorStop(0, `rgba(245, 226, 182, ${rayAlpha})`);
+      rayGrad.addColorStop(1, 'rgba(245, 226, 182, 0)');
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.moveTo(rx, 0);
+      ctx.lineTo(rx + 145, 0);
+      ctx.lineTo(rx - 180, viewH);
+      ctx.lineTo(rx - 335, viewH);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 3) DISTANT PARALLAX SEA-STACKS & SUNKEN AQUEDUCT SILHOUETTES
+    drawParallaxLayer(0.14, '#5a666b', 0.55, 240, 11);
+    drawParallaxLayer(0.30, '#364147', 0.78, 175, 23);
+
+    // 4) WORLD-SPACE TRANSFORM
+    ctx.save();
+    ctx.translate(viewW * 0.5 + camera.shakeX, viewH * 0.5 + camera.shakeY);
+    ctx.scale(camera.zoom, camera.zoom);
+    ctx.translate(-camera.x, -camera.y);
+
+    // Boiling Brine & Salt-Pan Abyss Floor
+    drawSaltAbyss();
+
+    // Lee Shadow Atmospheric Volumes (subtle calm warm pocket tint behind walls!)
+    drawLeeShadows();
+
+    // Tugboat MV Shearwater at Harbor Quay (x: 40..330)
+    drawTugboat();
+
+    // Solid Architecture (Limestone, Concrete, Riveted Iron, Rotten Sandstone)
+    drawSolids();
+
+    // Shelters (Industrial Bulkhead Storm Lamps & Station Stencils)
+    drawShelters();
+
+    // Chalk Stencils on Concrete/Stone
+    drawChalkNotes();
+
+    // Counterweight Sluice Mechanisms & Dropped Pouches
+    drawCounterweights();
+
+    // Iron Mooring Bollards + Smart Magnetic Reticle
+    drawBollardsAndAim();
+
+    // Signal Flags & Magnesium Storm Flares
+    drawFlagsAndFlares();
+
+    // Oskar & Tandem Safety Strop
+    drawOskarAndStrop();
+
+    // Pneumatic Gaff Cable & Iron Shear-Hook
+    drawGaffAndCable();
+
+    // Maren (IK Legs, Hobnailed Boots, Lead-Shot Apron, Verlet Mustard Reef-Coat)
+    drawMaren();
+
+    // Advected Wind Spindrift Streaks & Sparks
+    drawWorldParticles();
+
+    ctx.restore(); // End world space
+
+    // 5) DIEGETIC BRASS ANEROID ANEMOMETER & BALLAST BEZEL HUD
+    if (input.started) {
+      drawAneroidHud();
+      drawContextPrompt();
+    }
+
+    // White salt-spray respawn veil
+    if (player.respawnFade > 0) {
+      ctx.fillStyle = `rgba(226, 224, 215, ${player.respawnFade * 0.85})`;
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+
+    ctx.restore();
+  }
+
+  function lerpHex(h1, h2, t) {
+    const a = parseInt(h1.slice(1), 16);
+    const b = parseInt(h2.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+    const bl = Math.round(lerp(a & 255, b & 255, t));
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  function drawParallaxLayer(factor, color, alpha, baseOffset, seed) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    const rng = mulberry32(seed);
+    const scrollX = camera.x * factor;
+    const scrollY = camera.y * (factor * 0.45);
+    const horizonY = viewH * 0.72 - scrollY * 0.3 + baseOffset * 0.25;
+
+    ctx.beginPath();
+    ctx.moveTo(0, viewH);
+    for (let i = -2; i < 18; i++) {
+      const worldSeg = Math.floor(scrollX / 260) + i;
+      const r = mulberry32(seed * 97 + worldSeg * 31)();
+      const sx = worldSeg * 260 - scrollX;
+      const h = 55 + r * 165;
+      ctx.lineTo(sx, horizonY - h * 0.35);
+      // Brutalist mesas & broken distant viaduct piers
+      if (r > 0.58) {
+        ctx.lineTo(sx + 42, horizonY - h);
+        ctx.lineTo(sx + 115, horizonY - h);
+        ctx.lineTo(sx + 140, horizonY - h * 0.28);
+      } else {
+        ctx.lineTo(sx + 130, horizonY - h * 0.65);
+      }
+    }
+    ctx.lineTo(viewW + 300, viewH);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSaltAbyss() {
+    const leftX = camera.x - (viewW / camera.zoom) * 0.75;
+    const rightX = camera.x + (viewW / camera.zoom) * 0.75;
+
+    // Rushing salt-foam & brine sea at y = 630..1050
+    const foamGrad = ctx.createLinearGradient(0, 610, 0, 960);
+    foamGrad.addColorStop(0, 'rgba(218, 221, 212, 0.76)');
+    foamGrad.addColorStop(0.35, 'rgba(92, 108, 112, 0.92)');
+    foamGrad.addColorStop(1, '#182126');
+    ctx.fillStyle = foamGrad;
+    ctx.fillRect(leftX, 615, rightX - leftX, 500);
+
+    // Whipping Westward whitecaps
+    ctx.strokeStyle = 'rgba(240, 239, 232, 0.55)';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    const t = worldState.time * 420;
+    for (let k = 0; k < 22; k++) {
+      const wx = leftX + (((k * 173 - t) % (rightX - leftX + 400)) + (rightX - leftX + 400)) % (rightX - leftX + 400) - 200;
+      const wy = 626 + (k % 5) * 18;
+      ctx.moveTo(wx, wy);
+      ctx.lineTo(wx + 65 + (k % 3) * 28, wy - 3);
+    }
+    ctx.stroke();
+  }
+
+  function drawLeeShadows() {
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (!b.castsLee) continue;
+      if (b.x < camera.x - 1400 || b.x - 360 > camera.x + 1400) continue;
+
+      const wakeLen = clamp(b.h * 1.45, 110, 340);
+      const grad = ctx.createLinearGradient(b.x, b.y, b.x - wakeLen, b.y + 40);
+      grad.addColorStop(0, 'rgba(18, 25, 29, 0.42)');
+      grad.addColorStop(1, 'rgba(18, 25, 29, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x - wakeLen, b.y + wakeLen * 0.24);
+      ctx.lineTo(b.x - wakeLen, b.y + b.h);
+      ctx.lineTo(b.x, b.y + b.h);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function drawTugboat() {
+    if (camera.x > 1650) return;
+    const bob = Math.sin(worldState.time * 2.1) * 3.5;
+    const roll = Math.sin(worldState.time * 1.6) * 0.022;
+
+    ctx.save();
+    ctx.translate(185, 560 + bob);
+    ctx.rotate(roll);
+
+    // Iron hull
+    ctx.fillStyle = '#2d221e';
+    ctx.beginPath();
+    ctx.moveTo(-155, -2);
+    ctx.lineTo(135, -2);
+    ctx.lineTo(122, 66);
+    ctx.lineTo(-132, 66);
+    ctx.closePath();
+    ctx.fill();
+
+    // Red-lead waterline stripe
+    ctx.fillStyle = '#783326';
+    ctx.fillRect(-138, 36, 265, 14);
+
+    // Wheelhouse & brass foghorn stack (strictly NO ship's bell!)
+    ctx.fillStyle = '#3b464c';
+    ctx.fillRect(-65, -68, 92, 66);
+    // Warm wheelhouse storm windows
+    ctx.fillStyle = '#f2be54';
+    ctx.fillRect(-50, -54, 22, 18);
+    ctx.fillRect(-18, -54, 26, 18);
+
+    // Diesel funnel + Westward exhaust plume
+    ctx.fillStyle = '#1f262a';
+    ctx.fillRect(-98, -96, 24, 94);
+    ctx.fillStyle = '#b7924f'; // Brass foghorn trumpet facing East!
+    ctx.beginPath();
+    ctx.moveTo(27, -58);
+    ctx.lineTo(44, -64);
+    ctx.lineTo(44, -50);
+    ctx.closePath();
+    ctx.fill();
+
+    // Hull stencil
+    ctx.fillStyle = 'rgba(229, 226, 215, 0.72)';
+    ctx.font = 'bold 10px "Courier New", monospace';
+    ctx.fillText('MV SHEARWATER', -58, 20);
+
+    // Rubber tire fenders along starboard side
+    ctx.strokeStyle = '#14181a';
+    ctx.lineWidth = 5;
+    for (let tx = -95; tx <= 85; tx += 45) {
+      ctx.beginPath();
+      ctx.arc(tx, 14, 10, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawSolids() {
+    const viewLeft = camera.x - (viewW / camera.zoom) * 0.65 - 120;
+    const viewRight = camera.x + (viewW / camera.zoom) * 0.65 + 120;
+
+    for (let i = 0; i < solids.length; i++) {
+      const b = solids[i];
+      if (b.x + b.w < viewLeft || b.x > viewRight) continue;
+
+      let fill = '#3b4347';
+      let topRim = '#8d948c';
+      let eastCrust = 'rgba(232, 230, 220, 0.55)'; // Windward salt-crust on East faces!
+
+      if (b.mat === 'concrete') {
+        fill = '#2d353a';
+        topRim = '#707878';
+      } else if (b.mat === 'iron') {
+        fill = '#4a2922';
+        topRim = '#8a4836';
+        eastCrust = 'rgba(218, 178, 140, 0.35)';
+      } else if (b.mat === 'rotten') {
+        fill = '#594b3c';
+        topRim = '#9c866c';
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      if (b.slope === 1) {
+        ctx.moveTo(b.x, b.y + 90);
+        ctx.lineTo(b.x + b.w, b.y);
+        ctx.lineTo(b.x + b.w, b.y + b.h);
+        ctx.lineTo(b.x, b.y + b.h);
+      } else if (b.slope === -1) {
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x + b.w, b.y + 90);
+        ctx.lineTo(b.x + b.w, b.y + b.h);
+        ctx.lineTo(b.x, b.y + b.h);
+      } else {
+        ctx.rect(b.x, b.y, b.w, b.h);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      // Procedural limestone strata / riveted iron plate detailing
+      ctx.clip();
+      const rng = mulberry32(b.seed + 17);
+      if (b.mat === 'iron') {
+        ctx.strokeStyle = 'rgba(20, 12, 10, 0.45)';
+        ctx.lineWidth = 1.5;
+        for (let sx = b.x + 38; sx < b.x + b.w; sx += 38) {
+          ctx.beginPath();
+          ctx.moveTo(sx, b.y);
+          ctx.lineTo(sx, b.y + b.h);
+          ctx.stroke();
+        }
+        // Cylindrical highlight band for brine tanks
+        if (b.w >= 140 && b.h >= 180) {
+          ctx.fillStyle = 'rgba(255, 195, 155, 0.08)';
+          ctx.fillRect(b.x + b.w * 0.58, b.y, b.w * 0.18, b.h);
+        }
+      } else {
+        // Horizontal sedimentary bedding planes
+        ctx.fillStyle = 'rgba(15, 20, 23, 0.28)';
+        for (let k = 0; k < 9; k++) {
+          const ry = b.y + 16 + rng() * Math.min(b.h, 360);
+          const rw = 30 + rng() * (b.w * 0.8);
+          const rx = b.x + rng() * Math.max(10, b.w - rw);
+          ctx.fillRect(rx, ry, rw, 3 + rng() * 5);
+        }
+      }
+
+      // Top weathered rim highlight
+      ctx.strokeStyle = topRim;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      if (b.slope === 1) {
+        ctx.moveTo(b.x, b.y + 90);
+        ctx.lineTo(b.x + b.w, b.y);
+      } else {
+        ctx.moveTo(b.x, b.y + 1);
+        ctx.lineTo(b.x + b.w, b.y + 1);
+      }
+      ctx.stroke();
+
+      // Windward East face white salt-spray crust!
+      if (b.slope === 0) {
+        ctx.fillStyle = eastCrust;
+        ctx.fillRect(b.x + b.w - 5, b.y, 5, Math.min(b.h, 380));
+      }
+
+      // Rotten sandstone fracture warning lines
+      if (b.rotten) {
+        ctx.strokeStyle = '#d98a46';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(b.x + b.w * 0.25, b.y);
+        ctx.lineTo(b.x + b.w * 0.36, b.y + b.h * 0.55);
+        ctx.lineTo(b.x + b.w * 0.68, b.y + b.h);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawShelters() {
+    for (let i = 0; i < shelters.length; i++) {
+      const sh = shelters[i];
+      if (Math.abs(sh.x - camera.x) > 1300) continue;
+
+      const active = player.lastShelterId === sh.id;
+      const lampY = sh.y - 44;
+
+      // Bolted industrial bulkhead cage lamp (warm sodium amber glow in the cold storm!)
+      const glow = ctx.createRadialGradient(sh.x, lampY, 2, sh.x, lampY, active ? 92 : 60);
+      glow.addColorStop(0, active ? 'rgba(248, 194, 86, 0.58)' : 'rgba(230, 165, 72, 0.28)');
+      glow.addColorStop(1, 'rgba(248, 194, 86, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(sh.x, lampY, active ? 92 : 60, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Iron stanchion post
+      ctx.fillStyle = '#232a2e';
+      ctx.fillRect(sh.x - 3, lampY, 6, 44);
+      ctx.fillStyle = active ? '#ffd066' : '#c98e3a';
+      ctx.fillRect(sh.x - 5, lampY - 6, 10, 9);
+    }
+  }
+
+  function drawChalkNotes() {
+    ctx.save();
+    ctx.font = 'bold 10.5px "Courier New", monospace';
+    ctx.textAlign = 'center';
+    for (let i = 0; i < chalkNotes.length; i++) {
+      const c = chalkNotes[i];
+      const dist = hypot(player.x - c.x, player.y - c.y);
+      if (dist > 540) continue;
+      const alpha = smoothstep(540, 260, dist) * 0.88;
+      ctx.fillStyle = `rgba(232, 229, 215, ${alpha})`;
+      ctx.fillText(c.line1, c.x, c.y);
+      if (c.line2) {
+        ctx.fillStyle = `rgba(242, 190, 84, ${alpha})`;
+        ctx.fillText(c.line2, c.x, c.y + 14);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawCounterweights() {
+    for (let i = 0; i < gates.length; i++) {
+      const g = gates[i];
+      if (Math.abs(g.x - camera.x) > 1200) continue;
+
+      const trayDrop = g.anim * 34;
+      // Iron gallows pulley frame
+      ctx.strokeStyle = '#5c3329';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y);
+      ctx.lineTo(g.x, g.y - 82);
+      ctx.lineTo(g.x + 80, g.y - 82);
+      ctx.stroke();
+
+      // Steel counterweight cable + hook cradle
+      ctx.strokeStyle = '#a8b0b2';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(g.x + 18, g.y - 82);
+      ctx.lineTo(g.x + 18, g.y - 44 + trayDrop);
+      ctx.stroke();
+
+      ctx.fillStyle = g.opened ? '#b7924f' : '#7d4635';
+      ctx.fillRect(g.x + 4, g.y - 44 + trayDrop, 28, 8);
+    }
+
+    // Persistent lead-shot pouches dropped by Maren
+    for (let i = 0; i < droppedPouches.length; i++) {
+      const p = droppedPouches[i];
+      ctx.fillStyle = '#6b5b45';
+      ctx.fillRect(p.x - 5, p.y - 7, 10, 8);
+      ctx.fillStyle = '#b7924f';
+      ctx.fillRect(p.x - 2, p.y - 5, 4, 3);
+    }
+  }
+
+  function drawBollardsAndAim() {
+    const aim = input.started ? computeAimTarget() : null;
+
+    for (let i = 0; i < bollards.length; i++) {
+      const b = bollards[i];
+      if (Math.abs(b.x - camera.x) > 1300) continue;
+
+      const isSnapped = aim && aim.snapBollard === b && player.hookState === 'idle';
+
+      // Heavy cast-iron base plate + mooring ring
+      ctx.fillStyle = '#2b1b17';
+      ctx.fillRect(b.x - 9, b.y - 9, 18, 18);
+
+      ctx.strokeStyle = isSnapped ? '#ffd166' : '#c77c43';
+      ctx.lineWidth = isSnapped ? 3.2 : 2.4;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, isSnapped ? 10 : 7, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (isSnapped) {
+        // Subtle tactile brass range bracket around targeted bollard
+        const pulse = 14 + Math.sin(worldState.time * 9) * 2.5;
+        ctx.strokeStyle = 'rgba(242, 190, 84, 0.72)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawFlagsAndFlares() {
+    // Verlet tattered storm flags
+    for (let i = 0; i < flags.length; i++) {
+      const fl = flags[i];
+      if (Math.abs(fl.x - camera.x) > 1350) continue;
+      // Iron mast
+      ctx.strokeStyle = '#2d3539';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(fl.x, fl.y - 6);
+      ctx.lineTo(fl.x, fl.y + 42);
+      ctx.stroke();
+
+      // Tattered pennant ribbon
+      ctx.fillStyle = fl.color;
+      ctx.beginPath();
+      ctx.moveTo(fl.nodes[0].x, fl.nodes[0].y - 5);
+      for (let k = 1; k < fl.nodes.length; k++) {
+        const taper = 5 * (1 - k / fl.nodes.length);
+        ctx.lineTo(fl.nodes[k].x, fl.nodes[k].y - taper);
+      }
+      for (let k = fl.nodes.length - 1; k >= 0; k--) {
+        const taper = 5 * (1 - k / fl.nodes.length);
+        ctx.lineTo(fl.nodes[k].x, fl.nodes[k].y + taper);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Red magnesium emergency flares
+    for (let i = 0; i < flares.length; i++) {
+      const fl = flares[i];
+      if (Math.abs(fl.x - camera.x) > 1350) continue;
+      const flicker = 16 + Math.sin(worldState.time * 28 + fl.phase) * 4;
+      const g = ctx.createRadialGradient(fl.x, fl.y - 4, 1, fl.x, fl.y - 4, flicker * 2.6);
+      g.addColorStop(0, 'rgba(255, 115, 85, 0.85)');
+      g.addColorStop(1, 'rgba(232, 72, 56, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(fl.x, fl.y - 4, flicker * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff2eb';
+      ctx.beginPath();
+      ctx.arc(fl.x, fl.y - 4, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawGaffAndCable() {
+    if (player.hookState === 'idle') return;
+
+    const sx = player.x + Math.sin(player.leanAngle) * 6;
+    const sy = player.y - 20;
+    const hx = player.hookX;
+    const hy = player.hookY;
+
+    // Vibrating steel cable with standing-wave harmonic amplitude proportional to tension!
+    const tNorm = clamp(player.cableTension, 0, 1.4);
+    const vibAmp = tNorm > 0.12 ? Math.sin(worldState.time * (48 + tNorm * 55)) * tNorm * 3.8 : 0;
+    const dx = hx - sx;
+    const dy = hy - sy;
+    const len = hypot(dx, dy) || 1;
+    const px = -dy / len;
+    const py = dx / len;
+
+    // Cable color heats subtly toward warm brass-orange near critical sandstone shear!
+    ctx.strokeStyle = tNorm > 0.88 ? '#f2a654' : '#cfd6d6';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    const segs = 12;
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      const env = Math.sin(t * Math.PI);
+      const slackSag = player.hookState === 'latched' && len < player.cableLen - 6
+        ? env * Math.min(28, (player.cableLen - len) * 0.45)
+        : 0;
+      const cx = sx + dx * t + px * vibAmp * env;
+      const cy = sy + dy * t + py * vibAmp * env + slackSag;
+      ctx.lineTo(cx, cy);
+    }
+    ctx.lineTo(hx, hy);
+    ctx.stroke();
+
+    // Barbed Iron Shear-Hook head
+    const ang = Math.atan2(dy, dx);
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(ang);
+    ctx.fillStyle = '#d9dad4';
+    ctx.beginPath();
+    ctx.moveTo(8, 0);
+    ctx.lineTo(-6, -6);
+    ctx.lineTo(-3, 0);
+    ctx.lineTo(-6, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Analytical 2-Bone IK solver for grounded & airborne legs
+  function drawIKLeg(hipX, hipY, footX, footY, thighLen, shinLen, kneeDir, color) {
+    const dx = footX - hipX;
+    const dy = footY - hipY;
+    const dist = clamp(hypot(dx, dy), 4, thighLen + shinLen - 0.5);
+    const baseAng = Math.atan2(dy, dx);
+    const cosA = clamp((thighLen * thighLen + dist * dist - shinLen * shinLen) / (2 * thighLen * dist), -1, 1);
+    const bend = Math.acos(cosA) * kneeDir;
+
+    const kneeX = hipX + Math.cos(baseAng + bend) * thighLen;
+    const kneeY = hipY + Math.sin(baseAng + bend) * thighLen;
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(hipX, hipY);
+    ctx.lineTo(kneeX, kneeY);
+    ctx.lineTo(footX, footY);
+    ctx.stroke();
+
+    // Heavy hobnailed iron boot
+    ctx.fillStyle = '#1b2022';
+    ctx.fillRect(footX - 4, footY - 3, 10, 5);
+  }
+
+  function drawOskarAndStrop() {
+    if (Math.abs(oskar.x - camera.x) > 1400 && !oskar.tethered) return;
+
+    // Braided safety strop between Maren and Oskar in Act III!
+    if (oskar.tethered) {
+      const sx = player.x;
+      const sy = player.y - 21;
+      const ox = oskar.x;
+      const oy = oskar.y - 21;
+      const d = hypot(ox - sx, oy - sy);
+      const sag = Math.max(0, (86 - d) * 0.38);
+
+      ctx.strokeStyle = '#d99b26';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.quadraticCurveTo((sx + ox) * 0.5, (sy + oy) * 0.5 + sag, ox, oy);
+      ctx.stroke();
+    }
+
+    ctx.save();
+    const crouch = oskar.tethered ? 0 : 7; // Huddled low behind Station 4 wall until rescued!
+    const hipX = oskar.x;
+    const hipY = oskar.y - 17 + crouch;
+
+    // Legs
+    const s1 = oskar.onGround ? Math.sin(oskar.stridePhase) * 8 : -4;
+    const s2 = oskar.onGround ? Math.sin(oskar.stridePhase + Math.PI) * 8 : 5;
+    drawIKLeg(hipX - 2, hipY, oskar.x + s1, oskar.y - 2, 10, 10, -1, '#262d31');
+    drawIKLeg(hipX + 2, hipY, oskar.x + s2, oskar.y - 2, 10, 10, -1, '#333c42');
+
+    // Weathered grey wool storm-parka torso
+    ctx.fillStyle = '#5c6669';
+    ctx.beginPath();
+    ctx.roundRect(hipX - 8, hipY - 17, 16, 19, 4);
+    ctx.fill();
+
+    // Maren's Lead-Shot Ballast Apron strapped onto Oskar's chest in Act III!
+    if (oskar.pouches > 0) {
+      ctx.fillStyle = '#735e42';
+      ctx.fillRect(hipX - 9, hipY - 10, 18, 7);
+      ctx.fillStyle = '#d99b26';
+      ctx.fillRect(hipX - 6, hipY - 9, 4, 5);
+      ctx.fillRect(hipX + 2, hipY - 9, 4, 5);
+    }
+
+    // Hooded head + brass wind-goggles
+    ctx.fillStyle = '#475054';
+    ctx.beginPath();
+    ctx.arc(hipX + 1, hipY - 22, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#c99b49';
+    ctx.fillRect(hipX - 4, hipY - 24, 5, 3);
+
+    ctx.restore();
+  }
+
+  function drawMaren() {
+    const hipX = player.x + Math.sin(player.leanAngle) * 4;
+    const hipY = player.y - 18;
+    const shoulderX = player.x + Math.sin(player.leanAngle) * 11;
+    const shoulderY = player.y - 32;
+
+    // 1) Back Wing of Oiled Mustard-Ochre Reef-Coat (when billowed wide!)
+    if (player.reef > 0.08 && player.coatNodes.length > 3) {
+      ctx.fillStyle = '#8c5811';
+      ctx.beginPath();
+      ctx.moveTo(shoulderX, shoulderY);
+      const spread = player.reef * 22;
+      ctx.quadraticCurveTo(
+        player.coatNodes[3].x - spread * 0.4,
+        player.coatNodes[3].y - spread,
+        player.coatNodes[6].x,
+        player.coatNodes[6].y - spread * 0.55
+      );
+      ctx.lineTo(hipX, hipY + 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 2) Analytical 2-Bone IK Legs
+    const moving = player.onGround && Math.abs(player.vx) > 20;
+    const foot1X = player.onGround
+      ? player.x + (moving ? Math.sin(player.stridePhase) * 10 : -5)
+      : player.x - 5 - clamp(player.vx * 0.012, -8, 8);
+    const foot1Y = player.onGround
+      ? player.y - Math.max(0, Math.cos(player.stridePhase) * (moving ? 5 : 0)) - 2
+      : player.y - 4 + clamp(player.vy * 0.01, -5, 5);
+
+    const foot2X = player.onGround
+      ? player.x + (moving ? Math.sin(player.stridePhase + Math.PI) * 10 : 6)
+      : player.x + 5 - clamp(player.vx * 0.012, -8, 8);
+    const foot2Y = player.onGround
+      ? player.y - Math.max(0, Math.cos(player.stridePhase + Math.PI) * (moving ? 5 : 0)) - 2
+      : player.y - 1 + clamp(player.vy * 0.01, -5, 5);
+
+    const kneeBend = player.facing >= 0 ? 1 : -1;
+    drawIKLeg(hipX - 2, hipY, foot1X, foot1Y, 10.5, 10.5, kneeBend, '#1e2529');
+    drawIKLeg(hipX + 2, hipY, foot2X, foot2Y, 10.5, 10.5, kneeBend, '#2d373d');
+
+    // 3) Torso & Pneumatic Brass Hip-Winch
+    ctx.save();
+    ctx.translate(hipX, hipY);
+    ctx.rotate(player.leanAngle * 0.75);
+
+    ctx.fillStyle = '#293237';
+    ctx.fillRect(-6, -15, 12, 16);
+
+    // Lead-Shot Ballast Apron Pouches (visibly count down from 6 -> 4 -> 2 -> 0!)
+    if (player.pouches > 0) {
+      ctx.fillStyle = '#5c4b35';
+      ctx.fillRect(-8, -6, 16, 7);
+      ctx.fillStyle = '#d99b26';
+      const visCount = Math.min(3, Math.ceil(player.pouches / 2));
+      for (let p = 0; p < visCount; p++) {
+        ctx.fillRect(-6 + p * 5, -5, 3.5, 5);
+      }
+    }
+
+    // Brass pneumatic winch drum at hip
+    ctx.fillStyle = '#b7924f';
+    ctx.beginPath();
+    ctx.arc(4, -2, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Oilskin storm hood + amber wind-visor
+    ctx.fillStyle = '#c4861c';
+    ctx.beginPath();
+    ctx.arc(1, -20, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1b2226';
+    ctx.fillRect(player.facing >= 0 ? 2 : -6, -22, 5, 3.5);
+
+    ctx.restore();
+
+    // 4) Foreground Verlet Mustard-Ochre Reef-Coat!
+    const nodes = player.coatNodes;
+    if (nodes.length >= 8) {
+      ctx.fillStyle = '#d99b26';
+      ctx.strokeStyle = '#f2be54';
+      ctx.lineWidth = 1.3;
+
+      ctx.beginPath();
+      ctx.moveTo(nodes[0].x + 4, nodes[0].y);
+      for (let i = 1; i < nodes.length; i++) {
+        const billowUp = player.reef * Math.sin((i / nodes.length) * Math.PI) * 16;
+        ctx.lineTo(nodes[i].x, nodes[i].y - billowUp);
+      }
+      for (let i = nodes.length - 1; i >= 1; i--) {
+        const hemWidth = lerp(4, 15, i / nodes.length) * (1 + player.reef * 0.85);
+        ctx.lineTo(nodes[i].x + 2, nodes[i].y + hemWidth);
+      }
+      ctx.lineTo(hipX + 4, hipY + 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Whalebone spreader ribs visible when sailcloth is billowed open!
+      if (player.reef > 0.35) {
+        ctx.strokeStyle = 'rgba(92, 54, 12, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(nodes[0].x, nodes[0].y);
+        ctx.lineTo(nodes[4].x, nodes[4].y - player.reef * 12);
+        ctx.moveTo(nodes[0].x, nodes[0].y + 2);
+        ctx.lineTo(nodes[6].x, nodes[6].y + 10);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawWorldParticles() {
+    // 1) Advected Salt-Spindrift & Chaff Streamlines (makes the wind field crystal-clear!)
+    for (let i = 0; i < windParticles.length; i++) {
+      const p = windParticles[i];
+      const w = sampleWind(p.x, p.y);
+      const spd = hypot(w.wx, w.wy);
+
+      if (p.chaff || w.leeFactor > 0.48) {
+        // Soft swirling lee motes
+        ctx.fillStyle = p.chaff
+          ? `rgba(217, 178, 108, ${p.alpha})`
+          : `rgba(232, 230, 220, ${p.alpha * 0.85})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // High-velocity wind streaks aligned to local flow vector (wx, wy)!
+        const streakLen = clamp(spd * 0.048, 8, 56);
+        const nx = w.wx / (spd || 1);
+        const ny = w.wy / (spd || 1);
+        const gustBoost = w.gustPulse * 0.28;
+        ctx.strokeStyle = `rgba(238, 237, 230, ${clamp(p.alpha + gustBoost, 0.1, 0.78)})`;
+        ctx.lineWidth = p.size * 0.72;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x + nx * streakLen, p.y + ny * streakLen);
+        ctx.stroke();
+      }
+    }
+
+    // 2) Sparks, Dust & Flare Smoke
+    for (let i = 0; i < fxParticles.length; i++) {
+      const p = fxParticles[i];
+      const a = clamp(p.life / p.maxLife, 0, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 3) Apex Slingshot Shockwaves
+    for (let i = 0; i < shockwaves.length; i++) {
+      const s = shockwaves[i];
+      ctx.strokeStyle = s.color;
+      ctx.globalAlpha = clamp(s.alpha, 0, 1);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ============================================================================
+  // 13. DIEGETIC BRASS ANEROID ANEMOMETER & BALLAST GAUGE (BOTTOM-LEFT)
+  // ============================================================================
+  function drawAneroidHud() {
+    const cx = 76;
+    const cy = viewH - 76;
+    const r = 48;
+    const w = sampleWind(player.x, player.y - 24);
+    const knots = Math.round(w.knots);
+
+    ctx.save();
+
+    // Weathered brass bezel & dark slate dial face
+    ctx.fillStyle = 'rgba(16, 21, 25, 0.86)';
+    ctx.strokeStyle = '#b7924f';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Outer Cable Tension Arc
+    if (player.cableTension > 0.03) {
+      const tFrac = clamp(player.cableTension / 1.35, 0, 1);
+      ctx.strokeStyle = tFrac > 0.75 ? '#e24a36' : '#f2be54';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 6, Math.PI * 0.75, Math.PI * 0.75 + tFrac * Math.PI * 1.5);
+      ctx.stroke();
+    }
+
+    // Tick marks (0 .. 160 KT)
+    for (let t = 0; t <= 8; t++) {
+      const a = Math.PI * 0.8 + (t / 8) * Math.PI * 1.4;
+      const inner = t % 2 === 0 ? r - 11 : r - 7;
+      ctx.strokeStyle = t >= 6 ? '#e24a36' : 'rgba(229, 226, 215, 0.65)';
+      ctx.lineWidth = t % 2 === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+      ctx.lineTo(cx + Math.cos(a) * (r - 3), cy + Math.sin(a) * (r - 3));
+      ctx.stroke();
+    }
+
+    // Trembling brass needle
+    const tremor = (Math.random() - 0.5) * 0.03 * clamp(knots / 120, 0, 1);
+    const needleAng = Math.PI * 0.8 + clamp(knots / 165, 0, 1) * Math.PI * 1.4 + tremor;
+    ctx.strokeStyle = w.leeFactor > 0.5 ? '#7ec4a8' : '#f2be54';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(needleAng) * (r - 10), cy + Math.sin(needleAng) * (r - 10));
+    ctx.stroke();
+
+    ctx.fillStyle = '#b7924f';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Readout text inside dial
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 12px "Courier New", monospace';
+    ctx.fillStyle = w.leeFactor > 0.52 ? '#8ed1b7' : '#e5e2d7';
+    ctx.fillText(w.leeFactor > 0.52 ? 'LEE' : `${knots} KT`, cx, cy + 20);
+
+    ctx.font = '9px "Courier New", monospace';
+    ctx.fillStyle = 'rgba(229, 226, 215, 0.62)';
+    ctx.fillText(`${getPlayerMass()} KG`, cx, cy + 32);
+
+    // 6 Tactile Ballast Pouch Slots to the right of the dial
+    const startX = cx + r + 18;
+    const baseY = cy + 16;
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 10px "Courier New", monospace';
+    ctx.fillStyle = worldState.act3 ? '#f2be54' : 'rgba(229, 226, 215, 0.78)';
+    ctx.fillText(
+      worldState.act3 ? 'TANDEM HARNESS: OSKAR BALLASTED' : `BALLAST APRON (${player.pouches}/6 POUCHES)`,
+      startX,
+      baseY - 22
+    );
+
+    for (let i = 0; i < 6; i++) {
+      const px = startX + i * 20;
+      const filled = i < player.pouches;
+      ctx.fillStyle = filled ? '#d99b26' : 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = filled ? '#f2be54' : 'rgba(183, 146, 79, 0.38)';
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(px, baseY - 12, 14, 18);
+      ctx.strokeRect(px, baseY - 12, 14, 18);
+    }
+
+    // Distance progress bar along Fetch
+    const distM = Math.max(0, Math.round((7355 - player.x) / 22));
+    ctx.font = '10px "Courier New", monospace';
+    ctx.fillStyle = 'rgba(229, 226, 215, 0.66)';
+    ctx.fillText(
+      worldState.act3
+        ? `HARBOR QUAY: ${Math.max(0, Math.round((player.x - 450) / 22))}M WEST`
+        : `STN 4 CREST: ${distM}M EAST`,
+      startX,
+      baseY + 21
+    );
+
+    ctx.restore();
+  }
+
+  function drawContextPrompt() {
+    let promptText = '';
+    for (let i = 0; i < gates.length; i++) {
+      const g = gates[i];
+      if (!g.opened && hypot(player.x - g.x, player.y - g.y) < 125) {
+        promptText = g.prompt;
+      }
+    }
+    if (!worldState.act3 && hypot(player.x - oskar.x, player.y - oskar.y) < 130) {
+      promptText = 'PRESS [F] — STRAP YOUR BALLAST ONTO OSKAR & CLIP TANDEM LINE';
+    }
+
+    if (promptText) {
+      ctx.save();
+      ctx.font = 'bold 13px "Courier New", monospace';
+      const w = ctx.measureText(promptText).width + 32;
+      const bx = viewW * 0.5 - w * 0.5;
+      const by = viewH - 96;
+      ctx.fillStyle = 'rgba(16, 21, 25, 0.9)';
+      ctx.strokeStyle = '#f2be54';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(bx, by, w, 36);
+      ctx.strokeRect(bx, by, w, 36);
+      ctx.fillStyle = '#f2be54';
+      ctx.textAlign = 'center';
+      ctx.fillText(promptText, viewW * 0.5, by + 22);
+      ctx.restore();
+    }
+  }
+
+  // ============================================================================
+  // 14. EVENT LISTENERS & MAIN FRAME LOOP
+  // ============================================================================
+  function resize() {
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function startGame() {
+    audio.init();
+    if (!input.started) {
+      input.started = true;
+      worldState.startTime = performance.now();
+      document.getElementById('titleOverlay').classList.add('hidden');
+      showZoneBanner('STATION 01', 'THE LEEWARD QUAY');
+    }
+  }
+
+  document.getElementById('btnStart').addEventListener('click', startGame);
+  document.getElementById('btnReplay').addEventListener('click', () => {
+    worldState.slingshotCount = 0;
+    worldState.maxSpeedKnots = 0;
+    worldState.startTime = performance.now();
+    droppedPouches.length = 0;
+    warpToStation(0);
+  });
+
+  document.getElementById('btnMute').addEventListener('click', () => {
+    audio.init();
+    const m = audio.toggleMute();
+    document.getElementById('btnMute').textContent = m ? 'SOUND: MUTED' : 'SOUND: ON';
+  });
+
+  document.getElementById('btnRespawn').addEventListener('click', () => {
+    if (input.started) triggerRespawn();
+  });
+
+  const drawer = document.getElementById('ledgerDrawer');
+  document.getElementById('btnDrawer').addEventListener('click', () => {
+    drawer.classList.toggle('open');
+  });
+
+  document.querySelectorAll('[data-warp]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      startGame();
+      warpToStation(parseInt(btn.getAttribute('data-warp'), 10));
+      drawer.classList.remove('open');
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat && (e.code === 'KeyE' || e.code === 'KeyJ' || e.code === 'KeyF' || e.code === 'Tab')) return;
+
+    if (e.code === 'Tab') {
+      e.preventDefault();
+      drawer.classList.toggle('open');
+      return;
+    }
+    if (e.code === 'KeyM') {
+      audio.init();
+      const m = audio.toggleMute();
+      document.getElementById('btnMute').textContent = m ? 'SOUND: MUTED' : 'SOUND: ON';
+      return;
+    }
+    if (e.code === 'KeyR' && input.started) {
+      triggerRespawn();
+      return;
+    }
+
+    if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.left = true;
+    if (e.code === 'KeyD' || e.code === 'ArrowRight') input.right = true;
+    if (e.code === 'KeyW' || e.code === 'ArrowUp') input.up = true;
+    if (e.code === 'KeyS' || e.code === 'ArrowDown') input.down = true;
+    if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+      e.preventDefault();
+      if (!input.started) startGame();
+      input.coat = true;
+    }
+    if (e.code === 'KeyE' || e.code === 'KeyJ') {
+      if (!input.started) startGame();
+      if (!input.gaff) input.gaffJustPressed = true;
+      input.gaff = true;
+    }
+    if (e.code === 'KeyF') {
+      input.interactJustPressed = true;
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.left = false;
+    if (e.code === 'KeyD' || e.code === 'ArrowRight') input.right = false;
+    if (e.code === 'KeyW' || e.code === 'ArrowUp') input.up = false;
+    if (e.code === 'KeyS' || e.code === 'ArrowDown') input.down = false;
+    if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.coat = false;
+    if (e.code === 'KeyE' || e.code === 'KeyJ') {
+      if (input.gaff) input.gaffJustReleased = true;
+      input.gaff = false;
+    }
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    input.mouseX = e.clientX;
+    input.mouseY = e.clientY;
+    input.usingMouse = true;
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    if (!input.started) return;
+    audio.init();
+    input.usingMouse = true;
+    if (e.button === 0) {
+      if (!input.gaff) input.gaffJustPressed = true;
+      input.gaff = true;
+    } else if (e.button === 2) {
+      input.coat = true;
+    }
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (e.button === 0) {
+      if (input.gaff) input.gaffJustReleased = true;
+      input.gaff = false;
+    } else if (e.button === 2) {
+      input.coat = false;
+    }
+  });
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // Initialize World & Entities
+  buildWorld();
+  initCoatNodes();
+  initWindParticles();
+
+  let lastFrame = performance.now();
+  let telemetryTick = 0;
+
+  function loop(now) {
+    const rawDt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    const dt = clamp(rawDt, 0.004, 0.033);
+
+    if (input.started) {
+      stepPhysics(dt);
+    } else {
+      worldState.time += dt;
+      updateVerletFlags(dt);
+      updateParticles(dt);
+    }
+
+    updateCamera(dt);
+    render();
+
+    telemetryTick += dt;
+    if (telemetryTick > 0.2 && drawer.classList.contains('open')) {
+      telemetryTick = 0;
+      const w = sampleWind(player.x, player.y - 24);
+      document.getElementById('telemetryReadout').innerHTML =
+        `POS: (${Math.round(player.x)}, ${Math.round(player.y)}) &nbsp;|&nbsp; MASS: ${getPlayerMass()} kg<br/>` +
+        `LOCAL AIRFLOW: ${Math.round(w.knots)} kt (Lee Wake: ${Math.round(w.leeFactor * 100)}%)<br/>` +
+        `AIRSPEED: ${Math.round(hypot(player.vx, player.vy) / 7.8)} kt &nbsp;|&nbsp; CABLE TENSION: ${(player.cableTension * 100).toFixed(0)}%<br/>` +
+        `ACT III TANDEM: ${worldState.act3 ? 'ACTIVE (DROGUE / ARRESTOR MODE)' : 'UPWIND CLIMB'}`;
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
