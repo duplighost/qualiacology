@@ -1,0 +1,3116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#171515">
+  <meta name="color-scheme" content="dark">
+  <title>EXCUSE ME | Qualiacology</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --ink: #f2ece3;
+  --dim: rgba(242, 236, 227, .62);
+  --hairline: rgba(242, 236, 227, .34);
+  --ground: #171515;
+  --panel: rgba(18, 17, 18, .91);
+  --ease: cubic-bezier(.2, .72, .12, 1);
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--ground); }
+body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+button, select, input { font: inherit; }
+button, select { color: var(--ink); }
+button { -webkit-tap-highlight-color: transparent; }
+#game-shell, #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#game-shell { isolation: isolate; background: var(--ground); }
+#game-canvas { display: block; outline: none; touch-action: none; }
+#game-canvas:focus-visible { outline: 1px solid rgba(255,255,255,.22); outline-offset: -3px; }
+
+.full-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  color: var(--ink);
+}
+.title-screen {
+  background:
+    linear-gradient(90deg, rgba(12,11,12,.84), rgba(12,11,12,.16) 48%, rgba(12,11,12,.64)),
+    linear-gradient(0deg, rgba(12,11,12,.68), transparent 52%, rgba(12,11,12,.28));
+}
+.title-lockup { width: min(92vw, 72rem); display: grid; justify-items: start; }
+.kicker {
+  margin: 0 0 1rem;
+  font-size: clamp(.62rem, 1.35vw, .82rem);
+  font-weight: 750;
+  letter-spacing: .24em;
+  color: var(--dim);
+}
+h1 {
+  margin: 0;
+  display: grid;
+  font-family: "Arial Narrow", "Avenir Next Condensed", Impact, sans-serif;
+  font-size: clamp(5.25rem, 17vw, 13.5rem);
+  font-stretch: condensed;
+  font-weight: 900;
+  line-height: .67;
+  letter-spacing: -.072em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 28px rgba(0,0,0,.38);
+}
+h1 span:last-child { margin-left: .86em; color: rgba(242,236,227,.77); }
+.premise { margin: clamp(1.6rem, 4vw, 3.4rem) 0 1.7rem; font-size: clamp(1.1rem, 2.6vw, 1.65rem); letter-spacing: -.015em; }
+.primary-action {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  min-width: 9.5rem;
+  padding: .92rem 1.45rem .86rem;
+  background: rgba(18,17,18,.78);
+  color: var(--ink);
+  font-weight: 780;
+  font-size: .76rem;
+  letter-spacing: .2em;
+  cursor: pointer;
+  transition: background .22s var(--ease), color .22s var(--ease), transform .22s var(--ease), border-color .22s var(--ease);
+}
+.primary-action:hover { background: var(--ink); color: #171515; border-color: var(--ink); transform: translateY(-2px); }
+.primary-action:active { transform: translateY(0); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.controls-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  margin: 1.35rem 0 0;
+  color: rgba(242,236,227,.48);
+  font-size: clamp(.52rem, 1.1vw, .66rem);
+  font-weight: 720;
+  letter-spacing: .12em;
+}
+.controls-copy span:not(:last-child)::after { content: " /"; margin-left: 1.2rem; opacity: .42; }
+
+.edge-control {
+  position: fixed;
+  z-index: 8;
+  top: max(.8rem, env(safe-area-inset-top));
+  right: max(.8rem, env(safe-area-inset-right));
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid rgba(242,236,227,.4);
+  padding: .55rem .15rem .42rem;
+  color: rgba(242,236,227,.68);
+  background: transparent;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  cursor: pointer;
+}
+.edge-control:hover { color: var(--ink); border-color: var(--ink); }
+
+.chapter-card {
+  position: fixed;
+  z-index: 7;
+  left: max(1.2rem, env(safe-area-inset-left));
+  bottom: max(1.3rem, env(safe-area-inset-bottom));
+  width: min(88vw, 42rem);
+  color: var(--ink);
+  text-shadow: 0 2px 14px rgba(0,0,0,.76);
+  animation: chapter-enter .85s var(--ease) both;
+  pointer-events: none;
+}
+.chapter-title {
+  margin: 0;
+  font-family: "Arial Narrow", "Avenir Next Condensed", Impact, sans-serif;
+  font-size: clamp(3.2rem, 10vw, 7.4rem);
+  font-weight: 900;
+  line-height: .78;
+  letter-spacing: -.055em;
+}
+.chapter-hint { margin: 1rem 0 0 .2rem; max-width: 34rem; color: rgba(242,236,227,.78); font-size: clamp(.85rem, 1.7vw, 1.05rem); }
+@keyframes chapter-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+.pause-screen { background: rgba(13,12,13,.82); backdrop-filter: blur(11px) saturate(.72); }
+.pause-panel { width: min(88vw, 34rem); }
+.pause-panel h2 {
+  margin: 0 0 2rem;
+  font-family: "Arial Narrow", "Avenir Next Condensed", Impact, sans-serif;
+  font-size: clamp(4.3rem, 14vw, 8rem);
+  line-height: .8;
+  letter-spacing: -.055em;
+}
+.settings { display: grid; border-top: 1px solid var(--hairline); margin-bottom: 2rem; }
+.settings label {
+  min-height: 3.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(242,236,227,.16);
+  font-size: .68rem;
+  font-weight: 760;
+  letter-spacing: .14em;
+}
+.settings input[type="checkbox"] {
+  appearance: none;
+  width: 2.35rem;
+  height: 1.15rem;
+  border: 1px solid rgba(242,236,227,.42);
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  position: relative;
+  cursor: pointer;
+}
+.settings input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  width: .75rem;
+  height: .75rem;
+  left: .15rem;
+  top: .14rem;
+  border-radius: 50%;
+  background: rgba(242,236,227,.55);
+  transition: transform .18s var(--ease), background .18s var(--ease);
+}
+.settings input[type="checkbox"]:checked::after { transform: translateX(1.16rem); background: var(--ink); }
+.settings select { appearance: none; border: 0; border-bottom: 1px solid rgba(242,236,227,.4); border-radius: 0; padding: .35rem 1.3rem .28rem .2rem; background: transparent; text-align: right; font-size: .68rem; font-weight: 760; letter-spacing: .1em; cursor: pointer; }
+.settings select option { color: #171515; background: #f2ece3; }
+
+.ending-screen {
+  background: linear-gradient(0deg, rgba(14,13,14,.88), rgba(14,13,14,.42));
+  text-align: left;
+}
+.ending-copy { width: min(90vw, 58rem); }
+.ending-copy p { margin: 0 0 2.2rem; font-size: clamp(2.1rem, 6vw, 5.4rem); font-weight: 520; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+
+.high-contrast .title-screen, .high-contrast .pause-screen, .high-contrast .ending-screen { background-color: rgba(0,0,0,.88); }
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
+.sr-only { position: fixed; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 650px) {
+  .title-screen { place-items: end start; background: linear-gradient(0deg, rgba(12,11,12,.9), rgba(12,11,12,.06) 72%); }
+  .title-lockup { width: 100%; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  h1 { font-size: clamp(5.1rem, 25vw, 8.6rem); line-height: .7; }
+  h1 span:last-child { margin-left: .58em; }
+  .premise { margin-top: 1.55rem; }
+  .controls-copy { gap: .42rem .7rem; max-width: 20rem; line-height: 1.6; }
+  .controls-copy span:not(:last-child)::after { margin-left: .7rem; }
+  .chapter-card { bottom: max(1.15rem, env(safe-area-inset-bottom)); }
+  .chapter-title { font-size: clamp(3.5rem, 18vw, 6rem); }
+  .pause-screen { place-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+  </style>
+
+<meta name="description" content="Move the space between people while the crowd keeps its shape.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/excuse-me/">
+<meta property="og:title" content="EXCUSE ME">
+<meta property="og:description" content="Move the space between people while the crowd keeps its shape.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/excuse-me/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/excuse-me-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="game-shell" aria-label="EXCUSE ME game">
+    <canvas id="game-canvas" aria-label="A living crowd parts around a moving pocket of open floor" tabindex="0"></canvas>
+
+    <button id="menu-button" class="edge-control" type="button" aria-label="Pause" hidden>PAUSE</button>
+
+    <section id="title-screen" class="full-screen title-screen" aria-labelledby="game-title">
+      <div class="title-lockup">
+        <p class="kicker">A GAME ABOUT THE ROOM WE LEAVE</p>
+        <h1 id="game-title"><span>EXCUSE</span><span>ME</span></h1>
+        <p class="premise">Move the space between people.</p>
+        <button id="start-button" class="primary-action" type="button">BEGIN</button>
+        <p class="controls-copy"><span>WASD / ARROWS</span><span>DRAG</span><span>LEFT STICK</span><span>RELEASE TO WAIT</span></p>
+      </div>
+    </section>
+
+    <section id="chapter-card" class="chapter-card" aria-live="polite" hidden>
+      <p id="chapter-title" class="chapter-title"></p>
+      <p id="chapter-hint" class="chapter-hint"></p>
+    </section>
+
+    <section id="pause-screen" class="full-screen pause-screen" aria-labelledby="pause-title" hidden>
+      <div class="pause-panel">
+        <p class="kicker">THE CROWD KEEPS ITS SHAPE</p>
+        <h2 id="pause-title">PAUSED</h2>
+        <div class="settings" aria-label="Settings">
+          <label><span>SOUND</span><input id="sound-toggle" type="checkbox" checked></label>
+          <label><span>REDUCED MOTION</span><input id="motion-toggle" type="checkbox"></label>
+          <label><span>HIGH CONTRAST</span><input id="contrast-toggle" type="checkbox"></label>
+          <label><span>CROWD DENSITY</span>
+            <select id="density-select">
+              <option value="1">FULL</option>
+              <option value="0.72">REDUCED</option>
+              <option value="0.48">LOW</option>
+            </select>
+          </label>
+        </div>
+        <button id="resume-button" class="primary-action" type="button">RETURN</button>
+      </div>
+    </section>
+
+    <section id="ending-screen" class="full-screen ending-screen" aria-labelledby="ending-sentence" hidden>
+      <div class="ending-copy">
+        <p id="ending-sentence"></p>
+        <button id="restart-button" class="primary-action" type="button">AGAIN</button>
+      </div>
+    </section>
+
+    <p id="status" class="sr-only" aria-live="polite"></p>
+  </main>
+  <script>
+'use strict';
+window.__EXCUSE_ME_BUILD__ = Object.freeze({ version: '1.0.0' });
+
+/* src/core/math.js */
+(function attachMath(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMMath = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createMath() {
+  'use strict';
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function length(x, y) {
+    return Math.hypot(x, y);
+  }
+
+  function normalize(x, y) {
+    const magnitude = length(x, y);
+    if (magnitude <= Number.EPSILON) return { x: 0, y: 0, length: 0 };
+    return { x: x / magnitude, y: y / magnitude, length: magnitude };
+  }
+
+  function smoothstep(edge0, edge1, value) {
+    if (edge0 === edge1) return value < edge0 ? 0 : 1;
+    const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  return Object.freeze({ clamp, lerp, length, normalize, smoothstep });
+}));
+
+
+/* src/core/rng.js */
+(function attachRng(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMRng = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createRngModule() {
+  'use strict';
+
+  function create(seed) {
+    let state = (Number(seed) >>> 0) || 0x6d2b79f5;
+
+    function next() {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let value = state;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    }
+
+    function range(min, max) {
+      return min + (max - min) * next();
+    }
+
+    function int(min, max) {
+      const low = Math.ceil(min);
+      const high = Math.floor(max);
+      return low + Math.floor(next() * (high - low + 1));
+    }
+
+    function pick(values) {
+      return values[int(0, values.length - 1)];
+    }
+
+    function getState() {
+      return state >>> 0;
+    }
+
+    return Object.freeze({ next, range, int, pick, getState });
+  }
+
+  return Object.freeze({ create });
+}));
+
+
+/* src/core/spatial-hash.js */
+(function attachSpatialHash(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMSpatialHash = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createSpatialHashModule() {
+  'use strict';
+
+  function create(cellSize) {
+    if (!(cellSize > 0)) throw new RangeError('cellSize must be positive');
+    const cells = new Map();
+
+    function cellCoord(value) {
+      return Math.floor(value / cellSize);
+    }
+
+    function key(cx, cy) {
+      return `${cx},${cy}`;
+    }
+
+    function clear() {
+      cells.clear();
+    }
+
+    function insert(item, x, y) {
+      const bucketKey = key(cellCoord(x), cellCoord(y));
+      let bucket = cells.get(bucketKey);
+      if (!bucket) {
+        bucket = [];
+        cells.set(bucketKey, bucket);
+      }
+      bucket.push({ item, x, y });
+    }
+
+    function queryRadius(x, y, radius) {
+      if (!(radius >= 0)) return [];
+      const minX = cellCoord(x - radius);
+      const maxX = cellCoord(x + radius);
+      const minY = cellCoord(y - radius);
+      const maxY = cellCoord(y + radius);
+      const radiusSq = radius * radius;
+      const seen = new Set();
+      const result = [];
+      for (let cy = minY; cy <= maxY; cy += 1) {
+        for (let cx = minX; cx <= maxX; cx += 1) {
+          const bucket = cells.get(key(cx, cy));
+          if (!bucket) continue;
+          for (const entry of bucket) {
+            if (seen.has(entry.item)) continue;
+            const dx = entry.x - x;
+            const dy = entry.y - y;
+            if (dx * dx + dy * dy <= radiusSq) {
+              seen.add(entry.item);
+              result.push(entry.item);
+            }
+          }
+        }
+      }
+      return result;
+    }
+
+    return Object.freeze({ clear, insert, queryRadius, cellSize });
+  }
+
+  return Object.freeze({ create });
+}));
+
+
+/* src/game/simulation.js */
+(function attachSimulation(root, factory) {
+  const api = typeof module === 'object' && module.exports
+    ? factory(
+      require('../core/math.js'),
+      require('../core/rng.js'),
+      require('../core/spatial-hash.js'),
+    )
+    : factory(root.EMMath, root.EMRng, root.EMSpatialHash);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMSimulation = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createSimulationModule(M, Rng, SpatialHash) {
+  'use strict';
+
+  const FIXED_DT = 1 / 60;
+  const EPSILON = 1e-9;
+  const PERFORMANCE_CONTRACT = Object.freeze({
+    benchmarkSteps: 600,
+    minimumFullDensityAgents: 370,
+    maximumBenchmarkMs: 2500,
+  });
+
+  function finite(value, fallback) {
+    return Number.isFinite(value) ? value : fallback;
+  }
+
+  function normalizeFlow(flow) {
+    const x = finite(flow && flow.x, 1);
+    const y = finite(flow && flow.y, 0);
+    const normalized = M.normalize(x, y);
+    return {
+      x: normalized.x,
+      y: normalized.y,
+      speed: Math.max(0, finite(flow && flow.speed, 40)),
+    };
+  }
+
+  function copyAgent(agent) {
+    return {
+      id: agent.id,
+      x: agent.x,
+      y: agent.y,
+      vx: agent.vx,
+      vy: agent.vy,
+      radius: agent.radius,
+      phase: agent.phase,
+      tone: agent.tone,
+      scale: agent.scale,
+      localPressure: agent.localPressure,
+      yieldMemory: agent.yieldMemory,
+      braceMemory: agent.braceMemory,
+      role: agent.role,
+      target: agent.target ? { ...agent.target } : null,
+      seekerState: agent.seekerState,
+      stableTimer: agent.stableTimer,
+      recoveryTimer: agent.recoveryTimer,
+      completed: agent.completed,
+    };
+  }
+
+  function createSimulation(initialConfig) {
+    let config;
+    let rng;
+    let hash;
+    let agents;
+    let gap;
+    let flow;
+    let pressure;
+    let time;
+    let accumulator;
+    let contactCount;
+    let metrics;
+    let spontaneousYielders;
+
+    function normalizedConfig(source) {
+      const width = Math.max(120, finite(source && source.width, 1280));
+      const height = Math.max(120, finite(source && source.height, 720));
+      const requestedCount = Math.max(0, Math.round(finite(source && source.agentCount, 360)));
+      const densityScale = M.clamp(finite(source && source.densityScale, 1), 0.05, 1);
+      const effectiveCount = requestedCount === 0 ? 0 : Math.max(1, Math.round(requestedCount * densityScale));
+      const sourceGap = source && source.gap ? source.gap : {};
+      const baseRadius = M.clamp(finite(sourceGap.radius, Math.min(width, height) * 0.065), 12, Math.min(width, height) * 0.22);
+      return {
+        seed: (finite(source && source.seed, 0x5eedc0de) >>> 0),
+        width,
+        height,
+        requestedCount,
+        effectiveCount,
+        densityScale,
+        flow: normalizeFlow(source && source.flow),
+        gap: {
+          x: M.clamp(finite(sourceGap.x, width * 0.5), baseRadius, width - baseRadius),
+          y: M.clamp(finite(sourceGap.y, height * 0.5), baseRadius, height - baseRadius),
+          radius: baseRadius,
+        },
+        agents: Array.isArray(source && source.agents) ? source.agents : null,
+        specialAgents: Array.isArray(source && source.specialAgents) ? source.specialAgents : [],
+        culture: {
+          yield: M.clamp(finite(source && source.culture && source.culture.yield, 0), 0, 1),
+          brace: M.clamp(finite(source && source.culture && source.culture.brace, 0), 0, 1),
+        },
+        initialPressure: M.clamp(finite(source && source.initialPressure, 0), 0, 1),
+      };
+    }
+
+    function makeAgent(source, id) {
+      const radius = M.clamp(finite(source && source.radius, rng.range(7.5, 11.5)), 4, 20);
+      return {
+        id: source && source.id != null ? source.id : id,
+        x: M.clamp(finite(source && source.x, rng.range(radius, config.width - radius)), 0, config.width),
+        y: M.clamp(finite(source && source.y, rng.range(radius, config.height - radius)), 0, config.height),
+        vx: finite(source && source.vx, flow.x * flow.speed * rng.range(0.82, 1.18)),
+        vy: finite(source && source.vy, flow.y * flow.speed * rng.range(0.82, 1.18)),
+        radius,
+        preferredSpeed: Math.max(0, finite(source && source.preferredSpeed, flow.speed * rng.range(0.82, 1.18))),
+        flowBias: finite(source && source.flowBias, rng.range(-0.08, 0.08)),
+        phase: finite(source && source.phase, rng.range(0, Math.PI * 2)),
+        tone: finite(source && source.tone, rng.next()),
+        scale: finite(source && source.scale, rng.range(0.88, 1.12)),
+        localPressure: M.clamp(finite(source && source.localPressure, 0), 0, 1),
+        yieldMemory: M.clamp(finite(source && source.yieldMemory, config.culture.yield + rng.range(-0.035, 0.035)), 0, 1),
+        braceMemory: M.clamp(finite(source && source.braceMemory, config.culture.brace + rng.range(-0.025, 0.025)), 0, 1),
+        role: source && source.role === 'seeker' ? 'seeker' : 'crowd',
+        target: source && source.target ? {
+          x: M.clamp(finite(source.target.x, config.width * 0.5), 0, config.width),
+          y: M.clamp(finite(source.target.y, config.height * 0.5), 0, config.height),
+          radius: Math.max(4, finite(source.target.radius, 18)),
+        } : null,
+        seekerState: source && source.role === 'seeker'
+          ? (source.seekerState || 'waiting')
+          : null,
+        stableTimer: Math.max(0, finite(source && source.stableTimer, 0)),
+        recoveryTimer: Math.max(0, finite(source && source.recoveryTimer, 0)),
+        completed: Boolean(source && source.completed),
+        completionRecorded: Boolean(source && source.completed),
+        yieldCooldown: 0,
+      };
+    }
+
+    function spawnAgents() {
+      if (config.agents) return config.agents.map((agent, index) => makeAgent(agent, index + 1));
+      const result = [];
+      const count = config.effectiveCount;
+      if (count <= 0) {
+        return config.specialAgents.map((agent, index) => makeAgent(agent, index + 1));
+      }
+      const aspect = config.width / config.height;
+      const columns = Math.max(1, Math.ceil(Math.sqrt(count * aspect)));
+      const rows = Math.max(1, Math.ceil(count / columns));
+      const cellW = config.width / columns;
+      const cellH = config.height / rows;
+      for (let i = 0; i < count; i += 1) {
+        const col = i % columns;
+        const row = Math.floor(i / columns);
+        const jitterX = rng.range(-0.32, 0.32) * cellW;
+        const jitterY = rng.range(-0.32, 0.32) * cellH;
+        const source = {
+          id: i + 1,
+          x: M.clamp((col + 0.5) * cellW + jitterX, 1, config.width - 1),
+          y: M.clamp((row + 0.5) * cellH + jitterY, 1, config.height - 1),
+        };
+        const agent = makeAgent(source, i + 1);
+        const dx = agent.x - gap.x;
+        const dy = agent.y - gap.y;
+        const distance = Math.hypot(dx, dy);
+        const keepClear = gap.baseRadius + agent.radius + 8;
+        if (distance < keepClear) {
+          const angle = distance > EPSILON ? Math.atan2(dy, dx) : (i * 2.399963229728653);
+          agent.x = M.clamp(gap.x + Math.cos(angle) * keepClear, agent.radius, config.width - agent.radius);
+          agent.y = M.clamp(gap.y + Math.sin(angle) * keepClear, agent.radius, config.height - agent.radius);
+        }
+        result.push(agent);
+      }
+      const startId = result.length + 1;
+      for (let i = 0; i < config.specialAgents.length; i += 1) {
+        result.push(makeAgent(config.specialAgents[i], startId + i));
+      }
+      return result;
+    }
+
+    function initialize(source) {
+      config = normalizedConfig(source || {});
+      rng = Rng.create(config.seed);
+      flow = config.flow;
+      gap = {
+        x: config.gap.x,
+        y: config.gap.y,
+        vx: 0,
+        vy: 0,
+        radius: config.gap.radius,
+        baseRadius: config.gap.radius,
+      };
+      pressure = config.initialPressure;
+      time = 0;
+      accumulator = 0;
+      contactCount = 0;
+      metrics = {
+        gentleContacts: 0,
+        forcefulContacts: 0,
+        spontaneousYields: 0,
+        completedSeekers: 0,
+      };
+      spontaneousYielders = new Set();
+      hash = SpatialHash.create(34);
+      agents = spawnAgents();
+    }
+
+    function wrapAgent(agent) {
+      if (agent.x < 0) agent.x += config.width;
+      else if (agent.x > config.width) agent.x -= config.width;
+      if (agent.y < 0) agent.y += config.height;
+      else if (agent.y > config.height) agent.y -= config.height;
+      agent.x = M.clamp(agent.x, 0, config.width);
+      agent.y = M.clamp(agent.y, 0, config.height);
+    }
+
+    function fixedStep(rawInput) {
+      const input = rawInput || {};
+      const normalizedInput = M.normalize(finite(input.x, 0), finite(input.y, 0));
+      const inputMagnitude = Math.min(1, normalizedInput.length);
+      const inputX = normalizedInput.x * inputMagnitude;
+      const inputY = normalizedInput.y * inputMagnitude;
+      const alignment = flow.speed > EPSILON && inputMagnitude > EPSILON
+        ? inputX * flow.x + inputY * flow.y
+        : 0;
+      const alignedBonus = 1 + Math.max(0, alignment) * 0.22 - Math.max(0, -alignment) * 0.24;
+      const baseSpeed = input.slow ? 76 : 158;
+      const pressureResistance = 1 - pressure * 0.36;
+      const targetSpeed = baseSpeed * alignedBonus * pressureResistance * inputMagnitude;
+      const targetVX = inputX * targetSpeed;
+      const targetVY = inputY * targetSpeed;
+      const response = inputMagnitude > EPSILON ? 11.5 : 8.5;
+      const responseT = Math.min(1, FIXED_DT * response);
+      gap.vx = M.lerp(gap.vx, targetVX, responseT);
+      gap.vy = M.lerp(gap.vy, targetVY, responseT);
+
+      const speedRatio = M.clamp(Math.hypot(gap.vx, gap.vy) / 170, 0, 1);
+      const targetRadius = gap.baseRadius * (1.14 - speedRatio * 0.25 + (input.slow ? 0.08 : 0));
+      gap.radius = M.lerp(gap.radius, targetRadius, Math.min(1, FIXED_DT * 5.5));
+      gap.x += gap.vx * FIXED_DT;
+      gap.y += gap.vy * FIXED_DT;
+      const clampedX = M.clamp(gap.x, gap.radius, config.width - gap.radius);
+      const clampedY = M.clamp(gap.y, gap.radius, config.height - gap.radius);
+      if (clampedX !== gap.x) gap.vx *= -0.12;
+      if (clampedY !== gap.y) gap.vy *= -0.12;
+      gap.x = clampedX;
+      gap.y = clampedY;
+
+      hash.clear();
+      for (const agent of agents) hash.insert(agent, agent.x, agent.y);
+
+      let pressureEnergy = 0;
+      let nearGapCount = 0;
+      contactCount = 0;
+      const gapSpeed = Math.hypot(gap.vx, gap.vy);
+      for (const agent of agents) {
+        const laneAngle = agent.flowBias;
+        const cos = Math.cos(laneAngle);
+        const sin = Math.sin(laneAngle);
+        const laneX = flow.x * cos - flow.y * sin;
+        const laneY = flow.x * sin + flow.y * cos;
+        let desiredVX = laneX * agent.preferredSpeed;
+        let desiredVY = laneY * agent.preferredSpeed;
+        let forceX = 0;
+        let forceY = 0;
+        let localPressure = 0;
+
+        const neighbors = hash.queryRadius(agent.x, agent.y, 52);
+        for (const other of neighbors) {
+          if (other === agent) continue;
+          let dx = agent.x - other.x;
+          let dy = agent.y - other.y;
+          let distance = Math.hypot(dx, dy);
+          const minimum = agent.radius + other.radius + 1.5;
+          if (distance < minimum) {
+            if (distance < EPSILON) {
+              const angle = ((agent.id * 0.61803398875) % 1) * Math.PI * 2;
+              dx = Math.cos(angle);
+              dy = Math.sin(angle);
+              distance = 1;
+            }
+            const overlap = (minimum - distance) / minimum;
+            const braceResistance = 1 + agent.braceMemory * 0.35;
+            forceX += (dx / distance) * overlap * 120 / braceResistance;
+            forceY += (dy / distance) * overlap * 120 / braceResistance;
+            localPressure += overlap * 0.25 * braceResistance;
+          }
+          if (distance < 48) {
+            if (other.yieldMemory > agent.yieldMemory) {
+              agent.yieldMemory += (other.yieldMemory - agent.yieldMemory) * FIXED_DT * 0.13;
+            }
+            if (other.braceMemory > agent.braceMemory && (pressure > 0.35 || localPressure > 0.2)) {
+              agent.braceMemory += (other.braceMemory - agent.braceMemory) * FIXED_DT * 0.07;
+            }
+          }
+        }
+
+        let gapDX = agent.x - gap.x;
+        let gapDY = agent.y - gap.y;
+        let gapDistance = Math.hypot(gapDX, gapDY);
+        const baseInfluence = gap.radius + agent.radius + 10;
+        const influence = baseInfluence + agent.yieldMemory * 22;
+
+        if (agent.role === 'seeker' && agent.target && !agent.completed) {
+          const targetDX = agent.target.x - agent.x;
+          const targetDY = agent.target.y - agent.y;
+          const targetVector = M.normalize(targetDX, targetDY);
+          if (targetVector.length <= agent.target.radius) {
+            agent.completed = true;
+            agent.seekerState = 'complete';
+            if (!agent.completionRecorded) {
+              metrics.completedSeekers += 1;
+              agent.completionRecorded = true;
+            }
+          } else if (agent.seekerState === 'committed' && (pressure > 0.72 || agent.localPressure > 0.82)) {
+            agent.seekerState = 'recovering';
+            agent.recoveryTimer = 0.72;
+            agent.stableTimer = 0;
+          } else if (agent.seekerState === 'recovering') {
+            agent.recoveryTimer = Math.max(0, agent.recoveryTimer - FIXED_DT);
+            desiredVX = 0;
+            desiredVY = 0;
+            if (agent.recoveryTimer <= 0 && pressure < 0.4) agent.seekerState = 'waiting';
+          } else if (agent.seekerState === 'waiting') {
+            const nearbyPeople = neighbors.filter((other) => other !== agent).length;
+            const corridorStable = gapDistance < gap.radius + 72
+              && gapSpeed < 58
+              && pressure < 0.35
+              && nearbyPeople <= 4;
+            agent.stableTimer = corridorStable
+              ? agent.stableTimer + FIXED_DT
+              : Math.max(0, agent.stableTimer - FIXED_DT * 2.2);
+            if (agent.stableTimer >= 0.38) agent.seekerState = 'committed';
+            desiredVX *= 0.32;
+            desiredVY *= 0.32;
+          }
+
+          if (agent.seekerState === 'committed') {
+            const seekerSpeed = 58 * (1 - pressure * 0.22);
+            desiredVX = targetVector.x * seekerSpeed;
+            desiredVY = targetVector.y * seekerSpeed;
+          } else if (agent.seekerState === 'complete') {
+            desiredVX *= 0.5;
+            desiredVY *= 0.5;
+          }
+        }
+
+        agent.yieldCooldown = Math.max(0, agent.yieldCooldown - FIXED_DT);
+        const nearbyActiveSeeker = neighbors.find((other) => other !== agent
+          && other.role === 'seeker'
+          && other.seekerState !== 'complete');
+        const preemptiveGap = gapDistance < baseInfluence + 28;
+        const preemptiveSeeker = nearbyActiveSeeker
+          && Math.hypot(agent.x - nearbyActiveSeeker.x, agent.y - nearbyActiveSeeker.y) < 58;
+        if (agent.role !== 'seeker'
+            && agent.yieldMemory > 0.55
+            && agent.yieldCooldown <= 0
+            && (preemptiveGap || preemptiveSeeker)) {
+          let awayX = gapDX;
+          let awayY = gapDY;
+          if (!preemptiveGap && nearbyActiveSeeker) {
+            awayX = agent.x - nearbyActiveSeeker.x;
+            awayY = agent.y - nearbyActiveSeeker.y;
+          }
+          const away = M.normalize(awayX, awayY);
+          forceX += away.x * (42 + agent.yieldMemory * 42);
+          forceY += away.y * (42 + agent.yieldMemory * 42);
+          agent.yieldCooldown = 1.25;
+          if (!spontaneousYielders.has(agent.id)) {
+            spontaneousYielders.add(agent.id);
+            metrics.spontaneousYields = spontaneousYielders.size;
+          }
+        }
+
+        if (gapDistance < influence) {
+          nearGapCount += 1;
+          if (gapDistance < EPSILON) {
+            const angle = ((agent.id * 0.754877666) % 1) * Math.PI * 2;
+            gapDX = Math.cos(angle);
+            gapDY = Math.sin(angle);
+            gapDistance = 1;
+          }
+          const overlap = M.clamp(1 - gapDistance / influence, 0, 1);
+          const directOverlap = M.clamp(1 - gapDistance / baseInfluence, 0, 1);
+          const nx = gapDX / gapDistance;
+          const ny = gapDY / gapDistance;
+          const relativeVX = gap.vx - agent.vx;
+          const relativeVY = gap.vy - agent.vy;
+          const relativeSpeed = Math.hypot(relativeVX, relativeVY);
+          const compliant = 1 - agent.yieldMemory * 0.22 + agent.braceMemory * 0.32;
+          const push = overlap * (165 + gapSpeed * 0.66) * compliant;
+          forceX += nx * push + gap.vx * overlap * 0.13;
+          forceY += ny * push + gap.vy * overlap * 0.13;
+
+          const forceful = directOverlap > 0
+            && (relativeSpeed > 88
+              || pressure > 0.64
+              || (!input.slow && inputMagnitude > 0.8 && gapSpeed > 65));
+          if (directOverlap > 0) {
+            if (forceful) {
+              const learned = directOverlap * FIXED_DT * 4.8;
+              agent.braceMemory = M.clamp(agent.braceMemory + learned, 0, 1);
+              agent.yieldMemory = M.clamp(agent.yieldMemory - learned * 0.18, 0, 1);
+              metrics.forcefulContacts += learned;
+            } else {
+              const learned = directOverlap * FIXED_DT * 3.2;
+              agent.yieldMemory = M.clamp(agent.yieldMemory + learned, 0, 1);
+              agent.braceMemory = M.clamp(agent.braceMemory - learned * 0.12, 0, 1);
+              metrics.gentleContacts += learned;
+            }
+          }
+
+          const memoryPressure = (1 + agent.braceMemory * 0.65) * (1 - agent.yieldMemory * 0.34);
+          const contact = overlap * (0.22 + relativeSpeed / 175) * memoryPressure;
+          pressureEnergy += contact;
+          localPressure += contact;
+          contactCount += 1;
+        }
+
+        const acceleration = Math.min(1, FIXED_DT * (agent.role === 'seeker' ? 8.2 : 6.5));
+        desiredVX += forceX;
+        desiredVY += forceY;
+        agent.vx = M.lerp(agent.vx, desiredVX, acceleration);
+        agent.vy = M.lerp(agent.vy, desiredVY, acceleration);
+        const maxAgentSpeed = Math.max(80, flow.speed * 2.8 + 70);
+        const velocity = M.normalize(agent.vx, agent.vy);
+        if (velocity.length > maxAgentSpeed) {
+          agent.vx = velocity.x * maxAgentSpeed;
+          agent.vy = velocity.y * maxAgentSpeed;
+        }
+        agent.x += agent.vx * FIXED_DT;
+        agent.y += agent.vy * FIXED_DT;
+        agent.phase += velocity.length * FIXED_DT * 0.105;
+        agent.localPressure = M.lerp(agent.localPressure, M.clamp(localPressure, 0, 1), 0.18);
+        agent.yieldMemory = M.clamp(agent.yieldMemory, 0, 1);
+        agent.braceMemory = M.clamp(agent.braceMemory, 0, 1);
+        wrapAgent(agent);
+      }
+
+      const counterIntent = Math.max(0, -alignment) * inputMagnitude;
+      const localDensity = M.clamp(nearGapCount / Math.max(6, gap.radius * 0.22), 0, 1.4);
+      const contactTarget = contactCount > 0 ? pressureEnergy / Math.max(2, contactCount * 1.3) : 0;
+      const targetPressure = M.clamp(contactTarget + counterIntent * localDensity * 0.36, 0, 1);
+      const pressureRate = targetPressure > pressure ? 7.5 : 1.15;
+      pressure = M.lerp(pressure, targetPressure, Math.min(1, FIXED_DT * pressureRate));
+      time += FIXED_DT;
+    }
+
+    function step(frameDt, input) {
+      const safeDt = M.clamp(finite(frameDt, 0), 0, 1);
+      accumulator += safeDt;
+      let steps = 0;
+      while (accumulator + 1e-12 >= FIXED_DT && steps < 120) {
+        fixedStep(input);
+        accumulator -= FIXED_DT;
+        if (accumulator < 0 && accumulator > -1e-10) accumulator = 0;
+        steps += 1;
+      }
+      return steps;
+    }
+
+    function snapshot() {
+      return {
+        width: config.width,
+        height: config.height,
+        densityScale: config.densityScale,
+        flow: { ...flow },
+        time,
+        pressure,
+        contactCount,
+        metrics: { ...metrics },
+        gap: {
+          x: gap.x,
+          y: gap.y,
+          vx: gap.vx,
+          vy: gap.vy,
+          radius: gap.radius,
+          baseRadius: gap.baseRadius,
+        },
+        agents: agents.map(copyAgent),
+      };
+    }
+
+    function resetChapter(definition) {
+      initialize({ ...initialConfig, ...(definition || {}) });
+      return snapshot();
+    }
+
+    initialize(initialConfig || {});
+    return Object.freeze({ step, snapshot, resetChapter, fixedDt: FIXED_DT });
+  }
+
+  return Object.freeze({ createSimulation, FIXED_DT, PERFORMANCE_CONTRACT });
+}));
+
+
+/* src/game/chapters.js */
+(function attachChapters(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMChapters = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createChaptersModule() {
+  'use strict';
+
+  const WIDTH = 1600;
+  const HEIGHT = 900;
+
+  const CHAPTERS = Object.freeze([
+    Object.freeze({
+      id: 'floor',
+      title: 'FLOOR',
+      floorStyle: 'terrazzo',
+      agentCount: 300,
+      flow: Object.freeze({ x: 1, y: 0.03, speed: 34 }),
+      gap: Object.freeze({ x: 510, y: 650, radius: 76 }),
+      palette: Object.freeze(['#262123', '#57474b', '#84706c', '#a99180', '#d1c0a8']),
+      specialAgents: Object.freeze([
+        Object.freeze({
+          id: 10001,
+          role: 'seeker',
+          x: 560,
+          y: 760,
+          radius: 11,
+          tone: 0.96,
+          target: Object.freeze({ x: 560, y: 180, radius: 34 }),
+        }),
+      ]),
+      completion: Object.freeze({ type: 'seekers', requiredSeekers: 1, minimumTime: 2.5 }),
+      hint: 'Move. Then leave the opening still.',
+    }),
+    Object.freeze({
+      id: 'crosscurrent',
+      title: 'CROSSCURRENT',
+      floorStyle: 'worn-tile',
+      agentCount: 286,
+      flow: Object.freeze({ x: 1, y: 0, speed: 50 }),
+      gap: Object.freeze({ x: 420, y: 700, radius: 56 }),
+      palette: Object.freeze(['#20252a', '#3b4b56', '#677883', '#9d978d', '#c9b7a3']),
+      specialAgents: Object.freeze([
+        Object.freeze({
+          id: 11001,
+          role: 'seeker',
+          x: 450,
+          y: 770,
+          radius: 11,
+          tone: 0.92,
+          target: Object.freeze({ x: 1120, y: 170, radius: 38 }),
+        }),
+      ]),
+      completion: Object.freeze({ type: 'seekers', requiredSeekers: 1, minimumTime: 3.5 }),
+      hint: 'A curve can be shorter than a shove.',
+    }),
+    Object.freeze({
+      id: 'against',
+      title: 'AGAINST',
+      floorStyle: 'damp-concrete',
+      agentCount: 328,
+      flow: Object.freeze({ x: 1, y: 0.015, speed: 70 }),
+      gap: Object.freeze({ x: 1290, y: 470, radius: 54 }),
+      palette: Object.freeze(['#1d2627', '#344547', '#536568', '#8a8b80', '#b8a897']),
+      specialAgents: Object.freeze([
+        Object.freeze({
+          id: 12001,
+          role: 'seeker',
+          x: 1360,
+          y: 470,
+          radius: 11,
+          tone: 0.98,
+          target: Object.freeze({ x: 220, y: 470, radius: 42 }),
+        }),
+      ]),
+      completion: Object.freeze({ type: 'seekers', requiredSeekers: 1, minimumTime: 4 }),
+      hint: 'Use the edges. Let pressure leave before you return.',
+    }),
+    Object.freeze({
+      id: 'apart',
+      title: 'APART',
+      floorStyle: 'painted-concourse',
+      agentCount: 348,
+      flow: Object.freeze({ x: 1, y: -0.035, speed: 48 }),
+      gap: Object.freeze({ x: 800, y: 690, radius: 57 }),
+      palette: Object.freeze(['#28212a', '#574153', '#755d68', '#a17b75', '#c4aa8e']),
+      specialAgents: Object.freeze([
+        Object.freeze({
+          id: 13001,
+          role: 'seeker',
+          x: 260,
+          y: 250,
+          radius: 11,
+          tone: 0.94,
+          target: Object.freeze({ x: 800, y: 450, radius: 46 }),
+        }),
+        Object.freeze({
+          id: 13002,
+          role: 'seeker',
+          x: 1340,
+          y: 660,
+          radius: 11,
+          tone: 0.98,
+          target: Object.freeze({ x: 800, y: 450, radius: 46 }),
+        }),
+      ]),
+      completion: Object.freeze({ type: 'seekers', requiredSeekers: 2, minimumTime: 5 }),
+      hint: 'Do not drag either person. Make somewhere both can reach.',
+    }),
+    Object.freeze({
+      id: 'unasked',
+      title: 'UNASKED',
+      floorStyle: 'scuffed-vinyl',
+      agentCount: 370,
+      flow: Object.freeze({ x: 0.98, y: 0.18, speed: 54 }),
+      gap: Object.freeze({ x: 800, y: 450, radius: 56 }),
+      palette: Object.freeze(['#202126', '#3e4351', '#666879', '#918783', '#c7ad91']),
+      specialAgents: Object.freeze([
+        Object.freeze({
+          id: 14001,
+          role: 'seeker',
+          x: 260,
+          y: 690,
+          radius: 10,
+          tone: 0.91,
+          target: Object.freeze({ x: 1260, y: 210, radius: 40 }),
+        }),
+        Object.freeze({
+          id: 14002,
+          role: 'seeker',
+          x: 1280,
+          y: 720,
+          radius: 12,
+          tone: 0.97,
+          target: Object.freeze({ x: 420, y: 220, radius: 40 }),
+        }),
+        Object.freeze({
+          id: 14003,
+          role: 'seeker',
+          x: 820,
+          y: 790,
+          radius: 9,
+          tone: 0.88,
+          target: Object.freeze({ x: 820, y: 150, radius: 36 }),
+        }),
+      ]),
+      completion: Object.freeze({ type: 'choice', requiredSeekers: 1, minimumTime: 4 }),
+      hint: '',
+    }),
+    Object.freeze({
+      id: 'after',
+      title: 'AFTER',
+      floorStyle: 'evening-concrete',
+      agentCount: 392,
+      flow: Object.freeze({ x: 1, y: 0.06, speed: 42 }),
+      gap: Object.freeze({ x: 800, y: 450, radius: 58 }),
+      palette: Object.freeze(['#18191d', '#353941', '#5b5f66', '#8d8279', '#baa28b']),
+      specialAgents: Object.freeze([
+        Object.freeze({ id: 15001, role: 'seeker', x: 300, y: 720, radius: 10, tone: 0.95, target: Object.freeze({ x: 1260, y: 220, radius: 42 }) }),
+        Object.freeze({ id: 15002, role: 'seeker', x: 1320, y: 620, radius: 11, tone: 0.9, target: Object.freeze({ x: 340, y: 250, radius: 42 }) }),
+        Object.freeze({ id: 15003, role: 'seeker', x: 780, y: 790, radius: 9, tone: 0.98, target: Object.freeze({ x: 780, y: 160, radius: 38 }) }),
+      ]),
+      completion: Object.freeze({ type: 'duration', duration: 9.5, requiredSeekers: 0, minimumTime: 0 }),
+      hint: '',
+    }),
+  ]);
+
+  function cloneChapter(chapter) {
+    return {
+      ...chapter,
+      flow: { ...chapter.flow },
+      gap: { ...chapter.gap },
+      palette: [...chapter.palette],
+      completion: { ...chapter.completion },
+      specialAgents: chapter.specialAgents.map((agent) => ({
+        ...agent,
+        target: agent.target ? { ...agent.target } : null,
+      })),
+    };
+  }
+
+  function list() {
+    return CHAPTERS.map(cloneChapter);
+  }
+
+  function getById(id) {
+    const chapter = CHAPTERS.find((item) => item.id === id);
+    return chapter ? cloneChapter(chapter) : null;
+  }
+
+  function instantiate(id, options) {
+    const chapter = getById(id);
+    if (!chapter) throw new RangeError(`Unknown chapter: ${id}`);
+    const settings = options || {};
+    const culture = {
+      yield: Math.max(0, Math.min(1, Number(settings.culture && settings.culture.yield) || 0)),
+      brace: Math.max(0, Math.min(1, Number(settings.culture && settings.culture.brace) || 0)),
+    };
+    const densityScale = Math.max(0.05, Math.min(1, Number(settings.densityScale) || 1));
+    const seed = (Number(settings.seed) || 1) >>> 0;
+    return {
+      ...chapter,
+      width: WIDTH,
+      height: HEIGHT,
+      seed,
+      densityScale,
+      culture,
+      specialAgents: chapter.specialAgents.map((agent) => ({
+        ...agent,
+        target: agent.target ? { ...agent.target } : null,
+      })),
+    };
+  }
+
+  return Object.freeze({ list, getById, instantiate, WIDTH, HEIGHT });
+}));
+
+
+/* src/game/session.js */
+(function attachSession(root, factory) {
+  const api = typeof module === 'object' && module.exports
+    ? factory(
+      require('../core/math.js'),
+      require('./simulation.js'),
+      require('./chapters.js'),
+    )
+    : factory(root.EMMath, root.EMSimulation, root.EMChapters);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMSession = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createSessionModule(M, Simulation, Chapters) {
+  'use strict';
+
+  const SETTINGS_KEY = 'excuse-me.settings';
+  const RECORD_KEY = 'excuse-me.record';
+  const DEFAULT_SETTINGS = Object.freeze({
+    muted: false,
+    reducedMotion: false,
+    highContrast: false,
+    densityScale: 1,
+  });
+
+  function safeParse(value, fallback) {
+    if (typeof value !== 'string') return fallback;
+    try {
+      const parsed = JSON.parse(value);
+      return parsed && typeof parsed === 'object' ? parsed : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function safeStorage(storage) {
+    if (!storage || typeof storage.getItem !== 'function' || typeof storage.setItem !== 'function') {
+      return { getItem: () => null, setItem: () => {} };
+    }
+    return storage;
+  }
+
+  function normalizeSettings(value) {
+    const source = value || {};
+    return {
+      muted: Boolean(source.muted),
+      reducedMotion: Boolean(source.reducedMotion),
+      highContrast: Boolean(source.highContrast),
+      densityScale: M.clamp(Number(source.densityScale) || 1, 0.1, 1),
+    };
+  }
+
+  function emptyFacts() {
+    return {
+      gentleContacts: 0,
+      forcefulContacts: 0,
+      spontaneousYields: 0,
+      completedSeekers: 0,
+    };
+  }
+
+  function addFacts(target, source) {
+    for (const key of Object.keys(target)) target[key] += Number(source && source[key]) || 0;
+  }
+
+  function createSession(storageAdapter, seed, options) {
+    const storage = safeStorage(storageAdapter);
+    const config = options || {};
+    const initialCulture = {
+      yield: M.clamp(Number(config.initialCulture && config.initialCulture.yield) || 0, 0, 1),
+      brace: M.clamp(Number(config.initialCulture && config.initialCulture.brace) || 0, 0, 1),
+    };
+    const savedSettings = normalizeSettings(safeParse(storage.getItem(SETTINGS_KEY), DEFAULT_SETTINGS));
+    if (Number.isFinite(config.densityScale)) savedSettings.densityScale = M.clamp(config.densityScale, 0.1, 1);
+    let settings = savedSettings;
+    let record = safeParse(storage.getItem(RECORD_KEY), null);
+    let culture = { ...initialCulture };
+    let cumulativeFacts = emptyFacts();
+    let chapterIndex = Math.max(0, Chapters.list().findIndex((chapter) => chapter.id === config.startChapterId));
+    let chapter;
+    let simulation;
+    let mode = 'title';
+    let modeBeforePause = 'playing';
+    let chapterTime = 0;
+    let transitionRemaining = 0;
+    let controlsEnabled = 1;
+    let finalSentence = '';
+    let currentBanked = false;
+    let sessionSeed = (Number(seed) || 1) >>> 0;
+
+    function chapterSeed(index) {
+      return (sessionSeed + Math.imul(index + 1, 0x9e3779b1)) >>> 0;
+    }
+
+    function loadChapter(index, nextMode) {
+      const chapters = Chapters.list();
+      chapterIndex = M.clamp(index, 0, chapters.length - 1);
+      chapter = Chapters.instantiate(chapters[chapterIndex].id, {
+        seed: chapterSeed(chapterIndex),
+        densityScale: settings.densityScale,
+        culture,
+      });
+      simulation = Simulation.createSimulation(chapter);
+      chapterTime = 0;
+      transitionRemaining = 0;
+      controlsEnabled = 1;
+      currentBanked = false;
+      mode = nextMode || (chapter.id === 'after' ? 'coda' : 'playing');
+    }
+
+    function currentSnapshot() {
+      return simulation.snapshot();
+    }
+
+    function currentFacts() {
+      const result = { ...cumulativeFacts };
+      if (!currentBanked) addFacts(result, currentSnapshot().metrics);
+      for (const key of Object.keys(result)) result[key] = key.includes('Contacts') ? result[key] : Math.round(result[key]);
+      return result;
+    }
+
+    function captureCulture() {
+      const crowd = currentSnapshot().agents.filter((agent) => agent.role !== 'seeker');
+      if (!crowd.length) return;
+      const averageYield = crowd.reduce((sum, agent) => sum + agent.yieldMemory, 0) / crowd.length;
+      const averageBrace = crowd.reduce((sum, agent) => sum + agent.braceMemory, 0) / crowd.length;
+      culture = {
+        yield: M.clamp(culture.yield * 0.28 + averageYield * 0.72, 0, 1),
+        brace: M.clamp(culture.brace * 0.28 + averageBrace * 0.72, 0, 1),
+      };
+    }
+
+    function bankCurrentChapter() {
+      if (currentBanked) return;
+      const snapshot = currentSnapshot();
+      addFacts(cumulativeFacts, snapshot.metrics);
+      captureCulture();
+      currentBanked = true;
+    }
+
+    function makeFinalSentence(count) {
+      return `By the end, ${count} ${count === 1 ? 'person' : 'people'} made room without being asked.`;
+    }
+
+    function finish() {
+      bankCurrentChapter();
+      mode = 'finished';
+      controlsEnabled = 0;
+      const facts = currentFacts();
+      finalSentence = makeFinalSentence(facts.spontaneousYields);
+      record = {
+        spontaneousYields: facts.spontaneousYields,
+        completedSeekers: facts.completedSeekers,
+        culture: { ...culture },
+        seed: sessionSeed,
+      };
+      try { storage.setItem(RECORD_KEY, JSON.stringify(record)); } catch (_error) { /* local play continues */ }
+    }
+
+    function start() {
+      if (mode === 'title') mode = chapter.id === 'after' ? 'coda' : 'playing';
+      return getViewModel();
+    }
+
+    function beginTransition() {
+      if (mode === 'transition' || mode === 'finished') return;
+      mode = 'transition';
+      transitionRemaining = settings.reducedMotion ? 0.35 : 1.15;
+    }
+
+    function moveToNextChapter() {
+      bankCurrentChapter();
+      if (chapterIndex >= Chapters.list().length - 1) {
+        finish();
+        return;
+      }
+      loadChapter(chapterIndex + 1);
+    }
+
+    function completionReached(snapshot) {
+      const completion = chapter.completion;
+      if (chapterTime < (completion.minimumTime || 0)) return false;
+      if (completion.type === 'seekers' || completion.type === 'choice') {
+        return snapshot.metrics.completedSeekers >= completion.requiredSeekers;
+      }
+      return false;
+    }
+
+    function update(dt, rawInput) {
+      const safeDt = M.clamp(Number(dt) || 0, 0, 0.25);
+      if (mode === 'title' || mode === 'paused' || mode === 'finished') return getViewModel();
+      if (mode === 'transition') {
+        simulation.step(safeDt, { x: 0, y: 0, slow: true });
+        transitionRemaining -= safeDt;
+        if (transitionRemaining <= 0) moveToNextChapter();
+        return getViewModel();
+      }
+
+      chapterTime += safeDt;
+      if (mode === 'coda') {
+        controlsEnabled = M.clamp(1 - Math.max(0, chapterTime - 0.8) / 2.8, 0, 1);
+      } else {
+        controlsEnabled = 1;
+      }
+      const input = rawInput || {};
+      simulation.step(safeDt, {
+        x: (Number(input.x) || 0) * controlsEnabled,
+        y: (Number(input.y) || 0) * controlsEnabled,
+        slow: Boolean(input.slow) || controlsEnabled < 0.4,
+      });
+      const snapshot = currentSnapshot();
+      if (mode === 'coda' && chapterTime >= chapter.completion.duration) {
+        finish();
+      } else if (mode === 'playing' && completionReached(snapshot)) {
+        beginTransition();
+      }
+      return getViewModel();
+    }
+
+    function advance() {
+      if (mode === 'title') return start();
+      if (mode === 'finished') return getViewModel();
+      if (chapterIndex >= Chapters.list().length - 1) {
+        finish();
+      } else {
+        moveToNextChapter();
+      }
+      return getViewModel();
+    }
+
+    function pause() {
+      if (mode !== 'title' && mode !== 'finished' && mode !== 'paused') {
+        modeBeforePause = mode;
+        mode = 'paused';
+      }
+      return getViewModel();
+    }
+
+    function resume() {
+      if (mode === 'paused') mode = modeBeforePause;
+      return getViewModel();
+    }
+
+    function togglePause() {
+      return mode === 'paused' ? resume() : pause();
+    }
+
+    function setSetting(name, value) {
+      if (!(name in DEFAULT_SETTINGS)) return getViewModel();
+      settings = {
+        ...settings,
+        [name]: name === 'densityScale'
+          ? M.clamp(Number(value) || 1, 0.1, 1)
+          : Boolean(value),
+      };
+      try { storage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_error) { /* play continues */ }
+      return getViewModel();
+    }
+
+    function restart() {
+      culture = { ...initialCulture };
+      cumulativeFacts = emptyFacts();
+      finalSentence = '';
+      controlsEnabled = 1;
+      chapterIndex = 0;
+      loadChapter(0, 'title');
+      return getViewModel();
+    }
+
+    function getViewModel() {
+      const facts = currentFacts();
+      return {
+        mode,
+        paused: mode === 'paused',
+        chapter: {
+          id: chapter.id,
+          title: chapter.title,
+          index: chapterIndex,
+          total: Chapters.list().length,
+          floorStyle: chapter.floorStyle,
+          palette: [...chapter.palette],
+          hint: chapter.hint,
+          completion: { ...chapter.completion },
+          elapsed: chapterTime,
+        },
+        simulation: currentSnapshot(),
+        culture: { ...culture },
+        facts,
+        settings: { ...settings },
+        controlsEnabled,
+        transitionRemaining: Math.max(0, transitionRemaining),
+        finalSentence,
+        record: record ? { ...record, culture: record.culture ? { ...record.culture } : null } : null,
+      };
+    }
+
+    loadChapter(chapterIndex, 'title');
+    return Object.freeze({
+      start,
+      update,
+      advance,
+      pause,
+      resume,
+      togglePause,
+      setSetting,
+      restart,
+      getViewModel,
+    });
+  }
+
+  return Object.freeze({ createSession, DEFAULT_SETTINGS, SETTINGS_KEY, RECORD_KEY });
+}));
+
+
+/* src/platform/input.js */
+(function attachInput(root, factory) {
+  const api = typeof module === 'object' && module.exports
+    ? factory(require('../core/math.js'))
+    : factory(root.EMMath);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMInput = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createInputModule(M) {
+  'use strict';
+
+  const MOVE_CODES = new Set([
+    'KeyW', 'KeyA', 'KeyS', 'KeyD',
+    'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight',
+  ]);
+  const START_CODES = new Set(['Enter', 'NumpadEnter', 'Space']);
+  const PAUSE_CODES = new Set(['Escape', 'KeyP']);
+  const SLOW_CODES = new Set(['ShiftLeft', 'ShiftRight']);
+
+  function radialDeadzone(x, y, deadzone) {
+    const dz = M.clamp(Number(deadzone) || 0, 0, 0.95);
+    const vector = M.normalize(Number(x) || 0, Number(y) || 0);
+    if (vector.length <= dz) return { x: 0, y: 0, magnitude: 0 };
+    const magnitude = M.clamp((vector.length - dz) / (1 - dz), 0, 1);
+    return { x: vector.x * magnitude, y: vector.y * magnitude, magnitude };
+  }
+
+  function keyboardVector(keys) {
+    const x = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0)
+      - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+    const y = (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0)
+      - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0);
+    const vector = M.normalize(x, y);
+    return { x: vector.x, y: vector.y, magnitude: Math.min(1, vector.length) };
+  }
+
+  function createInput(target, navigatorLike) {
+    if (!target || typeof target.addEventListener !== 'function') {
+      throw new TypeError('createInput requires an event target');
+    }
+    const nav = navigatorLike || (typeof navigator !== 'undefined' ? navigator : {});
+    const keys = new Set();
+    const listeners = [];
+    let pointerId = null;
+    let pointerOriginX = 0;
+    let pointerOriginY = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let pointerMagnitude = 0;
+    let pointerSource = 'touch';
+    let startEdge = false;
+    let pauseEdge = false;
+    let lastSource = 'keyboard';
+    let previousGamepadStart = false;
+    let previousGamepadPause = false;
+    let previousGamepadActive = false;
+
+    function listen(type, handler, options) {
+      target.addEventListener(type, handler, options);
+      listeners.push([type, handler, options]);
+    }
+
+    function isHandledCode(code) {
+      return MOVE_CODES.has(code) || START_CODES.has(code) || PAUSE_CODES.has(code) || SLOW_CODES.has(code);
+    }
+
+    function onKeyDown(event) {
+      const code = event.code || '';
+      if (isHandledCode(code) && event.preventDefault) event.preventDefault();
+      if (MOVE_CODES.has(code) || SLOW_CODES.has(code)) {
+        keys.add(code);
+        lastSource = 'keyboard';
+      }
+      if (!event.repeat && START_CODES.has(code)) {
+        startEdge = true;
+        lastSource = 'keyboard';
+      }
+      if (!event.repeat && PAUSE_CODES.has(code)) {
+        pauseEdge = true;
+        lastSource = 'keyboard';
+      }
+    }
+
+    function onKeyUp(event) {
+      const code = event.code || '';
+      if (isHandledCode(code) && event.preventDefault) event.preventDefault();
+      keys.delete(code);
+    }
+
+    function onPointerDown(event) {
+      if (pointerId !== null) return;
+      pointerId = event.pointerId == null ? 0 : event.pointerId;
+      pointerOriginX = Number(event.clientX) || 0;
+      pointerOriginY = Number(event.clientY) || 0;
+      pointerX = 0;
+      pointerY = 0;
+      pointerMagnitude = 0;
+      pointerSource = event.pointerType === 'touch' ? 'touch' : 'pointer';
+      lastSource = pointerSource;
+      if (typeof target.setPointerCapture === 'function') {
+        try { target.setPointerCapture(pointerId); } catch (_error) { /* optional */ }
+      }
+      if (event.preventDefault) event.preventDefault();
+    }
+
+    function onPointerMove(event) {
+      const id = event.pointerId == null ? 0 : event.pointerId;
+      if (pointerId === null || id !== pointerId) return;
+      const dx = (Number(event.clientX) || 0) - pointerOriginX;
+      const dy = (Number(event.clientY) || 0) - pointerOriginY;
+      const vector = M.normalize(dx, dy);
+      pointerMagnitude = M.clamp(vector.length / 70, 0, 1);
+      pointerX = vector.x * pointerMagnitude;
+      pointerY = vector.y * pointerMagnitude;
+      lastSource = pointerSource;
+      if (event.preventDefault) event.preventDefault();
+    }
+
+    function releasePointer(event) {
+      const id = event.pointerId == null ? 0 : event.pointerId;
+      if (pointerId === null || id !== pointerId) return;
+      pointerId = null;
+      pointerX = 0;
+      pointerY = 0;
+      pointerMagnitude = 0;
+      lastSource = pointerSource;
+      if (event.preventDefault) event.preventDefault();
+    }
+
+    listen('keydown', onKeyDown);
+    listen('keyup', onKeyUp);
+    listen('pointerdown', onPointerDown, { passive: false });
+    listen('pointermove', onPointerMove, { passive: false });
+    listen('pointerup', releasePointer, { passive: false });
+    listen('pointercancel', releasePointer, { passive: false });
+
+    function readGamepad() {
+      let pad = null;
+      if (typeof nav.getGamepads === 'function') {
+        try {
+          const pads = nav.getGamepads() || [];
+          pad = Array.from(pads).find((candidate) => candidate && candidate.connected !== false) || null;
+        } catch (_error) {
+          pad = null;
+        }
+      }
+      if (!pad) {
+        previousGamepadStart = false;
+        previousGamepadPause = false;
+        previousGamepadActive = false;
+        return { x: 0, y: 0, magnitude: 0, slow: false, start: false, pause: false };
+      }
+      const axes = Array.isArray(pad.axes) ? pad.axes : [];
+      const vector = radialDeadzone(axes[0] || 0, axes[1] || 0, 0.16);
+      const buttons = Array.isArray(pad.buttons) ? pad.buttons : [];
+      const pressed = (index) => Boolean(buttons[index] && (buttons[index].pressed || buttons[index].value > 0.5));
+      const currentStart = pressed(0);
+      const currentPause = pressed(9) || pressed(8);
+      const result = {
+        ...vector,
+        slow: pressed(4) || pressed(6) || pressed(7),
+        start: currentStart && !previousGamepadStart,
+        pause: currentPause && !previousGamepadPause,
+      };
+      const active = vector.magnitude > 0 || result.start || result.pause || result.slow;
+      if (active && (!previousGamepadActive || lastSource === 'gamepad')) lastSource = 'gamepad';
+      previousGamepadStart = currentStart;
+      previousGamepadPause = currentPause;
+      previousGamepadActive = active;
+      return result;
+    }
+
+    function sample() {
+      const keyboard = keyboardVector(keys);
+      const gamepad = readGamepad();
+      const pointerActive = pointerId !== null;
+      let x = 0;
+      let y = 0;
+      let slow = SLOW_CODES.has('ShiftLeft') && keys.has('ShiftLeft')
+        || SLOW_CODES.has('ShiftRight') && keys.has('ShiftRight');
+
+      if (lastSource === pointerSource && (pointerActive || pointerMagnitude > 0)) {
+        x = pointerX;
+        y = pointerY;
+      } else if (lastSource === 'keyboard' && keyboard.magnitude > 0) {
+        x = keyboard.x;
+        y = keyboard.y;
+      } else if (lastSource === 'gamepad' && gamepad.magnitude > 0) {
+        x = gamepad.x;
+        y = gamepad.y;
+        slow = slow || gamepad.slow;
+      } else if (pointerActive) {
+        x = pointerX;
+        y = pointerY;
+        lastSource = pointerSource;
+      } else if (keyboard.magnitude > 0) {
+        x = keyboard.x;
+        y = keyboard.y;
+        lastSource = 'keyboard';
+      } else if (gamepad.magnitude > 0) {
+        x = gamepad.x;
+        y = gamepad.y;
+        slow = slow || gamepad.slow;
+        lastSource = 'gamepad';
+      }
+
+      const start = startEdge || gamepad.start;
+      const pause = pauseEdge || gamepad.pause;
+      startEdge = false;
+      pauseEdge = false;
+      return { x, y, slow, start, pause, source: lastSource };
+    }
+
+    function destroy() {
+      for (const [type, handler, options] of listeners) target.removeEventListener(type, handler, options);
+      listeners.length = 0;
+      keys.clear();
+      pointerId = null;
+      pointerX = 0;
+      pointerY = 0;
+      pointerMagnitude = 0;
+    }
+
+    return Object.freeze({ sample, destroy });
+  }
+
+  return Object.freeze({ createInput, radialDeadzone, keyboardVector });
+}));
+
+
+/* src/render/renderer.js */
+(function attachRenderer(root, factory) {
+  const api = typeof module === 'object' && module.exports
+    ? factory(require('../core/math.js'))
+    : factory(root.EMMath);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMRenderer = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createRendererModule(M) {
+  'use strict';
+
+  const DESIGN_CONTRACT = Object.freeze({
+    playerMarker: 'none',
+    persistentHud: false,
+  });
+
+  const FLOOR_STYLES = Object.freeze({
+    terrazzo: Object.freeze({ base: '#b7aa96', joint: '#7b7065', motif: 'fleck' }),
+    'worn-tile': Object.freeze({ base: '#8f8f88', joint: '#55595a', motif: 'tile' }),
+    'damp-concrete': Object.freeze({ base: '#6d7778', joint: '#465052', motif: 'damp' }),
+    'painted-concourse': Object.freeze({ base: '#8a8276', joint: '#4e4a46', motif: 'bands' }),
+    'scuffed-vinyl': Object.freeze({ base: '#9a8e7e', joint: '#5f574e', motif: 'vinyl' }),
+    'evening-concrete': Object.freeze({ base: '#343941', joint: '#1d2228', motif: 'evening' }),
+  });
+
+  function clamp(value, min, max) {
+    return M && M.clamp ? M.clamp(value, min, max) : Math.max(min, Math.min(max, value));
+  }
+
+  function lerp(a, b, t) {
+    return M && M.lerp ? M.lerp(a, b, t) : a + (b - a) * t;
+  }
+
+  function finite(value, fallback) {
+    return Number.isFinite(value) ? value : fallback;
+  }
+
+  function hash2(x, y, salt) {
+    let h = Math.imul((x | 0) ^ 0x9e3779b9, 0x85ebca6b);
+    h = Math.imul(h ^ (y | 0) ^ (salt | 0), 0xc2b2ae35);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967295;
+  }
+
+  function parseHex(value) {
+    const source = typeof value === 'string' ? value.trim() : '';
+    const short = /^#([0-9a-f]{3})$/i.exec(source);
+    if (short) {
+      return short[1].split('').map((part) => parseInt(part + part, 16));
+    }
+    const full = /^#([0-9a-f]{6})$/i.exec(source);
+    if (full) {
+      return [
+        parseInt(full[1].slice(0, 2), 16),
+        parseInt(full[1].slice(2, 4), 16),
+        parseInt(full[1].slice(4, 6), 16),
+      ];
+    }
+    return [96, 96, 96];
+  }
+
+  function rgb(value, alpha) {
+    const parts = parseHex(value);
+    return `rgba(${parts[0]},${parts[1]},${parts[2]},${clamp(alpha, 0, 1)})`;
+  }
+
+  function shift(value, amount, alpha) {
+    const parts = parseHex(value).map((part) => clamp(Math.round(part + amount), 0, 255));
+    return `rgba(${parts[0]},${parts[1]},${parts[2]},${alpha == null ? 1 : clamp(alpha, 0, 1)})`;
+  }
+
+  function blend(a, b, amount, alpha) {
+    const left = parseHex(a);
+    const right = parseHex(b);
+    const t = clamp(amount, 0, 1);
+    const parts = [0, 1, 2].map((index) => Math.round(lerp(left[index], right[index], t)));
+    return `rgba(${parts[0]},${parts[1]},${parts[2]},${alpha == null ? 1 : clamp(alpha, 0, 1)})`;
+  }
+
+  function wrapAngle(angle) {
+    let value = finite(angle, 0) % (Math.PI * 2);
+    if (value > Math.PI) value -= Math.PI * 2;
+    if (value < -Math.PI) value += Math.PI * 2;
+    return value;
+  }
+
+  function blendAngle(from, to, amount) {
+    return wrapAngle(from + wrapAngle(to - from) * clamp(amount, 0, 1));
+  }
+
+  function openingBodyLanguage(agent, gap, baseDirection) {
+    const source = agent || {};
+    const opening = gap || {};
+    const dx = finite(source.x, 0) - finite(opening.x, 0);
+    const dy = finite(source.y, 0) - finite(opening.y, 0);
+    const distance = Math.hypot(dx, dy);
+    const radius = Math.max(1, finite(opening.radius, 1));
+    const edge = radius + Math.max(1, finite(source.radius, 9)) + 8;
+    const band = Math.max(28, radius * 0.52);
+    const influence = clamp(1 - Math.abs(distance - edge) / band, 0, 1);
+    if (influence <= 0 || distance <= 1e-6) {
+      return Object.freeze({
+        influence: 0,
+        direction: finite(baseDirection, 0),
+        offsetX: 0,
+        offsetY: 0,
+        scale: 1,
+      });
+    }
+
+    const radial = Math.atan2(dy, dx);
+    const forward = finite(baseDirection, 0);
+    const tangentA = wrapAngle(radial + Math.PI * 0.5);
+    const tangentB = wrapAngle(radial - Math.PI * 0.5);
+    const tangent = Math.abs(wrapAngle(tangentA - forward)) <= Math.abs(wrapAngle(tangentB - forward))
+      ? tangentA
+      : tangentB;
+    const yielding = clamp(finite(source.yieldMemory, 0), 0, 1);
+    const turn = influence * (0.28 + yielding * 0.24);
+    const outward = influence * (2.2 + yielding * 3.1);
+
+    return Object.freeze({
+      influence,
+      direction: blendAngle(forward, tangent, turn),
+      offsetX: Math.cos(radial) * outward,
+      offsetY: Math.sin(radial) * outward,
+      scale: 1 + influence * (0.035 + yielding * 0.03),
+    });
+  }
+
+  function defaultCanvasFactory(width, height) {
+    let canvas;
+    if (typeof OffscreenCanvas !== 'undefined') canvas = new OffscreenCanvas(width || 1, height || 1);
+    else if (typeof document !== 'undefined' && document.createElement) canvas = document.createElement('canvas');
+    else throw new Error('A canvasFactory is required outside a browser');
+    canvas.width = width || 1;
+    canvas.height = height || 1;
+    return canvas;
+  }
+
+  function roundedCapsule(ctx, x, y, width, height, radius) {
+    const r = Math.min(radius, width * 0.5, height * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + width - r, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    ctx.lineTo(x + width, y + height - r);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawPersonCell(ctx, centerX, centerY, direction, color, role, toneIndex) {
+    const angle = direction;
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    ctx.rotate(angle);
+
+    ctx.fillStyle = 'rgba(4,7,10,0.22)';
+    ctx.beginPath();
+    ctx.ellipse(3.5, 6.5, 12.5, 20.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const gait = toneIndex % 2 === 0 ? 1 : -1;
+    ctx.fillStyle = shift(color, -38, 1);
+    roundedCapsule(ctx, -7 + gait * 1.5, 4, 5.5, 17, 2.7);
+    ctx.fill();
+    roundedCapsule(ctx, 1.5 - gait * 1.5, 4, 5.5, 17, 2.7);
+    ctx.fill();
+
+    ctx.fillStyle = shift(color, -8, 1);
+    roundedCapsule(ctx, -13, -11, 26, 26, 9);
+    ctx.fill();
+
+    ctx.fillStyle = shift(color, role === 'seeker' ? 24 : 10, 0.92);
+    roundedCapsule(ctx, -11.5, -10, 23, 16, 7);
+    ctx.fill();
+
+    ctx.strokeStyle = shift(color, -48, 0.72);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-11, -4);
+    ctx.lineTo(-17, 7 + gait * 2);
+    ctx.moveTo(11, -4);
+    ctx.lineTo(17, 7 - gait * 2);
+    ctx.stroke();
+
+    const skin = role === 'seeker' ? '#d3a17f' : (toneIndex % 3 === 0 ? '#9f7058' : toneIndex % 3 === 1 ? '#d0a07e' : '#6f4d42');
+    ctx.fillStyle = skin;
+    ctx.beginPath();
+    ctx.arc(0, -14.5, 7.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = shift(color, -68, 0.92);
+    ctx.beginPath();
+    ctx.arc(0, -16.2, 6.6, Math.PI * 0.92, Math.PI * 2.08);
+    ctx.fill();
+
+    if (role === 'seeker') {
+      ctx.fillStyle = 'rgba(255,239,211,0.82)';
+      roundedCapsule(ctx, -3, -8, 6, 13, 2.4);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function buildAtlas(rawPalette, canvasFactory) {
+    const palette = Array.isArray(rawPalette) && rawPalette.length ? rawPalette.slice() : ['#34373b', '#5a5055', '#89746b', '#b5967d'];
+    while (palette.length < 4) palette.push(palette[palette.length - 1]);
+    const directions = 16;
+    const tones = palette.length;
+    const roles = 2;
+    const cellSize = 64;
+    const canvas = (canvasFactory || defaultCanvasFactory)(directions * cellSize, tones * roles * cellSize);
+    canvas.width = directions * cellSize;
+    canvas.height = tones * roles * cellSize;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('2D canvas context unavailable for sprite atlas');
+    if (ctx.clearRect) ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let roleIndex = 0; roleIndex < roles; roleIndex += 1) {
+      for (let toneIndex = 0; toneIndex < tones; toneIndex += 1) {
+        for (let directionIndex = 0; directionIndex < directions; directionIndex += 1) {
+          const x = directionIndex * cellSize + cellSize * 0.5;
+          const row = roleIndex * tones + toneIndex;
+          const y = row * cellSize + cellSize * 0.5;
+          drawPersonCell(
+            ctx,
+            x,
+            y,
+            directionIndex / directions * Math.PI * 2 + Math.PI * 0.5,
+            palette[toneIndex],
+            roleIndex === 1 ? 'seeker' : 'crowd',
+            toneIndex,
+          );
+        }
+      }
+    }
+
+    function frameFor(tone, direction, role) {
+      const toneIndex = clamp(Math.floor(clamp(finite(tone, 0), 0, 0.999999) * tones), 0, tones - 1);
+      const wrapped = ((direction % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const directionIndex = Math.round(wrapped / (Math.PI * 2) * directions) % directions;
+      const roleIndex = role === 'seeker' ? 1 : 0;
+      const row = roleIndex * tones + toneIndex;
+      return Object.freeze({
+        sx: directionIndex * cellSize,
+        sy: row * cellSize,
+        sw: cellSize,
+        sh: cellSize,
+        toneIndex,
+        directionIndex,
+        roleIndex,
+      });
+    }
+
+    return Object.freeze({
+      canvas,
+      directions,
+      tones,
+      roles,
+      cellSize,
+      frames: directions * tones * roles,
+      frameFor,
+    });
+  }
+
+  function createFloorTexture(styleId, palette, factory) {
+    const style = FLOOR_STYLES[styleId] || FLOOR_STYLES.terrazzo;
+    const size = 512;
+    const canvas = factory(size, size);
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('2D canvas context unavailable for floor texture');
+    const base = palette[palette.length - 1] || style.base;
+    const dark = palette[0] || style.joint;
+    ctx.fillStyle = blend(base, style.base, 0.52, 1);
+    ctx.fillRect(0, 0, size, size);
+
+    if (style.motif === 'fleck') {
+      for (let y = 0; y < size; y += 16) {
+        for (let x = 0; x < size; x += 16) {
+          const n = hash2(x, y, 13);
+          const n2 = hash2(y, x, 97);
+          const radius = 0.7 + n * 2.4;
+          ctx.fillStyle = n2 > 0.56 ? rgb(dark, 0.18 + n * 0.18) : shift(base, 28, 0.18);
+          ctx.beginPath();
+          ctx.ellipse(x + n * 13, y + n2 * 13, radius * 1.5, radius, n * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (style.motif === 'tile') {
+      const tile = 72;
+      ctx.lineWidth = 1.3;
+      for (let y = -tile; y < size + tile; y += tile) {
+        for (let x = -tile; x < size + tile; x += tile) {
+          const n = hash2(x, y, 31);
+          ctx.fillStyle = shift(base, (n - 0.5) * 24, 0.12);
+          ctx.fillRect(x + 2, y + 2, tile - 4, tile - 4);
+          ctx.strokeStyle = rgb(dark, 0.21);
+          ctx.strokeRect(x + 0.5, y + 0.5, tile - 1, tile - 1);
+          if (n > 0.77) {
+            ctx.strokeStyle = rgb(dark, 0.16);
+            ctx.beginPath();
+            ctx.moveTo(x + tile * 0.15, y + tile * 0.68);
+            ctx.lineTo(x + tile * 0.56, y + tile * 0.52);
+            ctx.lineTo(x + tile * 0.88, y + tile * 0.61);
+            ctx.stroke();
+          }
+        }
+      }
+    } else if (style.motif === 'damp') {
+      for (let i = 0; i < 48; i += 1) {
+        const x = hash2(i, 4, 9) * size;
+        const y = hash2(i, 8, 41) * size;
+        const r = 22 + hash2(i, 12, 73) * 84;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, r);
+        gradient.addColorStop(0, rgb(dark, 0.12));
+        gradient.addColorStop(1, rgb(dark, 0));
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (style.motif === 'bands') {
+      ctx.save();
+      ctx.translate(size * 0.5, size * 0.5);
+      ctx.rotate(-0.24);
+      for (let y = -size; y < size; y += 88) {
+        ctx.fillStyle = y % 176 === 0 ? rgb(palette[1] || dark, 0.24) : rgb(palette[2] || base, 0.2);
+        ctx.fillRect(-size, y, size * 2, 24);
+        ctx.fillStyle = 'rgba(250,238,205,0.11)';
+        ctx.fillRect(-size, y + 26, size * 2, 3);
+      }
+      ctx.restore();
+    } else if (style.motif === 'vinyl') {
+      for (let y = 0; y < size; y += 38) {
+        const offset = (Math.floor(y / 38) % 2) * 54;
+        ctx.strokeStyle = rgb(dark, 0.18);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(size, y + 0.5);
+        ctx.stroke();
+        for (let x = -offset; x < size; x += 108) {
+          ctx.strokeStyle = rgb(dark, 0.12);
+          ctx.beginPath();
+          ctx.moveTo(x + 0.5, y);
+          ctx.lineTo(x + 0.5, y + 38);
+          ctx.stroke();
+        }
+      }
+      for (let i = 0; i < 44; i += 1) {
+        const x = hash2(i, 2, 101) * size;
+        const y = hash2(i, 3, 111) * size;
+        const l = 8 + hash2(i, 4, 121) * 34;
+        ctx.strokeStyle = rgb(dark, 0.08 + hash2(i, 5, 131) * 0.1);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + l, y + (hash2(i, 6, 141) - 0.5) * 8);
+        ctx.stroke();
+      }
+    } else {
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, shift(base, 16, 1));
+      gradient.addColorStop(0.48, blend(base, dark, 0.18, 1));
+      gradient.addColorStop(1, blend(base, dark, 0.42, 1));
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      for (let x = 0; x < size; x += 96) {
+        ctx.fillStyle = rgb(dark, 0.14);
+        ctx.fillRect(x, 0, 2, size);
+      }
+      for (let y = 0; y < size; y += 64) {
+        ctx.fillStyle = 'rgba(236,223,197,0.035)';
+        ctx.fillRect(0, y, size, 1);
+      }
+    }
+    return canvas;
+  }
+
+  function createRenderer(canvas, rawOptions) {
+    if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('A canvas is required');
+    const options = rawOptions || {};
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) throw new Error('2D canvas context unavailable');
+    const canvasFactory = options.canvasFactory || defaultCanvasFactory;
+    const pixelRatio = typeof options.devicePixelRatio === 'function'
+      ? options.devicePixelRatio
+      : () => (typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1);
+    const viewport = { width: 0, height: 0, dpr: 1 };
+    const camera = { x: 0, y: 0, zoom: 1, initialized: false };
+    let atlas = null;
+    let atlasKey = '';
+    let floorTexture = null;
+    let floorKey = '';
+    let chapterId = null;
+    let destroyed = false;
+    let drawnPlayerMarker = false;
+    let lastRenderTime = 0;
+    let lastWorldScale = 1;
+    let lastFloorCoverage = { left: 0, top: 0, right: 0, bottom: 0 };
+
+    function resolveViewport() {
+      const width = Math.max(1, Math.round(finite(canvas.clientWidth, canvas.width || 1)));
+      const height = Math.max(1, Math.round(finite(canvas.clientHeight, canvas.height || 1)));
+      const dpr = clamp(finite(pixelRatio(), 1), 1, 2);
+      return { width, height, dpr };
+    }
+
+    function resize() {
+      const next = resolveViewport();
+      viewport.width = next.width;
+      viewport.height = next.height;
+      viewport.dpr = next.dpr;
+      const physicalWidth = Math.max(1, Math.round(next.width * next.dpr));
+      const physicalHeight = Math.max(1, Math.round(next.height * next.dpr));
+      if (canvas.width !== physicalWidth) canvas.width = physicalWidth;
+      if (canvas.height !== physicalHeight) canvas.height = physicalHeight;
+      if (canvas.style) {
+        canvas.style.width = `${next.width}px`;
+        canvas.style.height = `${next.height}px`;
+      }
+      return { ...viewport };
+    }
+
+    function ensureAssets(chapter) {
+      const palette = Array.isArray(chapter.palette) && chapter.palette.length
+        ? chapter.palette
+        : ['#22252a', '#49434a', '#766a6b', '#ad927d'];
+      const nextAtlasKey = palette.join('|');
+      if (!atlas || nextAtlasKey !== atlasKey) {
+        atlas = buildAtlas(palette, canvasFactory);
+        atlasKey = nextAtlasKey;
+      }
+      const nextFloorKey = `${chapter.floorStyle || 'terrazzo'}:${nextAtlasKey}`;
+      if (!floorTexture || nextFloorKey !== floorKey) {
+        floorTexture = createFloorTexture(chapter.floorStyle || 'terrazzo', palette, canvasFactory);
+        floorKey = nextFloorKey;
+      }
+      return palette;
+    }
+
+    function updateCamera(model, delta) {
+      const sim = model.simulation;
+      const settings = model.settings || {};
+      let targetX = sim.gap.x;
+      let targetY = sim.gap.y;
+      const pressureZoom = clamp(finite(sim.pressure, 0), 0, 1) * 0.05;
+      let targetZoom = 1 + pressureZoom;
+      if (model.mode === 'coda' || model.mode === 'finished') {
+        const release = 1 - clamp(finite(model.controlsEnabled, 0), 0, 1);
+        targetX = lerp(sim.gap.x, sim.width * 0.5, release * 0.72);
+        targetY = lerp(sim.gap.y, sim.height * 0.5, release * 0.72);
+        targetZoom = lerp(1 + pressureZoom, 0.79, release);
+      }
+      if (!camera.initialized || settings.reducedMotion) {
+        camera.x = targetX;
+        camera.y = targetY;
+        camera.zoom = targetZoom;
+        camera.initialized = true;
+        return;
+      }
+      const dt = clamp(finite(delta, 1 / 60), 0, 0.1);
+      const t = 1 - Math.exp(-dt * 12.5);
+      camera.x = lerp(camera.x, targetX, t);
+      camera.y = lerp(camera.y, targetY, t);
+      camera.zoom = lerp(camera.zoom, targetZoom, 1 - Math.exp(-dt * 4.2));
+    }
+
+    function worldScale(sim) {
+      const wide = viewport.width >= viewport.height;
+      const referenceWidth = wide ? 1180 : 650;
+      const referenceHeight = wide ? 680 : 980;
+      const intimateScale = Math.min(viewport.width / referenceWidth, viewport.height / referenceHeight);
+      const coverScale = Math.max(viewport.width / Math.max(1, sim.width), viewport.height / Math.max(1, sim.height));
+      return clamp(Math.max(coverScale, intimateScale * camera.zoom), 0.56, 1.55);
+    }
+
+    function drawFloor(sim, chapter, palette, scale) {
+      const halfW = viewport.width / (2 * scale) + 90;
+      const halfH = viewport.height / (2 * scale) + 90;
+      const left = camera.x - halfW;
+      const top = camera.y - halfH;
+      const right = camera.x + halfW;
+      const bottom = camera.y + halfH;
+      lastFloorCoverage = { left, top, right, bottom };
+      const pattern = ctx.createPattern ? ctx.createPattern(floorTexture, 'repeat') : null;
+      ctx.fillStyle = pattern || palette[palette.length - 1] || '#8d8274';
+      ctx.fillRect(left, top, right - left, bottom - top);
+
+      ctx.strokeStyle = rgb(palette[0] || '#222', 0.12);
+      ctx.lineWidth = 1.2 / scale;
+      ctx.strokeRect(0.5, 0.5, sim.width - 1, sim.height - 1);
+
+      const flow = sim.flow || { x: 1, y: 0, speed: 0 };
+      const flowAngle = Math.atan2(flow.y, flow.x);
+      ctx.save();
+      ctx.translate(camera.x, camera.y);
+      ctx.rotate(flowAngle);
+      const extent = Math.max(sim.width, sim.height) * 1.3;
+      const stride = 110;
+      for (let y = -extent; y <= extent; y += stride) {
+        const offset = ((chapter.elapsed || sim.time || 0) * (flow.speed || 0) * 0.12 + y * 0.27) % 68;
+        ctx.fillStyle = rgb(palette[0] || '#222', 0.018 + Math.abs(Math.sin(y)) * 0.014);
+        ctx.fillRect(-extent + offset, y, extent * 2, 16);
+      }
+      ctx.restore();
+    }
+
+    function drawAtmosphere(sim, palette, scale) {
+      const pressure = clamp(finite(sim.pressure, 0), 0, 1);
+      if (pressure <= 0.02) return;
+      const radius = 210 + pressure * 150;
+      const gradient = ctx.createRadialGradient(sim.gap.x, sim.gap.y, 0, sim.gap.x, sim.gap.y, radius);
+      gradient.addColorStop(0, rgb(palette[palette.length - 1] || '#ddd', 0));
+      gradient.addColorStop(0.55, rgb(palette[1] || '#555', pressure * 0.025));
+      gradient.addColorStop(1, rgb(palette[0] || '#111', pressure * 0.11));
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(sim.gap.x, sim.gap.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (pressure > 0.64) {
+        const velocityAngle = Math.atan2(sim.gap.vy || 0, sim.gap.vx || 0);
+        ctx.save();
+        ctx.translate(sim.gap.x, sim.gap.y);
+        ctx.rotate(velocityAngle);
+        ctx.strokeStyle = rgb(palette[0] || '#111', (pressure - 0.64) * 0.2);
+        ctx.lineWidth = 1.4 / scale;
+        for (let i = 0; i < 4; i += 1) {
+          ctx.beginPath();
+          ctx.ellipse(-42 - i * 24, 0, 34 + i * 11, 18 + i * 5, 0, -0.7, 0.7);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawAgents(sim, settings) {
+      const agents = Array.isArray(sim.agents) ? sim.agents.slice() : [];
+      agents.sort((a, b) => (a.y - b.y) || (a.id - b.id));
+      const highContrast = Boolean(settings && settings.highContrast);
+      const prepared = agents.map((agent) => {
+        const speed = Math.hypot(finite(agent.vx, 0), finite(agent.vy, 0));
+        const baseDirection = speed > 2 ? Math.atan2(agent.vy, agent.vx) : finite(agent.phase, 0);
+        const pose = openingBodyLanguage(agent, sim.gap, baseDirection);
+        return {
+          agent,
+          speed,
+          pose,
+          x: agent.x + pose.offsetX,
+          y: agent.y + pose.offsetY,
+        };
+      });
+
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = '#07090b';
+      for (const item of prepared) {
+        const { agent, pose, x, y } = item;
+        const size = (23 * finite(agent.scale, 1) + finite(agent.localPressure, 0) * 2) * pose.scale;
+        ctx.beginPath();
+        ctx.ellipse(x + 4, y + 8, size * 0.55, size * 0.82, pose.direction, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      for (const item of prepared) {
+        const { agent, speed, pose, x, y } = item;
+        const frame = atlas.frameFor(finite(agent.tone, 0), pose.direction, agent.role);
+        const pressureLean = clamp(finite(agent.localPressure, 0), 0, 1);
+        const base = atlas.cellSize * (0.72 + finite(agent.scale, 1) * 0.13) * pose.scale;
+        const width = base * (1 + pressureLean * 0.055);
+        const height = base * (1 - pressureLean * 0.035);
+        const bob = Math.sin((sim.time || 0) * 7 + finite(agent.phase, 0)) * Math.min(1.7, speed / 45);
+        ctx.save();
+        if (highContrast) {
+          ctx.globalAlpha = 0.99;
+          ctx.fillStyle = 'rgba(0,0,0,0.34)';
+          ctx.beginPath();
+          ctx.ellipse(x, y + 3, width * 0.29, height * 0.39, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.globalAlpha = 0.94 + Math.min(0.06, finite(agent.yieldMemory, 0) * 0.04 + pose.influence * 0.025);
+        }
+        ctx.drawImage(
+          atlas.canvas,
+          frame.sx,
+          frame.sy,
+          frame.sw,
+          frame.sh,
+          x - width * 0.5,
+          y - height * 0.55 + bob,
+          width,
+          height,
+        );
+        ctx.restore();
+      }
+    }
+
+    function drawScreenFeedback(model, palette) {
+      const sim = model.simulation;
+      const pressure = clamp(finite(sim.pressure, 0), 0, 1);
+      ctx.save();
+      ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
+      if (pressure > 0.05) {
+        const edge = ctx.createRadialGradient(
+          viewport.width * 0.5,
+          viewport.height * 0.48,
+          Math.min(viewport.width, viewport.height) * 0.18,
+          viewport.width * 0.5,
+          viewport.height * 0.5,
+          Math.max(viewport.width, viewport.height) * 0.74,
+        );
+        edge.addColorStop(0, 'rgba(8,9,11,0)');
+        edge.addColorStop(1, rgb(palette[0] || '#111', pressure * 0.34));
+        ctx.fillStyle = edge;
+        ctx.fillRect(0, 0, viewport.width, viewport.height);
+      }
+
+      const transition = clamp(finite(model.transitionRemaining, 0), 0, 1.2);
+      if (transition > 0) {
+        const amount = clamp(transition / 1.2, 0, 1);
+        const gradient = ctx.createLinearGradient(-viewport.width * 0.2, 0, viewport.width * 1.2, 0);
+        gradient.addColorStop(0, rgb(palette[0] || '#111', 0));
+        gradient.addColorStop(0.42, rgb(palette[0] || '#111', amount * 0.18));
+        gradient.addColorStop(0.58, rgb(palette[palette.length - 1] || '#ddd', amount * 0.07));
+        gradient.addColorStop(1, rgb(palette[0] || '#111', 0));
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, viewport.width, viewport.height);
+      }
+
+      ctx.globalAlpha = 0.055;
+      ctx.fillStyle = '#ffffff';
+      const grainStep = viewport.width < 600 ? 7 : 9;
+      const phase = Math.floor((sim.time || 0) * 8);
+      for (let y = phase % grainStep; y < viewport.height; y += grainStep) {
+        for (let x = (phase * 3 + y) % grainStep; x < viewport.width; x += grainStep * 2) {
+          if (hash2(x, y, phase) > 0.68) ctx.fillRect(x, y, 1, 1);
+        }
+      }
+      ctx.restore();
+    }
+
+    function render(model, alpha) {
+      if (destroyed || !model || !model.simulation || !model.chapter) return;
+      const next = resolveViewport();
+      if (next.width !== viewport.width || next.height !== viewport.height || next.dpr !== viewport.dpr) resize();
+      const palette = ensureAssets(model.chapter);
+      chapterId = model.chapter.id || null;
+      drawnPlayerMarker = false;
+      const now = finite(model.simulation.time, lastRenderTime + 1 / 60);
+      const delta = lastRenderTime ? Math.max(0, now - lastRenderTime) : 1 / 60;
+      lastRenderTime = now;
+      updateCamera(model, delta);
+      const sim = model.simulation;
+      const scale = worldScale(sim);
+      lastWorldScale = scale;
+
+      ctx.setTransform(viewport.dpr, 0, 0, viewport.dpr, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = palette[0] || '#17191d';
+      ctx.fillRect(0, 0, viewport.width, viewport.height);
+
+      ctx.save();
+      ctx.translate(viewport.width * 0.5, viewport.height * 0.5);
+      ctx.scale(scale, scale);
+      ctx.translate(-camera.x, -camera.y);
+      drawFloor(sim, model.chapter, palette, scale);
+      drawAtmosphere(sim, palette, scale);
+      drawAgents(sim, model.settings || {});
+      ctx.restore();
+      drawScreenFeedback(model, palette);
+      void alpha;
+    }
+
+    function debugState() {
+      return Object.freeze({
+        viewport: Object.freeze({ ...viewport }),
+        camera: Object.freeze({ x: camera.x, y: camera.y, zoom: camera.zoom }),
+        chapterId,
+        drawnPlayerMarker,
+        atlasFrames: atlas ? atlas.frames : 0,
+        worldScale: lastWorldScale,
+        floorCoverage: Object.freeze({ ...lastFloorCoverage }),
+        destroyed,
+      });
+    }
+
+    function destroy() {
+      destroyed = true;
+      atlas = null;
+      floorTexture = null;
+    }
+
+    resize();
+    return Object.freeze({ render, resize, debugState, destroy });
+  }
+
+  return Object.freeze({
+    DESIGN_CONTRACT,
+    FLOOR_STYLES,
+    buildAtlas,
+    openingBodyLanguage,
+    createRenderer,
+  });
+}));
+
+
+/* src/audio/audio.js */
+(function attachAudio(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMAudio = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createAudioModule() {
+  'use strict';
+
+  const SOUND_CONTRACT = Object.freeze({
+    bellLikeEnvelopes: false,
+    percussiveSource: 'filtered-noise',
+    voiceAttackSeconds: 0.7,
+    minimumVoiceReleaseSeconds: 1.1,
+    oscillatorTypes: Object.freeze(['triangle', 'sawtooth']),
+  });
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function finite(value, fallback) {
+    return Number.isFinite(value) ? value : fallback;
+  }
+
+  function mapMetrics(raw) {
+    const metrics = raw || {};
+    const pressure = clamp(finite(Number(metrics.pressure), 0), 0, 1);
+    const averageSpeed = clamp(finite(Number(metrics.averageSpeed), 0), 0, 180);
+    return Object.freeze({
+      pressure,
+      activity: clamp(averageSpeed / 120, 0, 1),
+      density: clamp(finite(Number(metrics.density), 0.5), 0, 1),
+      yielding: clamp(finite(Number(metrics.yielding), 0), 0, 1),
+      pan: clamp(finite(Number(metrics.pan), 0), -1, 1),
+    });
+  }
+
+  function defaultContextFactory() {
+    const Context = typeof globalThis !== 'undefined'
+      ? (globalThis.AudioContext || globalThis.webkitAudioContext)
+      : null;
+    if (!Context) throw new Error('Web Audio is not available');
+    return new Context();
+  }
+
+  function setTarget(param, value, time, constant) {
+    if (!param) return;
+    const safe = finite(value, 0);
+    if (typeof param.setTargetAtTime === 'function') param.setTargetAtTime(safe, time, constant);
+    else param.value = safe;
+  }
+
+  function createNoiseBuffer(context, seconds, seed) {
+    const rate = Math.max(8000, finite(context.sampleRate, 48000));
+    const length = Math.max(1, Math.floor(rate * seconds));
+    const buffer = context.createBuffer(1, length, rate);
+    const data = buffer.getChannelData(0);
+    let state = (seed || 0x54f2a9b1) >>> 0;
+    let previous = 0;
+    for (let index = 0; index < data.length; index += 1) {
+      state ^= state << 13;
+      state ^= state >>> 17;
+      state ^= state << 5;
+      const white = ((state >>> 0) / 4294967295) * 2 - 1;
+      previous = previous * 0.78 + white * 0.22;
+      data[index] = previous * 0.72 + white * 0.28;
+    }
+    return buffer;
+  }
+
+  function createLoop(context, buffer) {
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.start();
+    return source;
+  }
+
+  function createAudio(rawFactory) {
+    const contextFactory = typeof rawFactory === 'function' ? rawFactory : defaultContextFactory;
+    let context = null;
+    let initialized = false;
+    let failed = false;
+    let muted = false;
+    let destroyed = false;
+    let desired = mapMetrics({});
+    let master = null;
+    let crowdGain = null;
+    let crowdFilter = null;
+    let crowdPan = null;
+    let pressureGain = null;
+    let pressureFilter = null;
+    let voiceGain = null;
+    let voiceFilter = null;
+    let voicePan = null;
+    let sources = [];
+
+    function buildGraph() {
+      master = context.createGain();
+      master.gain.value = 0;
+      master.connect(context.destination);
+
+      crowdGain = context.createGain();
+      crowdGain.gain.value = 0;
+      crowdFilter = context.createBiquadFilter();
+      crowdFilter.type = 'lowpass';
+      crowdFilter.frequency.value = 720;
+      crowdFilter.Q.value = 0.35;
+      crowdPan = context.createStereoPanner();
+      crowdFilter.connect(crowdGain);
+      crowdGain.connect(crowdPan);
+      crowdPan.connect(master);
+      const crowdSource = createLoop(context, createNoiseBuffer(context, 2.7, 0x1fc874b3));
+      crowdSource.connect(crowdFilter);
+      sources.push(crowdSource);
+
+      pressureGain = context.createGain();
+      pressureGain.gain.value = 0;
+      pressureFilter = context.createBiquadFilter();
+      pressureFilter.type = 'bandpass';
+      pressureFilter.frequency.value = 140;
+      pressureFilter.Q.value = 0.7;
+      pressureFilter.connect(pressureGain);
+      pressureGain.connect(master);
+      const pressureSource = createLoop(context, createNoiseBuffer(context, 1.9, 0x761db9d7));
+      if (pressureSource.playbackRate) pressureSource.playbackRate.value = 0.74;
+      pressureSource.connect(pressureFilter);
+      sources.push(pressureSource);
+
+      voiceGain = context.createGain();
+      voiceGain.gain.value = 0;
+      voiceFilter = context.createBiquadFilter();
+      voiceFilter.type = 'lowpass';
+      voiceFilter.frequency.value = 560;
+      voiceFilter.Q.value = 0.18;
+      voicePan = context.createStereoPanner();
+      voiceFilter.connect(voiceGain);
+      voiceGain.connect(voicePan);
+      voicePan.connect(master);
+
+      const fundamentals = [73.42, 110.0];
+      const types = SOUND_CONTRACT.oscillatorTypes;
+      for (let index = 0; index < fundamentals.length; index += 1) {
+        const oscillator = context.createOscillator();
+        oscillator.type = types[index];
+        oscillator.frequency.value = fundamentals[index];
+        if (oscillator.detune) oscillator.detune.value = index === 0 ? -5 : 7;
+        oscillator.connect(voiceFilter);
+        oscillator.start();
+        sources.push(oscillator);
+      }
+    }
+
+    function apply(mapped, immediate) {
+      if (!initialized || !context || destroyed) return;
+      const now = finite(context.currentTime, 0);
+      const glide = immediate ? 0.005 : 0.09;
+      const masterLevel = muted ? 0 : 0.52;
+      setTarget(master.gain, masterLevel, now, glide);
+      setTarget(crowdGain.gain, 0.018 + mapped.density * 0.055 + mapped.activity * 0.045, now, 0.11);
+      setTarget(crowdFilter.frequency, 420 + mapped.activity * 980 + mapped.density * 210, now, 0.12);
+      setTarget(crowdPan.pan, mapped.pan * 0.44, now, 0.15);
+      setTarget(pressureGain.gain, Math.pow(mapped.pressure, 1.45) * 0.16, now, 0.07);
+      setTarget(pressureFilter.frequency, 92 + mapped.pressure * 230, now, 0.08);
+      const calm = 1 - mapped.pressure * 0.6;
+      setTarget(voiceGain.gain, (0.006 + mapped.yielding * 0.044) * calm, now, SOUND_CONTRACT.voiceAttackSeconds * 0.35);
+      setTarget(voiceFilter.frequency, 360 + mapped.yielding * 520 + mapped.activity * 130, now, 0.35);
+      setTarget(voicePan.pan, mapped.pan * -0.18, now, 0.28);
+    }
+
+    async function start() {
+      if (destroyed || failed) return false;
+      try {
+        if (!initialized) {
+          context = contextFactory();
+          if (!context || typeof context.createGain !== 'function') throw new Error('Invalid audio context');
+          buildGraph();
+          initialized = true;
+        }
+        if (context.state === 'suspended' && typeof context.resume === 'function') await context.resume();
+        apply(desired, true);
+        return true;
+      } catch (_error) {
+        failed = true;
+        initialized = false;
+        context = null;
+        return false;
+      }
+    }
+
+    function update(metrics) {
+      desired = mapMetrics(metrics);
+      apply(desired, false);
+      return desired;
+    }
+
+    function setMuted(value) {
+      muted = Boolean(value);
+      if (initialized && context && master) {
+        setTarget(master.gain, muted ? 0 : 0.52, finite(context.currentTime, 0), 0.025);
+      }
+      return muted;
+    }
+
+    function debugState() {
+      return Object.freeze({
+        initialized,
+        failed,
+        muted,
+        destroyed,
+        masterGain: master && master.gain ? finite(master.gain.value, 0) : 0,
+        metrics: desired,
+        sourceCount: sources.length,
+      });
+    }
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      for (const source of sources) {
+        try { if (source && typeof source.stop === 'function') source.stop(); } catch (_error) { /* already stopped */ }
+        try { if (source && typeof source.disconnect === 'function') source.disconnect(); } catch (_error) { /* optional */ }
+      }
+      sources = [];
+      try { if (master && typeof master.disconnect === 'function') master.disconnect(); } catch (_error) { /* optional */ }
+      if (context && typeof context.close === 'function') {
+        try { context.close(); } catch (_error) { /* optional */ }
+      }
+    }
+
+    return Object.freeze({ start, update, setMuted, debugState, destroy });
+  }
+
+  return Object.freeze({ SOUND_CONTRACT, mapMetrics, createAudio });
+}));
+
+
+/* src/platform/haptics.js */
+(function attachHaptics(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.EMHaptics = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createHapticsModule() {
+  'use strict';
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function actuatorFor(gamepad) {
+    if (!gamepad) return null;
+    if (gamepad.vibrationActuator && typeof gamepad.vibrationActuator.playEffect === 'function') {
+      return gamepad.vibrationActuator;
+    }
+    if (Array.isArray(gamepad.hapticActuators)) {
+      return gamepad.hapticActuators.find((candidate) => candidate && typeof candidate.playEffect === 'function') || null;
+    }
+    return null;
+  }
+
+  async function pulsePressure(gamepad, amount) {
+    const actuator = actuatorFor(gamepad);
+    if (!actuator) return false;
+    const input = Number.isFinite(Number(amount)) ? Number(amount) : 0;
+    const intensity = clamp(input, 0, 1);
+    if (intensity < 0.08) return false;
+    const options = {
+      startDelay: 0,
+      duration: Math.round(35 + intensity * 145),
+      strongMagnitude: clamp(Math.pow(intensity, 0.78) * 0.78, 0, 1),
+      weakMagnitude: clamp(Math.pow(intensity, 1.35) * 0.48, 0, 1),
+    };
+    try {
+      const result = actuator.playEffect('dual-rumble', options);
+      if (result && typeof result.then === 'function') await result;
+      return true;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  return Object.freeze({ pulsePressure });
+}));
+
+
+/* src/app.js */
+(function attachApp(root, factory) {
+  const api = typeof module === 'object' && module.exports
+    ? factory(
+      require('./game/session.js'),
+      require('./platform/input.js'),
+      require('./render/renderer.js'),
+      require('./audio/audio.js'),
+      require('./platform/haptics.js'),
+    )
+    : factory(root.EMSession, root.EMInput, root.EMRenderer, root.EMAudio, root.EMHaptics);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  } else {
+    root.EMApp = api;
+    if (root.document) {
+      const boot = () => {
+        if (!root.__EXCUSE_ME_APP__) root.__EXCUSE_ME_APP__ = api.bootstrap(root);
+      };
+      if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', boot, { once: true });
+      else boot();
+    }
+  }
+}(typeof globalThis !== 'undefined' ? globalThis : this, function createAppModule(Session, Input, Renderer, Audio, Haptics) {
+  'use strict';
+
+  const APP_CONTRACT = Object.freeze({
+    persistentHud: false,
+    debugGlobal: '__EXCUSE_ME__',
+    fixedStepSeconds: 1 / 60,
+    maximumFrameDeltaSeconds: 0.1,
+  });
+
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function finite(value, fallback) {
+    return Number.isFinite(value) ? value : fallback;
+  }
+
+  function createFixedStepClock(stepSeconds, maxDeltaSeconds, maxSteps) {
+    const step = Math.max(1 / 240, finite(Number(stepSeconds), APP_CONTRACT.fixedStepSeconds));
+    const maxDelta = Math.max(step, finite(Number(maxDeltaSeconds), APP_CONTRACT.maximumFrameDeltaSeconds));
+    const stepLimit = Math.max(1, Math.floor(finite(Number(maxSteps), 8)));
+    let previous = null;
+    let accumulator = 0;
+
+    function tick(timestampMs, update) {
+      const stamp = finite(Number(timestampMs), previous == null ? 0 : previous);
+      if (previous == null) {
+        previous = stamp;
+        return Object.freeze({ steps: 0, alpha: 0, delta: 0 });
+      }
+      const delta = clamp((stamp - previous) / 1000, 0, maxDelta);
+      previous = stamp;
+      accumulator += delta;
+      let steps = 0;
+      while (accumulator + 1e-10 >= step && steps < stepLimit) {
+        update(step);
+        accumulator -= step;
+        steps += 1;
+      }
+      if (steps === stepLimit && accumulator >= step) accumulator %= step;
+      return Object.freeze({ steps, alpha: clamp(accumulator / step, 0, 1), delta });
+    }
+
+    function reset() {
+      previous = null;
+      accumulator = 0;
+    }
+
+    return Object.freeze({ tick, reset, step });
+  }
+
+  function derivePresentation(viewModel) {
+    const view = viewModel || {};
+    const mode = view.mode || 'title';
+    const chapter = view.chapter || {};
+    const elapsed = Math.max(0, finite(Number(chapter.elapsed), 0));
+    const inWorld = mode === 'playing' || mode === 'transition' || mode === 'coda';
+    const chapterVisible = inWorld && elapsed < 3.2;
+    const hintVisible = inWorld && Boolean(chapter.hint) && elapsed >= 0.35 && elapsed < 6.4;
+    return Object.freeze({
+      titleVisible: mode === 'title',
+      pauseVisible: mode === 'paused',
+      endingVisible: mode === 'finished',
+      chapterVisible,
+      chapterTitle: chapter.title || '',
+      chapterHint: hintVisible ? chapter.hint : '',
+      menuVisible: inWorld,
+      endingSentence: view.finalSentence || '',
+      mode,
+    });
+  }
+
+  function computeAudioMetrics(viewModel) {
+    const view = viewModel || {};
+    const simulation = view.simulation || {};
+    const agents = Array.isArray(simulation.agents) ? simulation.agents : [];
+    let speedTotal = 0;
+    let yieldTotal = 0;
+    let crowdCount = 0;
+    for (const agent of agents) {
+      speedTotal += Math.hypot(finite(Number(agent.vx), 0), finite(Number(agent.vy), 0));
+      if (agent.role !== 'seeker') {
+        yieldTotal += clamp(finite(Number(agent.yieldMemory), 0), 0, 1);
+        crowdCount += 1;
+      }
+    }
+    const width = Math.max(1, finite(Number(simulation.width), 1));
+    const gapX = finite(Number(simulation.gap && simulation.gap.x), width * 0.5);
+    return Object.freeze({
+      pressure: clamp(finite(Number(simulation.pressure), 0), 0, 1),
+      averageSpeed: agents.length ? speedTotal / agents.length : 0,
+      density: clamp(agents.length / 400, 0, 1),
+      yielding: crowdCount ? yieldTotal / crowdCount : clamp(finite(Number(view.culture && view.culture.yield), 0), 0, 1),
+      pan: clamp(gapX / width * 2 - 1, -1, 1),
+    });
+  }
+
+  function safeStorage(windowLike, supplied) {
+    if (supplied) return supplied;
+    try { return windowLike && windowLike.localStorage ? windowLike.localStorage : null; } catch (_error) { return null; }
+  }
+
+  function collectElements(documentLike) {
+    const byId = (id) => documentLike.getElementById(id);
+    return {
+      shell: byId('game-shell'),
+      canvas: byId('game-canvas'),
+      titleScreen: byId('title-screen'),
+      startButton: byId('start-button'),
+      chapterCard: byId('chapter-card'),
+      chapterTitle: byId('chapter-title'),
+      chapterHint: byId('chapter-hint'),
+      pauseScreen: byId('pause-screen'),
+      resumeButton: byId('resume-button'),
+      restartButton: byId('restart-button'),
+      endingScreen: byId('ending-screen'),
+      endingSentence: byId('ending-sentence'),
+      menuButton: byId('menu-button'),
+      soundToggle: byId('sound-toggle'),
+      motionToggle: byId('motion-toggle'),
+      contrastToggle: byId('contrast-toggle'),
+      densitySelect: byId('density-select'),
+      status: byId('status'),
+    };
+  }
+
+  function setHidden(element, hidden) {
+    if (!element) return;
+    element.hidden = Boolean(hidden);
+    if (typeof element.setAttribute === 'function') element.setAttribute('aria-hidden', hidden ? 'true' : 'false');
+  }
+
+  function createApp(rawOptions) {
+    const options = rawOptions || {};
+    const windowLike = options.windowLike || (typeof window !== 'undefined' ? window : {});
+    const navigatorLike = options.navigatorLike || windowLike.navigator || {};
+    const elements = options.elements || collectElements(options.documentLike || windowLike.document);
+    if (!elements || !elements.canvas) throw new Error('EXCUSE ME requires #game-canvas');
+    const storage = safeStorage(windowLike, options.storage);
+    const seed = Number.isFinite(options.seed) ? options.seed : 0x5e71c3;
+    const session = options.session || Session.createSession(storage, seed, options.sessionOptions);
+    const renderer = options.renderer || Renderer.createRenderer(elements.canvas, options.rendererOptions);
+    const input = options.input || Input.createInput(elements.canvas, navigatorLike);
+    const audio = options.audio || Audio.createAudio(options.audioContextFactory);
+    const pulsePressure = options.pulsePressure || (Haptics && Haptics.pulsePressure ? Haptics.pulsePressure : async () => false);
+    const clock = createFixedStepClock(APP_CONTRACT.fixedStepSeconds, APP_CONTRACT.maximumFrameDeltaSeconds, 8);
+    const autoSchedule = options.autoSchedule !== false;
+    const requestFrame = options.requestAnimationFrame
+      || (typeof windowLike.requestAnimationFrame === 'function' ? windowLike.requestAnimationFrame.bind(windowLike) : null);
+    const cancelFrame = options.cancelAnimationFrame
+      || (typeof windowLike.cancelAnimationFrame === 'function' ? windowLike.cancelAnimationFrame.bind(windowLike) : null);
+    const listeners = [];
+    let mounted = false;
+    let destroyed = false;
+    let frameId = null;
+    let latestView = session.getViewModel();
+    let lastPressure = finite(latestView.simulation && latestView.simulation.pressure, 0);
+    let hapticCooldown = 0;
+    let previousAnnouncement = '';
+
+    function listen(element, type, handler) {
+      if (!element || typeof element.addEventListener !== 'function') return;
+      element.addEventListener(type, handler);
+      listeners.push([element, type, handler]);
+    }
+
+    function announce(text) {
+      if (!elements.status || !text || text === previousAnnouncement) return;
+      elements.status.textContent = text;
+      previousAnnouncement = text;
+    }
+
+    function syncUI(view) {
+      latestView = view || session.getViewModel();
+      const presentation = derivePresentation(latestView);
+      setHidden(elements.titleScreen, !presentation.titleVisible);
+      setHidden(elements.chapterCard, !presentation.chapterVisible);
+      setHidden(elements.pauseScreen, !presentation.pauseVisible);
+      setHidden(elements.endingScreen, !presentation.endingVisible);
+      setHidden(elements.menuButton, !presentation.menuVisible);
+      if (elements.chapterTitle) elements.chapterTitle.textContent = presentation.chapterTitle;
+      if (elements.chapterHint) {
+        elements.chapterHint.textContent = presentation.chapterHint;
+        elements.chapterHint.hidden = !presentation.chapterHint;
+      }
+      if (elements.endingSentence) elements.endingSentence.textContent = presentation.endingSentence;
+      const settings = latestView.settings || {};
+      if (elements.soundToggle) elements.soundToggle.checked = !Boolean(settings.muted);
+      if (elements.motionToggle) elements.motionToggle.checked = Boolean(settings.reducedMotion);
+      if (elements.contrastToggle) elements.contrastToggle.checked = Boolean(settings.highContrast);
+      if (elements.densitySelect) elements.densitySelect.value = String(finite(Number(settings.densityScale), 1));
+      if (elements.shell && elements.shell.classList) {
+        elements.shell.classList.toggle('high-contrast', Boolean(settings.highContrast));
+        elements.shell.classList.toggle('reduced-motion', Boolean(settings.reducedMotion));
+        elements.shell.classList.toggle('is-paused', presentation.pauseVisible);
+      }
+      if (presentation.chapterVisible) announce(`${presentation.chapterTitle}. ${presentation.chapterHint}`.trim());
+      else if (presentation.pauseVisible) announce('Paused.');
+      else if (presentation.endingVisible) announce(presentation.endingSentence);
+      return presentation;
+    }
+
+    function render(alpha) {
+      renderer.render(latestView, finite(alpha, 0));
+    }
+
+    async function startGame() {
+      if (destroyed) return latestView;
+      latestView = session.start();
+      audio.setMuted(Boolean(latestView.settings && latestView.settings.muted));
+      Promise.resolve(audio.start()).catch(() => false);
+      syncUI(latestView);
+      render(0);
+      if (elements.canvas && typeof elements.canvas.focus === 'function') elements.canvas.focus({ preventScroll: true });
+      return latestView;
+    }
+
+    function togglePause() {
+      if (destroyed || latestView.mode === 'title' || latestView.mode === 'finished') return latestView;
+      latestView = session.togglePause();
+      syncUI(latestView);
+      render(0);
+      if (latestView.mode !== 'paused' && elements.canvas && typeof elements.canvas.focus === 'function') elements.canvas.focus({ preventScroll: true });
+      return latestView;
+    }
+
+    function restart() {
+      latestView = session.restart();
+      clock.reset();
+      syncUI(latestView);
+      render(0);
+      return latestView;
+    }
+
+    function setSetting(name, value) {
+      latestView = session.setSetting(name, value);
+      if (name === 'muted') audio.setMuted(Boolean(value));
+      syncUI(latestView);
+      render(0);
+      return latestView;
+    }
+
+    function currentGamepad() {
+      if (!navigatorLike || typeof navigatorLike.getGamepads !== 'function') return null;
+      try {
+        const pads = navigatorLike.getGamepads() || [];
+        return Array.from(pads).find((pad) => pad && pad.connected !== false) || null;
+      } catch (_error) {
+        return null;
+      }
+    }
+
+    function updateHaptics(delta) {
+      hapticCooldown = Math.max(0, hapticCooldown - delta);
+      const pressure = clamp(finite(latestView.simulation && latestView.simulation.pressure, 0), 0, 1);
+      const impulse = Math.max(0, pressure - lastPressure);
+      if (hapticCooldown <= 0 && (impulse > 0.065 || pressure > 0.82)) {
+        hapticCooldown = pressure > 0.82 ? 0.42 : 0.18;
+        Promise.resolve(pulsePressure(currentGamepad(), clamp(impulse * 4 + pressure * 0.28, 0, 1))).catch(() => false);
+      }
+      lastPressure = pressure;
+    }
+
+    function frame(timestamp) {
+      if (destroyed) return null;
+      const sampled = input.sample();
+      if (sampled.start) {
+        if (latestView.mode === 'title') startGame();
+        else if (latestView.mode === 'paused') togglePause();
+        else if (latestView.mode === 'finished') restart();
+      }
+      if (sampled.pause) togglePause();
+      const result = clock.tick(timestamp, (dt) => {
+        latestView = session.update(dt, sampled);
+        updateHaptics(dt);
+      });
+      syncUI(latestView);
+      audio.update(computeAudioMetrics(latestView));
+      render(result.alpha);
+      if (autoSchedule && requestFrame && !destroyed) frameId = requestFrame(frame);
+      return Object.freeze({ ...result, mode: latestView.mode });
+    }
+
+    function snapshot() {
+      const rendererState = typeof renderer.debugState === 'function' ? renderer.debugState() : null;
+      const audioState = typeof audio.debugState === 'function' ? audio.debugState() : null;
+      return Object.freeze({
+        version: '1.0.0',
+        mode: latestView.mode,
+        chapter: latestView.chapter ? Object.freeze({ id: latestView.chapter.id, title: latestView.chapter.title, index: latestView.chapter.index }) : null,
+        pressure: clamp(finite(latestView.simulation && latestView.simulation.pressure, 0), 0, 1),
+        facts: Object.freeze({ ...(latestView.facts || {}) }),
+        finalSentence: latestView.finalSentence || '',
+        settings: Object.freeze({ ...(latestView.settings || {}) }),
+        renderer: rendererState,
+        audio: audioState,
+      });
+    }
+
+    function advanceForQA() {
+      latestView = session.advance();
+      syncUI(latestView);
+      render(0);
+      return snapshot();
+    }
+
+    function autoplay(rawConfig) {
+      const config = rawConfig || {};
+      const maxTransitions = Math.max(1, Math.floor(finite(Number(config.maxTransitions), 16)));
+      if (latestView.mode === 'title') latestView = session.start();
+      let transitions = 0;
+      while (latestView.mode !== 'finished' && transitions < maxTransitions) {
+        if (latestView.mode === 'coda') {
+          const duration = Math.max(0, finite(latestView.chapter && latestView.chapter.completion && latestView.chapter.completion.duration, 10));
+          const maximumCodaSteps = Math.max(4, Math.ceil((duration + 1) / 0.25));
+          let codaSteps = 0;
+          while (latestView.mode === 'coda' && codaSteps < maximumCodaSteps) {
+            latestView = session.update(0.25, { x: 0, y: 0, slow: true });
+            codaSteps += 1;
+          }
+        } else {
+          latestView = session.advance();
+        }
+        transitions += 1;
+      }
+      syncUI(latestView);
+      render(0);
+      return snapshot();
+    }
+
+    function installDebugHook() {
+      const hook = Object.freeze({
+        snapshot,
+        autoplay,
+        advance: advanceForQA,
+        restart,
+        setSetting,
+        render: () => { render(0); return snapshot(); },
+      });
+      try { windowLike[APP_CONTRACT.debugGlobal] = hook; } catch (_error) { /* non-writable host */ }
+      return hook;
+    }
+
+    function mount() {
+      if (mounted || destroyed) return snapshot();
+      mounted = true;
+      listen(elements.startButton, 'click', startGame);
+      listen(elements.menuButton, 'click', togglePause);
+      listen(elements.resumeButton, 'click', togglePause);
+      listen(elements.restartButton, 'click', restart);
+      listen(elements.soundToggle, 'change', () => setSetting('muted', !elements.soundToggle.checked));
+      listen(elements.motionToggle, 'change', () => setSetting('reducedMotion', Boolean(elements.motionToggle.checked)));
+      listen(elements.contrastToggle, 'change', () => setSetting('highContrast', Boolean(elements.contrastToggle.checked)));
+      listen(elements.densitySelect, 'change', () => setSetting('densityScale', Number(elements.densitySelect.value)));
+      audio.setMuted(Boolean(latestView.settings && latestView.settings.muted));
+      syncUI(latestView);
+      render(0);
+      installDebugHook();
+      if (autoSchedule && requestFrame) frameId = requestFrame(frame);
+      return snapshot();
+    }
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      if (frameId != null && cancelFrame) cancelFrame(frameId);
+      for (const [element, type, handler] of listeners) element.removeEventListener(type, handler);
+      listeners.length = 0;
+      input.destroy();
+      renderer.destroy();
+      audio.destroy();
+      try {
+        if (windowLike[APP_CONTRACT.debugGlobal]) delete windowLike[APP_CONTRACT.debugGlobal];
+      } catch (_error) { /* non-configurable host */ }
+    }
+
+    return Object.freeze({
+      mount,
+      frame,
+      startGame,
+      togglePause,
+      restart,
+      setSetting,
+      snapshot,
+      advanceForQA,
+      autoplay,
+      destroy,
+    });
+  }
+
+  function bootstrap(windowLike) {
+    const host = windowLike || (typeof window !== 'undefined' ? window : null);
+    if (!host || !host.document) return null;
+    const app = createApp({ windowLike: host, documentLike: host.document });
+    app.mount();
+    return app;
+  }
+
+  return Object.freeze({
+    APP_CONTRACT,
+    createFixedStepClock,
+    derivePresentation,
+    computeAudioMetrics,
+    collectElements,
+    createApp,
+    bootstrap,
+  });
+}));
+
+  </script>
+</body>
+</html>

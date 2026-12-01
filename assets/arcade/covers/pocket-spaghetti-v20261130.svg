@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">Pocket Spaghetti — The Late Shift</title>
+  <desc id="desc">Typographic title artwork in the game's charcoal, cream, red and yellow palette.</desc>
+  <rect width="800" height="450" fill="#171a20"/>
+  <rect width="18" height="450" fill="#ef4936"/>
+  <path d="M52 83H748M52 377H748" stroke="#ef4936" stroke-width="2"/>
+  <text x="52" y="60" fill="#f4eedb" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="4">THE LATE SHIFT</text>
+  <g transform="rotate(-2 52 250)" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" letter-spacing="-5">
+    <text x="48" y="211" fill="#f7f0dd" font-size="112">POCKET</text>
+    <text x="48" y="313" fill="#dce977" font-size="98">SPAGHETTI</text>
+  </g>
+  <rect x="699" y="50" width="49" height="12" fill="#ef4936"/>
+</svg>

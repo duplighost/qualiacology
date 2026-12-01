@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b38">
+  
+  <title>Dinner at Terminal Velocity | Qualiacology</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23172b38'/%3E%3Cpath d='M12 22h40l-4 22H16z' fill='%23fff2db'/%3E%3Ccircle cx='23' cy='29' r='4' fill='%23bd5545'/%3E%3Ccircle cx='41' cy='29' r='4' fill='%23bd5545'/%3E%3Cpath d='M20 44v8m24-8v8' stroke='%23fff2db' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+
+<meta name="description" content="Steer an entire downhill banquet through a seaside city. Bank between obstacles, brace and spring over gaps, and brake the table and all eight diners onto the final terrace.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/dinner-at-terminal-velocity/">
+<meta property="og:title" content="Dinner at Terminal Velocity">
+<meta property="og:description" content="Steer an entire downhill banquet through a seaside city. Bank between obstacles, brace and spring over gaps, and brake the table and all eight diners onto the final terrace.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/dinner-at-terminal-velocity/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/dinner-at-terminal-velocity-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="mode-menu">
+  <canvas id="game" tabindex="0" aria-label="Dinner at Terminal Velocity. Use W A S D or arrow keys to push, brake and lean. Hold Space to brace, release to spring. Escape pauses."></canvas>
+  <div id="loading" role="status"><span class="loading-mark"></span><span>Setting the table</span></div>
+  <div id="shade" aria-hidden="true"></div>
+  <main id="menu" class="menu">
+    <div class="eyebrow">A dinner in three courses</div>
+    <h1><span>DINNER</span><em>at terminal</em><span>VELOCITY</span></h1>
+    <p class="premise">Eight guests. One table.<br>A very steep city.</p>
+    <div class="menu-actions"><button id="start" class="primary">Take your seat</button><button id="continue" class="secondary" hidden>Continue dinner</button></div>
+    <p class="menu-controls" id="menu-controls">WASD to push &amp; lean <span>·</span> Hold Space, release to spring</p>
+    <nav class="menu-links" aria-label="Game options"><button id="menu-settings">Settings</button><button id="menu-controls-button">How to move</button><button id="menu-credits">About this dinner</button></nav>
+    <div class="menu-foot">An original game by Alex &amp; Bytewhore</div>
+  </main>
+
+  <section id="hud" aria-label="Game status">
+    <div class="course-status"><span id="course-number" class="eyebrow">FIRST COURSE</span><div id="course-title">A change of venue</div><div class="route-line"><div id="route-progress"></div></div></div>
+    <div class="hud-actions"><button id="mute-button" class="icon-button" aria-label="Mute sound" title="Mute sound (M)">♪</button><button id="pause-button" class="icon-button pause-symbol" aria-label="Pause game" title="Pause (Escape)"><span></span><span></span></button></div>
+    <button id="enable-sound" class="secondary sound-unlock" hidden>Enable sound</button>
+    <div class="speed-status"><span id="speed">0</span><span class="speed-unit">km/h</span><div id="flow-label">ALL TOGETHER</div><div class="flow-track"><div id="flow-progress"></div></div></div>
+    <div id="hint" class="hint" role="status"><strong id="hint-title"></strong><span id="hint-text"></span></div>
+    <div id="course-banner" aria-live="polite"><span id="banner-small"></span><strong id="banner-title"></strong></div>
+    <div id="toast" role="status"></div>
+  </section>
+  <div id="recovery-wash" aria-hidden="true"></div>
+
+  <div id="touch-controls" aria-label="Touch controls">
+    <div id="touch-zone" aria-label="Drag to push, brake and lean"></div>
+    <div id="stick" aria-hidden="true"><div id="stick-knob"></div><span>PUSH &amp; LEAN</span></div>
+    <button id="brace-button" aria-label="Hold to brace, release to spring"><span>BRACE</span><small>release to spring</small><i id="brace-charge"></i></button>
+  </div>
+
+  <section id="panel-layer" class="panel-layer" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+      <button id="panel-close" class="close-button" aria-label="Close panel">×</button>
+      <div class="eyebrow" id="panel-kicker">Dinner can wait</div><h2 id="panel-title">A moment, please.</h2>
+      <div id="pause-content" class="panel-content" hidden>
+        <p id="pause-message">The whole table is right where you left it.</p>
+        <div class="vertical-actions"><button id="resume" class="primary">Back to dinner</button><button id="reload-view" class="primary" hidden>Reload dinner</button><button id="recover" class="secondary">Find our footing</button><button id="pause-settings" class="secondary">Settings</button><button id="return-menu" class="text-button">Return to the menu</button></div>
+      </div>
+      <div id="settings-content" class="panel-content" hidden>
+        <div class="setting"><label for="master-volume">Master volume</label><input id="master-volume" type="range" min="0" max="100" value="72"></div>
+        <div class="setting"><label for="music-volume">Music</label><input id="music-volume" type="range" min="0" max="100" value="65"></div>
+        <div class="setting"><label for="effects-volume">Movement &amp; sound</label><input id="effects-volume" type="range" min="0" max="100" value="70"></div>
+        <div class="setting"><label for="quality">Visual detail</label><select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Light</option></select></div>
+        <div class="setting"><label for="motion">Gentler camera</label><input id="motion" type="checkbox"></div>
+        <div class="setting"><label for="touch-setting">Touch controls</label><select id="touch-setting"><option value="auto">Automatic</option><option value="always">Always show</option><option value="never">Hidden</option></select></div>
+        <button id="settings-done" class="primary">Done</button>
+      </div>
+      <div id="controls-content" class="panel-content" hidden>
+        <p>Everyone is here already. Their feet are the engine.</p>
+        <dl class="controls-list"><dt>W / ↑</dt><dd>Push and lean forward.</dd><dt>S / ↓</dt><dd>Brake and lean back.</dd><dt>A D / ← →</dt><dd>Steer and lean together.</dd><dt>Hold Space</dt><dd>Choose a bank, hold that posture, then steer to correct your line.</dd><dt>Release Space</dt><dd>Spring, then settle into the landing.</dd><dt>Escape / P</dt><dd>Pause. Dinner will wait.</dd><dt>R</dt><dd>Recover at your last safe place.</dd></dl>
+        <p class="fineprint">Touch: drag the left side to move; hold and release BRACE with your right thumb. Controller: left stick, A or right trigger to brace, left trigger to brake, Start to pause.</p>
+        <p class="fineprint">A long table can span a short break. Tall obstacles still need room. Wide outside lines are always a respectable choice.</p>
+      </div>
+      <div id="credits-content" class="panel-content" hidden>
+        <p>Someone suggested a restaurant with a view.<br>Nobody specified how to get there.</p>
+        <p>An original game by <strong>Alex &amp; Bytewhore</strong>, built around a party that moves, leans and recovers together.</p>
+        <p>Three authored districts. Original procedural architecture and characters. An original reactive score. Your dinner stays yours from the first push to the last place setting.</p>
+        <p class="fineprint">Rendering uses Three.js, MIT license. All game code, world geometry, character design, composition and synthesized audio were created for this game. No service worker or external asset requests during play.</p>
+        <p class="fineprint">Your progress and settings are saved in this browser. A full run ends by braking and settling on the final terrace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ending" class="ending" hidden aria-label="Dinner is served">
+    <div class="eyebrow">Everybody is still here</div><h2 id="ending-title" tabindex="-1">Dinner<br><em>is served.</em></h2>
+    <p id="ending-line">We found somewhere with a view.</p>
+    <div class="run-stats"><div><strong id="result-time">0:00</strong><span>the long way</span></div><div><strong id="result-speed">0</strong><span>top km/h</span></div><div><strong id="result-bumps">0</strong><span>table stories</span></div></div>
+    <button id="replay" class="primary">Another dinner</button><button id="stay" class="text-button">Stay a while</button>
+    <button id="ending-menu" class="text-button ending-menu">Return to the menu</button>
+  </section>
+  <button id="show-ending" class="secondary show-ending" hidden>Dinner is served</button>
+  <div id="view-hint" hidden>Drag, or use left and right, to enjoy the view.</div>
+
+  <aside id="diagnostics" hidden aria-label="Development diagnostics"><pre id="diagnostic-text"></pre><div id="qa-actions" hidden><button data-course="0">Course I</button><button data-course="1">Course II</button><button data-course="2">Course III</button><button data-course="3">Arrival</button><button id="qa-drive">Auto drive: off</button></div></aside>
+  <section id="fatal" class="fatal" hidden role="alert"><div class="eyebrow">A place setting is missing</div><h2>The game couldn't start.</h2><p id="fatal-message"></p><button id="reload" class="primary">Try again</button></section>
+  <script src="game.js"></script>
+</body>
+</html>

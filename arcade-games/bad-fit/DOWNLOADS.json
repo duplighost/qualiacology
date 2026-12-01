@@ -1,0 +1,17 @@
+[
+  {
+    "file": "BAD-FIT.html",
+    "bytes": 724400,
+    "sha256": "6fa42480f2b8aaac0d73ccbf4422b1991e63b1a008fa65c5cd71874118b2652a"
+  },
+  {
+    "file": "BAD-FIT-Game.zip",
+    "bytes": 214350,
+    "sha256": "ffa04372cc8d9b14ac4e8c1a3de69e0265e5fba2012bf1c33578b02664339c56"
+  },
+  {
+    "file": "BAD-FIT-Source.zip",
+    "bytes": 2377511,
+    "sha256": "4e2667fb3069c02d8b68f582ce9e83e8581e4dfcc5f362dc2c283cacf889a26e"
+  }
+]

@@ -1,0 +1,16 @@
+/** All audio synthesized locally, begins only following a user gesture. */
+export function createAudio(){
+ let ctx,master,rolling,wind,rollGain,windGain,filter,enabled=true,nextBeat=0,beat=0;let active=false;
+ const chords=[[130.81,164.81,196,246.94],[110,130.81,164.81,220],[87.31,110,130.81,174.61],[98,123.47,146.83,196]];
+ function tone(f,t,d,type='sine',gain=.1){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03);}
+ function noise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.04*(Math.random()*2-1))/1.04;d[i]=last*3;}const s=ctx.createBufferSource();s.buffer=b;s.loop=true;return s;}
+ async function unlock(){try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=enabled?.45:0;master.connect(ctx.destination);rolling=noise();rollGain=ctx.createGain();rollGain.gain.value=0;filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=250;filter.Q.value=.45;rolling.connect(filter);filter.connect(rollGain);rollGain.connect(master);rolling.start();wind=noise();windGain=ctx.createGain();windGain.gain.value=0;wind.connect(windGain);windGain.connect(master);wind.start();nextBeat=ctx.currentTime+.12;}if(ctx.state==='suspended')await ctx.resume();}catch(e){/* Silent play remains available when audio is blocked. */}}
+ function update(s,dt,isPlaying){active=isPlaying;if(!ctx||ctx.state!=='running')return;const now=ctx.currentTime;rollGain.gain.setTargetAtTime(isPlaying&&s.grounded?Math.min(.42,s.speed*.022):0,now,.12);filter.frequency.setTargetAtTime(130+s.speed*20,now,.1);windGain.gain.setTargetAtTime(isPlaying?Math.max(0,s.speed-8)*.011:0,now,.3);
+ if(!isPlaying){nextBeat=now+.1;return;}if(nextBeat<now-.4)nextBeat=now+.05;
+ while(nextBeat<now+.12){const ch=chords[Math.floor(beat/16)%chords.length],step=beat%16;const t=nextBeat;if(step%4===0)tone(ch[0]/2,t,.65,'sine',.14);if([0,3,6,10,12,14].includes(step)){const idx=[0,2,1,3,2,1][[0,3,6,10,12,14].indexOf(step)];tone(ch[idx]*2,t,.35,'triangle',.055);}if(step===0){ch.slice(0,3).forEach((f,i)=>tone(f,t+i*.025,2.1,'sine',.023));}nextBeat+=60/102/4;beat++;}}
+ function land(impact){if(!ctx||!enabled)return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(35,t+.16);g.gain.setValueAtTime(Math.min(.38,.08+impact*.025),t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.22);tone(180,t,.07,'triangle',.035);}
+ function pop(charge){if(ctx&&enabled){tone(180+charge*110,ctx.currentTime,.12,'triangle',.08);tone(70,ctx.currentTime,.1,'sine',.1);}}
+ function gate(finish=false){if(!ctx||!enabled)return;const t=ctx.currentTime;(finish?[261.63,329.63,392,523.25]:[523.25,659.25]).forEach((f,i)=>tone(f,t+i*.075,.34,'sine',.08));}
+ function setEnabled(v){enabled=v;if(ctx)master.gain.setTargetAtTime(v?.45:0,ctx.currentTime,.08);}
+ return {unlock,update,land,pop,gate,setEnabled,get enabled(){return enabled;}};
+}

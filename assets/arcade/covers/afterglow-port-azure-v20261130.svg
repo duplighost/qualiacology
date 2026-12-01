@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">AFTERGLOW — Port Azure</title>
+  <desc id="desc">Typographic title artwork in the game's deep teal, warm cream, sunset orange and mint palette.</desc>
+  <rect width="800" height="450" fill="#142e39"/>
+  <path d="M54 77H747" stroke="#b8f1d7" stroke-opacity=".6" stroke-width="2"/>
+  <text x="54" y="54" fill="#b8f1d7" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="5">PORT AZURE</text>
+  <g font-family="Impact,Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-style="italic" letter-spacing="-5">
+    <text x="44" y="214" fill="#fff3dc" font-size="144">AFTER</text>
+    <text x="44" y="346" fill="#ff8c61" font-size="148">GLOW.</text>
+  </g>
+  <path d="M54 391H747" stroke="#ff8c61" stroke-width="4"/>
+</svg>

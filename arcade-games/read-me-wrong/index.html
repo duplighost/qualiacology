@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#161918">
+  
+  <title>READ ME WRONG | Qualiacology</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ee5637'/%3E%3Cpath d='M15 49V15h18q15 0 15 12 0 9-10 11l13 11H35L25 38v11zm10-21h9q5 0 5-3t-5-3h-9z' fill='%23fff4de'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+
+<meta name="description" content="A three-bout duel against an opponent that learns how you escape. Teach it a habit, bait its prediction, then strike through the opening.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/read-me-wrong/">
+<meta property="og:title" content="READ ME WRONG">
+<meta property="og:description" content="A three-bout duel against an opponent that learns how you escape. Teach it a habit, bait its prediction, then strike through the opening.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/read-me-wrong/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/read-me-wrong-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="game" aria-label="Three-dimensional athletic duel" tabindex="0"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="loading"><span class="loading-mark">R<span>/</span>W</span><p>Opening the hall<span class="dots">…</span></p></div>
+  <main id="title" class="screen title-screen hidden">
+    <div class="title-rule"><span>AN OPPONENT THAT REMEMBERS</span><span class="edition">A SHORT GAME IN THREE BOUTS</span></div>
+    <div class="title-content">
+      <p class="eyebrow">Give them a pattern.</p>
+      <h1>READ ME<br><span>WRONG.</span></h1>
+      <p class="tagline">Change your mind.</p>
+      <p class="premise">Every escape teaches your rival.<br>Make them certain. Make them miss.</p>
+      <div class="title-actions">
+        <button id="play" class="primary">Enter the match <span>PLAY</span></button>
+        <button id="continue" class="secondary hidden">Continue match</button>
+        <button id="remembered" class="text-button hidden">Face your remembered rival</button>
+      </div>
+      <div class="input-legend desktop-only"><span><kbd>WASD</kbd> move</span><span><kbd>SPACE</kbd> dodge</span><span><kbd>J</kbd> strike</span></div>
+      <p class="input-legend touch-only">Left thumb to move. Right thumb to dodge and strike.</p>
+    </div>
+    <footer class="title-footer"><span>READ THE PERSON. BREAK THE PATTERN.</span><div><button class="text-button" data-action="help">How to play</button><button class="text-button" data-action="settings">Settings</button><button id="title-sound" class="text-button">Sound on</button></div></footer>
+  </main>
+
+  <section id="hud" class="hidden" aria-label="Match status">
+    <div class="fighter-status player-status"><div class="status-name"><strong>YOU</strong><span id="your-hp-label">6 / 6</span></div><div class="health-track"><i id="your-hp"></i></div></div>
+    <div class="round-status"><span id="round-number">BOUT I / III</span><strong id="round-name">First impressions</strong><span id="round-model">They notice your favorite escape.</span></div>
+    <div class="fighter-status rival-status"><div class="status-name"><span id="rival-hp-label">10 / 10</span><strong>THE RIVAL</strong></div><div class="health-track"><i id="rival-hp"></i></div></div>
+    <button id="pause" class="icon-button" aria-label="Pause the match"></button>
+    <div id="read-card" class="read-card">
+      <div class="read-top"><span id="read-eyebrow">THEY ARE WATCHING</span><span id="read-confidence">—</span></div>
+      <strong id="read-label">No assumptions. Yet.</strong>
+      <div id="belief-bars" class="belief-bars" aria-hidden="true"><div><i></i><span>L</span></div><div><i></i><span>R</span></div><div><i></i><span>OUT</span></div><div><i></i><span>IN</span></div></div>
+      <p id="read-detail">Your escapes write their next move.</p>
+    </div>
+    <div id="hint" class="hint"><span id="hint-text">Move freely. Dodge the strike. Hit the opening.</span></div>
+    <div id="toast" class="toast hidden" aria-live="polite"><strong></strong><span></span></div>
+    <div id="touch-pad" class="touch-pad" aria-label="Movement control"><div id="stick-base"><div id="stick-thumb"></div></div></div>
+    <div id="actions" class="actions"><button id="dodge" class="action-button"><span class="action-icon">↯</span><strong>DODGE</strong><small class="desktop-only">SPACE</small><i id="dodge-ready"></i></button><button id="strike" class="action-button strike-button"><span class="action-icon">╱</span><strong>STRIKE</strong><small class="desktop-only">J / CLICK</small></button></div>
+    <div id="hit-flash" aria-hidden="true"></div>
+  </section>
+
+  <section id="result" class="screen result-screen hidden" aria-labelledby="result-title">
+    <div class="result-panel">
+      <p id="result-eyebrow" class="eyebrow">BOUT COMPLETE</p><h2 id="result-title">They noticed.</h2>
+      <p id="result-copy" class="result-copy"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <div id="pattern" class="pattern hidden"><span>THE PATTERN YOU LEFT</span><div id="pattern-bars"></div></div>
+      <button id="result-primary" class="primary">Next bout</button>
+      <button id="result-secondary" class="secondary">Start fresh</button>
+      <div class="result-options"><button class="text-button" data-action="help">How to play</button><button class="text-button" data-action="settings">Settings</button></div>
+      <button id="result-menu" class="text-button">Return to the hall</button>
+    </div>
+  </section>
+
+  <dialog id="settings-dialog"><div class="dialog-head"><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><button class="close" data-close aria-label="Close settings">×</button></div><h2>At your pace.</h2>
+    <label class="setting-row">Master volume <input id="volume" type="range" min="0" max="100" value="65" aria-label="Master volume"></label>
+    <label class="setting-row">Image quality <select id="quality"><option value="high">Full detail</option><option value="balanced">Balanced</option><option value="low">Lightweight</option></select></label>
+    <label class="setting-row">Longer tells <input id="assist" type="checkbox"><span class="setting-description">More time to read a strike. Extra composure next bout.</span></label>
+    <label class="setting-row">Reduce motion <input id="reduced-motion" type="checkbox"><span class="setting-description">Removes camera shake and limits effects.</span></label>
+    <label class="setting-row">Show their thinking <input id="show-read" type="checkbox" checked><span class="setting-description">A compact view of the habits they have noticed.</span></label>
+    <button id="fullscreen" class="secondary">Enter full screen</button>
+    <p class="dialog-footnote">Settings stay on this device. The match runs locally.</p>
+  </dialog>
+  <dialog id="help-dialog"><div class="dialog-head"><p class="eyebrow">THREE VERBS. ONE BAD ASSUMPTION.</p><button class="close" data-close aria-label="Close instructions">×</button></div><h2>Give them a tell.</h2>
+    <div class="help-step"><strong>Move.</strong><p>WASD or arrows. On a phone, drag anywhere on the left half.</p></div>
+    <div class="help-step"><strong>Dodge.</strong><p>Space or Shift, in the direction you are moving. The rival remembers escapes made during a strike.</p></div>
+    <div class="help-step"><strong>Strike.</strong><p>J or click. Your strike aims toward the rival. Their recovery is your opening.</p></div>
+    <div class="help-rule"><p>Repeat an escape and they will start aiming for it. When they commit, try a different direction.</p><strong>A confident mistake leaves a bigger opening.</strong></div>
+    <p class="dialog-footnote">OUT and IN mean away from or through the rival's approach. You can play with sound off. Pause with Escape or P.</p>
+    <button class="primary" data-close>Understood</button>
+  </dialog>
+  <div id="failure" class="screen hidden"><div><p class="eyebrow">THE HALL COULDN’T OPEN</p><h2>A graphics check is needed.</h2><p id="failure-message">The graphics could not initialize in this browser.</p><button id="reload" class="primary">Try again</button></div></div>
+  <div id="diagnostics" class="hidden" aria-live="off"></div>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>

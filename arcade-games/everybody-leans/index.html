@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2934">
+  
+  <title>Everybody Leans | Qualiacology</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e3540'/%3E%3Cpath d='M12 38 52 27M16 49h32' stroke='%23f6d49e' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+
+<meta name="description" content="Skate across a floating waterfront and use your weight to align its streets. Brace moving crossings into place so residents and freight can reach the final quay.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/everybody-leans/">
+<meta property="og:title" content="Everybody Leans">
+<meta property="og:description" content="Skate across a floating waterfront and use your weight to align its streets. Brace moving crossings into place so residents and freight can reach the final quay.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/everybody-leans/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/everybody-leans-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="game-shell" aria-label="Everybody Leans game">
+    <canvas id="world" aria-label="Three-dimensional floating waterfront. Use WASD to skate, Space to jump, and Shift to brace." tabindex="0"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="loading"><div class="load-mark" aria-hidden="true"><span></span><span></span><span></span></div><p>Finding our footing.</p><span id="loading-note">Preparing the waterfront</span></div>
+    <section id="title-screen" class="screen hidden" aria-labelledby="game-title">
+      <div class="title-shade" aria-hidden="true"></div>
+      <div class="title-content">
+        <p class="eyebrow">A town in motion</p>
+        <h1 id="game-title">Everybody<br><em>Leans.</em></h1>
+        <p class="premise">Keep moving.<br>Make a way for everyone.</p>
+        <div class="title-actions">
+          <button id="continue-btn" class="primary hidden">Continue crossing</button>
+          <button id="begin-btn" class="primary">Begin crossing</button>
+          <button id="title-controls" class="text-button">How to move</button>
+        </div>
+      </div>
+      <div class="title-bottom"><div class="title-links"><button id="title-settings" class="text-button">Settings</button><button id="title-credits" class="text-button">About the game</button></div><p>Best with sound <span>·</span> Keyboard, touch or controller</p></div>
+    </section>
+    <section id="hud" class="hidden" aria-label="Game status">
+      <div class="chapter-head"><p id="act-label" class="eyebrow">I · Market Reach</p><h2 id="objective">Make the first crossing.</h2><p id="objective-detail">Your weight changes the street.</p></div>
+      <div class="hud-actions"><button id="map-btn" class="icon-button" aria-label="Show route overview" title="Route overview (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></svg></button><button id="pause-btn" class="icon-button" aria-label="Pause game" title="Pause (Escape)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+      <div id="progress-readout"><span class="progress-label">STREETS OPEN</span><span id="crossing-count">0 / 5</span><div id="crossing-track" aria-hidden="true"></div></div>
+      <div class="flow-readout"><span id="speed-number">0</span><span class="flow-unit">m / s</span><div class="flow-rule"><i id="flow-fill"></i></div></div>
+      <div id="hint"><span id="hint-text">WASD to skate · Space to jump · Shift to brace</span></div>
+      <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+      <aside id="route-overview" class="hidden"><h3>The way across</h3><canvas id="route-map" width="240" height="360" aria-label="Overview of the waterfront route"></canvas><p id="resident-count">People on the move</p></aside>
+    </section>
+    <div id="touch-controls" class="hidden" aria-label="Touch controls">
+      <div id="stick-zone" aria-label="Movement joystick"><div id="stick-base"><div id="stick-knob"></div></div><span>SKATE</span></div>
+      <button id="touch-brace" class="touch-action">Brace</button><button id="touch-jump" class="touch-action jump">Jump</button>
+    </div>
+    <section id="pause-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel"><p class="eyebrow">A moment on the quay</p><h2 id="pause-title">Take your time.</h2><p class="panel-note">Your crossing is right where you left it.</p><div class="menu-list"><button id="resume-btn" class="primary">Keep moving</button><button id="pause-settings" class="secondary">Settings</button><button id="pause-controls" class="secondary">How to move</button><button id="recover-btn" class="secondary">Return to safe ground</button><button id="menu-btn" class="text-button">Back to title</button></div></div>
+    </section>
+    <section id="settings-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel settings-panel"><p class="eyebrow">Make yourself comfortable</p><h2 id="settings-title">Settings</h2>
+        <label class="setting-row" for="music-volume"><span>Music</span><input id="music-volume" type="range" min="0" max="100" value="50"><output id="music-value">50%</output></label>
+        <label class="setting-row" for="effects-volume"><span>World & movement</span><input id="effects-volume" type="range" min="0" max="100" value="80"><output id="effects-value">80%</output></label>
+        <label class="setting-row" for="quality"><span>Picture quality</span><select id="quality"><option value="high">High</option><option value="medium">Balanced</option><option value="low">Performance</option></select></label>
+        <label class="setting-row check-row" for="reduce-motion"><span>Steady camera<small>Less movement and no speed zoom</small></span><input id="reduce-motion" type="checkbox"></label>
+        <label class="setting-row check-row" for="show-hints"><span>Control reminders</span><input id="show-hints" type="checkbox" checked></label>
+        <label class="setting-row check-row" for="show-touch"><span>Touch controls<small>Show the stick and action buttons</small></span><input id="show-touch" type="checkbox"></label>
+        <button id="settings-back" class="primary">Done</button>
+      </div>
+    </section>
+    <section id="controls-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="controls-title">
+      <div class="panel controls-panel"><p class="eyebrow">Learn by moving</p><h2 id="controls-title">Find your line.</h2><p class="panel-note">A moving street can be a ramp—or a way across. Where you put your weight matters.</p>
+        <div class="control-grid"><span>Skate</span><span><kbd>W A S D</kbd> / arrows / left stick</span><span>Jump</span><span><kbd>Space</kbd> / A / Jump</span><span>Brace & carve</span><span><kbd>Shift</kbd> / shoulder / Brace</span><span>Look around</span><span>Drag the view / right stick</span><span>Overview</span><span><kbd>M</kbd></span><span>Pause</span><span><kbd>Esc</kbd> / Start</span></div>
+        <p class="control-tip">Land on a raised end to bring it down. Brace to settle a crossing. The catch holds when the edges meet. Then keep moving: other people have weight, too.</p>
+        <button id="controls-back" class="primary">Got it</button>
+      </div>
+    </section>
+    <section id="credits-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="credits-title"><div class="panel"><p class="eyebrow">Everybody Leans</p><h2 id="credits-title">A shared footing.</h2><p class="panel-note">An original movement adventure about the space we make for one another.</p><p>Three stretches of waterfront. One continuous crossing. No lives to lose, and no perfect way to move.</p><p>Original game design, world, chamber score and adaptive sound. Made with Three.js (MIT licence) and GeneralUser GS instrument samples used under their included licence.</p><p class="version-note">Version 1.0 · Progress stays in this browser.</p><button id="credits-back" class="primary">Back</button></div></section>
+    <section id="ending" class="hidden" aria-live="polite"><p class="eyebrow">On solid ground</p><h2>Everyone is ashore.</h2><p>The street is still.<br>Stay as long as you like.</p><div><button id="stay-btn" class="primary">Keep skating</button><button id="replay-btn" class="text-button">A new crossing</button></div></section>
+    <div id="recovery-wash" aria-hidden="true"></div>
+    <pre id="telemetry" class="hidden" aria-label="Performance diagnostics"></pre>
+    <section id="error-screen" class="screen modal-screen hidden" role="alert"><div class="panel"><p class="eyebrow">The waterfront needs a moment</p><h2>Let's get you moving.</h2><p id="error-detail"></p><button id="reload-btn" class="primary">Try again</button></div></section>
+  </main>
+  <noscript>This game needs JavaScript and a WebGL 2 capable browser.</noscript>
+  <script src="./game.js" defer></script>
+</body>
+</html>

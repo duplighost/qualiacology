@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b40">
+
+<title>HOLD IT LEVEL | Qualiacology</title>
+<link rel="stylesheet" href="./style.f1bba709d049.css">
+<meta name="game-build" content="2a18d56eb698">
+
+<meta name="description" content="Guide a suspended ferry through six stretches of a coastal crossing. Shift your body weight, call passengers into a timed push, and brace to steady the swing.">
+<link rel="canonical" href="https://qualiacology.com/arcade-games/hold-it-level/">
+<meta property="og:title" content="HOLD IT LEVEL">
+<meta property="og:description" content="Guide a suspended ferry through six stretches of a coastal crossing. Shift your body weight, call passengers into a timed push, and brace to steady the swing.">
+<meta property="og:url" content="https://qualiacology.com/arcade-games/hold-it-level/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/hold-it-level-og-v20261130.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas id="game" aria-label="HOLD IT LEVEL game world"></canvas>
+<div id="loading"><span class="loading-line"></span><p>Preparing the crossing</p></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="impact-flash" aria-hidden="true"></div>
+<main id="title-screen" class="screen title-screen">
+  <div class="title-copy">
+    <p class="eyebrow">A very unreasonable way home</p>
+    <h1><span class="title-first-line">HOLD IT</span><br><em>LEVEL.</em></h1>
+    <p class="title-description">Your weight steers the ferry.<br>Your timing moves everyone.</p>
+    <div class="title-actions">
+      <button id="start" class="primary">Start crossing <span class="button-line" aria-hidden="true"></span></button>
+      <button id="continue" class="secondary" hidden>Continue crossing</button>
+    </div>
+    <div class="title-links"><button id="title-settings" class="text-button">Settings & controls</button><a class="offline-link" href="./HOLD-IT-LEVEL.html" download="HOLD-IT-LEVEL.html">Keep an offline copy</a></div>
+  </div>
+  <p class="title-credit">An original game for Alex <span>Headphones welcome.</span></p>
+  <div class="title-corner" aria-hidden="true"><span class="small-rule"></span><p>ONE CABLE.<br>A FEW GOOD PEOPLE.<br>A LONG WAY DOWN.</p></div>
+</main>
+<section id="hud" class="hud" hidden aria-label="Game status">
+  <div class="journey"><p id="chapter-index" class="eyebrow">The crossing</p><h2 id="chapter-name">The first span</h2><div class="progress-track"><i id="progress-fill"></i></div></div>
+  <div class="top-actions"><button id="sound-button" class="icon-button" aria-label="Mute sound" title="Sound (M)"><svg id="speaker-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16 8c3 2 3 6 0 8 M19 5c5 4 5 10 0 14"/></svg></button><button id="pause-button" class="icon-button" aria-label="Pause game" title="Pause (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <div id="crew-status" class="crew-status"><div id="crew-dots" aria-hidden="true"></div><div><span id="crew-label">Just you, for now</span><strong id="call-label"></strong></div><span id="call-key" class="keycap" hidden>SPACE</span></div>
+  <div class="pace"><span id="pace-number">8.5</span><span class="pace-unit">m/s</span><div class="pace-stem"><i id="pace-fill"></i></div></div>
+  <div id="hint" class="hint"><span id="hint-text">A / D · Shift your weight</span><small id="hint-sub">W / S change pace. Shift to brace.</small></div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div id="wind-note" class="wind-note" hidden>Crosswind ahead · watch the cloth</div>
+  <div id="next-obstacle" class="next-obstacle" hidden></div>
+</section>
+<div id="touch-controls" class="touch-controls" hidden>
+  <div id="move-pad" class="move-pad" aria-label="Drag to shift weight and change pace"><span class="pad-cross"></span><span id="move-knob" class="move-knob"></span><span class="pad-label">WEIGHT</span></div>
+  <div class="touch-actions"><button id="touch-call" class="touch-call">Call<br><span>together</span></button><button id="touch-brace" class="touch-brace">Brace</button></div>
+</div>
+<section id="pause-screen" class="modal-screen" hidden aria-label="Pause menu">
+  <div class="menu-panel"><p class="eyebrow">Still hanging</p><h2 id="pause-heading">Take your time.</h2><p class="menu-description">The crossing will wait.</p><button id="resume" class="primary">Continue crossing</button><button id="retry" class="secondary">Try this stretch again</button><button id="pause-settings" class="secondary">Settings & controls</button><button id="practice-button" class="secondary">Choose a span</button><button id="back-title" class="text-button">Return to title</button><div class="menu-download"><a class="offline-link" href="./HOLD-IT-LEVEL.html" download="HOLD-IT-LEVEL.html">Download offline game</a></div></div>
+</section>
+<section id="settings-screen" class="modal-screen" hidden aria-label="Settings and controls">
+ <div class="menu-panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">Make yourself comfortable</p><h2>Settings</h2></div><button id="settings-close" class="close-button" aria-label="Close settings">×</button></div>
+ <div class="setting"><label for="master-volume">Volume</label><input id="master-volume" type="range" min="0" max="100" value="72"><output id="master-value">72%</output></div>
+ <div class="setting"><label for="music-volume">Music</label><input id="music-volume" type="range" min="0" max="100" value="80"><output id="music-value">80%</output></div>
+ <div class="setting"><label for="effects-volume">World sounds</label><input id="effects-volume" type="range" min="0" max="100" value="85"><output id="effects-value">85%</output></div>
+ <div class="setting"><label for="quality">Visual detail</label><select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="low">Light</option></select></div>
+ <div class="setting check-setting"><label for="reduced-motion">Calmer camera</label><input id="reduced-motion" type="checkbox"><span class="setting-description">Less roll and impact movement</span></div>
+ <div class="setting check-setting"><label for="gentle-pace">Gentler pace</label><input id="gentle-pace" type="checkbox"><span class="setting-description">A slower crossing; same controls</span></div>
+ <div class="controls-reference"><h3>Make the crossing</h3><div><kbd>A D</kbd><p>Shift your weight left and right. Release to return to the middle.</p></div><div><kbd>W S</kbd><p>Lean forward to go faster, back to slow down.</p></div><div><kbd>SPACE</kbd><p>Call everyone toward your chosen side. Timing changes the swing.</p></div><div><kbd>SHIFT</kbd><p>Brace to settle the ferry. <kbd>R</kbd> returns to the last safe point.</p></div><p class="controller-note">Controller: left stick, A to call, B or left trigger to brace. Start pauses. On touch, drag the left pad and use the right buttons.</p></div>
+ </div>
+</section>
+<section id="practice-screen" class="modal-screen" hidden aria-label="Choose a span"><div class="menu-panel"><div class="panel-heading"><div><p class="eyebrow">A familiar route</p><h2>Choose a span</h2></div><button id="practice-close" class="close-button" aria-label="Close span selection">×</button></div><p class="menu-description">Pick a stretch. The others will meet you there.</p><div id="chapter-list"></div></div></section>
+<section id="finish-screen" class="screen finish-screen" hidden aria-label="Crossing complete"><div class="finish-copy"><p class="eyebrow">The last landing</p><h2>A perfectly<br><em>normal commute.</em></h2><p id="finish-message">You made it across.</p><div id="finish-stats" class="finish-stats"></div><div class="title-actions"><button id="replay" class="primary">One more crossing</button><button id="finish-practice" class="secondary">Choose a span</button></div><div class="title-links"><a class="offline-link" href="./HOLD-IT-LEVEL.html" download="HOLD-IT-LEVEL.html">Keep this game</a></div></div></section>
+<div id="recovery" class="recovery" aria-hidden="true"><p>The safety line has you.</p></div>
+<section id="error-screen" class="modal-screen" hidden><div class="menu-panel"><p class="eyebrow">The crossing needs a moment</p><h2 id="error-title">The scene couldn't start.</h2><p id="error-text" class="menu-description"></p><button id="reload" class="primary">Reload the game</button></div></section>
+<pre id="diagnostics" hidden></pre>
+<script defer src="./game.2a18d56eb698.js"></script>
+</body>
+</html>
