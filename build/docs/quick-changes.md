@@ -21,7 +21,7 @@ game/album has its own guide.
   root (`no-moon/`, `rally/`, `fetch/`, …).
 - **Hand-written, dressed by the build:** albums under `music/<slug>/`, the
   pages of games you download (`murderpop-greatest-hits/`, `bring-an-umbrella/`,
-  `sill/`, `everhouse/`, `the-fourth-sitter/`) and `404.html`. Their words are yours to edit; the
+  `sill/`, `everhouse/`, `deep-house/`) and `404.html`. Their words are yours to edit; the
   header, footer and stylesheet between the `<!-- site:… -->` markers are
   written by the build, so run it afterwards.
 - **Hand-maintained (easy to forget):** `_redirects` (short links + guards)

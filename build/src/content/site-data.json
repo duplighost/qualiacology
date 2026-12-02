@@ -146,17 +146,21 @@
       "actionLabel": "Go outside"
     },
     {
-      "slug": "the-fourth-sitter",
-      "title": "THE FOURTH SITTER",
+      "slug": "deep-house",
+      "title": "DEEP HOUSE",
       "descriptor": "Third-person horror shooter",
       "group": "horror",
       "featured": false,
       "kind": "windows",
-      "image": "/assets/games/the-fourth-sitter-card-v20261130.jpg",
-      "alt": "Seen over a red-haired woman’s shoulder: a tall, blood-streaked creature with a gaping mouth and a camera lens in its chest comes at her through a brick porch doorway at night, one hand reaching out",
+      "image": "/assets/games/deep-house-card-v20261201.jpg",
+      "banner": "/assets/banners/deep-house-banner-v20261201.jpg",
+      "bannerFocus": 52,
+      "bannerTallFocus": 51,
+      "bannerAlt": "A red-haired woman, seen from behind, in a dark round theatre. A tall man in a black tailcoat stands on the red label of a giant record in a cone of moonlight, one white glove over his mouth and blood down his shirt. Beside him a gold needle nearly as tall as he is stands on the record, and pale guests watch from the boxes",
+      "alt": "Seen from behind, a red-haired woman faces a giant in a black tailcoat who stands by a red record label as wide as a room. His mouth hangs open far too wide, his shirt is soaked in blood, and pink and blue beams cross behind him. A woman with a marble face stands beside her",
       "summary": "Mara is looking for her sister in a terrifying, impossibly designed mansion, with the scariest thing in the world always chasing her. A third-person shooter.",
-      "metaDescription": "THE FOURTH SITTER is a third-person horror shooter for Windows by Alexander Duncan Guitar. Mara is looking for her sister in a terrifying, impossibly designed mansion, with the scariest thing in the world always chasing her.",
-      "controls": "Windows download · WASD and mouse · Shift run · right click aim · left click fire · R reload · Space cover or dodge · V knife · C crouch · Q swap shoulder · E interact · H field dressing · 1-3 weapons · Esc pause, and the keys",
+      "metaDescription": "DEEP HOUSE is a third-person horror shooter for Windows by Alexander Duncan Guitar. Mara is looking for her sister in a terrifying, impossibly designed mansion, with the scariest thing in the world always chasing her.",
+      "controls": "Windows download · WASD and mouse · Shift run · Ctrl crouch · right click aim · left click fire or stab · R reload · Space cover · V knife · Q swap shoulder · E use · F torch · H first aid · 1-3 guns · Esc pause, and the keys",
       "actionLabel": "Download"
     },
     {
