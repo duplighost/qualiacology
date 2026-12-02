@@ -5,11 +5,12 @@ A file on a GitHub release must be under 2 GiB. The game's packed data file is 1
 another 0.4, so the download cannot be one zip. It is two, and they unpack into one folder:
 
   BRING-AN-UMBRELLA-windows-1-of-2.zip   the game: everything but the songs and the file you start it with
-  BRING-AN-UMBRELLA-windows-2-of-2.zip   the songs (Still\\Content\\Still\\Songs) and Still.exe
+  BRING-AN-UMBRELLA-windows-2-of-2.zip   the songs (Still\\Content\\Still\\Songs) and BRING AN UMBRELLA.exe
 
-Still.exe is in the second on purpose. A game unpacked without its songs runs silent, and in this game the music is
-the point; with Still.exe in the second part there is nothing to start until both parts are in one folder. Each part
-carries a two-line note saying so, for whoever unpacks only one.
+The file you start it with is in the second on purpose. A game unpacked without its songs runs silent, and in this
+game the music is the point; with that file in the second part there is nothing to start until both parts are in one
+folder. Each part carries a two-line note saying so, for whoever unpacks only one. (Until 2 Dec 2026 that file was
+Still.exe, the project's own name; the copy the game's project makes for the site now names it after the game.)
 
 Nothing in the game is changed, and nothing is written to the game's project: this only reads
 C:\\Projects\\Still\\Release\\Website\\BRING AN UMBRELLA (made there by Tools\\make_website_copy.py, and only from a
@@ -30,18 +31,19 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join("C:" + os.sep, "Scratch
 LIMIT = 2 * 1024 ** 3 - 4 * 1024 ** 2  # GitHub's 2 GiB, less a little
 PACKED = (".ucas", ".pak", ".utoc", ".bk2", ".mp4", ".ogg")  # already packed tight: stored as they are
 SONGS = "Still/Content/Still/Songs/"
+LAUNCHER = NAME + ".exe"
 
 NOTES = {
     1: (
         "This is part 1 of 2 - read me.txt",
         "BRING AN UMBRELLA comes as two downloads, and this is the first.\r\n"
-        "Unpack the second into this same folder (so that Still.exe lands here, beside this note), then open Still.exe.\r\n"
+        "Unpack the second into this same folder (so that BRING AN UMBRELLA.exe lands here, beside this note), then open it.\r\n"
         "Both are at https://qualiacology.com/bring-an-umbrella/\r\n",
     ),
     2: (
         "This is part 2 of 2 - read me.txt",
         "BRING AN UMBRELLA comes as two downloads, and this is the second.\r\n"
-        "Unpack the first into this same folder (so that the Engine folder lands here, beside this note), then open Still.exe.\r\n"
+        "Unpack the first into this same folder (so that the Engine folder lands here, beside this note), then open BRING AN UMBRELLA.exe.\r\n"
         "Both are at https://qualiacology.com/bring-an-umbrella/\r\n",
     ),
 }
@@ -49,11 +51,11 @@ NOTES = {
 
 def part_of(rel):
     """Which download a file goes in."""
-    return 2 if rel == "Still.exe" or rel.startswith(SONGS) else 1
+    return 2 if rel == LAUNCHER or rel.startswith(SONGS) else 1
 
 
 def main():
-    if not os.path.isfile(os.path.join(SOURCE, "Still.exe")):
+    if not os.path.isfile(os.path.join(SOURCE, LAUNCHER)):
         raise SystemExit("No game at " + SOURCE)
     files = []
     for folder, _, names in os.walk(SOURCE):
@@ -70,7 +72,7 @@ def main():
         count = 0
         with zipfile.ZipFile(path, "w", allowZip64=True) as z:
             note_name, note_text = NOTES[part]
-            z.writestr(zipfile.ZipInfo(NAME + "/" + note_name, date_time=(2026, 11, 28, 12, 0, 0)), note_text, compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr(zipfile.ZipInfo(NAME + "/" + note_name, date_time=(2026, 12, 2, 12, 0, 0)), note_text, compress_type=zipfile.ZIP_DEFLATED)
             for rel, full in files:
                 if part_of(rel) != part:
                     continue
