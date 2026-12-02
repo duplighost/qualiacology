@@ -234,6 +234,9 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), geolocation=(), payment=(), microphone=(self)
 
+/bring-an-umbrella/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fetch/ending/media/*
   Cache-Control: public, max-age=86400
 
