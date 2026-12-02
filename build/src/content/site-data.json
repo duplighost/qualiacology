@@ -53,6 +53,23 @@
   },
   "games": [
     {
+      "slug": "bring-an-umbrella",
+      "title": "BRING AN UMBRELLA",
+      "descriptor": "One stopped night on a festival island",
+      "group": "action",
+      "featured": true,
+      "kind": "windows",
+      "image": "/assets/games/bring-an-umbrella-card-v20261128.jpg",
+      "banner": "/assets/banners/bring-an-umbrella-banner-v20261128.jpg",
+      "bannerFocus": 50,
+      "bannerTallFocus": 70,
+      "bannerAlt": "A woman in a red skirt holding up a yellow umbrella in a piazza at sunset, an arch of festival lights behind her, people stopped in the middle of a dance all around, and the sea standing over the rooftops as one green wave",
+      "alt": "A woman in a red skirt holding up a yellow umbrella in a piazza at sunset, festival lights strung between the houses, people stopped in the middle of a dance around her, and the sea standing over the rooftops as one green wave",
+      "summary": "One stopped night on a festival island. Your grandmother stopped it one second before the sea landed on it, and she can’t let go. You aren’t stopped, because you’re carrying an umbrella. Under the open umbrella, time runs. A Windows game.",
+      "metaDescription": "BRING AN UMBRELLA is a Windows game by Alexander Duncan Guitar: one stopped night on a festival island, and the one person on it who isn’t stopped, because she is carrying an umbrella.",
+      "actionLabel": "Download"
+    },
+    {
       "slug": "murderpop-greatest-hits",
       "title": "MURDERPOP: GREATEST HITS",
       "descriptor": "Hoverboard rides and rhythm boss fights",
@@ -70,23 +87,6 @@
       "controls": "Windows download · hold Space or click downhill, let go on the line · A/D or the mouse steers · in a fight: WASD move, left click strikes, right click guards · Esc pause, and the keys",
       "actionLabel": "Download",
       "duration": "Forty-three songs, about two and a half hours"
-    },
-    {
-      "slug": "bring-an-umbrella",
-      "title": "BRING AN UMBRELLA",
-      "descriptor": "One stopped night on a festival island",
-      "group": "action",
-      "featured": true,
-      "kind": "windows",
-      "image": "/assets/games/bring-an-umbrella-card-v20261128.jpg",
-      "banner": "/assets/banners/bring-an-umbrella-banner-v20261128.jpg",
-      "bannerFocus": 50,
-      "bannerTallFocus": 70,
-      "bannerAlt": "A woman in a red skirt holding up a yellow umbrella in a piazza at sunset, an arch of festival lights behind her, people stopped in the middle of a dance all around, and the sea standing over the rooftops as one green wave",
-      "alt": "A woman in a red skirt holding up a yellow umbrella in a piazza at sunset, festival lights strung between the houses, people stopped in the middle of a dance around her, and the sea standing over the rooftops as one green wave",
-      "summary": "One stopped night on a festival island. Your grandmother stopped it one second before the sea landed on it, and she can’t let go. You aren’t stopped, because you’re carrying an umbrella. Under the open umbrella, time runs. A Windows game.",
-      "metaDescription": "BRING AN UMBRELLA is a Windows game by Alexander Duncan Guitar: one stopped night on a festival island, and the one person on it who isn’t stopped, because she is carrying an umbrella.",
-      "actionLabel": "Download"
     },
     {
       "slug": "the-wake",

@@ -2307,7 +2307,7 @@ p {
 @media (prefers-reduced-motion:reduce) { .arcade-card-media img { transition: none; } }
 
 /* Banner focus, written by the build from site-data.json. */
-[data-banner="murderpop-greatest-hits"] img { object-position: 44% 50%; }
 [data-banner="bring-an-umbrella"] img { object-position: 50% 50%; }
+[data-banner="murderpop-greatest-hits"] img { object-position: 44% 50%; }
 [data-banner="the-wake"] img { object-position: 50% 50%; }
 [data-banner="deep-house"] img { object-position: 52% 50%; }
