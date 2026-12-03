@@ -196,3 +196,6 @@
 /bring-an-umbrella.html  /bring-an-umbrella/  301!
 /bring-an-umbrella/download  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.3/BRING-AN-UMBRELLA-windows-1-of-2.zip  302
 /bring-an-umbrella/download-2  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.3/BRING-AN-UMBRELLA-windows-2-of-2.zip  302
+
+# LONGCASE
+/spider  /longcase/  302
