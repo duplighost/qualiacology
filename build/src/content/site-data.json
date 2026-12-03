@@ -160,6 +160,20 @@
       "duration": "As long as you last"
     },
     {
+      "slug": "longcase",
+      "title": "LONGCASE",
+      "descriptor": "A spider climbs the inside of a grandfather clock",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/longcase-card-v20261202.jpg",
+      "alt": "Inside a grandfather clock at night: a spider climbs a silk thread toward a brass ring under the moon window, moths in the moonlight, its web strung down to the brass wheels below",
+      "summary": "A spider, from the floor of a grandfather clock to the moon in its window. Hold the mouse button to throw silk at whatever is nearest the pointer and climb it; let go to leap. Nails, chain rings, the pendulum and the wheels all hold. The threads you leave stay up, and each one is a note. At the top, the web plays back. Earlier climbs stay in the case. Mouse.",
+      "metaDescription": "LONGCASE is a browser game about a spider climbing the inside of a grandfather clock at night, from the floor to the moon in its window. Throw silk at the nails, chain rings, pendulum and wheels, climb, and leap. The threads you leave are notes, and at the top the web plays back. Mouse.",
+      "controls": "Desktop only · hold the mouse button to throw silk at the anchor nearest the pointer and climb it · let go to leap toward the pointer",
+      "actionLabel": "Climb",
+      "duration": "A few minutes"
+    },
+    {
       "slug": "deep-house",
       "title": "DEEP HOUSE",
       "descriptor": "Third-person horror shooter",
