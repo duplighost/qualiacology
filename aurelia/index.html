@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091d36" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="AURELIA is a game in the browser where you fly forward over the sea. At any time you can drop underwater or soar off into the sky, three layers you play on without interruption. It goes on forever and gets harder. Keyboard.">
+    <title>AURELIA | Qualiacology</title>
+    <link rel="canonical" href="https://qualiacology.com/aurelia/">
+    <meta property="og:site_name" content="Qualiacology"><meta property="og:type" content="website"><meta property="og:title" content="AURELIA | Qualiacology"><meta property="og:description" content="Fly forward over the sea, and drop underwater or soar off into the sky at any time. It goes on forever and gets harder. Keyboard."><meta property="og:url" content="https://qualiacology.com/aurelia/"><meta property="og:image" content="https://qualiacology.com/assets/og/aurelia-og-v20261202.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Underwater, a white winged skiff with a gold lamp at its prow flies toward a glowing ring of gold spikes, beneath a row of pale arches, past clusters of blue crystal, green kelp and shafts of sunlight">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AURELIA | Qualiacology"><meta name="twitter:description" content="Fly forward over the sea, and drop underwater or soar off into the sky at any time. It goes on forever and gets harder. Keyboard."><meta name="twitter:image" content="https://qualiacology.com/assets/og/aurelia-og-v20261202.jpg"><meta name="twitter:image:alt" content="Underwater, a white winged skiff with a gold lamp at its prow flies toward a glowing ring of gold spikes, beneath a row of pale arches, past clusters of blue crystal, green kelp and shafts of sunlight">
+    <script type="module" crossorigin src="./assets/index-B_9dOiEJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqHyyOTF.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Aurelia: Canticle of the Sunken Sky 3D canvas"></canvas>
+
+      <!-- Active Gameplay Celestial HUD -->
+      <header id="hud" class="hud-layer" aria-live="polite">
+        <!-- Top-Left: Solar Resonance Astrolabe Gauge, Harmony Petals, Realm Altimeter & Cycle Track -->
+        <div class="hud-cluster hud-left">
+          <div class="resonance-medallion" title="Solar Resonance">
+            <svg class="resonance-svg" viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="res-track" cx="36" cy="36" r="31" />
+              <circle id="resonance-arc" class="res-fill" cx="36" cy="36" r="31" />
+            </svg>
+            <img class="medallion-crest" src="./assets/ui/aurelia-crest.jpg" alt="" />
+          </div>
+
+          <div class="sanctuary-readout">
+            <div class="harmony-row">
+              <div id="harmony-petals" class="harmony-petals" aria-label="Harmony Petals">
+                <span class="petal active"></span>
+                <span class="petal active"></span>
+                <span class="petal active"></span>
+              </div>
+              <span id="movement-label" class="movement-label">I · Dawn Colonnade</span>
+              <span id="realm-pill" class="realm-pill surface">SEA 0m</span>
+            </div>
+
+            <div class="songline-bar" title="Odyssey Cycle Progress &amp; Voyage Distance">
+              <div class="songline-track">
+                <div id="songline-fill" class="songline-fill"></div>
+              </div>
+              <span id="distance-readout" class="distance-readout">0m</span>
+              <span id="cycle-badge" class="cycle-badge" title="Odyssey Cycle &amp; Tempo">C-I</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center-Top: Poetic Realm / Bell / Grace Callout -->
+        <div id="canticle-banner" class="canticle-banner" aria-hidden="true">
+          <span id="banner-kicker" class="banner-kicker">CYCLE I · SURFACE SEA</span>
+          <strong id="banner-title" class="banner-title">Dawn Colonnade</strong>
+        </div>
+
+        <!-- Top-Right: Surge Indicator, Canticle Score, Grace Multiplier & Icon Controls -->
+        <div class="hud-cluster hud-right">
+          <div class="canticle-pill">
+            <div class="surge-indicator" id="surge-pill" title="Solar Surge Charge">
+              <span class="surge-dot"></span>
+              <span id="surge-label" class="surge-label">SURGE</span>
+            </div>
+            <div class="score-block">
+              <span id="score-caption" class="score-caption">CANTICLE</span>
+              <strong id="score-value" class="score-num">0</strong>
+            </div>
+            <span id="grace-badge" class="grace-badge">×1</span>
+          </div>
+
+          <div class="hud-actions">
+            <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
+              <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5zm4.5 2.5a5 5 0 010 9m2.8-11.8a9 9 0 010 14.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause Voyage" title="Pause (Esc / P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Harbor Title Vista Overlay -->
+      <section id="title-overlay" class="vista-overlay">
+        <div class="title-plaque">
+          <div class="title-crest-wrap">
+            <img class="title-crest" src="./assets/ui/aurelia-crest.jpg" alt="Crest of Aurelia" />
+          </div>
+          <p class="title-eyebrow">SEA · SUNKEN ABYSS · EMPYREAN CLOUDS</p>
+          <h1 class="title-heading">AURELIA</h1>
+          <p class="title-sub">Canticle of the Sunken Sky</p>
+          <p id="title-best-line" class="title-best hidden">Best Voyage: 0m · Canticle 0</p>
+
+          <div class="title-buttons">
+            <button id="start-voyage-btn" class="gold-btn primary" type="button">Begin Infinite Voyage</button>
+            <button id="title-settings-btn" class="gold-btn secondary" type="button">Sanctuary Settings</button>
+          </div>
+
+          <div class="affordance-strip" aria-label="Controls">
+            <span><kbd>A</kbd><kbd>D</kbd> Carve</span>
+            <span class="dot">·</span>
+            <span><kbd>W</kbd> Soar to Clouds</span>
+            <span class="dot">·</span>
+            <span><kbd>S</kbd> Dive Underwater</span>
+            <span class="dot">·</span>
+            <span><kbd>Space</kbd> Surge</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal States: Pause, Settings, Fail (Twilight Fall), Milestone -->
+      <section id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-crest-mini">
+            <img src="./assets/ui/aurelia-crest.jpg" alt="" />
+          </div>
+          <p id="modal-kicker" class="modal-kicker">SANCTUARY</p>
+          <h2 id="modal-title" class="modal-title">Voyage Paused</h2>
+          <p id="modal-body" class="modal-body">The sunlit sea awaits your return.</p>
+
+          <div id="modal-stats" class="modal-stats hidden">
+            <div class="stat-pill">
+              <span>CANTICLE</span>
+              <strong id="modal-score">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span>CYCLES</span>
+              <strong id="modal-bells">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span>VOYAGE</span>
+              <strong id="modal-distance">0m</strong>
+            </div>
+          </div>
+
+          <div id="settings-panel" class="settings-panel hidden">
+            <label class="setting-row" for="volume-slider">
+              <span>Choir &amp; Sea Volume</span>
+              <input id="volume-slider" type="range" min="0" max="100" value="78" />
+            </label>
+            <label class="setting-row" for="reduced-motion-toggle">
+              <span>Reduced Motion</span>
+              <input id="reduced-motion-toggle" type="checkbox" />
+            </label>
+            <label class="setting-row" for="bloom-toggle">
+              <span>Solar Bloom &amp; Finish</span>
+              <input id="bloom-toggle" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div id="modal-actions" class="modal-actions">
+            <button id="modal-primary-btn" class="gold-btn primary" type="button">Resume Voyage</button>
+            <button id="modal-secondary-btn" class="gold-btn secondary" type="button">Restart Harbor</button>
+            <button id="modal-tertiary-btn" class="gold-btn ghost" type="button">Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responsive Mobile & Touch Controls -->
+      <div id="touch-controls" aria-label="Touch flight controls">
+        <div id="touch-stick" aria-label="Carve, soar, and dive directional pad">
+          <div class="stick-ring"></div>
+          <div id="touch-knob"></div>
+        </div>
+        <div class="touch-action-cluster">
+          <button id="dive-button" class="touch-btn dive" type="button">DIVE</button>
+          <button id="loft-button" class="touch-btn secondary" type="button">SOAR</button>
+          <button id="dash-button" class="touch-btn primary" type="button">SURGE</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
