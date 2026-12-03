@@ -142,6 +142,11 @@
 /the-fourth-sitter/*  /deep-house/  301!
 /the-fourth-sitter  /deep-house/  301!
 
+# --- LOAD BEARING (a Windows download: its zip is on this repo's GitHub release. A new build is a new release
+# and a new tag here) ---
+/loadbearing  /load-bearing/  302
+/load-bearing/download  https://github.com/duplighost/qualiacology/releases/download/load-bearing-v1.0.0/LOAD-BEARING-windows.zip  302
+
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
 /murderpop-greatest-hits/download  https://github.com/duplighost/qualiacology/releases/download/murderpop-greatest-hits-v1.0.0/MURDERPOP-GREATEST-HITS-windows.zip  302
