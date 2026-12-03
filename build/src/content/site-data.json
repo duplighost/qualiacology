@@ -146,6 +146,20 @@
       "actionLabel": "Go outside"
     },
     {
+      "slug": "aurelia",
+      "title": "AURELIA",
+      "descriptor": "Over the sea, under it and above the clouds",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/aurelia-card-v20261202.jpg",
+      "alt": "Underwater, a white winged skiff with a gold lamp at its prow flies toward a glowing ring of gold spikes, beneath a row of pale arches, past clusters of blue crystal, green kelp and shafts of sunlight",
+      "summary": "Fly forward over the sea. At any time, drop underwater or soar off into the sky: the whole game is three layers you play on without interruption. It goes on forever and gets harder. Keyboard.",
+      "metaDescription": "AURELIA is a game in the browser where you fly forward over the sea. At any time you can drop underwater or soar off into the sky, three layers you play on without interruption. It goes on forever and gets harder. Keyboard.",
+      "controls": "A/D carve · hold W to soar · hold S to dive · Space surges · M mutes · Esc pauses",
+      "actionLabel": "Fly",
+      "duration": "As long as you last"
+    },
+    {
       "slug": "deep-house",
       "title": "DEEP HOUSE",
       "descriptor": "Third-person horror shooter",
