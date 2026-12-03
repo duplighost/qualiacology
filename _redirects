@@ -144,8 +144,12 @@
 
 # --- LOAD BEARING (a Windows download: its zip is on this repo's GitHub release. A new build is a new release
 # and a new tag here) ---
-/loadbearing  /load-bearing/  302
-/load-bearing/download  https://github.com/duplighost/qualiacology/releases/download/load-bearing-v1.0.0/LOAD-BEARING-windows.zip  302
+/housefighter  /house-fighter/  302
+/loadbearing  /house-fighter/  302
+/load-bearing  /house-fighter/  301
+/load-bearing/  /house-fighter/  301
+/load-bearing/download  /house-fighter/download  301
+/house-fighter/download  https://github.com/duplighost/qualiacology/releases/download/house-fighter-v1.1.0/HOUSE-FIGHTER-windows.zip  302
 
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
