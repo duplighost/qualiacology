@@ -145,7 +145,7 @@
 # --- LOAD BEARING (a Windows download: its zip is on this repo's GitHub release. A new build is a new release
 # and a new tag here) ---
 /loadbearing  /load-bearing/  302
-/load-bearing/download  https://github.com/duplighost/qualiacology/releases/download/load-bearing-v1.0.0/LOAD-BEARING-windows.zip  302
+/load-bearing/download  https://github.com/duplighost/qualiacology/releases/download/load-bearing-v1.1.0/LOAD-BEARING-windows.zip  302
 
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
