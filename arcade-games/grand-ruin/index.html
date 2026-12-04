@@ -1,45 +1,93 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172b2d"><title>GRAND RUIN — The Last Revel | Qualiacology</title><link rel="stylesheet" href="./court.css"><meta name="description" content="Swing a chained weight through eighteen waves. Catch enemy shots on the ball and collect XP to grow a different weapon each run.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111426">
+<title>GRAND RUIN — The Last Revel | Qualiacology</title>
+<link rel="stylesheet" href="./court.css">
+<meta name="description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore.">
 <link rel="canonical" href="https://qualiacology.com/arcade-games/grand-ruin/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta property="og:description" content="Swing a chained weight through eighteen waves. Catch enemy shots on the ball and collect XP to grow a different weapon each run."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
-<meta property="og:image" content="https://qualiacology.com/assets/og/grand-ruin-celestial.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta name="twitter:description" content="Swing a chained weight through eighteen waves. Catch enemy shots on the ball and collect XP to grow a different weapon each run."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-celestial.jpg"></head>
+<meta name="twitter:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"></head>
 <body>
-<main id="stage" aria-label="Grand Ruin, a three dimensional chain combat game"><canvas id="game" tabindex="0" aria-label="Game. WASD moves. Mouse steers the weight. Space dashes. Right click recalls."></canvas></main>
+<main id="stage" aria-label="Grand Ruin, a three dimensional chain combat game">
+ <canvas id="game" tabindex="0" aria-label="WASD moves. Mouse steers the weight. Space jumps. Shift dashes. Hold right click to wind; release to lash. Strike incoming shots to return them."></canvas>
+</main>
 <div id="loading"><div class="crest">◇</div><div class="eyebrow">THE LAST REVEL</div><h1>GRAND RUIN</h1><div class="loadingline"><span></span></div><p id="loadnote">Opening the palace</p></div>
 <section id="menu" class="screen hidden" aria-label="Main menu">
- <div class="menu-copy"><p class="eyebrow">THE ORISON PALACE</p><h1>GRAND<br><em>RUIN</em></h1><div class="title-rule"><span>THE LAST REVEL</span></div><p class="intro">They built this place to last forever.<br>Bring something heavy.</p><div class="difficulty" role="group" aria-label="Difficulty"><button class="selected" data-difficulty="standard">ORIGINAL</button><button data-difficulty="relentless">RUTHLESS</button></div><p id="difficulty-note">Deliberate threats. Earned openings.</p><button class="primary" id="start"><span>ENTER THE REVEL</span><b>↗</b></button><button id="continue" class="secondary hidden">CONTINUE YOUR REVEL</button><div class="menu-small"><button id="guide-button">THE WEAPON</button><button id="settings-button">SETTINGS</button></div></div>
- <div class="menu-footer"><span>18 WAVES · 3 SOVEREIGNS · ONE LAST DANCE</span><span id="best-record"></span></div>
+ <div class="menu-copy">
+  <p class="eyebrow">A PALACE. A WEIGHT. A RECKONING.</p>
+  <h1>GRAND<br><em>RUIN</em></h1><div class="title-rule"><span>THE LAST REVEL</span></div>
+  <p class="intro">They built this place to last forever.<br>Bring something heavy.</p>
+  <div class="difficulty" role="group" aria-label="Difficulty"><button class="selected" data-difficulty="standard">ORIGINAL</button><button data-difficulty="relentless">RUTHLESS</button></div>
+  <p id="difficulty-note">Fast volleys. Stacking mutations. Keep moving.</p>
+  <button class="primary" id="start"><span>ENTER THE REVEL</span><b>↗</b></button>
+  <button id="continue" class="secondary hidden">CONTINUE YOUR REVEL</button>
+  <div class="menu-small"><button id="guide-button">THE WEAPON</button><button id="settings-button">SETTINGS</button></div>
+ </div>
+ <div class="menu-location"><span class="tiny">THE ORISON PALACE</span><p>The court is yours.</p><span class="location-line"></span></div>
+ <div class="menu-footer"><span>ONE WEAPON · ENDLESS MUTATIONS · NO INTERMISSION</span><span id="best-record"></span></div>
 </section>
 <div id="hud" class="hidden">
- <div class="hud-top">
+ <div class="topline">
   <div class="vitals">
-   <div class="health-label"><span>SCARLET</span><span id="health-text"></span></div>
+   <div class="health-label"><span>SCARLET</span><span id="health-text">110 / 110</span></div>
    <div class="health-track"><i id="health-ghost"></i><b id="health-fill"></b></div>
-   <div class="xp-row"><span id="level-label">LV 1</span><div id="xp-track" role="progressbar" aria-label="Experience" aria-valuemin="0"><i id="xp-fill"></i></div></div>
+   <div class="dash-row"><span>DASH</span><div><i id="dash-fill"></i></div></div>
   </div>
-  <div class="wave-tools"><span id="wave-label">WAVE 1</span><button id="pause-button" aria-label="Pause">Ⅱ</button></div>
+  <div class="wave-title"><strong id="wave-label">WAVE 01</strong></div>
+  <button id="pause-button" aria-label="Pause and inspect weapon">Ⅱ</button>
  </div>
+ <div class="xp-dock"><span id="level-label">LV. 1</span><div id="xp-track" role="progressbar" aria-label="Experience toward next weapon mutation" aria-valuemin="0" aria-valuenow="0" aria-valuemax="18"><i id="xp-fill"></i></div></div>
  <div id="boss-hud" class="hidden"><div><span id="boss-name"></span><small id="boss-status"></small></div><div class="boss-track"><i id="boss-fill"></i></div></div>
- <div id="new-fitting" role="status"><small></small><strong></strong><span></span></div>
+ <div id="announcement"><small></small><strong></strong><p></p></div>
  <div id="notice" role="status"></div>
- <div id="first-hint"><span><kbd>W A S D</kbd> MOVE</span><span>MOUSE TO SWING</span><span><kbd>SPACE</kbd> DASH</span></div>
+ <div id="level-toast" role="status"><small id="level-toast-overline"></small><strong id="level-toast-name"></strong><p id="level-toast-description"></p></div>
+ <div id="first-hint"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>SHIFT</kbd> DASH</span><span><kbd>RMB</kbd> WIND / RELEASE</span></div>
+ <div id="lash-indicator"><span id="lash-label">WINDING</span><div><i id="lash-fill"></i></div></div>
 </div>
 <div id="damage-vignette"></div><div id="game-flash"></div>
-<div id="touch-controls" class="hidden"><div id="move-zone" class="touch-zone"><i></i><b></b></div><div id="aim-zone" class="touch-zone"><i></i><b></b></div><button id="touch-dash" aria-label="Dash">DASH</button><button id="touch-recall" aria-label="Recall weapon">PULL</button></div>
-<section id="pause" class="modal hidden" aria-label="Paused"><div class="modal-inner"><p class="eyebrow">THE COURT CAN WAIT</p><h2>A breath.</h2><div id="loadout" aria-label="Weapon fittings"></div><button id="resume" class="primary">RETURN TO THE REVEL</button><button id="pause-settings" class="secondary">SETTINGS</button><button id="quit" class="quiet">BACK TO TITLE</button></div></section>
-<section id="result" class="modal hidden" aria-label="Run results"><div class="modal-inner"><p class="eyebrow" id="result-overline"></p><h2 id="result-title"></h2><p id="result-copy" class="result-copy"></p><div id="result-stats"></div><button id="retry" class="primary"></button><button id="endless" class="secondary hidden">THE REVEL NEVER ENDS</button><button id="result-menu" class="quiet">BACK TO TITLE</button></div></section>
-<section id="guide" class="modal hidden" aria-label="Controls and combat"><div class="modal-inner wide"><h2>The weight</h2><div class="guide-grid">
- <div><h3>Swing</h3><p>Move with WASD or the arrow keys. Move the mouse around Scarlet to swing. Speed makes the hit heavier.</p></div>
- <div><h3>Pull</h3><p>Hold the right mouse button or E to recall the ball. It can strike on the way back. Press Space or Shift to dash.</p></div>
- <div><h3>Return</h3><p>Put the ball in a shot’s path to send it back. Watch the enemy’s hands and step through the openings in a volley.</p></div>
- <div><h3>Grow</h3><p>Blue crystals fly to Scarlet. Each full XP bar adds a fitting to the weapon. Open Pause to inspect the whole build.</p></div>
- </div><p class="subtle">On touch, drag the left half to move and the right half to swing. Tap DASH or hold PULL. On a controller, use the left and right sticks, A to dash, and the left trigger to recall.</p><button id="guide-close" class="primary">BACK</button></div></section>
-<section id="settings" class="modal hidden" aria-label="Settings"><div class="modal-inner"><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><h2>Your court.</h2><div class="setting"><label for="volume">Master volume</label><input id="volume" type="range" min="0" max="100" value="60"></div><div class="setting"><label for="music">Music</label><input id="music" type="checkbox" checked></div><div class="setting"><label for="shake">Impact camera motion</label><input id="shake" type="checkbox" checked></div><div class="setting"><label for="bloom">Soft light bloom</label><input id="bloom" type="checkbox" checked></div><div class="setting"><label for="quality">Rendering</label><select id="quality"><option value="auto">Adaptive</option><option value="high">High detail</option><option value="ultra">Ultra · 4K shadows</option><option value="performance">Performance</option></select></div><button id="fullscreen" class="secondary">FULLSCREEN</button><button id="settings-close" class="primary">DONE</button></div></section>
+<div id="touch-controls" class="hidden" aria-label="Touch controls">
+ <div id="move-zone" class="touch-zone"><i></i><b></b><small>MOVE</small></div>
+ <div id="aim-zone" class="touch-zone"><i></i><b></b><small>STEER</small></div>
+ <button id="touch-jump" aria-label="Jump">JUMP</button>
+ <button id="touch-dash" aria-label="Dash">DASH</button>
+ <button id="touch-recall" aria-label="Hold to wind the weapon and release to lash"><span>WIND</span><small>RELEASE</small></button>
+</div>
+<section id="pause" class="modal hidden" aria-label="Paused">
+ <div class="pause-layout">
+  <div class="modal-inner pause-actions"><p class="eyebrow">THE COURT CAN WAIT</p><h2>A breath.</h2><button id="resume" class="primary">RETURN TO THE REVEL</button><button id="pause-settings" class="secondary">SETTINGS</button><button id="quit" class="quiet">BACK TO TITLE</button></div>
+  <div class="weapon-ledger"><p class="eyebrow">YOUR WEAPON</p><h3>Everything stays.</h3><p id="mutation-empty">Collect the fragments left by enemies. Each level adds a random weapon mutation.</p><div id="mutation-list"></div></div>
+ </div>
+</section>
+<section id="result" class="modal hidden" aria-label="Run results"><div class="modal-inner"><p class="eyebrow" id="result-overline"></p><h2 id="result-title"></h2><p id="result-copy" class="result-copy"></p><div id="result-stats"></div><button id="retry" class="primary"></button><button id="result-menu" class="quiet">BACK TO TITLE</button></div></section>
+<section id="guide" class="modal hidden" aria-label="Controls and combat">
+ <div class="modal-inner wide"><p class="eyebrow">THE WEAPON IS YOURS</p><h2>Make it monstrous.</h2>
+ <div class="guide-grid">
+  <div><span>01</span><h3>Make the swing.</h3><p>Move the mouse around Scarlet. The weight follows with physical momentum. Bring it close for tight strikes; sweep wide for reach. No attack button is needed.</p></div>
+  <div><span>02</span><h3>Move through danger.</h3><p>WASD moves independently. Space jumps over low sweeps and shots. Shift dashes. Watch enemy bodies, muzzle flashes and the gaps in their volleys.</p></div>
+  <div><span>03</span><h3>Return everything.</h3><p>Hold the right mouse button or E to wind. Jump and release for a descending lash. Catch a shot in midair to light a pearl on the chain. Land a wound aerial lash to spend it.</p></div>
+  <div><span>04</span><h3>Let it change.</h3><p>XP fragments fly to you. Every level grants a random mutation automatically. Blades, fire, lightning, ice, satellites, shards, gravity, echoes and split returns combine. Inspect your build in Pause.</p></div>
+ </div>
+ <p class="subtle">Touch: left thumb moves, right thumb steers. WIND holds the weight; release lashes.<br>Controller: left stick moves, right stick steers, A jumps, B or RB dashes, LT winds and releases.</p>
+ <button id="guide-close" class="primary">I HAVE THE WEIGHT</button></div>
+</section>
+<section id="settings" class="modal hidden" aria-label="Settings"><div class="modal-inner"><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><h2>Your court.</h2>
+ <div class="setting"><label for="volume">Master volume</label><input id="volume" type="range" min="0" max="100" value="60"></div>
+ <div class="setting"><label for="music">Music</label><input id="music" type="checkbox" checked></div>
+ <div class="setting"><label for="shake">Impact camera motion</label><input id="shake" type="checkbox" checked></div>
+ <div class="setting"><label for="bloom">Soft light bloom</label><input id="bloom" type="checkbox" checked></div>
+ <div class="setting"><label for="quality">Rendering</label><select id="quality"><option value="auto">Adaptive</option><option value="cinematic">Cinematic · powerful PC</option><option value="high">High detail</option><option value="performance">Performance</option></select></div>
+ <p class="score-credit">The Gilded Undertow · Suno v6 Max Mode</p>
+ <button id="fullscreen" class="secondary">FULLSCREEN</button><button id="settings-close" class="primary">DONE</button>
+ </div></section>
 <div id="error" class="hidden"><h2>The court could not open.</h2><p id="error-text"></p><button onclick="location.reload()">Try again</button></div>
-<script src="./game.js"></script><script type="text/plain" id="third-party-notices"># GRAND RUIN — credits and notices
+<script src="./game.js"></script>
+<script type="text/plain" id="third-party-notices"># GRAND RUIN — credits and notices
 
 The game code, palace, mechanical enemies and synthesized combat sounds were authored for this game. Scarlet's mesh, rig and facial geometry come from Alex's NIGHTLASH project. Her adaptation is documented in `assets/hero/PROVENANCE.txt`.
 
@@ -81,9 +129,9 @@ Suno generated two recordings for GRAND RUIN in Max Mode. The first plays during
 - [Court recording](https://suno.com/song/ffad9637-4477-4c2f-a829-fd0e283356bc)
 - [Boss recording](https://suno.com/song/3835d407-e121-46ec-8184-fa840dc11c30)
 
-## Celestial mosaic
+## Palace artwork
 
-The sun-and-moon floor medallion in `assets/celestial-medallion.webp` was generated for this edition with OpenAI image generation.
+The red eclipse medallion in `assets/revel-eclipse.webp` and the three court portraits in `assets/sovereign-glass.webp` were generated for this edition with OpenAI image generation. The glass, enamel finish, stonework, metal frames and lighting are assembled in the renderer. The source also preserves the OpenAI-generated `assets/celestial-medallion.webp` from the earlier Undertow edition.
 
 
 The MIT License
