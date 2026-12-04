@@ -15437,7 +15437,7 @@
     {
       "id": "grand-ruin",
       "title": "GRAND RUIN — The Last Revel",
-      "description": "Jump the low shots and bat the high ones back with a chained weight. Eleven weapon mutations stack across eighteen waves, three bosses, and an endless encore.",
+      "description": "Jump low shots and bat high ones back with a chained weight. Stack eleven weapon mutations across twenty-four waves. The ring climbs from the palace into the clouds and orbit, then drops into the Cinder Deep.",
       "genres": [
         "Action",
         "Physics"
@@ -15455,9 +15455,9 @@
       ],
       "kind": "game",
       "firstDate": "2026-11-28T11:09:07.415851+00:00",
-      "lastDate": "2026-12-04T04:00:34Z",
+      "lastDate": "2026-12-04T18:57:43Z",
       "featured": false,
-      "preferredId": "website-grand-ruin-revel-4-20261203",
+      "preferredId": "website-grand-ruin-four-realms-20261204",
       "versions": [
         {
           "id": "website-grand-ruin-20261130",
@@ -15572,6 +15572,37 @@
             "freshCapture": true,
             "screenshotSha256": "48ddd4b1c144b2a3c93521011409cd2644cce9d0f6ba7e4c2960587818c1d06a"
           }
+        },
+        {
+          "id": "website-grand-ruin-four-realms-20261204",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "6.0.0",
+          "date": "2026-12-04T18:57:43Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
+            "Hold and release the right mouse button or E to lash. Escape or P pauses and shows the weapon build.",
+            "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
+          ],
+          "bytes": 23156913,
+          "runtimeFileCount": 12,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "e09479de836625e578cdf2491275960342d9cc0a8307e3acb0b27ab4b06107c2",
+          "entrySha256": "fe90690be9081796addd6f564563e5403343a8ceb95cd36e1efb0a912a4d9d3a",
+          "qaNote": "The local browser build was checked through the four realm bosses and their arena crossings.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 26930242,
+            "sha256": "e09479de836625e578cdf2491275960342d9cc0a8307e3acb0b27ab4b06107c2"
+          },
+          "sourceScreenshotEvidence": {
+            "caption": "Scarlet faces the Sovereign in the Broken Orbit.",
+            "freshCapture": true,
+            "screenshotSha256": "8b5cfb2c7ab7ac8bb29ef692ad6726359824f0ed3d8fc4ad2bf3d9baa6ac4a3f"
+          }
         }
       ],
       "searchTerms": [
@@ -15582,8 +15613,8 @@
       ],
       "imageUrl": "/assets/arcade/covers/grand-ruin-revel.webp",
       "imageKind": "screenshot",
-      "imageCaption": "The Conductor opens fire on Scarlet in the palace court.",
-      "imageAlt": "Scarlet and her thorned chain face the Conductor as gold cannonballs and rose shots cross the red eclipse mosaic.",
+      "imageCaption": "Scarlet faces the Sovereign in the Broken Orbit.",
+      "imageAlt": "Scarlet winds the thorned chain beside the Sovereign between two violet observatories, with a ringed planet beyond the arena.",
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "current-gameplay-screenshot"

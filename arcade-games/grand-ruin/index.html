@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#111426">
 <title>GRAND RUIN — The Last Revel | Qualiacology</title>
 <link rel="stylesheet" href="./court.css">
-<meta name="description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore.">
+<meta name="description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore.">
 <link rel="canonical" href="https://qualiacology.com/arcade-games/grand-ruin/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta property="og:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
+<meta property="og:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
 <meta property="og:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta name="twitter:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across eighteen waves and the endless encore."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"></head>
+<meta name="twitter:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"></head>
 <body>
 <main id="stage" aria-label="Grand Ruin, a three dimensional chain combat game">
  <canvas id="game" tabindex="0" aria-label="WASD moves. Mouse steers the weight. Space jumps. Shift dashes. Hold right click to wind; release to lash. Strike incoming shots to return them."></canvas>
@@ -30,7 +30,7 @@
   <div class="menu-small"><button id="guide-button">THE WEAPON</button><button id="settings-button">SETTINGS</button></div>
  </div>
  <div class="menu-location"><span class="tiny">THE ORISON PALACE</span><p>The court is yours.</p><span class="location-line"></span></div>
- <div class="menu-footer"><span>ONE WEAPON · ENDLESS MUTATIONS · NO INTERMISSION</span><span id="best-record"></span></div>
+ <div class="menu-footer"><span class="menu-keys">WASD / ARROWS · MOVE　 MOUSE · SWING　 SPACE · JUMP　 SHIFT · DASH　 RIGHT MOUSE / E · WIND</span><span id="best-record"></span></div>
 </section>
 <div id="hud" class="hidden">
  <div class="topline">
@@ -43,11 +43,9 @@
   <button id="pause-button" aria-label="Pause and inspect weapon">Ⅱ</button>
  </div>
  <div class="xp-dock"><span id="level-label">LV. 1</span><div id="xp-track" role="progressbar" aria-label="Experience toward next weapon mutation" aria-valuemin="0" aria-valuenow="0" aria-valuemax="18"><i id="xp-fill"></i></div></div>
- <div id="boss-hud" class="hidden"><div><span id="boss-name"></span><small id="boss-status"></small></div><div class="boss-track"><i id="boss-fill"></i></div></div>
- <div id="announcement"><small></small><strong></strong><p></p></div>
+ <div id="boss-hud" class="hidden"><div><span id="boss-name"></span><span id="boss-seals" role="img"><i></i><i></i><i></i></span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
  <div id="notice" role="status"></div>
- <div id="level-toast" role="status"><small id="level-toast-overline"></small><strong id="level-toast-name"></strong><p id="level-toast-description"></p></div>
- <div id="first-hint"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>SHIFT</kbd> DASH</span><span><kbd>RMB</kbd> WIND / RELEASE</span></div>
+ <div id="level-toast" role="status"><small id="level-toast-overline"></small><strong id="level-toast-name"></strong></div>
  <div id="lash-indicator"><span id="lash-label">WINDING</span><div><i id="lash-fill"></i></div></div>
 </div>
 <div id="damage-vignette"></div><div id="game-flash"></div>
