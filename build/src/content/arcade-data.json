@@ -15455,9 +15455,9 @@
       ],
       "kind": "game",
       "firstDate": "2026-11-28T11:09:07.415851+00:00",
-      "lastDate": "2026-12-04T18:57:43Z",
+      "lastDate": "2026-12-04T20:16:40Z",
       "featured": false,
-      "preferredId": "website-grand-ruin-four-realms-20261204",
+      "preferredId": "website-grand-ruin-impact-20261204",
       "versions": [
         {
           "id": "website-grand-ruin-20261130",
@@ -15601,6 +15601,37 @@
           "sourceScreenshotEvidence": {
             "caption": "Scarlet faces the Sovereign in the Broken Orbit.",
             "freshCapture": true,
+            "screenshotSha256": "8b5cfb2c7ab7ac8bb29ef692ad6726359824f0ed3d8fc4ad2bf3d9baa6ac4a3f"
+          }
+        },
+        {
+          "id": "website-grand-ruin-impact-20261204",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "6.0.1",
+          "date": "2026-12-04T20:16:40Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
+            "Hold and release the right mouse button or E to lash. Escape or P pauses and shows the weapon build.",
+            "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
+          ],
+          "bytes": 23165345,
+          "runtimeFileCount": 12,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "dbf61e3f10a9adbebc8295ccb88cfd100bbe8b2c46229b16d9ce227228110e4f",
+          "entrySha256": "fe90690be9081796addd6f564563e5403343a8ceb95cd36e1efb0a912a4d9d3a",
+          "qaNote": "Verified chain impacts and exposed-hit feedback in local combat. Rendered the audio at game mix levels and checked a dense boss mix for clipping.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 26938674,
+            "sha256": "dbf61e3f10a9adbebc8295ccb88cfd100bbe8b2c46229b16d9ce227228110e4f"
+          },
+          "sourceScreenshotEvidence": {
+            "caption": "Scarlet faces the Sovereign in the Broken Orbit.",
+            "freshCapture": false,
             "screenshotSha256": "8b5cfb2c7ab7ac8bb29ef692ad6726359824f0ed3d8fc4ad2bf3d9baa6ac4a3f"
           }
         }
