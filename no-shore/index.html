@@ -22,7 +22,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
   html, body { margin: 0; height: 100%; background: #021018; overflow: hidden; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
   #veil { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     color: #e6f4f8; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; pointer-events: none;
     transition: opacity 3s ease; user-select: none; background: radial-gradient(ellipse at 50% 0%, #0d4a63 0%, #04202f 45%, #010a10 100%); }
@@ -37,12 +37,18 @@
   #veil.clear { background: transparent; }
   #veil.gone { opacity: 0; }
   #pause { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; color: #e2f0f4;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: rgba(1,10,16,0.55); pointer-events: none; user-select: none; }
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: radial-gradient(ellipse at 50% 55%, rgba(1,10,16,0.8) 0%, rgba(1,10,16,0.66) 70%, rgba(1,10,16,0.55) 100%); pointer-events: none; user-select: none; }
   #pause.on { display: flex; }
   #pause .word { font-size: 13px; letter-spacing: 0.5em; padding-left: 0.5em; }
   #pause .count { margin-top: 1.6em; font-size: 13px; letter-spacing: 0.4em; padding-left: 0.4em; opacity: 0.7; min-height: 1em; }
-  #pause .wall { margin-top: 2.2em; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: min(1100px, 92vw); max-height: 62vh; overflow: hidden; }
-  #pause .wall img { width: 128px; height: 72px; object-fit: cover; opacity: 0.92; border-radius: 2px; }
+  #pause .wall { margin-top: 1.8em; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: min(1100px, 92vw); max-height: 58px; overflow: hidden; }
+  #pause .wall img { width: 96px; height: 54px; object-fit: cover; opacity: 0.85; border-radius: 2px; }
+  #book { margin-top: 1.9em; display: flex; flex-direction: column; gap: 16px; max-width: min(1340px, 96vw); }
+  #book .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+  #book .card { width: 92px; display: flex; flex-direction: column; align-items: center; }
+  #book canvas { width: 92px; height: 52px; display: block; }
+  #book .n { font-size: 11px; font-weight: 300; line-height: 1.2; letter-spacing: 0.04em; margin-top: 3px; min-height: 2.4em; text-align: center; opacity: 0.9; }
+  #book .m { font-size: 10px; font-weight: 300; letter-spacing: 0.1em; opacity: 0.5; min-height: 1.2em; }
   #err { position: fixed; left: 12px; bottom: 12px; right: 12px; color: #f88; font: 12px/1.4 Consolas, monospace;
     white-space: pre-wrap; pointer-events: none; }
   #depth { position: fixed; left: 0; right: 0; bottom: 34px; text-align: center; color: #d8eef4; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -55,7 +61,7 @@
 <body>
 <canvas id="c"></canvas>
 <div id="veil"><h1>NO SHORE</h1><div class="bar"><i></i></div><div class="sub">click</div></div>
-<div id="pause"><div class="word">paused</div><div class="count"></div><div class="wall"></div></div>
+<div id="pause"><div class="word">paused</div><div class="count"></div><div id="book"></div><div class="wall"></div></div>
 <div id="depth"></div><div id="dot"></div>
 <div id="fps"></div>
 <div id="err"></div>
@@ -6953,6 +6959,8 @@ const Render = {
     gl.enable(gl.DEPTH_TEST); gl.depthMask(false);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (!above) Fauna.drawTransparent();
+    Boat.drawGlass();
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     Particles.draw();
     if (!above) {
       gl.useProgram(this.progSnow.p); this.bindCommon(this.progSnow);
@@ -7030,6 +7038,7 @@ const Input = {
       const n = { Digit1: 1, Digit2: 2, Digit3: 3, Numpad1: 1, Numpad2: 2, Numpad3: 3 }[e.code];
       if (n && this.locked) Tools.select(n);
       if (Player.mode === 'boat' && this.locked && ['KeyE', 'KeyC', 'ControlLeft', 'ControlRight'].includes(e.code)) Boat.leave();
+      if (Player.mode === 'boat' && this.locked && e.code === 'KeyV') Boat.toggleView();
       if (['Space', 'ControlLeft', 'Tab', 'KeyS', 'KeyW', 'Digit1', 'Digit2', 'Digit3'].includes(e.code) && this.locked) e.preventDefault();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
@@ -7246,9 +7255,19 @@ vec3 srgb(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }
 void main() {
 #ifdef SHADOW
   o = vec4(1.0);
+#elif defined(GLASS)
+  // clear glass: the sky and the sun mirrored in it at a slant, a faint tint; through it, what is behind
+  vec3 N = normalize(vN), V = normalize(vP - uCam.xyz);
+  if (dot(N, V) > 0.0) N = -N;
+  float F = 0.03 + 0.97 * pow(1.0 - clamp(dot(-V, N), 0.0, 1.0), 5.0);
+  vec3 R = reflect(V, N);
+  vec3 env = R.y > -0.02 ? skyAbove(R) : vec3(0.012, 0.05, 0.07) * uSunAir.w * 2.0;
+  float sun = pow(max(dot(R, uSunAir.xyz), 0.0), 900.0) * 40.0 * smoothstep(-0.05, 0.05, uSunAir.y);
+  float a = clamp(0.06 + F * 0.9, 0.0, 1.0);
+  o = vec4((env * 0.6 + uSunCol.rgb * sun) * F + vec3(0.004, 0.009, 0.008), a);
 #else
   int mat = int(vExt.w * 255.0 + 0.5);
-  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+  vec3 N = normalize(vN); { vec3 Ng = cross(dFdx(vP), dFdy(vP)); if (dot(N, Ng) < 0.0) N = -N; }   // the side you see (the meshes are placed with a mirrored frame, so their winding can't say)
   vec3 V = normalize(vP - uCam.xyz);
   vec3 alb = srgb(vCol.rgb);
   float ao = vCol.a, gloss = vExt.r, glow = vExt.g, metal = 0.0, F0 = 0.04;
@@ -7320,6 +7339,7 @@ const Prop = {
   init() {
     this.prog = Render.P('prop', GL_COMMON + VS_PROP, GL_COMMON + FS_PROP);
     this.progS = Render.P('propS', GL_COMMON + VS_PROP, GL_COMMON + FS_PROP, '#define SHADOW\n');
+    this.progG = Render.P('propG', GL_COMMON + VS_PROP, GL_COMMON + FS_PROP, '#define GLASS\n');
     this.model = new Float32Array(16);
   },
   upload(mb) {
@@ -7371,15 +7391,26 @@ function roundBox(mb, cx, cy, cz, sx, sy, sz, pw, at, sub = 3) {
 // quite easily and smoothly". A little varnished runabout: mahogany planked topsides and deck, a navy bottom under a
 // white boot stripe, a teak cockpit with cream seats, chrome rails and a windshield, a pennant at the stern.
 // It waits on the surface above the start. Swim up to it at the surface and you are aboard; C (or Ctrl, or E) and you
-// are over the side. W and S throttle and brake, A and D steer, Shift opens it right up; the mouse looks round it.
+// are over the side. W and S throttle and brake, A and D steer, Shift opens it right up; the mouse looks round.
 // Come up anywhere far from it and after a moment it comes to find you.
+// On 4 Dec 2026 Alex: "You should be able to drive the boat in first person. there is no one in the boat when you're
+// operating it, and it looks odd." So you sit at the wheel in a black wetsuit and hood, mask pushed up, gloved hands on
+// the rim, and the wheel turns as you steer. From the seat the mouse turns your head; the wheel (or V) takes you out
+// to the chase camera behind, where you can see yourself driving, and back in.
 const Boat = {
   pos: [5, 0, 6], yaw: 0.9, speed: 0, slip: 0, yawRate: 0, throttle: 0, steer: 0, rpm: 0, running: false, on: false, ready: false,
   vy: 0, pitch: 0, roll: 0, vp: 0, vr: 0, camYaw: 0, camPitch: -0.16, camDist: 7.5, idleLook: 0, fetch: false, surfacedAt: -1,
   wakeL: [], spray: 0, lastHit: 0, enterT: -9, camFrom: null,
+  fp: true, fpK: 1, fpYaw: 0, fpPitch: -0.12, cc: null, fovExtra: 0,
   init() {
     this.mesh = Prop.upload(buildBoat());
-    this.model = new Float32Array(16);
+    this.mWheel = Prop.upload(buildWheel());
+    this.mGlass = Prop.upload(buildGlass());
+    this.mBody = Prop.upload(buildDriver(false));
+    this.mHead = Prop.upload(buildDriver(true));
+    this.mUpper = Prop.upload(buildUpperArm());
+    this.mFore = Prop.upload(buildForearm());
+    this.model = new Float32Array(16); this.tmp = new Float32Array(16);
     // the wake: a strip on the water behind the stern and the two arms of the bow wave
     this.wakeProg = Render.P('wake', GL_COMMON + VS_WAKE, GL_COMMON + FS_WAKE);
     this.wakeVao = gl.createVertexArray(); gl.bindVertexArray(this.wakeVao);
@@ -7405,15 +7436,22 @@ const Boat = {
   board() {
     this.on = true; this.running = true; this.fetch = false; this.enterT = Game.t;
     this.camFrom = { p: Player.cam.slice(), l: Player.camLook.slice() };
-    this.camYaw = 0; this.camPitch = -0.16;
+    this.camYaw = 0; this.camPitch = -0.16; this.fpYaw = 0; this.fpPitch = -0.12; this.fpK = this.fp ? 1 : 0; this.cc = null;
     Player.mode = 'boat'; Player.vel = [0, 0, 0];
     Tools.stow();
     Audio2.event('splash', { k: 0.5 }); Audio2.event('thud', { k: 0.4 });
   },
   // over the side: into the water beside the cockpit, facing the way the boat does
+  // the wheel: out from the seat to the chase camera, further out, back in, and into the seat again
+  zoom(dir) {
+    if (this.fp) { if (dir > 0) { this.fp = false; this.camDist = 5; } return; }
+    if (dir < 0 && this.camDist <= 5.01) { this.fp = true; this.fpYaw = 0; this.fpPitch = -0.12; return; }
+    this.camDist = clamp(this.camDist + dir * 1.2, 5, 18);
+  },
+  toggleView() { this.fp = !this.fp; if (this.fp) { this.fpYaw = 0; this.fpPitch = -0.12; } else this.camDist = Math.max(this.camDist, 6.5); },
   leave() {
     const r = this.right(), f = this.fwd();
-    const side = Math.sin(this.camYaw) > 0 ? -1 : 1;
+    const side = Math.sin(this.fp ? this.fpYaw : this.camYaw) > 0 ? -1 : 1;
     Player.pos = [this.pos[0] + r[0] * side * 2.0 - f[0] * 0.4, Sea.height(this.pos[0], this.pos[2], Game.t) - 0.3, this.pos[2] + r[2] * side * 2.0 - f[2] * 0.4];
     Player.vel = [r[0] * side * 1.2 + f[0] * this.speed * 0.3, -0.4, r[2] * side * 1.2 + f[2] * this.speed * 0.3];
     Player.yaw = this.yaw + this.camYaw; Player.pitch = -0.15;
@@ -7493,39 +7531,55 @@ const Boat = {
     this.wake(dt, sp);
     if (this.on) this.camera(dt);
   },
-  // the chase camera: behind and above, the mouse turns it round the boat; it settles back behind when you drive
+  // the camera: in the seat at the wheel, or behind and above (the mouse turns your head, or the camera round the
+  // boat); either settles back to look ahead when you drive; the wheel or V goes between them, in a short glide
   camera(dt) {
     const sens = 0.0021;
     const mx = Input.dx * sens, my = Input.dy * sens; Input.dx = 0; Input.dy = 0;
-    this.camYaw -= mx; this.camPitch = clamp(this.camPitch - my, -1.1, 0.5);
+    if (this.fp) { this.fpYaw = clamp(this.fpYaw - mx, -2.6, 2.6); this.fpPitch = clamp(this.fpPitch - my, -1.25, 1.0); }
+    else { this.camYaw -= mx; this.camPitch = clamp(this.camPitch - my, -1.1, 0.5); }
     if (Math.abs(mx) + Math.abs(my) > 1e-4) this.idleLook = 0; else this.idleLook += dt;
     if (this.idleLook > 1.6 && Math.abs(this.throttle) > 0.1) {
       let a = this.camYaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; this.camYaw = a;
-      this.camYaw += (0 - this.camYaw) * (1 - Math.exp(-dt * 1.1));
-      this.camPitch += (-0.16 - this.camPitch) * (1 - Math.exp(-dt * 0.8));
+      const k1 = 1 - Math.exp(-dt * 1.1), k2 = 1 - Math.exp(-dt * 0.8);
+      this.camYaw += (0 - this.camYaw) * k1; this.camPitch += (-0.16 - this.camPitch) * k2;
+      this.fpYaw += (0 - this.fpYaw) * k1; this.fpPitch += (-0.12 - this.fpPitch) * k2;
     }
+    this.fpK += ((this.fp ? 1 : 0) - this.fpK) * (1 - Math.exp(-dt * 5));
+    const sp = Math.abs(this.speed);
+    // behind and above
     const a = this.yaw + this.camYaw, cp = Math.cos(this.camPitch);
     const look = [-Math.sin(a) * cp, Math.sin(this.camPitch), -Math.cos(a) * cp];
-    const sp = Math.abs(this.speed);
     const dist = this.camDist + sp * 0.12;
     const tgt = [this.pos[0], this.pos[1] + 1.25, this.pos[2]];
     const want = [tgt[0] - look[0] * dist, tgt[1] - look[1] * dist + 0.55, tgt[2] - look[2] * dist];
     const hw = Sea.height(want[0], want[2], Game.t);
     if (want[1] < hw + 0.6) want[1] = hw + 0.6;
-    // a short ease from the swimmer's eye into the chase position
-    const k = smooth(0, 0.9, Game.t - this.enterT);
-    const cam = Player.cam, sh = (this.shake || 0); this.shake = sh * Math.exp(-dt * 6);
+    if (!this.cc) this.cc = want.slice();
     const lag = 1 - Math.exp(-dt * 7);
-    if (!this.camInit || k < 1) { for (let i = 0; i < 3; i++) cam[i] = this.camFrom ? lerp(this.camFrom.p[i], want[i], k) : want[i]; this.camInit = k >= 1; }
-    else for (let i = 0; i < 3; i++) cam[i] += (want[i] - cam[i]) * lag;
-    cam[1] += Math.sin(Game.t * 47) * sh * 0.05;
-    const lk = [tgt[0] + this.fwd()[0] * 2 - cam[0], tgt[1] - cam[1] - 0.2, tgt[2] + this.fwd()[2] * 2 - cam[2]];
-    const ll = Math.hypot(...lk) || 1;
-    Player.camLook = this.camFrom && k < 1 ? [lerp(this.camFrom.l[0], lk[0] / ll, k), lerp(this.camFrom.l[1], lk[1] / ll, k), lerp(this.camFrom.l[2], lk[2] / ll, k)] : [lk[0] / ll, lk[1] / ll, lk[2] / ll];
+    for (let i = 0; i < 3; i++) this.cc[i] += (want[i] - this.cc[i]) * lag;
+    const fw = this.fwd();
+    const lc = [tgt[0] + fw[0] * 2 - this.cc[0], tgt[1] - this.cc[1] - 0.2, tgt[2] + fw[2] * 2 - this.cc[2]], lcl = Math.hypot(...lc) || 1;
+    // in the seat: your eye, turning with the boat (its roll only partly: you hold your head level)
+    const B = this.basis(0.55), E = DRIVER.eye;
+    const eye = [0, 1, 2].map((i) => this.pos[i] + B.r[i] * E[0] + B.u[i] * E[1] + B.f[i] * E[2]);
+    const fy = this.fpYaw, fpp = this.fpPitch, lx = -Math.sin(fy) * Math.cos(fpp), ly = Math.sin(fpp), lz = Math.cos(fy) * Math.cos(fpp);
+    const lf = [0, 1, 2].map((i) => B.r[i] * lx + B.u[i] * ly + B.f[i] * lz);
+    // between the two
+    const k = this.fpK * this.fpK * (3 - 2 * this.fpK);
+    const camT = [0, 1, 2].map((i) => lerp(this.cc[i], eye[i], k));
+    let lt = [0, 1, 2].map((i) => lerp(lc[i] / lcl, lf[i], k)); const ltl = Math.hypot(...lt) || 1; lt = lt.map((v) => v / ltl);
+    // a short ease from the swimmer's eye on climbing in
+    const ke = smooth(0, 0.9, Game.t - this.enterT);
+    const cam = Player.cam, sh = (this.shake || 0); this.shake = sh * Math.exp(-dt * 6);
+    for (let i = 0; i < 3; i++) cam[i] = this.camFrom && ke < 1 ? lerp(this.camFrom.p[i], camT[i], ke) : camT[i];
+    cam[1] += Math.sin(Game.t * 47) * sh * (0.05 - 0.03 * k);
+    Player.camLook = this.camFrom && ke < 1 ? (() => { const v = [0, 1, 2].map((i) => lerp(this.camFrom.l[i], lt[i], ke)); const l = Math.hypot(...v) || 1; return v.map((x) => x / l); })() : lt;
     Player.look = Player.camLook;
     Player.pos[0] = this.pos[0]; Player.pos[1] = this.pos[1] + 0.6; Player.pos[2] = this.pos[2];
     Player.speed = sp; Player.yaw = Math.atan2(-Player.camLook[0], -Player.camLook[2]); Player.pitch = Math.asin(clamp(Player.camLook[1], -1, 1));
     Player.fovK += (smooth(6, 25, sp) - Player.fovK) * (1 - Math.exp(-dt * 2));
+    this.fovExtra = 8 * k;
   },
   // the wake: where the stern has been (a widening, fading strip), and the bow wave's two arms
   wake(dt, sp) {
@@ -7590,24 +7644,75 @@ const Boat = {
     for (const [s0, c] of strips) gl.drawArrays(gl.TRIANGLE_STRIP, s0, c);
     gl.bindVertexArray(null);
   },
-  matrix() {
+  // the boat's axes in the world (right, up, forward): pitched about its beam, then rolled about its length (by k of
+  // its roll: the driver's head holds itself a little more level than the hull)
+  basis(k = 1) {
     const f = this.fwd(), r = this.right();
-    // pitch about the boat's right axis, then roll about its length
-    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), cr = Math.cos(this.roll), sr = Math.sin(this.roll);
-    let F = [f[0] * cp, sp, f[2] * cp], U = [-f[0] * sp, cp, -f[2] * sp], R = r.slice();
-    const U2 = [U[0] * cr + R[0] * sr, U[1] * cr + R[1] * sr, U[2] * cr + R[2] * sr], R2 = [R[0] * cr - U[0] * sr, R[1] * cr - U[1] * sr, R[2] * cr - U[2] * sr];
-    return Prop.basis(this.model, this.pos, R2, U2, F);
+    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), cr = Math.cos(this.roll * k), sr = Math.sin(this.roll * k);
+    const F = [f[0] * cp, sp, f[2] * cp], U = [-f[0] * sp, cp, -f[2] * sp], R = r.slice();
+    return { r: [R[0] * cr - U[0] * sr, R[1] * cr - U[1] * sr, R[2] * cr - U[2] * sr], u: [U[0] * cr + R[0] * sr, U[1] * cr + R[1] * sr, U[2] * cr + R[2] * sr], f: F };
   },
+  matrix() { const B = this.basis(1); return Prop.basis(this.model, this.pos, B.r, B.u, B.f); },
+  // a thing in the boat's own frame (p, and its axes r u f in that frame) placed in the world
+  local(p, r, u, f) { Prop.basis(this.tmp, p, r, u, f); return M4.mul(new Float32Array(16), this.model, this.tmp); },
   draw(shadow) {
     if (!this.ready) return;
     const c = Player.cam;
     if (Math.hypot(this.pos[0] - c[0], this.pos[2] - c[2]) > 700) return;
     if (!shadow && !sphereInFrustum(Render.planes, this.pos[0], this.pos[1], this.pos[2], 4)) return;
-    const prog = Prop.begin(shadow);
-    Prop.draw(prog, this.mesh, this.matrix(), [Game.t, 0.4 + Math.abs(this.speed) / 15, 0, 0], [0, 1, 0, 0]);
+    const prog = Prop.begin(shadow), anim = [Game.t, 0.4 + Math.abs(this.speed) / 15, 0, 0], night = [0, 1, 0, 0];
+    Prop.draw(prog, this.mesh, this.matrix(), anim, night);
+    // the wheel, turned as you steer
+    const W = DRIVER.wheel, ang = -this.steer * 1.6, ca = Math.cos(ang), sa = Math.sin(ang);
+    const X = [1, 0, 0], Y = [0, Math.cos(W.tilt), Math.sin(W.tilt)], Z = [0, -Math.sin(W.tilt), Math.cos(W.tilt)];
+    const X2 = [0, 1, 2].map((i) => X[i] * ca + Y[i] * sa), Y2 = [0, 1, 2].map((i) => -X[i] * sa + Y[i] * ca);
+    Prop.draw(prog, this.mWheel, this.local(W.c, X2, Y2, Z), anim, night);
+    // you, at it
+    if (Player.mode === 'boat') {
+      Prop.draw(prog, this.mBody, this.model, anim, night);
+      if (this.fpK < 0.6 || shadow) Prop.draw(prog, this.mHead, this.model, anim, night);
+      for (const side of [-1, 1]) {
+        const ga = side < 0 ? Math.PI * 0.83 : Math.PI * 0.17;   // ten to two
+        const grip = [0, 1, 2].map((i) => W.c[i] + (X2[i] * Math.cos(ga) + Y2[i] * Math.sin(ga)) * W.R);
+        const S = [DRIVER.eye[0] + side * 0.19, DRIVER.shoulderY, DRIVER.shoulderZ];
+        const E = elbowAt(S, grip, 0.29, 0.3, [side * 0.35, -0.3, -0.05]);
+        Prop.draw(prog, this.mUpper, this.local(...limbAxes(S, E, [side, 0, 0])), anim, night);
+        const out = [0, 1, 2].map((i) => grip[i] - W.c[i]);
+        Prop.draw(prog, this.mFore, this.local(...limbAxes(E, grip, out)), anim, night);
+      }
+    }
     Prop.end();
   },
+  // the windshield, see-through: drawn after the water with the other clear things
+  drawGlass() {
+    if (!this.ready || !Prop.progG) return;
+    const c = Player.cam;
+    if (Math.hypot(this.pos[0] - c[0], this.pos[2] - c[2]) > 400 || !sphereInFrustum(Render.planes, this.pos[0], this.pos[1], this.pos[2], 4)) return;
+    const prog = Prop.progG;
+    gl.useProgram(prog.p); Render.bindCommon(prog); gl.disable(gl.CULL_FACE);
+    Prop.draw(prog, this.mGlass, this.model, [Game.t, 0, 0, 0], [0, 0, 0, 0]);
+  },
 };
+// where the driver sits (port side of the front bench), in the boat's frame: the eye, the shoulders, the wheel
+const DRIVER = { eye: [-0.45, 1.17, -0.12], shoulderY: 0.97, shoulderZ: -0.23, wheel: { c: [-0.45, 0.76, 0.28], R: 0.19, tilt: 0.42 } };
+// an arm's elbow: shoulder S, hand T, bone lengths a and b, bending toward `pole` (a direction from the shoulder)
+function elbowAt(S, T, a, b, pole) {
+  const d = [T[0] - S[0], T[1] - S[1], T[2] - S[2]], L0 = Math.hypot(...d) || 1e-3, dn = d.map((v) => v / L0);
+  const L = clamp(L0, Math.abs(a - b) + 0.01, a + b - 0.004);
+  const x = (a * a - b * b + L * L) / (2 * L), h = Math.sqrt(Math.max(0, a * a - x * x));
+  const pd = pole[0] * dn[0] + pole[1] * dn[1] + pole[2] * dn[2];
+  let pp = [pole[0] - dn[0] * pd, pole[1] - dn[1] * pd, pole[2] - dn[2] * pd]; const pl = Math.hypot(...pp) || 1; pp = pp.map((v) => v / pl);
+  return [S[0] + dn[0] * x + pp[0] * h, S[1] + dn[1] * x + pp[1] * h, S[2] + dn[2] * x + pp[2] * h];
+}
+// axes for a limb from A to B (forward along it), its up as near to `up` as it can be: [A, right, up, forward]
+function limbAxes(A, B, up) {
+  const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], l = Math.hypot(...d) || 1, f = d.map((v) => v / l);
+  const ud = up[0] * f[0] + up[1] * f[1] + up[2] * f[2];
+  let u = [up[0] - f[0] * ud, up[1] - f[1] * ud, up[2] - f[2] * ud]; const ul = Math.hypot(...u);
+  u = ul > 1e-4 ? u.map((v) => v / ul) : (Math.abs(f[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]);
+  const r = [u[1] * f[2] - u[2] * f[1], u[2] * f[0] - u[0] * f[2], u[0] * f[1] - u[1] * f[0]];
+  return [A, r, u, f];
+}
 // half the boat's beam at the sheer, s from the transom (0) to the stem (1)
 function boatBeam(s) { return s < 0.38 ? 0.9 + 0.1 * smooth(0, 0.38, s) : 1.0 - Math.pow((s - 0.38) / 0.62, 1.85); }
 function buildBoat() {
@@ -7617,7 +7722,7 @@ function buildBoat() {
   const K = (s) => -0.33 + 1.1 * Math.pow(smooth(0.66, 1.0, s), 1.6);
   const Bc = (s) => B(s) * 0.84;
   const Kc = (s) => Math.min(K(s) + Bc(s) * lerp(0.27, 0.62, s), Hs(s) - 0.12);
-  const HULL = PA(0.7, 0.33, 0.15, 12, 0.7), WOOD = PA(0.7, 0.33, 0.15, 0, 0.7), DECK = PA(0.8, 0.52, 0.27, 7, 0.42);
+  const HULL = PA(0.7, 0.33, 0.15, 12, 0.7), WOOD = PA(0.7, 0.33, 0.15, 0, 0.7), DECK = PA(0.68, 0.4, 0.2, 7, 0.45);
   const CREAM = PA(0.93, 0.9, 0.82, 4, 0.25), PANEL = PA(0.9, 0.87, 0.79, 1, 0.3), CHROME = PA(0.93, 0.94, 0.96, 2, 0.95);
   const GLASS = PA(0.55, 0.72, 0.72, 3, 0.98), TEAK = PA(0.62, 0.42, 0.24, 11, 0.35), DARK = PA(0.08, 0.08, 0.09, 5, 0.35);
   // a surface on a grid of points (rows of columns) with normals from its own slopes
@@ -7672,9 +7777,9 @@ function buildBoat() {
   panel(16, 8, (u, v) => { const s = 0.14 + 0.46 * u, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl, Z(s)]; }, TEAK);
   panel(1, 8, (u, v) => { const s = 0.14, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl + (Hs(s) + 0.03 - fl) * u, Z(s) + 0.001]; }, PANEL);
   panel(1, 8, (u, v) => { const s = 0.6, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl + (Hs(s) + 0.03 - fl) * u, Z(s) - 0.001]; }, WOOD, true);
-  for (const gx of [-0.55, -0.32, 0.32]) {
-    mb.tube([{ x: gx, y: Hs(0.6) - 0.17, z: Z(0.6) - 0.003 }, { x: gx, y: Hs(0.6) - 0.17, z: Z(0.6) - 0.03 }], 16, () => CHROME, { capTip: true });
-    mb.blob(gx, Hs(0.6) - 0.17, Z(0.6) - 0.031, 0.045, 0.045, 0.004, 2, null, () => PA(0.96, 0.95, 0.9, 1, 0.8));
+  for (const gx of [-0.62, -0.28, 0.32]) {
+    mb.tube([{ x: gx, y: Hs(0.6) - 0.09, z: Z(0.6) - 0.003, r: 0.05 }, { x: gx, y: Hs(0.6) - 0.09, z: Z(0.6) - 0.03, r: 0.05 }], 16, () => CHROME, { capTip: true });
+    mb.blob(gx, Hs(0.6) - 0.09, Z(0.6) - 0.031, 0.045, 0.045, 0.004, 2, null, () => PA(0.96, 0.95, 0.9, 1, 0.8));
   }
   // the seats: a bench aft against the engine and one forward at the wheel, buttoned cream, with backs
   const bench = (s0, s1, back) => {
@@ -7684,19 +7789,14 @@ function buildBoat() {
   };
   bench(0.155, 0.26, Z(0.15) + 0.07);
   bench(0.41, 0.51, Z(0.405) + 0.07);
-  // the wheel, on the port side of the front bench, raked back toward the driver
+  // the wheel's column, from the dash up to its hub (the wheel itself turns: buildWheel)
   {
-    const cx = -0.45, cy = Hs(0.6) + 0.02, cz = Z(0.6) - 0.22, R = 0.2, tilt = 0.45, ring = [];
-    const at = (a, r) => { const lx = Math.cos(a) * r, ly = Math.sin(a) * r; return { x: cx + lx, y: cy + ly * Math.cos(tilt), z: cz - ly * Math.sin(tilt) - 0.0 }; };
-    for (let i = 0; i <= 36; i++) { const p = at(i / 36 * TAU, R); ring.push({ x: p.x, y: p.y, z: p.z, r: 0.016 }); }
-    mb.tube(ring, 8, () => PA(0.94, 0.92, 0.86, 1, 0.7));
-    for (let k = 0; k < 3; k++) { const p = at(k / 3 * TAU + 1.57, R); mb.tube([{ x: cx, y: cy, z: cz, r: 0.01 }, { x: p.x, y: p.y, z: p.z, r: 0.008 }], 6, () => CHROME); }
-    mb.tube([{ x: cx, y: cy, z: cz, r: 0.025 }, { x: cx, y: cy - 0.12, z: Z(0.6) - 0.005, r: 0.03 }], 10, () => CHROME);
+    const W = DRIVER.wheel, t = W.tilt, c = W.c, L = (Z(0.6) - 0.005 - c[2]) / Math.cos(t);
+    mb.tube([{ x: c[0], y: c[1] - 0.02 * Math.sin(t), z: c[2] + 0.02 * Math.cos(t), r: 0.026 }, { x: c[0], y: c[1] - L * Math.sin(t), z: c[2] + L * Math.cos(t), r: 0.032 }], 12, () => CHROME);
   }
-  // the windshield: one curved pane, raked back, in a chrome frame
+  // the windshield's chrome frame (the glass is its own, drawn see-through: buildGlass)
   {
     const s = 0.62, b = B(s) * 0.93, base = Hs(s) + 0.035, h = 0.33, rake = 0.17, z0 = Z(s);
-    panel(20, 1, (u, v) => { const x = (u * 2 - 1) * b, w = Math.pow(Math.abs(x / b), 2); return [x, base + h * v, z0 - 0.16 * w - rake * v]; }, GLASS);
     const top = []; for (let i = 0; i <= 20; i++) { const x = (i / 20 * 2 - 1) * b, w = Math.pow(Math.abs(x / b), 2); top.push({ x, y: base + h, z: z0 - 0.16 * w - rake, r: 0.014 }); }
     mb.tube(top, 6, () => CHROME);
     for (const sx of [-1, 1]) mb.tube([{ x: sx * b, y: base, z: z0 - 0.16, r: 0.016 }, { x: sx * b, y: base + h, z: z0 - 0.16 - rake, r: 0.014 }], 6, () => CHROME);
@@ -7712,14 +7812,91 @@ function buildBoat() {
   }
   return mb;
 }
+// the wheel, in its own frame: the rim in the x-y plane round the hub, the column going off along +z (it turns)
+function buildWheel() {
+  const mb = new MB(), R = DRIVER.wheel.R, IVORY = PA(0.42, 0.19, 0.08, 1, 0.6), CHROME = PA(0.93, 0.94, 0.96, 2, 0.95);
+  const ring = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU; ring.push({ x: Math.cos(a) * R, y: Math.sin(a) * R, z: 0, r: 0.017 }); }
+  mb.tube(ring, 10, () => IVORY);   // (a varnished wooden rim)
+  for (const a of [Math.PI / 2, Math.PI * 7 / 6, Math.PI * 11 / 6]) mb.tube([{ x: 0, y: 0, z: 0.01, r: 0.011 }, { x: Math.cos(a) * R * 0.55, y: Math.sin(a) * R * 0.55, z: -0.012, r: 0.009 }, { x: Math.cos(a) * R, y: Math.sin(a) * R, z: 0, r: 0.008 }], 6, () => CHROME);
+  mb.blob(0, 0, 0.0, 0.036, 0.036, 0.03, 2, null, () => CHROME);
+  mb.blob(0, 0, -0.026, 0.02, 0.02, 0.008, 2, null, () => PA(0.55, 0.08, 0.06, 1, 0.8));
+  return mb;
+}
+// the windshield's pane: the same curve the frame follows
+function buildGlass() {
+  const mb = new MB(), s = 0.62, b = boatBeam(s) * 0.93, base = 0.5 + 0.32 * s * s + 0.035, h = 0.33, rake = 0.17, z0 = -3 + 6 * s, G = PA(0.6, 0.75, 0.75, 3, 0.98);
+  const nu = 24, P = (u, v) => { const x = (u * 2 - 1) * b, w = Math.pow(Math.abs(x / b), 2); return [x, base + h * v, z0 - 0.16 * w - rake * v]; };
+  const base0 = mb.count;
+  for (let j = 0; j <= 1; j++) for (let i = 0; i <= nu; i++) {
+    const p = P(i / nu, j), a = P(Math.min(1, i / nu + 0.01), j), c = P(Math.max(0, i / nu - 0.01), j), up = P(i / nu, 1), dn = P(i / nu, 0);
+    const ux = a[0] - c[0], uz = a[2] - c[2], vy = up[1] - dn[1], vz = up[2] - dn[2];
+    const n = [uz * vy, -ux * vz, -ux * vy], l = Math.hypot(...n) || 1;   // (u x v, with u along the pane's width and v up it)
+    mb.v(p[0], p[1], p[2], n[0] / l, n[1] / l, n[2] / l, G.c, G.e, i / nu, j);
+  }
+  for (let i = 0; i < nu; i++) { const a = base0 + i; mb.quad(a, a + 1, a + nu + 2, a + nu + 1); }
+  return mb;
+}
+// you, at the wheel, in the boat's frame: a black wetsuit with teal shoulders, a hood, the mask pushed up on it. The head
+// (and neck) are their own so the seat's camera can leave them out.
+const SUIT = PA(0.05, 0.053, 0.06, 5, 0.32), TEAL = PA(0.07, 0.42, 0.5, 5, 0.35), GLOVE = PA(0.07, 0.07, 0.075, 5, 0.22);
+function buildDriver(head) {
+  const mb = new MB(), X = DRIVER.eye[0];
+  if (head) {
+    const SKIN = PA(0.8, 0.6, 0.47, 1, 0.18), FRAME = PA(0.05, 0.05, 0.055, 5, 0.5), LENS = PA(0.25, 0.32, 0.36, 3, 0.95);
+    mb.tube([{ x: X, y: 0.99, z: -0.235, r: 0.056 }, { x: X, y: 1.09, z: -0.21, r: 0.054 }], 12, () => SUIT);
+    mb.blob(X, 1.175, -0.2, 0.1, 0.12, 0.115, 3, null, () => SUIT);
+    mb.blob(X, 1.155, -0.115, 0.064, 0.08, 0.045, 3, null, () => SKIN);
+    roundBox(mb, X, 1.245, -0.1, 0.077, 0.031, 0.03, 4, FRAME);
+    roundBox(mb, X, 1.245, -0.072, 0.067, 0.022, 0.006, 4, LENS);
+    const strap = []; for (let i = 0; i <= 24; i++) { const a = Math.PI / 2 + 0.6 + i / 24 * (TAU - 1.2); strap.push({ x: X + Math.cos(a) * 0.104, y: 1.245, z: -0.2 + Math.sin(a) * 0.12, r: 0.009 }); }
+    mb.tube(strap, 6, () => FRAME);
+    return mb;
+  }
+  mb.blob(X, 0.49, -0.31, 0.16, 0.1, 0.14, 2, null, () => SUIT);
+  mb.blob(X, 0.65, -0.29, 0.148, 0.15, 0.112, 2, null, () => SUIT);
+  mb.blob(X, 0.84, -0.25, 0.18, 0.165, 0.118, 3, null, (V) => V[1] > 0.62 ? TEAL : SUIT);
+  for (const side of [-1, 1]) {
+    mb.blob(X + side * 0.175, 0.965, -0.24, 0.068, 0.07, 0.07, 2, null, () => TEAL);
+    mb.tube([{ x: X + side * 0.085, y: 0.47, z: -0.3, r: 0.078 }, { x: X + side * 0.11, y: 0.5, z: 0.1, r: 0.066 }], 12, () => SUIT);
+    mb.blob(X + side * 0.11, 0.5, 0.11, 0.066, 0.066, 0.066, 2, null, () => SUIT);
+    mb.tube([{ x: X + side * 0.11, y: 0.49, z: 0.12, r: 0.06 }, { x: X + side * 0.12, y: 0.17, z: 0.2, r: 0.045 }], 10, () => SUIT);
+    roundBox(mb, X + side * 0.12, 0.13, 0.27, 0.046, 0.045, 0.1, 4, GLOVE);
+  }
+  return mb;
+}
+// the upper arm, shoulder (0) to elbow (+z 0.29), its outside up (+y) with a teal stripe down it
+function buildUpperArm() {
+  const mb = new MB();
+  mb.tube([{ x: 0, y: 0, z: 0, r: 0.056 }, { x: 0, y: 0, z: 0.145, r: 0.052 }, { x: 0, y: 0, z: 0.29, r: 0.045 }], 12, () => SUIT);
+  mb.blob(0, 0, 0, 0.058, 0.058, 0.058, 2, null, () => SUIT);
+  mb.blob(0, 0, 0.29, 0.046, 0.046, 0.046, 2, null, () => SUIT);
+  mb.tube([{ x: 0, y: 0.047, z: 0.03, r: 0.011 }, { x: 0, y: 0.044, z: 0.27, r: 0.01 }], 6, () => TEAL);
+  return mb;
+}
+// the forearm, elbow (0) to the middle of the gloved fist on the wheel's rim (+z 0.3)
+function buildForearm() {
+  const mb = new MB();
+  mb.tube([{ x: 0, y: 0, z: 0, r: 0.046 }, { x: 0, y: 0, z: 0.12, r: 0.043 }, { x: 0, y: 0, z: 0.225, r: 0.035 }], 12, () => SUIT);
+  mb.blob(0, 0, 0, 0.047, 0.047, 0.047, 2, null, () => SUIT);
+  mb.tube([{ x: 0, y: 0.038, z: 0.02, r: 0.009 }, { x: 0, y: 0.031, z: 0.2, r: 0.008 }], 6, () => TEAL);
+  mb.tube([{ x: 0, y: 0, z: 0.212, r: 0.04 }, { x: 0, y: 0, z: 0.252, r: 0.041 }], 12, () => GLOVE);
+  roundBox(mb, 0, -0.004, 0.302, 0.046, 0.052, 0.06, 4, GLOVE);
+  mb.tube([{ x: 0.03, y: 0.026, z: 0.262, r: 0.017 }, { x: 0.036, y: 0.04, z: 0.318, r: 0.015 }], 8, () => GLOVE, { capTip: true });
+  return mb;
+}
 
 // ---- 57-tools.js ----
 // What you carry. On 4 Dec 2026 Alex asked for "some kind of flashlight", "A net. A harpoon. The last 2 to catch fish.
 // you should be able to use a number key to take them out, or just the scroll thing." As in IN EVERY DIRECTION: 1 the
 // light, 2 the net, 3 the speargun; the same number again puts it away; the wheel goes round them and empty hands.
 // The left button uses what is in your hand: the light goes on and off, the net sweeps, the gun fires its spear on a
-// line and winds it back. A fish in the net or on the spear is kept: the pause shows it with the places you have found.
-// Turtles, rays, sharks, dolphins and whales are too big: the spear glances off them and they leave in a hurry.
+// line. Then, the same day: "i think basically every creature should be captured with the net or harpooned. I was
+// having trouble using the net on much." So the net takes anything small it passes through (fish up to about 75 cm,
+// jellies of any size), and nothing scatters until it has swept by. The spear takes everything else: a small fish
+// comes back on it; anything bigger bolts with the spear in it and tows you on the line until it tires, then the line
+// winds in (the lighter one is pulled to the heavier) and it is yours. Fish are kept; turtles, rays, sharks, seals,
+// sea lions, dolphins, whales and penguins are let go once caught. The pause's book shows every kind you have caught.
+const NET_MAX = 0.75;   // the longest fish a net holds
 const Tools = {
   slot: 0, want: 0, raise: 0, lightOn: true, t: 0,
   sway: [0, 0], swayV: [0, 0], lastLook: null, bob: 0, pull: 0,
@@ -7737,16 +7914,21 @@ const Tools = {
   select(n) {
     if (Player.mode === 'boat') return;
     this.want = n === this.want ? 0 : n;
+    if (this.want !== 3) this.letGo();
   },
   wheel(dir) {
-    if (Player.mode === 'boat') { Boat.camDist = clamp(Boat.camDist + dir * 1.2, 5, 18); return; }
+    if (Player.mode === 'boat') { Boat.zoom(dir); return; }
     this.want = ((this.want + (dir > 0 ? 1 : -1)) % 4 + 4) % 4;
+    if (this.want !== 3) this.letGo();
   },
-  stow() { this.want = 0; this.slot = 0; this.raise = 0; this.dropCatch(); },
+  stow() { this.letGo(); this.want = 0; this.slot = 0; this.raise = 0; this.dropCatch(); },
   use() {
-    if (Player.mode === 'boat' || this.raise < 0.8) return;
+    if (Player.mode === 'boat') return;
+    const s = this.gun.spear;
+    if (s && s.state === 'tow') { this.letGo(); return; }   // a second pull of the trigger lets the line go
+    if (this.raise < 0.8) return;
     if (this.slot === 1) { this.lightOn = !this.lightOn; Audio2.event('torch', { on: this.lightOn }); }
-    else if (this.slot === 2 && this.net.t < 0) { this.net.t = 0; this.net.done = false; Audio2.event('net', { k: 1 }); }
+    else if (this.slot === 2 && this.net.t < 0) { this.net.t = 0; this.net.done = false; this.net.last = null; this.net.scared = false; Audio2.event('net', { k: 1 }); }
     else if (this.slot === 3 && this.gun.state === 'ready') this.fire();
   },
   // the camera's frame: right, up, forward
@@ -7780,7 +7962,7 @@ const Tools = {
     // keep it out of the rock right in front of you
     if (Render.frame % 6 === 0 && this.slot) { const c = Player.cam, f = look; this.pullT = World.density(c[0] + f[0] * 0.9, c[1] + f[1] * 0.9 - 0.2, c[2] + f[2] * 0.9) > -0.2 ? 1 : 0; }
     this.pull += ((this.pullT || 0) - this.pull) * (1 - Math.exp(-dt * 8));
-    if (this.slot === 2) this.netStep(dt);
+    if (this.slot === 2 || this.net.caught.length) this.netStep(dt);
     if (this.slot === 3 || this.gun.spear) this.gunStep(dt);
     this.heldStep(dt);
   },
@@ -7797,30 +7979,46 @@ const Tools = {
     this.netShow = (this.netShow || 0) + (((n.caught.length && n.t < 0) ? 1 : 0) - (this.netShow || 0)) * (1 - Math.exp(-dt * 5));
     if (n.t >= 0) {
       n.t += dt;
-      const F = this.frame(), h = this.hoop(F);
-      // while the hoop is crossing the front, anything small it passes through is in the bag
-      if (n.t > 0.06 && n.t < 0.3 && n.caught.length < 3) {
-        const hc = this.netMouth(F, h);
-        Fauna.take(hc, 0.42, 0.5, 3 - n.caught.length, (f, g) => { n.caught.push({ f, sp: g.sp, t: 0 }); });
-        Fauna.scare(hc, 2.5);
+      const F = this.frame(), h = this.hoop(F), hc = this.netMouth(F, h);
+      // while the hoop is crossing the front, anything small it passes through is in the bag: tested along the path the
+      // mouth took since the last frame, so a quick sweep misses nothing on the way
+      if (n.t > 0.03 && n.t < 0.32 && n.caught.length < 4) {
+        if (n.last) Fauna.take(n.last, hc, 0.48, NET_MAX, 4 - n.caught.length, (f, g) => {
+          if (g) n.caught.push({ f, sp: f.sp || g.sp, len: f.len });
+          else { f.held = true; f.s0 = f.s; n.caught.push({ b: f, sp: f.kind, len: f.s }); }
+        });
+        n.last = hc;
       }
+      // only once it has gone by does everything else take fright
+      if (n.t > 0.32 && !n.scared) { n.scared = true; Fauna.scare(hc, 2.2); }
       if (n.t > 0.75) { n.t = -1; if (n.caught.length && !n.done) { n.done = true; n.keepAt = this.t + 1.9; n.snapped = false; } }
     }
     // the picture of the catch: when the net has come up with it
     if (n.caught.length && !n.snapped && this.netShow > 0.85) { n.snapped = true; Journal.snap('catch'); }
-    if (n.keepAt && this.t > n.keepAt) { n.keepAt = 0; for (const c of n.caught) Journal.keep(c.sp); if (n.caught.length) Audio2.event('catch', {}); n.caught.length = 0; }
+    if (n.keepAt && this.t > n.keepAt) { n.keepAt = 0; this.keepNet(); }
+  },
+  keepNet() {
+    const n = this.net;
+    let first = false;
+    for (const c of n.caught) {
+      first = Journal.keep(c.sp, c.len) || first;
+      if (c.b) { const i = Beasts.list.indexOf(c.b); if (i >= 0) Beasts.list.splice(i, 1); }
+    }
+    if (n.caught.length) Audio2.event('catch', { first });
+    n.caught.length = 0;
   },
   netMouth(F, h) {
     // the hoop's centre: out along the handle, swung round the eye
     const ca = Math.cos(h.a), sa = Math.sin(h.a);
-    const x = 0.16 + sa * 0.78, z = 0.3 + ca * 0.78;
+    const x = 0.16 + sa * 0.82, z = 0.3 + ca * 0.82;
     return this.at(F, x, -0.12 + h.lift, z);
   },
   // ---- the speargun ----
+  muzzle(F) { return this.at(F, 0.14, -0.13, 0.95); },
   fire() {
     const F = this.frame(), g = this.gun;
-    const muzzle = this.at(F, 0.14, -0.13, 0.95);
-    // aim at what is under the dot in the middle of the view: the first fish or rock along the eye's line (or a point
+    const muzzle = this.muzzle(F);
+    // aim at what is under the dot in the middle of the view: the first animal or rock along the eye's line (or a point
     // 11 m out), and send the spear from the muzzle to it
     const c = Player.cam, far = 11;
     let tgt = [c[0] + F.f[0] * far, c[1] + F.f[1] * far, c[2] + F.f[2] * far];
@@ -7839,58 +8037,180 @@ const Tools = {
     if (g.state === 'cock') { g.cock = Math.min(1, g.cock + dt * 2.5); if (g.cock >= 1) g.state = 'ready'; }
     if (!s) return;
     s.t += dt;
-    const F = this.frame(), muzzle = this.at(F, 0.14, -0.13, 0.95);
+    const F = this.frame(), muzzle = this.muzzle(F);
     if (s.state === 'fly') {
       const p0 = s.p.slice();
       s.v[1] -= 0.6 * dt;
       const drag = Math.exp(-dt * 0.5); s.v[0] *= drag; s.v[1] *= drag; s.v[2] *= drag;
       s.p[0] += s.v[0] * dt; s.p[1] += s.v[1] * dt; s.p[2] += s.v[2] * dt;
       const vl = Math.hypot(...s.v) || 1; s.dir = [s.v[0] / vl, s.v[1] / vl, s.v[2] / vl];
-      // a fish on the way?
+      // an animal on the way?
       const hit = Fauna.hitSeg(p0, s.p, 0.05);
       if (!hit) Fauna.scare(s.p, 0.9);
       if (hit) {
-        if (hit.big) { Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2], rock: true }); hit.flee(); s.state = 'back'; }
-        else { s.fish = { f: hit.f, sp: hit.sp }; Fauna.remove(hit.f, hit.g); this.held.members.push(hit.f); hit.f.held = 'spear'; Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2] }); s.state = 'stuck'; s.t = 0; }
+        Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2] });
+        if (!hit.beast && hit.len < 0.6) {
+          // a small fish: it comes back on the spear
+          s.fish = { f: hit.f, sp: hit.sp }; Fauna.remove(hit.f, hit.g); this.held.members.push(hit.f); hit.f.held = 'spear'; s.state = 'stuck'; s.t = 0;
+        } else this.hook(s, hit);
+        Fauna.scare(s.p, 3);
       } else if (World.density(s.p[0], s.p[1], s.p[2]) > 0 || s.p[1] > Sea.height(s.p[0], s.p[2], Game.t)) {
         s.state = 'stuck'; s.t = 0; Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2], rock: true });
       } else if (Math.hypot(s.p[0] - muzzle[0], s.p[1] - muzzle[1], s.p[2] - muzzle[2]) > 11) { s.state = 'back'; }
     } else if (s.state === 'stuck') {
       if (s.t > 0.35) { s.state = 'back'; Audio2.event('reel', { dur: Math.hypot(s.p[0] - muzzle[0], s.p[1] - muzzle[1], s.p[2] - muzzle[2]) / 8 }); }
-    } else if (s.state === 'back') {
+    } else if (s.state === 'tow') this.towStep(dt, s, muzzle);
+    else if (s.state === 'back') {
       const d = [muzzle[0] - s.p[0], muzzle[1] - s.p[1], muzzle[2] - s.p[2]], l = Math.hypot(...d);
       const step = Math.min(l, 8 * dt);
       s.p[0] += d[0] / (l || 1) * step; s.p[1] += d[1] / (l || 1) * step; s.p[2] += d[2] / (l || 1) * step;
       if (l > 0.3) s.dir = [-d[0] / l, -d[1] / l, -d[2] / l];
       if (l < 0.15) {
-        if (s.fish) { const sp = s.fish.sp; this.releaseHeld(s.fish.f); Journal.snap('catch'); setTimeout(() => { Journal.keep(sp); Audio2.event('catch', {}); }, 250); }
+        if (s.fish) { const sp = s.fish.sp, len = s.fish.f.len; this.releaseHeld(s.fish.f); Journal.snap('catch'); setTimeout(() => { Audio2.event('catch', { first: Journal.keep(sp, len) }); }, 250); }
         g.spear = null; g.state = 'cock';
       }
     }
     // a fish on the spear rides on its tip, struggling
     if (s && s.fish) { const f = s.fish.f; f.p[0] = s.p[0] + s.dir[0] * 0.05; f.p[1] = s.p[1] + s.dir[1] * 0.05; f.p[2] = s.p[2] + s.dir[2] * 0.05; f.f = [s.dir[2], 0.2, -s.dir[0]]; }
   },
-  // fish in your hands: in the net's bag, or on the spear
+  // ---- something too big to come back on the spear: it bolts with the spear in it and the line pays out ----
+  hook(s, hit) {
+    const beast = hit.beast, o = hit.f, len = hit.len, sp = hit.sp;
+    if (beast) o.held = true;
+    else { Fauna.remove(o, hit.g); o.held = 'tow'; o.sp = sp; this.held.members.push(o); }
+    // where the spear went in, and the way it points, in the animal's own frame (so both turn with it)
+    const B = this.bodyFrame(o.f), q = [s.p[0] - o.p[0], s.p[1] - o.p[1], s.p[2] - o.p[2]];
+    const loc = [q[0] * B.r[0] + q[1] * B.r[1] + q[2] * B.r[2], q[0] * B.u[0] + q[1] * B.u[1] + q[2] * B.u[2], q[0] * B.f[0] + q[1] * B.f[1] + q[2] * B.f[2]];
+    const ll = Math.hypot(...loc), lim = len * (beast ? 0.18 : 0.14);
+    if (ll > lim) for (let i = 0; i < 3; i++) loc[i] *= lim / ll;
+    const d = s.dir, dloc = [d[0] * B.r[0] + d[1] * B.r[1] + d[2] * B.r[2], d[0] * B.u[0] + d[1] * B.u[1] + d[2] * B.u[2], d[0] * B.f[0] + d[1] * B.f[1] + d[2] * B.f[2]];
+    // fish are kept; the rest are let go once they are caught
+    const keep = !beast && !FISH[sp].vert && !/shark|penguin/.test(sp) && len <= 1.6;
+    // how hard it runs, and for how long; how much of the reeling moves you rather than it
+    const run = clamp(0.6 + len * 0.9, 1, 6.5);
+    const speed = beast ? ({ turtle: 1.8, manta: 3.4, eagleray: 3.0, stingray: 2.4 }[sp] || 2.5) : clamp(1.4 + len * 1.1, 1.6, 4.6);
+    const w = Math.pow(clamp((len - 1.0) / 3.0, 0, 1), 0.7);
+    const away = [o.p[0] - Player.pos[0], 0, o.p[2] - Player.pos[2]], al = Math.hypot(...away) || 1;
+    s.tow = { o, beast, sp, len, keep, run, speed, w, loc, dloc, t: 0, L: Math.hypot(o.p[0] - Player.pos[0], o.p[1] - Player.pos[1], o.p[2] - Player.pos[2]), head: [away[0] / al, 0, away[2] / al], v: (o.v || [0, 0, 0]).slice(), reeled: false };
+    s.state = 'tow'; s.t = 0; s.fish = null;
+    Audio2.event('reel', { dur: Math.min(run, 3) * 0.8 });   // the line running out
+  },
+  // an animal's frame: right, up, forward (as the shaders build it from its facing)
+  bodyFrame(f0) {
+    const fl = Math.hypot(...f0) || 1, f = [f0[0] / fl, f0[1] / fl, f0[2] / fl];
+    let r = [-f[2], 0, f[0]]; const rl = Math.hypot(...r); r = rl > 1e-3 ? [r[0] / rl, 0, r[2] / rl] : [1, 0, 0];
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    return { r, u, f };
+  },
+  towStep(dt, s, muzzle) {
+    const T = s.tow, o = T.o, P = o.p, sw = Player.pos;
+    T.t += dt;
+    const running = T.t < T.run;
+    // it runs from you, wandering, off the rock, the floor and the surface; then it tires and hangs on the line
+    const ax = P[0] - sw[0], az = P[2] - sw[2], al = Math.hypot(ax, az) || 1;
+    const wob = Math.sin(T.t * 0.9 + T.len) * 0.6;
+    let hx = ax / al + -az / al * wob, hz = az / al + ax / al * wob; const hl = Math.hypot(hx, hz) || 1; hx /= hl; hz /= hl;
+    if (Render.frame % 3 === 0) {
+      const look = T.len * 0.6 + 1.2;
+      if (World.density(P[0] + hx * look, P[1], P[2] + hz * look) > -0.6) T.dodge = (T.dodge || 0) + 1; else T.dodge = 0;
+      T.floor = World.floorAt(P[0], P[2]);
+    }
+    if (T.dodge) { const a = Math.min(T.dodge, 6) * 0.45; const c = Math.cos(a), sn = Math.sin(a); const x2 = hx * c - hz * sn; hz = hx * sn + hz * c; hx = x2; }
+    const kh = 1 - Math.exp(-dt * 2.5);
+    T.head[0] += (hx - T.head[0]) * kh; T.head[2] += (hz - T.head[2]) * kh;
+    const tired = smooth(0, T.run, T.t);
+    const spd = running ? T.speed * (1 - 0.55 * tired) : 0.25;
+    const lo = (T.floor === undefined ? P[1] - 9 : T.floor) + T.len * 0.35 + 1.0, hi = -1.5 - T.len * 0.25;
+    const wantY = clamp(P[1], lo, hi);
+    const tv = [T.head[0] * spd, clamp((wantY - P[1]) * 0.8, -1, 1), T.head[2] * spd];
+    const kv = 1 - Math.exp(-dt * (running ? 3 : 1.5));
+    for (let i = 0; i < 3; i++) { T.v[i] += (tv[i] - T.v[i]) * kv; P[i] += T.v[i] * dt; }
+    // the line: it pays out while it runs (up to a length that grows with the animal), then winds in
+    const Lmax = Math.min(18, 7 + T.len * 2.5);
+    const d = [P[0] - sw[0], P[1] - sw[1], P[2] - sw[2]], dist = Math.hypot(...d) || 1e-3, n = [d[0] / dist, d[1] / dist, d[2] / dist];
+    if (running) T.L = Math.max(T.L, Math.min(dist, Lmax));
+    else {
+      if (!T.reeled) { T.reeled = true; Audio2.event('reel', { dur: T.L / 2.8 }); }
+      T.L = Math.max(0, T.L - dt * (2.2 + T.len * 0.15));
+    }
+    // taut: the lighter of the two is pulled to the other (while it runs, a big animal takes you with it)
+    if (dist > T.L) {
+      const ex = dist - T.L, ws = running ? smooth(0.8, 2.6, T.len) : T.w;
+      for (let i = 0; i < 3; i++) { sw[i] += n[i] * ex * ws; P[i] -= n[i] * ex * (1 - ws); }
+      if (ws > 0.05) {
+        const va = Player.vel[0] * n[0] + Player.vel[1] * n[1] + Player.vel[2] * n[2], want = Math.max(T.v[0] * n[0] + T.v[1] * n[1] + T.v[2] * n[2], running ? 0 : 1.6) * ws;
+        if (va < want) for (let i = 0; i < 3; i++) Player.vel[i] += n[i] * (want - va);
+        Player.collide();
+        const hs = Sea.height(sw[0], sw[2], Game.t); if (sw[1] > hs - 0.5) sw[1] = hs - 0.5;
+        Player.cam[0] = sw[0]; Player.cam[1] = sw[1] + Player.bob[1]; Player.cam[2] = sw[2];
+      }
+    }
+    // how it looks: facing where it goes, beating hard while it runs, struggling once it is tired
+    const sv = Math.hypot(T.v[0], T.v[2]);
+    const fwd = sv > 0.15 ? [T.v[0] / sv, clamp(T.v[1] / Math.max(sv, 0.3), -0.4, 0.4) * 0.5, T.v[2] / sv] : [T.head[0], 0, T.head[2]];
+    const kf = 1 - Math.exp(-dt * 4);
+    for (let i = 0; i < 3; i++) o.f[i] += (fwd[i] - o.f[i]) * kf;
+    const fl = Math.hypot(...o.f) || 1; for (let i = 0; i < 3; i++) o.f[i] /= fl;
+    if (T.beast) { o.v = T.v.slice(); o.ph += dt * (2.2 + sv * 1.4) * (o.kind === 'turtle' ? 0.9 : 1); o.bank = Math.sin(T.t * 2.3) * 0.12; }
+    else { o.ph += dt * Math.min(28, 6 + sv / Math.max(o.len, 0.1) * 2.2); o.amp = running ? 0.1 : 0.13; o.turn = Math.sin(T.t * 5 + o.seed * 9) * 0.6; o.v = T.v.slice(); }
+    // the spear rides in it
+    const B = this.bodyFrame(o.f), L = T.loc, D = T.dloc;
+    for (let i = 0; i < 3; i++) s.p[i] = P[i] + B.r[i] * L[0] + B.u[i] * L[1] + B.f[i] * L[2];
+    const dd = [B.r[0] * D[0] + B.u[0] * D[1] + B.f[0] * D[2], B.r[1] * D[0] + B.u[1] * D[1] + B.f[1] * D[2], B.r[2] * D[0] + B.u[2] * D[1] + B.f[2] * D[2]], dl = Math.hypot(...dd) || 1;
+    s.dir = [dd[0] / dl, dd[1] / dl, dd[2] / dl];
+    // yours: close enough, wound in (a small one comes the last bit on the spear)
+    const reach = T.len * 0.5 + 1.1;
+    if (!running && dist < reach) {
+      if (T.keep) { s.fish = { f: o, sp: T.sp }; o.held = 'spear'; s.tow = null; s.state = 'back'; return; }
+      Journal.snap('catch');
+      Audio2.event('catch', { first: Journal.keep(T.sp, T.len) });
+      this.free(T);
+      s.tow = null; s.state = 'back';
+      return;
+    }
+    // you can't stay out of the water or let it tow you for ever
+    if (Player.mode !== 'swim' || T.t > 30) this.letGo();
+  },
+  // let the line go: the spear pulls out and comes back, the animal goes free
+  letGo() {
+    const s = this.gun.spear;
+    if (!s || s.state !== 'tow' || !s.tow) return;
+    this.free(s.tow);
+    s.tow = null; s.state = 'back';
+  },
+  free(T) {
+    const o = T.o;
+    if (T.beast) {
+      o.held = false; o.rest = false; o.curious = 0; o.boostT = 5; o.wt = 14; o.range = 60;
+      const ax = o.p[0] - Player.pos[0], az = o.p[2] - Player.pos[2], al = Math.hypot(ax, az) || 1;
+      o.goal = [o.p[0] + ax / al * 50, o.p[1], o.p[2] + az / al * 50];
+    } else Fauna.letGo(o, T.sp);
+  },
+  // animals in your hands: in the net's bag, on the spear, or on the line
   heldStep(dt) {
     const F = this.frame(), n = this.net;
     if (n.caught.length) {
       const h = this.hoop(F), m = this.netMouth(F, h);
       const back = [F.r[0] * 0.14, F.r[1] * 0.14 - 0.06, F.r[2] * 0.14];
       n.caught.forEach((c, i) => {
+        const p = [m[0] + back[0] + Math.sin(this.t * 7 + i * 2) * 0.03, m[1] + back[1] + i * 0.03, m[2] + back[2] + Math.cos(this.t * 6 + i) * 0.03];
+        if (c.b) { const b = c.b; b.p = p; b.s = Math.min(c.len, 0.26); b.ph += dt * 3; return; }
         const f = c.f; if (!f.held) { this.held.members.push(f); f.held = 'net'; }
-        f.p[0] = m[0] + back[0] + Math.sin(this.t * 7 + i * 2) * 0.03; f.p[1] = m[1] + back[1] + i * 0.03; f.p[2] = m[2] + back[2] + Math.cos(this.t * 6 + i) * 0.03;
+        f.len = Math.min(c.len, 0.36);
+        f.p = p;
         f.f = [F.f[0] * Math.cos(this.t * 3 + i) + F.r[0] * Math.sin(this.t * 3 + i), 0.1, F.f[2] * Math.cos(this.t * 3 + i) + F.r[2] * Math.sin(this.t * 3 + i)];
       });
     }
-    // struggling: a quick beat, a hard bend
-    for (const f of this.held.members) { f.ph += dt * 22; f.amp = 0.12; f.turn = Math.sin(this.t * 9 + f.seed * 10) * 0.8; }
-    this.held.members = this.held.members.filter((f) => f.held && (n.caught.some((c) => c.f === f) || (this.gun.spear && this.gun.spear.fish && this.gun.spear.fish.f === f)));
+    // struggling: a quick beat, a hard bend (the one on the line moves itself)
+    for (const f of this.held.members) if (f.held !== 'tow') { f.ph += dt * 22; f.amp = 0.12; f.turn = Math.sin(this.t * 9 + f.seed * 10) * 0.8; }
+    const s = this.gun.spear;
+    this.held.members = this.held.members.filter((f) => f.held && (n.caught.some((c) => c.f === f) || (s && s.fish && s.fish.f === f) || (s && s.tow && s.tow.o === f)));
     const inList = Fauna.groups.includes(this.held);
     if (this.held.members.length && !inList) Fauna.groups.push(this.held);
     if (!this.held.members.length && inList) Fauna.groups.splice(Fauna.groups.indexOf(this.held), 1);
   },
   releaseHeld(f) { f.held = null; },
-  dropCatch() { const n = this.net; for (const c of n.caught) Journal.keep(c.sp); if (n.caught.length) Audio2.event('catch', {}); n.caught.length = 0; n.keepAt = 0; },
+  dropCatch() { const n = this.net; if (n.caught.length) this.keepNet(); n.keepAt = 0; },
   // the light in your hand: where it is and where it points (Env reads this for the torch)
   lightPose() {
     if (this.slot !== 1 || this.raise < 0.05) return null;
@@ -7919,8 +8239,8 @@ const Tools = {
       const h = this.hoop(F);
       Prop.draw(prog, this.mNet, this.handMat(this.mat, F, 0.16, -0.2 + h.lift, 0.3, h.a, 0.18 + h.lift), [t, 0, Math.sin(h.k * Math.PI) * 1.5 + 0.3, 0], [0, 0, 0, 0]);
     } else if (this.slot === 3 && this.raise > 0.01) {
-      const g = this.gun, kick = this.kick || 0;
-      Prop.draw(prog, this.mGun, this.handMat(this.mat, F, 0.14, -0.15 - kick * 0.02, 0.32 - kick * 0.06, 0, 0.02 + kick * 0.08), [t, g.cock, 0, 0], [0, 0, 0, 0]);
+      const g = this.gun, kick = this.kick || 0, s0 = g.spear, strain = s0 && s0.tow ? 0.012 * Math.sin(t * 31) : 0;
+      Prop.draw(prog, this.mGun, this.handMat(this.mat, F, 0.14 + strain, -0.15 - kick * 0.02, 0.32 - kick * 0.06, 0, 0.02 + kick * 0.08), [t, g.cock, 0, 0], [0, 0, 0, 0]);
       // the spear lying loaded along the top, or out on its line
       if (!g.spear && g.state !== 'cock') Prop.draw(prog, this.mSpear, this.handMat(this.mat2, F, 0.14, -0.125, 0.55, 0, 0.02 + kick * 0.08), [t, 0, 0, 0], [0, 0, 0, 0]);
     }
@@ -7931,7 +8251,7 @@ const Tools = {
       const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]];
       Prop.draw(prog, this.mSpear, Prop.basis(this.mat2, [s.p[0] - d[0] * 0.55, s.p[1] - d[1] * 0.55, s.p[2] - d[2] * 0.55], r, u, d), [t, 0, 0, 0], [0, 0, 0, 0]);
       // the line from the muzzle to the spear's tail, sagging a little
-      const m = this.at(F, 0.14, -0.13, 0.95), tail = [s.p[0] - d[0] * 1.05, s.p[1] - d[1] * 1.05, s.p[2] - d[2] * 1.05];
+      const m = this.muzzle(F), tail = [s.p[0] - d[0] * 1.05, s.p[1] - d[1] * 1.05, s.p[2] - d[2] * 1.05];
       const L = [tail[0] - m[0], tail[1] - m[1], tail[2] - m[2]], ll = Math.hypot(...L);
       if (ll > 0.05) {
         const ld = L.map((v) => v / ll), up2 = Math.abs(ld[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
@@ -7962,13 +8282,13 @@ function buildNet() {
   mb.tube([{ x: 0, y: 0, z: -0.25, r: 0.013 }, { x: 0, y: 0, z: 0.58, r: 0.01 }], 8, () => POLE);
   mb.tube([{ x: 0, y: 0, z: -0.25, r: 0.017 }, { x: 0, y: 0, z: 0.0, r: 0.017 }], 8, () => GRIP, { capTip: true });
   // the hoop stands in the plane of the handle, its mouth facing left (the way it sweeps)
-  const R = 0.19, cz = 0.58 + R, ring = [];
+  const R = 0.24, cz = 0.58 + R, ring = [];
   for (let i = 0; i <= 32; i++) { const a = i / 32 * TAU; ring.push({ x: 0, y: Math.sin(a) * R, z: cz - Math.cos(a) * R, r: 0.008 }); }
   mb.tube(ring, 6, () => RIM);
   // the bag trails out to the right of the hoop, narrowing
   const rows = 7, cols = 28, base = mb.count;
   for (let j = 0; j <= rows; j++) {
-    const t = j / rows, rr = R * (1 - 0.75 * t * t) , x = 0.32 * t;
+    const t = j / rows, rr = R * (1 - 0.75 * t * t), x = 0.36 * t;
     for (let i = 0; i <= cols; i++) {
       const a = i / cols * TAU, y = Math.sin(a) * rr, z = cz - Math.cos(a) * rr;
       mb.v(x, y, z, 0.3, Math.sin(a), -Math.cos(a), [0.88, 0.86, 0.8, 1], [0.2, 0, t, 9], i / cols, t);
@@ -8933,6 +9253,18 @@ class MB {
 }
 // simple attribute helpers
 const AT = (shade, accent, ao, flex, trans = 0, glow = 0, t = 0, kind = 0) => ({ c: [shade, accent, ao, flex], e: [trans, glow, t, kind] });
+// the box round a builder's points: [x0, y0, z0, x1, y1, z1]
+function meshBox(mb) {
+  const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+  for (let k = 0; k < mb.p.length; k += 3) for (let a = 0; a < 3; a++) { const v = mb.p[k + a]; if (v < b[a]) b[a] = v; if (v > b[a + 3]) b[a + 3] = v; }
+  return b;
+}
+// up to n of a builder's points, spread through it (for fitting a camera to its outline)
+function meshPoints(mb, n = 300) {
+  const c = mb.p.length / 3, step = Math.max(1, Math.floor(c / n)), out = [];
+  for (let k = 0; k < c; k += step) out.push([mb.p[k * 3], mb.p[k * 3 + 1], mb.p[k * 3 + 2]]);
+  return out;
+}
 
 // ---- 62-species-reef.js ----
 // Tropical reef species (and the kelp forest's). Each build(mb, rnd, lod, variant) makes one colony about a metre across
@@ -12907,6 +13239,9 @@ layout(location = 5) in vec4 iA;     // pos, length
 layout(location = 6) in vec4 iB;     // facing, swim phase
 layout(location = 7) in vec4 iC;     // amplitude, turn, variant, -
 uniform float uVert;
+#ifdef PORTRAIT
+uniform mat4 uPVP;
+#endif
 out vec3 vP; out vec3 vN; out vec2 vUV; out float vPart; out float vTrans; out vec3 vLoc; out float vVar;
 void main() {
   vec3 f = normalize(iB.xyz);
@@ -12925,6 +13260,8 @@ void main() {
   vP = wp; vN = n; vUV = aUV; vPart = part; vTrans = aExt.r; vLoc = aPos; vVar = iC.z;
 #ifdef SHADOW
   gl_Position = uShadowVP * vec4(wp, 1.0);
+#elif defined(PORTRAIT)
+  gl_Position = uPVP * vec4(wp, 1.0);
 #else
   gl_Position = uViewProj * vec4(wp, 1.0);
 #endif
@@ -12935,6 +13272,12 @@ in vec3 vP; in vec3 vN; in vec2 vUV; in float vPart; in float vTrans; in vec3 vL
 uniform vec3 uC[10];   // top, belly, band, line, fin, tail, spot, stripe, mask, glow
 uniform vec4 uBand, uStripe, uSpot, uMisc, uMisc2, uMisc3;
 uniform vec3 uEye;
+#ifdef PORTRAIT
+uniform vec3 uPEye;
+#define EYE uPEye
+#else
+#define EYE uCam.xyz
+#endif
 out vec4 o;
 void main() {
 #ifdef SHADOW
@@ -12942,8 +13285,8 @@ void main() {
 #else
   float u = vUV.x * 1.5, v = vUV.y * 2.0 - 1.0;
   int part = int(vPart + 0.5);
-  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
-  vec3 V = normalize(vP - uCam.xyz);
+  vec3 N = normalize(vN); { vec3 Ng = cross(dFdx(vP), dFdy(vP)); if (dot(N, Ng) < 0.0) N = -N; }   // the side you see (the meshes are placed with a mirrored frame, so their winding can't say)
+  vec3 V = normalize(vP - EYE);
   // countershading: dark back, pale belly
   float cs = max(uMisc2.y, 0.05);
   vec3 c = mix(uC[1], uC[0], smoothstep(-cs, cs, v - 0.05));
@@ -12995,6 +13338,16 @@ void main() {
     c *= 0.92 + 0.16 * n3v(vLoc * 3.1 + vec3(vVar * 7.0)).g;
   }
   vec3 alb = pow(max(c, vec3(0.0)), vec3(2.2));
+#ifdef PORTRAIT
+  {
+    // for the pause's book: plain soft light on nothing
+    vec3 pc = portraitLit(alb, N, -V, uMisc.x * (part == 0 ? 1.0 : 0.3));
+    if (part == 5) pc += uC[9] * vTrans * 3.0;
+    if (uMisc.z > 0.0) pc += uC[9] * smoothstep(0.08, 0.03, n3v(vLoc * 9.0).a) * smoothstep(0.2, -0.6, v) * uMisc.z * 1.2;
+    o = vec4(pow(max(pc, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
+    return;
+  }
+#endif
   float trans = vTrans + uMisc3.y;
   vec3 sunPart;
   vec3 light = lightAt(vP, N, 1.0, 0.85, trans, sunPart);
@@ -13044,7 +13397,11 @@ const Fauna = {
     for (const name in FISH) {
       const d = FISH[name];
       const e = { name, d, mesh: [] };
-      for (let lod = 0; lod < 2; lod++) { const mb = new MB(); buildFishMesh(mb, d.P, lod); e.mesh.push(this.uploadFish(mb.build())); }
+      for (let lod = 0; lod < 2; lod++) {
+        const mb = new MB(); buildFishMesh(mb, d.P, lod);
+        if (!lod) { e.box = meshBox(mb); e.pts = meshPoints(mb); }   // (for its picture in the pause's book)
+        e.mesh.push(this.uploadFish(mb.build()));
+      }
       // pattern uniforms
       const C = d.col, z = [0, 0, 0];
       const pick = (k, dflt) => C[k] || dflt;
@@ -13352,8 +13709,9 @@ const Fauna = {
     if (g.kind === 'held') return;   // in your net or on your spear (Tools moves them)
     const d = FISH[g.sp];
     g.t += dt;
-    // a slow, careful swimmer can come close; a fast one scatters everything (since 4 Dec 2026, for the net)
-    const fleeR = 0.95 + pspd * 0.85;
+    // a slow, careful swimmer can come close; a fast one scatters everything (for the net: it reaches about a metre and
+    // a half, so a fish that lets you within 0.6 m of it can be swept up)
+    const fleeR = 0.6 + pspd * 0.95;
     // group centre
     if (g.kind === 'school') {
       // wander toward a slowly changing heading; keep off the floor and under the surface
@@ -13381,7 +13739,7 @@ const Fauna = {
     // hiding: corals take their fish back when the swimmer comes close
     if (g.kind === 'cloud' || g.kind === 'anemone') {
       const dh = Math.hypot(g.home[0] - px, g.home[1] - py, g.home[2] - pz);
-      const near = g.kind === 'anemone' ? 1.1 + pspd * 0.35 : 1.9 + pspd * 1.1;
+      const near = g.kind === 'anemone' ? 0.9 + pspd * 0.45 : 1.25 + pspd * 1.35;
       const want = dh < near ? 1 : 0;
       if (want && !g.hide && g.kind === 'cloud' && g.members.length > 8) Audio2.event('scatter', { x: g.home[0], y: g.home[1], z: g.home[2], n: g.members.length });
       g.hide += (want - g.hide) * (1 - Math.exp(-dt * (want ? 6 : 0.5)));
@@ -13477,23 +13835,40 @@ const Fauna = {
     }
   },
   // ---- for the net and the spear ----
-  // take up to n small fish within r of a point (a net's mouth); each is handed to keep(f, g) and leaves its group
-  take(p, r, maxLen, n, keep) {
+  // take up to n animals that a net's mouth passed through this frame (the segment a..b, r round it): fish no longer
+  // than maxLen, and jellies of any size. Each is handed to keep(animal, group) (group null for a jelly) and leaves
+  // the water's own lists.
+  take(a, b, r, maxLen, n, keep) {
     let got = 0;
+    const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1e-9;
+    const near = (q, rad) => { const t = clamp(((q[0] - a[0]) * ab[0] + (q[1] - a[1]) * ab[1] + (q[2] - a[2]) * ab[2]) / L2, 0, 1); return Math.hypot(a[0] + ab[0] * t - q[0], a[1] + ab[1] * t - q[1], a[2] + ab[2] * t - q[2]) < rad; };
     for (const g of this.groups) {
       if (got >= n) break;
-      if (g.kind === 'held' || g.kind === 'eels' || g.kind === 'still' || g.pass) continue;
-      const d = FISH[g.sp]; if (!d || d.len[1] > 1.0) continue;
-      if (Math.hypot(g.c[0] - p[0], g.c[1] - p[1], g.c[2] - p[2]) > g.r + 20 && Math.hypot(g.home[0] - p[0], g.home[1] - p[1], g.home[2] - p[2]) > g.r + 20) continue;
+      if (g.kind === 'held' || g.kind === 'still') continue;
+      const reach = (g.r || 0) + 25;
+      if (Math.hypot(g.c[0] - a[0], g.c[1] - a[1], g.c[2] - a[2]) > reach && Math.hypot(g.home[0] - a[0], g.home[1] - a[1], g.home[2] - a[2]) > reach) continue;
       for (let i = g.members.length - 1; i >= 0 && got < n; i--) {
         const f = g.members[i];
-        if (f.len > maxLen || Math.hypot(f.p[0] - p[0], f.p[1] - p[1], f.p[2] - p[2]) > r + f.len * 0.3) continue;
-        g.members.splice(i, 1); f.sp = g.sp; f.held = 'net'; got++; keep(f, g);
+        if (f.len > maxLen || (g.kind === 'eels' && f.out < 0.4) || !near(f.p, r + f.len * 0.35)) continue;
+        g.members.splice(i, 1); f.sp = f.sp || g.sp; got++; keep(f, g);
       }
+    }
+    for (let i = Beasts.list.length - 1; i >= 0 && got < n; i--) {
+      const bb = Beasts.list[i];
+      if (bb.d.type !== 2 || bb.held || !near(bb.p, r + bb.s * 0.4)) continue;
+      got++; keep(bb, null);
     }
     return got;
   },
   remove(f, g) { const i = g.members.indexOf(f); if (i >= 0) g.members.splice(i, 1); f.sp = f.sp || g.sp; },
+  // a big animal let go after it was caught: it swims off on its own, away from the swimmer, in a hurry at first
+  letGo(f, sp) {
+    const ax = f.p[0] - Player.pos[0], az = f.p[2] - Player.pos[2], al = Math.hypot(ax, az) || 1;
+    f.held = null; f.sp = sp; f.off = [0, 0, 0]; f.v = [ax / al * 1.5, 0, az / al * 1.5];
+    const g = { key: 'free' + Math.random(), kind: 'school', sp, home: f.p.slice(), r: 0.5, members: [f], c: f.p.slice(), v: [ax / al * 1.5, 0, az / al * 1.5], t: 0, hide: 0, mill: 0, pass: true, wt: 40, speed: (FISH[sp].cruise || 1.2) * 1.6 };
+    g.goal = [f.p[0] + ax / al * 90, f.p[1], f.p[2] + az / al * 90];
+    this.groups.push(g);
+  },
   // everything near a point darts away from it
   scare(p, r) {
     for (const g of this.groups) {
@@ -13506,24 +13881,27 @@ const Fauna = {
       }
     }
   },
-  // the first animal along a segment (a spear's flight): a fish you can keep, or something big it glances off
+  // the first animal along a segment (a spear's flight): a fish (or a shark, a dolphin, a whale, a garden eel out of its
+  // hole), or one of the big animals with bodies of their own (turtles, rays). Jellies let a spear through.
   hitSeg(a, b, pad = 0) {
     const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1e-6;
     let best = null, bt = 2;
     const test = (q, rad) => { const t = clamp(((q[0] - a[0]) * ab[0] + (q[1] - a[1]) * ab[1] + (q[2] - a[2]) * ab[2]) / L2, 0, 1); const c = [a[0] + ab[0] * t - q[0], a[1] + ab[1] * t - q[1], a[2] + ab[2] * t - q[2]]; return Math.hypot(...c) < rad ? t : -1; };
-    const BIG = { reefshark: 1, whaleshark: 1, dolphin: 1, humpback: 1, orca: 1, sealion: 1, seal: 1, sleepershark: 1, penguin: 1 };
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), z0 = Math.min(a[2], b[2]), z1 = Math.max(a[2], b[2]);
     for (const g of this.groups) {
       if (g.kind === 'held' || g.kind === 'still') continue;
       for (const f of g.members) {
-        if (Math.abs(f.p[0] - a[0]) > 4 + f.len && Math.abs(f.p[2] - a[2]) > 4 + f.len) continue;
+        const m = f.len * 0.5 + 1;
+        if (f.p[0] < x0 - m || f.p[0] > x1 + m || f.p[2] < z0 - m || f.p[2] > z1 + m) continue;
+        if (g.kind === 'eels' && f.out < 0.3) continue;
         const t = test(f.p, f.len * 0.3 + 0.05 + pad);
-        if (t >= 0 && t < bt) { bt = t; const big = !!BIG[g.sp] || f.len > 1.3 || g.kind === 'eels'; best = { f, g, sp: g.sp, big, flee: () => { this.scare(f.p, 6); if (g.pass || g.kind === 'school') { const ax = g.c[0] - Player.pos[0], az = g.c[2] - Player.pos[2], al = Math.hypot(ax, az) || 1; g.goal = [g.c[0] + ax / al * 60, g.c[1], g.c[2] + az / al * 60]; g.wt = 20; g.speed = (g.speed || 1) * 2; } } }; }
+        if (t >= 0 && t < bt) { bt = t; best = { f, g, sp: f.sp || g.sp, beast: false, len: f.len }; }
       }
     }
     for (const bb of Beasts.list) {
-      if (bb.d.type === 2) continue;
-      const t = test(bb.p, bb.s * 0.45);
-      if (t >= 0 && t < bt) { bt = t; best = { f: bb, g: null, sp: bb.kind, big: true, flee: () => { const ax = bb.p[0] - Player.pos[0], az = bb.p[2] - Player.pos[2], al = Math.hypot(ax, az) || 1; bb.rest = false; bb.curious = 0; bb.goal = [bb.p[0] + ax / al * 40, bb.p[1], bb.p[2] + az / al * 40]; bb.wt = 12; } }; }
+      if (bb.d.type === 2 || bb.held) continue;
+      const t = test(bb.p, bb.s * 0.45 + pad);
+      if (t >= 0 && t < bt) { bt = t; best = { f: bb, g: null, sp: bb.kind, beast: true, len: bb.s }; }
     }
     return best;
   },
@@ -13799,6 +14177,9 @@ layout(location = 5) in vec4 iA;     // pos, scale
 layout(location = 6) in vec4 iB;     // facing, phase
 layout(location = 7) in vec4 iC;     // bank, beat amplitude, variant, pitch
 uniform int uType;                   // 0 turtle, 1 manta/ray, 2 jelly
+#ifdef PORTRAIT
+uniform mat4 uPVP;
+#endif
 out vec3 vP; out vec3 vN; out vec2 vUV; out float vPart; out vec3 vLoc; out float vVar; out float vT;
 vec3 rotX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, c * p.y - s * p.z, s * p.y + c * p.z); }
 vec3 rotZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z); }
@@ -13848,6 +14229,8 @@ void main() {
   vP = wp; vUV = aUV; vPart = float(part); vLoc = aPos; vVar = iC.z; vT = aExt.b;
 #ifdef SHADOW
   gl_Position = uShadowVP * vec4(wp, 1.0);
+#elif defined(PORTRAIT)
+  gl_Position = uPVP * vec4(wp, 1.0);
 #else
   gl_Position = uViewProj * vec4(wp, 1.0);
 #endif
@@ -13857,13 +14240,19 @@ const FS_BEAST = `
 in vec3 vP; in vec3 vN; in vec2 vUV; in float vPart; in vec3 vLoc; in float vVar; in float vT;
 uniform int uType;
 uniform vec3 uCa, uCb, uCc;    // main, secondary, belly
+#ifdef PORTRAIT
+uniform vec3 uPEye;
+#define EYE uPEye
+#else
+#define EYE uCam.xyz
+#endif
 out vec4 o;
 void main() {
 #ifdef SHADOW
   o = vec4(1.0);
 #else
-  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
-  vec3 V = normalize(vP - uCam.xyz);
+  vec3 N = normalize(vN); { vec3 Ng = cross(dFdx(vP), dFdy(vP)); if (dot(N, Ng) < 0.0) N = -N; }   // the side you see (the meshes are placed with a mirrored frame, so their winding can't say)
+  vec3 V = normalize(vP - EYE);
   int part = int(vPart + 0.5);
   vec3 c;
   float trans = 0.0, alpha = 1.0;
@@ -13910,6 +14299,22 @@ void main() {
     if (part == 2) { float h = fract(vT * 3.0 - uCam.w * 0.8 + vVar); emit = (0.5 + 0.5 * cos(6.2831 * (h + vec3(0.0, 0.33, 0.67)))) * 1.6 * (0.6 + uParams.y); alpha = 0.7; }
   }
   vec3 alb = pow(c, vec3(2.2));
+#ifdef PORTRAIT
+  {
+    vec3 pc = portraitLit(alb, N, -V, 0.0);
+    if (uType == 2) {
+      // a jelly: glass with a little colour, its rim and its trailing threads glowing
+      float fr = pow(1.0 - abs(dot(V, N)), 2.0);
+      vec3 pe = uCb * (0.25 + 0.75 * fr) * 0.55;
+      if (part == 2) pe = (0.5 + 0.5 * cos(6.2831 * (vT * 3.0 + vec3(0.0, 0.33, 0.67)))) * 0.8;
+      float a = clamp(alpha * 1.5, 0.0, 1.0);
+      vec3 g = pow(max(pc * a + pe, vec3(0.0)), vec3(1.0 / 2.2));
+      a = clamp(max(a, dot(pe, vec3(0.33)) * 1.4), 0.0, 1.0);
+      o = vec4(g, a);
+    } else o = vec4(pow(max(pc, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
+    return;
+  }
+#endif
   vec3 sunPart;
   vec3 light = lightAt(vP, N, 1.0, 0.9, trans, sunPart);
   vec3 col = alb * light + emit;
@@ -14021,7 +14426,8 @@ const Beasts = {
     this.mesh = {};
     for (const k in BEASTS) {
       const d = BEASTS[k];
-      this.mesh[k] = [0, 1].map((lod) => { const mb = new MB(); if (d.type === 0) buildTurtle(mb, lod); else if (d.type === 1) buildRay(mb, lod, k === 'manta'); else if (d.comb) buildComb(mb, lod); else if (d.chain) buildChain(mb, lod); else buildJelly(mb, lod, k === 'deepjelly' || !!d.mane); return Fauna.uploadFish(mb.build()); });
+      this.box = this.box || {};
+      this.mesh[k] = [0, 1].map((lod) => { const mb = new MB(); if (d.type === 0) buildTurtle(mb, lod); else if (d.type === 1) buildRay(mb, lod, k === 'manta'); else if (d.comb) buildComb(mb, lod); else if (d.chain) buildChain(mb, lod); else buildJelly(mb, lod, k === 'deepjelly' || !!d.mane); if (!lod) { this.box[k] = meshBox(mb); (this.pts = this.pts || {})[k] = meshPoints(mb); } return Fauna.uploadFish(mb.build()); });
     }
   },
   spawn(kind, x, y, z, opts = {}) {
@@ -14056,9 +14462,10 @@ const Beasts = {
         }
       }
     }
-    if (Render.frame % 30 === 0) this.list = this.list.filter((b) => Math.hypot(b.p[0] - cam[0], b.p[2] - cam[2]) < 150 && (b.life -= 0.5 * 30 / 60) > 0);
+    if (Render.frame % 30 === 0) this.list = this.list.filter((b) => b.held || (Math.hypot(b.p[0] - cam[0], b.p[2] - cam[2]) < 150 && (b.life -= 0.5 * 30 / 60) > 0));
     const px = Player.pos[0], py = Player.pos[1], pz = Player.pos[2];
     for (const b of this.list) {
+      if (b.held) continue;   // in the net, or on the spear's line (Tools moves it)
       const jelly = b.d.type === 2;
       // a stingray rests flat on the sand until you come close, then lifts off in a puff of silt and glides away
       if (b.rest) {
@@ -14081,7 +14488,9 @@ const Beasts = {
         const fy = World.floorAt(b.goal[0], b.goal[2]);
         b.goal[1] = clamp(b.goal[1], fy + 1.5 + b.s * 0.3, -1.5);
       }
-      const spd = jelly ? 0.06 : b.kind === 'turtle' ? 0.55 : b.kind === 'manta' ? 0.9 : 1.0;
+      // (let go after it was caught, it hurries off for a while)
+      if (b.boostT > 0) b.boostT -= dt;
+      const spd = (jelly ? 0.06 : b.kind === 'turtle' ? 0.55 : b.kind === 'manta' ? 0.9 : 1.0) * (b.boostT > 0 ? 2.6 : 1);
       let gx = b.goal[0] - b.p[0], gy = b.goal[1] - b.p[1], gz = b.goal[2] - b.p[2]; const gl2 = Math.hypot(gx, gy, gz) || 1;
       const k = 1 - Math.exp(-dt * (jelly ? 0.2 : 0.35));
       b.v[0] += (gx / gl2 * spd - b.v[0]) * k; b.v[1] += (gy / gl2 * spd * 0.4 - b.v[1]) * k; b.v[2] += (gz / gl2 * spd - b.v[2]) * k;
@@ -14306,14 +14715,23 @@ const Particles = {
 };
 
 // ---- 75-journal.js ----
-// The places you have found, and the fish you have caught. Reaching a place for the first time plays its sound and
-// keeps a small picture of it; a fish in the net or on the spear is kept with a picture of the moment; the pause screen
-// shows them all. Nothing is written in words but the counts.
+// The places you have found, and the animals you have caught. Reaching a place for the first time plays its sound and
+// keeps a small picture of it; an animal in the net or on the spear is kept with a picture of the moment. The pause
+// shows the book of animals (Book: each kind a shadow until you have one) and the pictures.
 const Journal = {
   found: {}, pics: [], t: 0, pending: null, caught: {},
   // a picture in a moment (of a catch: the fish in the net, on the spear)
   snap(kind) { if (!this.pending) this.pending = { id: (kind || 'pic') + ':' + Math.round(this.t * 10), at: this.t + 0.2 }; },
-  keep(sp) { this.caught[sp] = (this.caught[sp] || 0) + 1; Game.save(); },
+  // one more of a kind: how many, and the biggest (in cm)
+  keep(sp, len) {
+    const e = this.caught[sp] || (this.caught[sp] = { n: 0, big: 0 });
+    e.n++; if (len) e.big = Math.max(e.big, Math.round(len * 100));
+    Book.built = false;
+    Game.save();
+    return e.n === 1;   // the first of its kind
+  },
+  // saves from before 4 Dec 2026 kept only a count
+  setCaught(c) { this.caught = {}; for (const k in c || {}) this.caught[k] = typeof c[k] === 'number' ? { n: c[k], big: 0 } : c[k]; },
   init() {
     try { this.pics = JSON.parse(localStorage.getItem('noshore.pics') || '[]'); } catch (e) { this.pics = []; }
     this.small = document.createElement('canvas'); this.small.width = 256; this.small.height = 144;
@@ -14347,14 +14765,203 @@ const Journal = {
     } catch (e) { /* storage full or blocked */ }
   },
   showWall() {
-    const n = Object.keys(this.found).length, c = Object.values(this.caught).reduce((a, b) => a + b, 0);
+    const n = Object.keys(this.found).length, kinds = Object.values(this.caught).filter((e) => e && e.n).length;
     const fish = '<svg width="22" height="11" viewBox="0 0 22 11" style="vertical-align:-1px;margin-left:7px;opacity:.85"><path d="M1 5.5C5 0.5 12 0.5 16 5.5C12 10.5 5 10.5 1 5.5ZM15 5.5L21 1.5L21 9.5Z" fill="#cfe6ec"/></svg>';
-    $('pause').querySelector('.count').innerHTML = (n ? String(n) : '') + (c ? '<span style="margin-left:2.4em">' + c + fish + '</span>' : '');
+    $('pause').querySelector('.count').innerHTML = (n ? String(n) : '') + (kinds ? '<span style="margin-left:2.4em">' + kinds + ' / ' + BOOK_KINDS + fish + '</span>' : '');
     const wall = $('pause').querySelector('.wall');
     wall.innerHTML = '';
-    for (const p of this.pics.slice(-60)) { const im = new Image(); im.src = p.src; wall.appendChild(im); }
+    for (const p of this.pics.slice(-16)) { const im = new Image(); im.src = p.src; wall.appendChild(im); }
+    Book.show();
   },
 };
+
+// ---- 76-book.js ----
+// The pause's book of animals, as in IN EVERY DIRECTION: every kind there is to catch, in rows by where it lives, each a
+// shadow until you have one, and then its picture, its name, how many and the biggest. The pictures are made from the
+// game's own bodies, side on (rays and turtles from above a little) in a plain soft light on nothing, the first time
+// the pause opens: all of them drawn at once into one big picture, read back once, cut up.
+const BOOK = [
+  // the reef
+  [['clownfish', 'clownfish'], ['damsel', 'damselfish'], ['chromis', 'chromis'], ['anthias', 'anthias'], ['cleaner', 'cleaner wrasse'], ['wrasse', 'wrasse'],
+    ['yellowtang', 'yellow tang'], ['bluetang', 'blue tang'], ['butterfly', 'butterflyfish'], ['idol', 'Moorish idol'], ['angel', 'emperor angelfish'],
+    ['trigger', 'triggerfish'], ['boxfish', 'boxfish'], ['puffer', 'pufferfish'], ['lionfish', 'lionfish'], ['parrot', 'parrotfish'], ['sweetlips', 'sweetlips'],
+    ['grouper', 'grouper'], ['napoleon', 'Napoleon wrasse'], ['gardeneel', 'garden eel'], ['sweeper', 'glassy sweeper']],
+  // the open water over the shelf, and what passes through it
+  [['sardine', 'sardine'], ['fusilier', 'fusilier'], ['snapper', 'snapper'], ['jack', 'trevally'], ['barracuda', 'barracuda'], ['batfish', 'batfish'],
+    ['b:turtle', 'hawksbill turtle'], ['b:stingray', 'stingray'], ['b:eagleray', 'eagle ray'], ['b:manta', 'manta ray'], ['reefshark', 'reef shark'],
+    ['whaleshark', 'whale shark'], ['dolphin', 'dolphin'], ['humpback', 'humpback whale'], ['b:moonjelly', 'moon jelly']],
+  // the cold
+  [['garibaldi', 'garibaldi'], ['sheephead', 'sheephead'], ['rockfish', 'rockfish'], ['lingcod', 'lingcod'], ['wolfeel', 'wolf eel'], ['ratfish', 'ratfish'],
+    ['sealion', 'sea lion'], ['seal', 'seal'], ['icefish', 'icefish'], ['penguin', 'penguin'], ['krill', 'krill'], ['orca', 'orca'], ['b:lionsmane', "lion's mane"]],
+  // the deep
+  [['lantern', 'lanternfish'], ['hatchet', 'hatchetfish'], ['angler', 'anglerfish'], ['grenadier', 'grenadier'], ['hagfish', 'hagfish'], ['eelpout', 'eelpout'],
+    ['sleepershark', 'sleeper shark'], ['snailfish', 'snailfish'], ['amphipod', 'amphipod'], ['b:combjelly', 'comb jelly'], ['b:deepjelly', 'deep-sea jelly'],
+    ['b:siphonophore', 'siphonophore']],
+];
+const BOOK_KINDS = BOOK.flat().length;
+const PW = 184, PH = 104;   // each picture (shown at half that: sharp on a dense screen)
+const Book = {
+  pics: null, built: false,
+  // the pictures, all of them at once
+  portraits(only, scale) {
+    const list = only || BOOK.flat().map(([id]) => id);
+    const S = scale || 2, CW = PW * S, CH = PH * S, COLS = 8, ROWS = Math.ceil(list.length / COLS), W = CW * COLS, H = CH * ROWS;
+    const fishP = Render.P('fishP', GL_COMMON + VS_FISH, GL_COMMON + PORTRAIT_GLSL + FS_FISH, '#define PORTRAIT\n');
+    const beastP = Render.P('beastP', GL_COMMON + VS_BEAST, GL_COMMON + PORTRAIT_GLSL + FS_BEAST, '#define PORTRAIT\n');
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, W, H);
+    const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H);
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+    gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
+    gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+    gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    gl.enable(gl.SCISSOR_TEST);
+    const ibuf = gl.createBuffer(), inst = new Float32Array(12);
+    const proj = M4.create(), view = M4.create(), pvp = M4.create();
+    const fov = 20 * Math.PI / 180, tn = Math.tan(fov / 2), asp = CW / CH;
+    list.forEach((id, i) => {
+      const beast = id.startsWith('b:'), k = beast ? id.slice(2) : id;
+      const col = i % COLS, row = Math.floor(i / COLS);
+      gl.viewport(col * CW, row * CH, CW, CH); gl.scissor(col * CW, row * CH, CW, CH);
+      // how it is held: turned a little toward you, facing right; rays and turtles seen from above a little
+      const d = beast ? BEASTS[k] : FISH[k];
+      const yawA = beast ? (d.type === 1 ? -1.22 : d.type === 0 ? -1.2 : 0) : 0.28;
+      const elev = beast ? (d.type === 1 ? 1.15 : d.type === 0 ? 1.05 : 0.12) : (k === 'gardeneel' ? 0.05 : 0.1);
+      const f = [Math.cos(yawA), 0, Math.sin(yawA)];
+      // its outline, turned as it is held (r = (-f.z, 0, f.x), u = up): the points the camera is fitted to. A ray's long
+      // tail and a jelly's trailing threads may run off the edge: the picture is of the body
+      const pts = (beast ? Beasts.pts[k] : Fauna.sp[k].pts).filter((q) => !(beast && d.type === 1 && q[2] < -0.75) && !(beast && d.type === 2 && q[1] < (k === 'siphonophore' ? -1.3 : -1.1)));
+      const corners = pts.map(([lx, ly, lz]) => (beast && d.type === 2 ? [lx, ly, lz] : [-f[2] * lx + f[0] * lz, ly, f[0] * lx + f[2] * lz]));
+      const mid = [0, 1, 2].map((a) => (Math.min(...corners.map((q) => q[a])) + Math.max(...corners.map((q) => q[a]))) / 2);
+      const back = [0, Math.sin(elev), Math.cos(elev)];
+      const kk = back.map((v) => -v), ii = [1, 0, 0], jj = [ii[1] * kk[2] - ii[2] * kk[1], ii[2] * kk[0] - ii[0] * kk[2], ii[0] * kk[1] - ii[1] * kk[0]];
+      if (jj[1] < 0) for (let a = 0; a < 3; a++) jj[a] = -jj[a];
+      let dist = 0.1;
+      for (const q of corners) {
+        const rel = [q[0] - mid[0], q[1] - mid[1], q[2] - mid[2]];
+        const x = rel[0] * ii[0] + rel[1] * ii[1] + rel[2] * ii[2], y = rel[0] * jj[0] + rel[1] * jj[1] + rel[2] * jj[2], z = rel[0] * kk[0] + rel[1] * kk[1] + rel[2] * kk[2];
+        dist = Math.max(dist, Math.abs(x) / (tn * asp * 0.9) - z, Math.abs(y) / (tn * 0.86) - z);
+      }
+      const eye = [mid[0] + back[0] * dist, mid[1] + back[1] * dist, mid[2] + back[2] * dist];
+      M4.perspective(proj, fov, asp, dist * 0.05, dist * 4);
+      M4.lookAt(view, eye[0], eye[1], eye[2], mid[0], mid[1], mid[2], 0, 1, 0);
+      M4.mul(pvp, proj, view);
+      const prog = beast ? beastP : fishP;
+      gl.useProgram(prog.p); Render.bindCommon(prog);
+      gl.uniformMatrix4fv(prog.u.uPVP, false, pvp);
+      gl.uniform3f(prog.u.uPEye, eye[0], eye[1], eye[2]);
+      gl.uniform3f(prog.u.uPKey, -0.45, 0.8, 0.55);
+      let m;
+      if (beast) {
+        // a turtle mid-stroke, a ray's wings in a gentle curve, a jelly's bell half open
+        inst.set([0, 0, 0, 1, f[0], f[1], f[2], d.type === 0 ? 1.1 : d.type === 1 ? 0.6 : 4.4, 0, d.type === 1 ? 0.55 : d.beat, d.variant !== undefined ? d.variant : 0.37, 0]);
+        gl.uniform1i(prog.u.uType, d.type);
+        gl.uniform3fv(prog.u.uCa, d.col[0]); gl.uniform3fv(prog.u.uCb, d.col[1]); gl.uniform3fv(prog.u.uCc, d.col[2]);
+        m = Beasts.mesh[k][0];
+        if (d.type === 2) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); }
+      } else {
+        // swimming: a gentle bend down the body
+        const e = Fauna.sp[k], eel = /eel|hagfish|eelpout/.test(k);
+        inst.set([0, 0, 0, 1, f[0], f[1], f[2], 1.2, eel ? 0.07 : 0.045, 0, 0.37, 0]);
+        gl.uniform1f(prog.u.uVert, d.vert ? 1 : 0);
+        gl.uniform3fv(prog.u.uC, e.C);
+        gl.uniform4fv(prog.u.uBand, e.band); gl.uniform4fv(prog.u.uStripe, e.stripe); gl.uniform4fv(prog.u.uSpot, e.spot);
+        gl.uniform4fv(prog.u.uMisc, e.misc); gl.uniform4fv(prog.u.uMisc2, e.misc2); gl.uniform4fv(prog.u.uMisc3, e.misc3);
+        gl.uniform3fv(prog.u.uEye, e.eye);
+        m = e.mesh[0];
+      }
+      gl.bindVertexArray(m.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, ibuf); gl.bufferData(gl.ARRAY_BUFFER, inst, gl.STREAM_DRAW);
+      for (let q = 0; q < 3; q++) gl.vertexAttribPointer(5 + q, 4, gl.FLOAT, false, 48, q * 16);
+      gl.drawElementsInstanced(gl.TRIANGLES, m.ni, m.itype, 0, 1);
+      gl.disable(gl.BLEND); gl.depthMask(true);
+    });
+    const px = new Uint8Array(W * H * 4);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.disable(gl.SCISSOR_TEST); gl.disable(gl.DEPTH_TEST);
+    gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteFramebuffer(fb); gl.deleteRenderbuffer(rb); gl.deleteTexture(tex); gl.deleteBuffer(ibuf);
+    // into one picture (upside down from the GPU, and the jellies' light un-premultiplied), then each its own, at half size
+    const big = document.createElement('canvas'); big.width = W; big.height = H;
+    const bx = big.getContext('2d'), im = bx.createImageData(W, H);
+    for (let y = 0; y < H; y++) {
+      const src = (H - 1 - y) * W * 4, dst = y * W * 4;
+      for (let x = 0; x < W * 4; x += 4) {
+        const a = px[src + x + 3]; if (!a) continue;
+        const k = a < 255 ? 255 / a : 1;
+        im.data[dst + x] = Math.min(255, px[src + x] * k); im.data[dst + x + 1] = Math.min(255, px[src + x + 1] * k); im.data[dst + x + 2] = Math.min(255, px[src + x + 2] * k); im.data[dst + x + 3] = a;
+      }
+    }
+    bx.putImageData(im, 0, 0);
+    const out = {};
+    list.forEach((id, i) => {
+      const col = i % COLS, row = Math.floor(i / COLS);
+      const pic = document.createElement('canvas'); pic.width = PW; pic.height = PH;
+      const pc = pic.getContext('2d'); pc.imageSmoothingQuality = 'high';
+      pc.drawImage(big, col * CW, H - (row + 1) * CH, CW, CH, 0, 0, PW, PH);
+      // its shadow: the same outline, filled dark, its edge just catching the light
+      const sh = document.createElement('canvas'); sh.width = PW; sh.height = PH;
+      const hc = sh.getContext('2d'); hc.drawImage(pic, 0, 0); hc.globalCompositeOperation = 'source-in'; hc.fillStyle = 'rgba(2,12,18,0.9)'; hc.fillRect(0, 0, PW, PH);
+      const shadow = document.createElement('canvas'); shadow.width = PW; shadow.height = PH;
+      const sc = shadow.getContext('2d'); sc.shadowColor = 'rgba(190,232,244,0.34)'; sc.shadowBlur = 4; sc.drawImage(sh, 0, 0);
+      out[only ? id + '#' + i : id] = { pic, shadow };
+    });
+    return out;
+  },
+  // the book on the pause: drawn the first time, and again when there is something new
+  show() {
+    const el = $('book'); if (!el) return;
+    if (this.built) { this.fit(); return; }
+    if (!this.pics) { try { this.pics = this.portraits(); } catch (e) { console.warn(e); this.pics = {}; } }
+    el.textContent = '';
+    const C = Journal.caught;
+    for (const rowList of BOOK) {
+      const r = document.createElement('div'); r.className = 'row';
+      for (const [id, name] of rowList) {
+        const sp = id.startsWith('b:') ? id.slice(2) : id, e = C[sp], has = !!(e && e.n);
+        const c = document.createElement('div'); c.className = has ? 'card' : 'card no';
+        const cv = document.createElement('canvas'); cv.width = PW; cv.height = PH;
+        const P = this.pics[id]; if (P) cv.getContext('2d').drawImage(has ? P.pic : P.shadow, 0, 0);
+        c.appendChild(cv);
+        const n = document.createElement('div'); n.className = 'n'; n.textContent = has ? name : ''; c.appendChild(n);
+        const m = document.createElement('div'); m.className = 'm'; m.textContent = has ? (e.n > 1 ? e.n + ' · ' : '') + sizeText(e.big) : ''; c.appendChild(m);
+        r.appendChild(c);
+      }
+      el.appendChild(r);
+    }
+    this.built = true;
+    this.fit();
+  },
+  // it all fits on the screen, however small the window
+  fit() {
+    const p = $('pause'); if (!p) return;
+    const el = $('book'); el.style.zoom = 1;
+    const h = p.scrollHeight, room = innerHeight * 0.96;
+    if (h > room) el.style.zoom = Math.max(0.45, 1 - (h - room) / Math.max(1, el.offsetHeight)).toFixed(3);
+  },
+};
+function sizeText(cm) { if (!cm) return ''; return cm < 100 ? Math.round(cm) + ' cm' : (cm < 1000 ? (cm / 100).toFixed(1) : Math.round(cm / 100)) + ' m'; }
+// the plain soft light the book's pictures are lit by
+const PORTRAIT_GLSL = `
+uniform vec3 uPKey;
+vec3 portraitLit(vec3 alb, vec3 N, vec3 V, float metal) {
+  vec3 L = normalize(uPKey);
+  float k = max(dot(N, L), 0.0), wrap = dot(N, L) * 0.5 + 0.5;
+  float sky = 0.6 + 0.4 * N.y, rim = pow(1.0 - abs(dot(N, V)), 3.0);
+  vec3 H = normalize(L + V);
+  float spec = pow(max(dot(N, H), 0.0), 48.0);
+  vec3 c = alb * (0.34 * sky + 0.62 * k + 0.2 * wrap) + vec3(0.85, 0.93, 1.0) * rim * 0.16 + vec3(spec) * (0.06 + 0.45 * metal);
+  if (metal > 0.0) {
+    vec3 R = reflect(-V, N);
+    vec3 env = mix(vec3(0.04, 0.06, 0.08), vec3(0.82, 0.9, 0.96), smoothstep(-0.4, 0.7, R.y));
+    float fr = 0.35 + 0.65 * pow(1.0 - max(dot(V, N), 0.0), 3.0);
+    c = mix(c, env * 0.75, metal * fr * 0.65);
+  }
+  return c * 1.08;
+}
+`;
 
 // ---- 77-hud.js ----
 // Two small things on the screen, no words: how deep you are, in metres, once it matters (below 40 m, or when you are
@@ -15333,14 +15940,14 @@ const Audio2 = (() => {
     voice(srcs, nodes, t0 + dur + 0.1);
   }
   function caught(o) {
-    // a fish kept: two soft notes from the place chords, and a little rush of bubbles as the bag closes
+    // an animal caught: two soft notes from the place chords; the first of its kind, a third above them
     const t0 = ctx.currentTime + 0.02, nodes = [], srcs = [], base = pick([69, 71, 74, 76]);
     const lp = filt('lowpass', 1800, 0.7), out = gainN(db(LV.catch)); link(lp, out); route(out, N.fx, 0.6, 0.1, nodes); nodes.push(lp, out);
-    [base, base + 5].forEach((m, i) => {
+    (o.first ? [base, base + 5, base + 9] : [base, base + 5]).forEach((m, i) => {
       const ts = t0 + i * 0.11, f = mtof(m), o1 = osc(WAVE.soft, f), g = gainN(0); link(o1, g, lp);
-      env(g.gain, ts, i ? 0.6 : 0.8, 0.008, 0.04, 0.9); o1.start(ts); srcs.push([o1, ts + 1.2]); nodes.push(o1, g);
+      env(g.gain, ts, i ? 0.6 : 0.8, 0.008, 0.04, i === 2 ? 1.4 : 0.9); o1.start(ts); srcs.push([o1, ts + 1.7]); nodes.push(o1, g);
     });
-    voice(srcs, nodes, t0 + 1.4);
+    voice(srcs, nodes, t0 + 1.9);
   }
 
   // ---------- events ----------
@@ -15552,14 +16159,15 @@ const Game = {
     if (g) { g.pass = true; g.home = [p[0] + fx * 12, p[1] + 2.2, p[2] + fz * 12]; g.goal = [p[0] + fx * 12 - rx * 40, p[1] + 2, p[2] + fz * 12 - rz * 40]; g.wt = 45; g.speed = 1.1; }
   },
   save() {
-    try { localStorage.setItem('noshore.v1', JSON.stringify({ p: Player.pos.map((v) => +v.toFixed(2)), yaw: +Player.yaw.toFixed(3), pitch: +Player.pitch.toFixed(3), t: +this.t.toFixed(1), found: Journal.found, caught: Journal.caught, mode: Player.mode, boat: [+Boat.pos[0].toFixed(1), +Boat.pos[2].toFixed(1), +Boat.yaw.toFixed(3)] })); } catch (e) { /* private window */ }
+    try { localStorage.setItem('noshore.v1', JSON.stringify({ p: Player.pos.map((v) => +v.toFixed(2)), yaw: +Player.yaw.toFixed(3), pitch: +Player.pitch.toFixed(3), t: +this.t.toFixed(1), found: Journal.found, caught: Journal.caught, mode: Player.mode, boat: [+Boat.pos[0].toFixed(1), +Boat.pos[2].toFixed(1), +Boat.yaw.toFixed(3)], fp: Boat.fp ? 1 : 0 })); } catch (e) { /* private window */ }
   },
   load() {
     if (Q.has('fresh') || Q.has('auto')) return;
     try {
       const s = JSON.parse(localStorage.getItem('noshore.v1') || 'null');
       if (!s) return;
-      Player.pos = s.p; Player.yaw = s.yaw; Player.pitch = s.pitch; this.t = s.t || 0; Journal.found = s.found || {}; Journal.caught = s.caught || {};
+      Player.pos = s.p; Player.yaw = s.yaw; Player.pitch = s.pitch; this.t = s.t || 0; Journal.found = s.found || {}; Journal.setCaught(s.caught);
+      if (s.fp !== undefined) Boat.fp = !!s.fp;
       if (s.boat) { Boat.pos[0] = s.boat[0]; Boat.pos[2] = s.boat[1]; Boat.yaw = s.boat[2]; }
       // back where you were: aboard, or floating, or under
       if (s.mode === 'boat') this.boardOnStart = true;
@@ -15622,7 +16230,7 @@ function boot() {
       Hud.update(dt);
       const t = Game.t;
       seg('env', () => Env.update(dt, Player.cam, Player.camLook, t));
-      Render.fov = (62 + Player.fovK * 6) * Math.PI / 180;
+      Render.fov = (62 + Player.fovK * 6 + (Player.mode === 'boat' ? Boat.fovExtra : 0)) * Math.PI / 180;
       seg('setFrame', () => Render.setFrame(Player.cam, Player.camLook, t, Env));
       seg('stream', () => Stream.update(Player.cam));
       seg('flora', () => Flora.update(dt, Player.cam));
@@ -15667,7 +16275,7 @@ function boot() {
     surface: (x, z) => World.surfaceY(x, z),
     biome: (x, z) => { const b = new Float32Array(World.NB); World.biomeAt(x, z, b); return Object.fromEntries([...b].map((w, i) => [World.BIOMES[i], +w.toFixed(2)]).filter((e) => e[1] > 0.01)); },
     place: (i, j) => { const p = World.placeAtCell(i, j); return p && { type: p.type, x: p.x, z: p.z, floor: p.floor }; },
-    board: () => Boat.board(), leave: () => Boat.leave(), boatObj: Boat, tools: () => Tools, sea: Sea, journalObj: () => Journal,
+    board: () => Boat.board(), leave: () => Boat.leave(), boatObj: Boat, tools: () => Tools, sea: Sea, journalObj: () => Journal, book: () => Book,
     surfaceNow: () => { const h = Sea.height(Player.pos[0], Player.pos[2], Game.t); Player.surface(h); },
     env: Env, player: Player, world: World, render: Render, flora: () => Flora, fauna: () => Fauna, beasts: () => Beasts, MB, mulberry32,
   };
