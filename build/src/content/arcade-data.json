@@ -8,7 +8,7 @@
     "dateBasis": "Dates reflect saved files, installed builds, source records, or live Site updates; original creation dates are not always known.",
     "counts": {
       "families": 850,
-      "versions": 1823,
+      "versions": 1825,
       "baselineSourceRecords": 1716,
       "baselineSourceFamilies": 766,
       "baselineBrowserFamiliesInventoried": 755,
@@ -31,7 +31,7 @@
         "broken": 3,
         "download": 13,
         "environment-limited": 380,
-        "input-checked": 12,
+        "input-checked": 14,
         "launch-checked": 180,
         "launch-unverified": 8,
         "link-checked": 1169,
@@ -15437,7 +15437,7 @@
     {
       "id": "grand-ruin",
       "title": "GRAND RUIN — The Last Revel",
-      "description": "Swing a heavy weight through a ruined palace. Build momentum, dash through danger and choose gifts between eighteen waves, with three sovereigns waiting in the court.",
+      "description": "Jump low shots and bat high ones back with a chained weight. Stack eleven weapon mutations across twenty-four waves. The ring climbs from the palace into the clouds and orbit, then drops into the Cinder Deep.",
       "genres": [
         "Action",
         "Physics"
@@ -15449,15 +15449,15 @@
         "gamepad"
       ],
       "controls": [
-        "WASD moves Scarlet; mouse motion steers the swinging weight; Space dashes.",
-        "Hold right mouse to recall the weight; Q spends a full Rapture meter; Esc pauses; 1/2/3 chooses a gift.",
-        "Touch uses separate movement and weapon controls. Controller: left/right sticks move and steer, A dashes, LT recalls, Y unleashes Rapture."
+        "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
+        "Hold and release the right mouse button or E to lash. Escape or P pauses and shows the weapon build.",
+        "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
       ],
       "kind": "game",
       "firstDate": "2026-11-28T11:09:07.415851+00:00",
-      "lastDate": "2026-11-28T12:02:45.068451+00:00",
+      "lastDate": "2026-12-04T18:57:43Z",
       "featured": false,
-      "preferredId": "website-grand-ruin-20261130",
+      "preferredId": "website-grand-ruin-four-realms-20261204",
       "versions": [
         {
           "id": "website-grand-ruin-20261130",
@@ -15510,6 +15510,99 @@
             "freshCapture": false,
             "screenshotSha256": "21a548f320ef0f9232cd6ae2e2ca810fd76776efc1aead5a64f0f96f3f66405f"
           }
+        },
+        {
+          "id": "website-grand-ruin-celestial-20261203",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "3.0.0",
+          "date": "2026-12-04T02:28:22Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Move the mouse to swing. Hold the right mouse button or E to recall.",
+            "Press Space or Shift to dash. Escape or P pauses and shows your weapon fittings.",
+            "On a phone, drag the left half to move and the right half to swing. Tap DASH or hold PULL. On a controller, use the two sticks, A to dash, and the left trigger to recall."
+          ],
+          "bytes": 23217052,
+          "runtimeFileCount": 14,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "1885bcf6e827a04d4b408dc259a191325183cddeb0a28f21b4c0a34ae2cd4f47",
+          "entrySha256": "df416749cde4637519dc26d7cce71f14e00b6ec3f570066002e877dddc4da483",
+          "qaNote": "Played with keyboard and mouse and emulated multitouch in both phone orientations. Verified each boss, both music cues, and native 4K Ultra rendering.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 27078831,
+            "sha256": "1885bcf6e827a04d4b408dc259a191325183cddeb0a28f21b4c0a34ae2cd4f47"
+          },
+          "sourceScreenshotEvidence": {
+            "caption": "Scarlet and her fitted weapon facing the Conductor in the palace court.",
+            "freshCapture": true,
+            "screenshotSha256": "86d4cf2060a9d92775eaa7b92a8c4afb999f8cfdf30a0aabdedfc3c28fb79f59"
+          }
+        },
+        {
+          "id": "website-grand-ruin-revel-4-20261203",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "4.0.0",
+          "date": "2026-12-04T04:00:34Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
+            "Hold and release the right mouse button or E to lash. Escape or P pauses and shows the weapon build.",
+            "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
+          ],
+          "bytes": 23020360,
+          "runtimeFileCount": 12,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "5b53a0005efaae47d2a04947ecf6e133e254f53cd38d2fa717257425f33b1afc",
+          "entrySha256": "958c6db914bb1c98c9dd27878e4390e13127e4015e01be5f552b1ead49ac7ad8",
+          "qaNote": "Tested keyboard jump, dash and charged release, all three bosses, native 4K Cinematic rendering, both Suno recordings, and simultaneous input in four emulated phone layouts.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 26793746,
+            "sha256": "5b53a0005efaae47d2a04947ecf6e133e254f53cd38d2fa717257425f33b1afc"
+          },
+          "sourceScreenshotEvidence": {
+            "caption": "The Conductor firing a mixed-height volley in the revised palace.",
+            "freshCapture": true,
+            "screenshotSha256": "48ddd4b1c144b2a3c93521011409cd2644cce9d0f6ba7e4c2960587818c1d06a"
+          }
+        },
+        {
+          "id": "website-grand-ruin-four-realms-20261204",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "6.0.0",
+          "date": "2026-12-04T18:57:43Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
+            "Hold and release the right mouse button or E to lash. Escape or P pauses and shows the weapon build.",
+            "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
+          ],
+          "bytes": 23156913,
+          "runtimeFileCount": 12,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "e09479de836625e578cdf2491275960342d9cc0a8307e3acb0b27ab4b06107c2",
+          "entrySha256": "fe90690be9081796addd6f564563e5403343a8ceb95cd36e1efb0a912a4d9d3a",
+          "qaNote": "The local browser build was checked through the four realm bosses and their arena crossings.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 26930242,
+            "sha256": "e09479de836625e578cdf2491275960342d9cc0a8307e3acb0b27ab4b06107c2"
+          },
+          "sourceScreenshotEvidence": {
+            "caption": "Scarlet faces the Sovereign in the Broken Orbit.",
+            "freshCapture": true,
+            "screenshotSha256": "8b5cfb2c7ab7ac8bb29ef692ad6726359824f0ed3d8fc4ad2bf3d9baa6ac4a3f"
+          }
         }
       ],
       "searchTerms": [
@@ -15518,13 +15611,13 @@
         "Action",
         "Physics"
       ],
-      "imageUrl": "/assets/arcade/covers/grand-ruin-v20261130.webp",
+      "imageUrl": "/assets/arcade/covers/grand-ruin-revel.webp",
       "imageKind": "screenshot",
-      "imageCaption": "Existing gameplay capture from the released build.",
-      "imageAlt": "GRAND RUIN — The Last Revel — game screenshot",
+      "imageCaption": "Scarlet faces the Sovereign in the Broken Orbit.",
+      "imageAlt": "Scarlet winds the thorned chain beside the Sovereign between two violet observatories, with a ringed planet beyond the arena.",
       "imageWidth": 800,
       "imageHeight": 450,
-      "imageSourceKind": "archived-exact-build-screenshot"
+      "imageSourceKind": "current-gameplay-screenshot"
     },
     {
       "id": "grave-signal",
