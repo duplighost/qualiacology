@@ -24,6 +24,14 @@ art, OG images.
   and `<slug>-tall-{640,960}`, each `.avif` and `.webp`. The build stops with
   the command to run if one is missing. Alex's three, of 28 Nov 2026, came as
   2172×724 pictures.
+- **A banner from a 16:9 picture.** The homepage's words stand on the left of the first
+  banner, so a 16:9 picture cut to 3:1 puts whoever is on its left under the game's name.
+  `py -3 build/qa/banner-from-picture.py <picture> <slug> <yyyymmdd>` keeps the picture whole
+  on the right and carries the room on into the dark on the left; it writes the banner, the
+  card and the link-preview cut (the top of that file says what to set afterwards). Such a
+  game has `"pageShot": "card"` in `site-data.json`: its own page shows the 16:9 card beside
+  the words (the `game-split` layout), not a banner that is two fifths dark. DEEP HOUSE's,
+  of 4 Dec 2026, is the first.
 
 ## The two commands
 
