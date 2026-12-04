@@ -45,6 +45,10 @@
   #pause .wall img { width: 128px; height: 72px; object-fit: cover; opacity: 0.92; border-radius: 2px; }
   #err { position: fixed; left: 12px; bottom: 12px; right: 12px; color: #f88; font: 12px/1.4 Consolas, monospace;
     white-space: pre-wrap; pointer-events: none; }
+  #depth { position: fixed; left: 0; right: 0; bottom: 34px; text-align: center; color: #d8eef4; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300; font-size: 15px; letter-spacing: 0.32em; opacity: 0; pointer-events: none; user-select: none; text-shadow: 0 0 12px rgba(0,0,0,0.6); }
+  #dot { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #e8f6fa;
+    box-shadow: 0 0 3px rgba(0,0,0,0.7); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
   #fps { position: fixed; right: 10px; top: 8px; color: #8fa; font: 11px Consolas, monospace; display: none; white-space: pre; text-align: right; }
 </style>
 </head>
@@ -52,6 +56,7 @@
 <canvas id="c"></canvas>
 <div id="veil"><h1>NO SHORE</h1><div class="bar"><i></i></div><div class="sub">click</div></div>
 <div id="pause"><div class="word">paused</div><div class="count"></div><div class="wall"></div></div>
+<div id="depth"></div><div id="dot"></div>
 <div id="fps"></div>
 <div id="err"></div>
 <script>
@@ -338,13 +343,16 @@ function WORLDLIB(W) {
   //   cp[0] cold (north): below 0 none, 0.6..1.6 the edge into the temperate sea, 2.4..3.4 the edge into the ice
   //   cp[1] fire (south): below 0.3 none, 0.3..1.3 the edge into the volcanic
   //   cp[2] deep (west): below 0 the shelf, then a step down the staircase about every 0.55 (macroDepth)
+  // On 4 Dec 2026 Alex said he was not seeing the variety. It was all kilometres out; now each direction turns within a
+  // few hundred metres: kelp from about 600 m north, ice from about 1.4 km, black volcanic sand from about 500 m south,
+  // and the edge of the shelf about 450 m west, the deep falling away beyond it.
   function compass(x, z, cp) {
-    const wx = x + 420 * n2(x * 0.00029 + 4.1, z * 0.00029 - 2.3);
-    cp[0] = (z - 1150) / 800 + 0.5 * fbm2(wx * 0.0004 + 11.3, z * 0.0004 - 7.1, 3) + 0.16 * n2(x * 0.0016 - 3.3, z * 0.0016 + 9.9);
-    const wx2 = x + 440 * n2(x * 0.00027 + 8.9, z * 0.00027 + 6.6);
-    cp[1] = (-z - 1300) / 800 + 0.5 * fbm2(wx2 * 0.0004 - 4.4, z * 0.0004 + 13.7, 3) + 0.16 * n2(x * 0.0016 - 8.1, z * 0.0016 + 4.2);
-    const wz = z + 420 * n2(x * 0.00031 - 6.1, z * 0.00031 + 3.7);
-    cp[2] = (x - 950) / 820 + 0.5 * fbm2(x * 0.0004 - 9.7, wz * 0.0004 + 5.3, 3) + 0.16 * n2(x * 0.0016 + 7.7, z * 0.0016 - 1.9);
+    const wx = x + 300 * n2(x * 0.00029 + 4.1, z * 0.00029 - 2.3);
+    cp[0] = (z - 120) / 470 + 0.45 * fbm2(wx * 0.0006 + 11.3, z * 0.0006 - 7.1, 3) + 0.16 * n2(x * 0.0024 - 3.3, z * 0.0024 + 9.9);
+    const wx2 = x + 300 * n2(x * 0.00027 + 8.9, z * 0.00027 + 6.6);
+    cp[1] = (-z - 260) / 420 + 0.45 * fbm2(wx2 * 0.0006 - 4.4, z * 0.0006 + 13.7, 3) + 0.16 * n2(x * 0.0024 - 8.1, z * 0.0024 + 4.2);
+    const wz = z + 300 * n2(x * 0.00031 - 6.1, z * 0.00031 + 3.7);
+    cp[2] = (x - 450) / 700 + 0.45 * fbm2(x * 0.0005 - 9.7, wz * 0.0005 + 5.3, 3) + 0.16 * n2(x * 0.0022 + 7.7, z * 0.0022 - 1.9);
     return cp;
   }
   W.compass = (x, z) => compass(x, z, new Float32Array(3));
@@ -354,7 +362,7 @@ function WORLDLIB(W) {
   // (flat sand .. rugged rock, limestone .. volcanic): the volcanic from the fire, the rest from regional noise. Each
   // varies over a kilometre or more, so a crossing between two biomes is a long, slow change.
   function climate(x, z, cp, out) {
-    const r2 = x * x + z * z, home = exp(-r2 / (1400 * 1400)), cold = cp[0];
+    const r2 = x * x + z * z, home = exp(-r2 / (330 * 330)), cold = cp[0];
     let t = 0.86 + 0.04 * n2(x / 2900 + 17.3, z / 2900 - 41.7) - 0.2 * sm(-0.3, 0.6, cold) - 0.22 * clamp(cold - 0.6, 0, 1) - 0.24 * clamp(cold - 2.4, 0, 1);
     t = mix(t, 0.86, home);
     let rug = 0.5 + 0.75 * fbm2(x / 760 - 3.3, z / 760 + 9.1, 3);
@@ -376,7 +384,7 @@ function WORLDLIB(W) {
   // [where D reaches it, its depth, its noise term, how wide a gentle slope is (in D)]
   const STEPS = [[0.0, 46, 32, 0.13], [0.55, 150, 90, 0.16], [1.1, 430, 220, 0.22], [1.65, 950, 400, 0.26], [2.2, 1750, 550, 0.3], [2.75, 2800, 500, 0.34], [3.3, 3900, 300, 0.38]];
   function macroDepth(x, z, cp) {
-    const r2 = x * x + z * z, home = exp(-r2 / (1150 * 1150));
+    const r2 = x * x + z * z, home = exp(-r2 / (300 * 300));
     const e = fbm2(x / 2600 + 3.1, z / 2600 - 8.7, 4) * 1.35 + 0.85 * home;
     const D = max(cp[2], clamp((-e - 0.42) * 2.4, -1, 0.82)) - 2.2 * home;   // the opening is on a sunny shelf
     const wall = sm(0.15, 0.75, 0.5 + 0.8 * n2(x / 1500 + 9.9, z / 1500 - 2.2));   // 0 gentle slope .. 1 sheer wall
@@ -451,7 +459,66 @@ function WORLDLIB(W) {
     }
     // trenches through the plain: flat floors, and each wall a stair of six great ledges
     if (kt > 0.001) { const f = kt * 6, i = floor(f); d += (i + sm(0.55, 0.95, f - i)) / 6 * (2300 + 1500 * a2); }
+    // the great trench (4 Dec 2026: Alex wanted to be sure there is a section that goes super deep). One runs the whole
+    // length of the world to the west, past the foot of the slope, about 3.3 km from the start, and goes down to nearly
+    // eleven kilometres: as deep as the sea goes. Its walls are stairs of seven great ledges, its floor flat and narrow.
+    // Nobody has to be lucky to find it: go west and keep going.
+    const gx = x - (3300 + 320 * n2(z / 3400 + 1.7, 4.4) + 90 * n2(z / 800 - 3.3, 1.1));
+    const gw = 1150 + 180 * n2(z / 2600 + 8.8, 2.2);
+    if (abs(gx) < gw) {
+      const kg = sm(1.0, 0.06, abs(gx) / gw), f = kg * 7, i = floor(f);
+      const frac = (i + sm(0.5, 0.92, f - i)) / 7;
+      const bottom = 10880 + 50 * n2(z / 900 + 5.5, 0.5);
+      if (bottom > d) d += (bottom - d) * frac;
+    }
     return { d, wall, e: D, hot };
+  }
+
+  // ---------------- regions ----------------
+  // As in IN EVERY DIRECTION, the warm middle is not one reef but many moods, each a few hundred metres across: a
+  // garden of soft corals and fans gone pink and violet, staghorn thickets, terraces of table corals, white sand flats
+  // and seagrass, fields of brain and boulder corals, sponge gardens, carpets of anemones. Each is a site on a jittered
+  // grid; borders wander and blend over a hundred metres or so. A style multiplies how much of each species grows
+  // (m), tints the corals (tint: 1 rose, 2 violet, 3 gold, 4 teal) and the living crust on the rock, adds sand.
+  const RC = 330;
+  const STY = [
+    { n: 'mixed', w: 1.6, tint: 0, crust: [1, 1, 1], m: {} },
+    { n: 'staghorn', w: 1.1, tint: 4, crust: [0.94, 1.02, 1.1], m: { staghorn: 3.4, table: 0.45, brain: 0.55, boulder: 0.55, softcoral: 0.6 } },
+    { n: 'softgarden', w: 1.2, tint: 1, crust: [1.18, 0.84, 1.06], m: { softcoral: 4.2, fan: 3.2, anemone: 1.6, staghorn: 0.3, table: 0.4, tubesponge: 1.6 } },
+    { n: 'tables', w: 1.0, tint: 3, crust: [1.06, 1.02, 0.9], m: { table: 4.2, staghorn: 1.2, boulder: 0.6, brain: 0.7 } },
+    { n: 'flats', w: 0.9, tint: 0, crust: [1.04, 1.04, 1.0], sand: 0.45, m: { staghorn: 0.12, table: 0.15, brain: 0.25, boulder: 0.3, softcoral: 0.2, fan: 0.25, tubesponge: 0.3, seagrass: 3.5, clam: 2.5 } },
+    { n: 'boulders', w: 1.0, tint: 3, crust: [1.12, 1.0, 0.84], m: { brain: 3.2, boulder: 3.6, staghorn: 0.4, table: 0.55 } },
+    { n: 'sponges', w: 0.9, tint: 2, crust: [1.06, 0.86, 1.18], m: { barrel: 6, tubesponge: 4.5, fan: 1.6, softcoral: 1.4, staghorn: 0.5 } },
+    { n: 'anemones', w: 0.7, tint: 1, crust: [1.12, 0.94, 0.96], m: { anemone: 9, clam: 3, staghorn: 0.7 } },
+  ];
+  W.STY = STY;
+  let styTot = 0; for (const st of STY) styTot += st.w;
+  const styleOf = (i, j) => {
+    // the start is a mixed reef, every kind of coral together; the moods begin round it
+    const sx = (i + 0.15 + 0.7 * hash3(i, j, 501)) * RC, sz = (j + 0.15 + 0.7 * hash3(i, j, 502)) * RC;
+    if (sx * sx + sz * sz < 250 * 250) return 0;
+    let r = hash3(i, j, 503) * styTot; for (let k = 0; k < STY.length; k++) { r -= STY[k].w; if (r <= 0) return k; } return 0;
+  };
+  function region(x, z, out) {
+    const xw = x + 55 * n2(x / 170 + 3.3, z / 170 - 1.1), zw = z + 55 * n2(x / 170 - 7.7, z / 170 + 4.4);
+    const ci = floor(xw / RC), cj = floor(zw / RC);
+    let d1 = 1e18, d2 = 1e18, i1 = 0, j1 = 0, i2 = 0, j2 = 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const i = ci + di, j = cj + dj;
+      const sx = (i + 0.15 + 0.7 * hash3(i, j, 501)) * RC, sz = (j + 0.15 + 0.7 * hash3(i, j, 502)) * RC;
+      const d = (xw - sx) * (xw - sx) + (zw - sz) * (zw - sz);
+      if (d < d1) { d2 = d1; i2 = i1; j2 = j1; d1 = d; i1 = i; j1 = j; } else if (d < d2) { d2 = d; i2 = i; j2 = j; }
+    }
+    out.a = styleOf(i1, j1); out.b = styleOf(i2, j2); out.w = 0.5 + 0.5 * sm(0, 110, sqrt(d2) - sqrt(d1));
+    return out;
+  }
+  W.region = region;
+  // a style's multipliers by species id (made on first use: the place modules add species after this runs)
+  let styMul = null;
+  function styleMuls() {
+    if (styMul && styMul[0].length === NS) return styMul;
+    styMul = STY.map((st) => { const a = new Float32Array(NS).fill(1); for (const k in st.m) if (SPI[k] !== undefined) a[SPI[k]] = st.m[k]; return a; });
+    return styMul;
   }
 
   // Biome weights from the axes + the local floor depth.
@@ -514,7 +581,7 @@ function WORLDLIB(W) {
   // Layout of a packed column record (Float32): see COL_*.
   const C_FLOOR = 0, C_AMP = 1, C_WALL = 2, C_T = 3, C_RUG = 4, C_VOLC = 5, C_KARST = 6, C_REL = 7, C_BW = 8, CSTRIDE = 8 + NB;
   W.CSTRIDE = CSTRIDE; W.C_FLOOR = C_FLOOR; W.C_AMP = C_AMP; W.C_BW = C_BW;
-  const _cl = new Float32Array(4), _cp = new Float32Array(3), _bw = new Float32Array(NB), _rel = { h: 0, amp3: 0 };
+  const _cl = new Float32Array(4), _cp = new Float32Array(3), _bw = new Float32Array(NB), _rel = { h: 0, amp3: 0 }, _rg = { a: 0, b: 0, w: 1 };
   function column(x, z, out, o) {
     compass(x, z, _cp);
     climate(x, z, _cp, _cl);
@@ -551,8 +618,11 @@ function WORLDLIB(W) {
     let p = placeCache.get(key);
     if (p !== undefined) return p;
     p = null;
+    const forced = W.FORCED && W.FORCED[i + ',' + j];
     if (i === 0 && j === 0) {
       p = makePlace(PT.opening, 0, 0, i, j);
+    } else if (forced && PT[forced.type]) {
+      p = makePlace(PT[forced.type], forced.x, forced.z, i, j);
     } else if (hash3(i, j, 7) < 0.9) {
       const x = (i + 0.22 + 0.56 * hash3(i, j, 8)) * PCELL, z = (j + 0.22 + 0.56 * hash3(i, j, 9)) * PCELL;
       if (x * x + z * z > 160 * 160) {
@@ -884,6 +954,11 @@ function WORLDLIB(W) {
       const ci = clamp(Math.round((x - g.gx0) / VOX), 0, CG - 1), cj = clamp(Math.round((z - g.gz0) / VOX), 0, CG - 1);
       const co = (cj * CG + ci) * CSTRIDE, bw = g.cols.subarray(co + C_BW, co + C_BW + NB);
       const fy = g.cols[co + C_FLOOR], polar = bw[B.polar];
+      // which region (warm water only): its mood is in the planting, the crust and the corals' colour
+      const warmR = bw[B.reef] + bw[B.lagoon] + bw[B.karst] + 0.6 * bw[B.meso];
+      let rgA = 0, rgB = 0, rgW = 1;
+      if (warmR > 0.02) { region(x, z, _rg); rgA = _rg.a; rgB = _rg.b; rgW = _rg.w; }
+      const rgSand = warmR > 0.02 ? ((STY[rgA].sand || 0) * rgW + (STY[rgB].sand || 0) * (1 - rgW)) * clamp(warmR * 1.3, 0, 1) : 0;
       // occlusion along the normal
       let occ = 0;
       for (let s = 0; s < 3; s++) {
@@ -915,7 +990,7 @@ function WORLDLIB(W) {
       let rel = g.cols[co + C_REL];
       for (let k = 0; k < g.places.length; k++) { const p = g.places[k]; if (p.t.rel) { const dx = x - p.x, dz = z - p.z; if (dx * dx + dz * dz < p.r * p.r) rel = p.t.rel(p, x, z, dx, dz, rel); } }
       const low = sm(1.4, -0.4, rel + (above - 0.5) * 0.8);
-      let sand = sm(0.55, 0.9, ny) * sm(0.2, 0.75, sandy + sn * 0.5 - above * 0.12 + 0.25) * mix(1, low, clamp(reefy * 1.3, 0, 1));
+      let sand = sm(0.55, 0.9, ny) * sm(0.2, 0.75, sandy + rgSand + sn * 0.5 - above * 0.12 + 0.25) * mix(1, low, clamp((reefy - rgSand) * 1.3, 0, 1));
       if (ICE[v]) sand = 0;
       let crust = (1 - sand) * sm(0.15, 0.6, sky + 0.2) * (0.35 + 0.5 * sm(-0.3, 0.6, n2(x / 3.7, y / 3.7 + z / 5)));
       crust *= 1 - bw[B.abyss] * 0.8 - bw[B.vents] * 0.9;
@@ -932,7 +1007,20 @@ function WORLDLIB(W) {
       // dim caves get colourful encrusting sponges (orange, red, purple) like real cave walls
       const cave = sm(0.45, 0.05, sky) * (1 - sand) * sm(600, 250, -y);   // the deep is dim everywhere, not cave-dim
       const hue = n2(x / 2.6 + 5, z / 2.6 + y / 3);
-      if (cave > 0.01) { cr = mix(cr, hue > 0.1 ? 0.85 : hue > -0.3 ? 0.62 : 0.5, cave * 0.7); cg = mix(cg, hue > 0.1 ? 0.42 : hue > -0.3 ? 0.22 : 0.28, cave * 0.7); cb = mix(cb, hue > 0.1 ? 0.22 : hue > -0.3 ? 0.28 : 0.55, cave * 0.7); crust = max(crust, cave * 0.75); }
+      // (patches of orange, yellow, rose, lilac sponge with bare pale rock between, not one red: 4 Dec 2026)
+      if (cave > 0.01) {
+        const h2 = n2(x / 1.7 - 11, z / 1.7 + y / 2.1 + 4), bare = sm(-0.1, 0.3, n2(x / 4.1 + 7, z / 4.1 - y / 3.3));
+        let pr, pg, pb;
+        if (hue > 0.25) { pr = 0.86; pg = 0.52; pb = 0.26; } else if (hue > 0.0) { pr = 0.82; pg = 0.72; pb = 0.34; }
+        else if (hue > -0.3) { pr = h2 > 0 ? 0.82 : 0.72; pg = h2 > 0 ? 0.56 : 0.34; pb = h2 > 0 ? 0.58 : 0.32; } else { pr = 0.62; pg = 0.48; pb = 0.7; }
+        const k = cave * 0.6 * (1 - 0.75 * bare);
+        cr = mix(cr, pr, k); cg = mix(cg, pg, k); cb = mix(cb, pb, k); crust = max(crust, cave * 0.6 * (1 - 0.65 * bare));
+      }
+      // the region's mood on the living crust (warm water only)
+      if (warmR > 0.02) {
+        const tA = STY[rgA].crust, tB = STY[rgB].crust, k = clamp(warmR * 1.3, 0, 1) * (1 - cave);
+        cr *= 1 + (tA[0] * rgW + tB[0] * (1 - rgW) - 1) * k; cg *= 1 + (tA[1] * rgW + tB[1] * (1 - rgW) - 1) * k; cb *= 1 + (tA[2] * rgW + tB[2] * (1 - rgW) - 1) * k;
+      }
       const varr = 0.85 + 0.3 * (0.5 + 0.5 * n2(x / 1.3 + 2, z / 1.3 + y / 1.1));
       let ar = mix(rr, cr, crust) * rock * varr + sr * sand, ag = mix(rg, cg, crust) * rock * varr + sg * sand, ab = mix(rb, cb, crust) * rock * varr + sb * sand;
       if (ICE[v]) { ar = 0.72; ag = 0.86; ab = 0.95; }
@@ -960,6 +1048,12 @@ function WORLDLIB(W) {
         r *= sm(sp.d[0], sp.d[0] + 2, depth) * sm(sp.d[1], sp.d[1] * 0.85, depth);
         rates[s] = r; total += r;
       }
+      // the region's mood: more of some species, less of others
+      if (warmR > 0.02 && total > 0) {
+        const M = styleMuls(), mA = M[rgA], mB = M[rgB], kw = clamp(warmR * 1.4, 0, 1);
+        total = 0;
+        for (let s = 0; s < NS; s++) { if (rates[s] <= 0) continue; rates[s] *= 1 + ((mA[s] * rgW + mB[s] * (1 - rgW)) - 1) * kw; total += rates[s]; }
+      }
       // places can change planting near them
       for (let k = 0; k < g.places.length; k++) { const p = g.places[k]; if (p.t.plant) { const dx = x - p.x, dz = z - p.z; if (dx * dx + dz * dz < p.r * p.r) total = p.t.plant(p, x, y, z, dx, dz, rates, SPI, sand, ny, sky, W); } }
       if (total <= 0) continue;
@@ -981,7 +1075,9 @@ function WORLDLIB(W) {
       tmp[8] = h2; tmp[9] = hash3(Math.floor(x * 3), Math.floor(z * 3), 5 + s);
       tmp[10] = sp.kelp ? max(2, depth - 0.6) : (bw[B.kelp] + bw[B.tempsand] + bw[B.polar] * 0.5);  // kelp: its height
       tmp[11] = bw[B.twilight] + bw[B.coldreef] + bw[B.abyss] + bw[B.vents];        // deepness: glow, pale colours
-      tmp[12] = sky; tmp[13] = ao; tmp[14] = depth; tmp[15] = 0;
+      tmp[12] = sky; tmp[13] = ao; tmp[14] = depth;
+      { const tA = STY[rgA].tint, tB = STY[rgB].tint, kw = clamp(warmR * 1.4, 0, 1);
+        tmp[15] = warmR > 0.02 && tA ? tA + Math.min(0.99, kw * (tA === tB ? 1 : 2 * rgW - 1)) : (warmR > 0.02 && tB ? tB + Math.min(0.99, kw * (1 - rgW) * 0.5) : 0); }
       push(s, tmp);
     }
     // places can put exact instances: emit(speciesName, x, y, z, scale, yaw, [upX, upY, upZ], seed)
@@ -4321,13 +4417,26 @@ function PLACES_COLD(W) {
 // ---- 15-stream.js ----
 // Background workers build terrain chunks; this keeps the ones near the camera loaded and drops the far ones.
 const World = {};
-// world modules, always run in this order (main thread and workers): SPECIES_MORE (11), PLACES (12), PLACES_WARM (13), PLACES_COLD (14), PLACES_DEEP (16)
-const PLACE_MODULES = [typeof SPECIES_MORE === 'function' ? SPECIES_MORE : null, typeof SPECIES_REEF === 'function' ? SPECIES_REEF : null, PLACES, typeof PLACES_WARM === 'function' ? PLACES_WARM : null, typeof PLACES_COLD === 'function' ? PLACES_COLD : null, typeof PLACES_DEEP === 'function' ? PLACES_DEEP : null].filter(Boolean);
+// world modules, always run in this order (main thread and workers): SPECIES_MORE (11), PLACES (12), PLACES_WARM (13), PLACES_COLD (14), PLACES_DEEP (16), PLACES_NEW (17)
+const PLACE_MODULES = [typeof SPECIES_MORE === 'function' ? SPECIES_MORE : null, typeof SPECIES_REEF === 'function' ? SPECIES_REEF : null, PLACES, typeof PLACES_WARM === 'function' ? PLACES_WARM : null, typeof PLACES_COLD === 'function' ? PLACES_COLD : null, typeof PLACES_DEEP === 'function' ? PLACES_DEEP : null, typeof PLACES_NEW === 'function' ? PLACES_NEW : null].filter(Boolean);
 WORLDLIB(World); for (const m of PLACE_MODULES) m(World);
 
 function workerMain(W) {
   self.onmessage = (ev) => {
     const m = ev.data;
+    // the floor's depth on a lattice (for the colour of the water seen from above)
+    if (m.type === 'floor') {
+      // per texel: the floor's height, and how pale the bottom is there (sand and mud pale, reef and rock darker)
+      const d = new Float32Array(m.n * m.n * 2), c = new Float32Array(W.CSTRIDE), B = W.B, o = W.C_BW;
+      for (let j = 0; j < m.n; j++) for (let i = 0; i < m.n; i++) {
+        W.column(m.x0 + (i + 0.5) * m.step, m.z0 + (j + 0.5) * m.step, c, 0);
+        const k = (j * m.n + i) * 2;
+        d[k] = c[W.C_FLOOR];
+        d[k + 1] = Math.min(1, c[o + B.lagoon] + c[o + B.tempsand] + 0.8 * c[o + B.abyss] + 0.6 * c[o + B.twilight] + 0.35 * c[o + B.reef] + 0.3 * c[o + B.polar] + 0.25 * c[o + B.karst] + 0.2 * c[o + B.kelp] + 0.15 * c[o + B.meso]);
+      }
+      postMessage({ type: 'floor', d, x0: m.x0, z0: m.z0, cx: m.cx, cz: m.cz }, [d.buffer]);
+      return;
+    }
     if (m.type !== 'chunk') return;
     const t0 = performance.now();
     let r = null;
@@ -5367,15 +5476,128 @@ function PLACES_DEEP(W) {
   });
 }
 
+// ---- 17-places-new.js ----
+// Places made on 4 Dec 2026. Self-contained (it runs in the workers too).
+// The dark cave: Alex asked for "dark caves and dark trenches to use [a flashlight] in". About a hundred metres in
+// front of you when you start, a reef outcrop has a black mouth in its face. A tunnel winds down from it into the rock,
+// out of all daylight, to a domed chamber twenty-five metres down where a thin chimney lets one pale beam fall onto
+// a patch of sand, and a school of little fish that glow in the dark; a second, narrower tunnel climbs out of the far
+// side and comes up through a hole in the reef flat. The light comes on by itself in there; turn it off to see them.
+function PLACES_NEW(W) {
+  'use strict';
+  const sqrt = Math.sqrt, min = Math.min, max = Math.max, abs = Math.abs, PI = Math.PI;
+  const n3 = W.n3, n2 = W.n2;
+  const { smax, smin, rot, sm, mix, clamp } = W.shape;
+  // distance from a point to a polyline of [x, y, z, r] points (local coordinates): returns the tube's density
+  // (> 0 rock outside it, < 0 water inside), its radius following the path
+  function tube(pts, x, y, z) {
+    let best = 1e9;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const abx = b[0] - a[0], aby = b[1] - a[1], abz = b[2] - a[2];
+      const t = clamp(((x - a[0]) * abx + (y - a[1]) * aby + (z - a[2]) * abz) / (abx * abx + aby * aby + abz * abz), 0, 1);
+      const cx = a[0] + abx * t - x, cy = a[1] + aby * t - y, cz = a[2] + abz * t - z;
+      const r = a[3] + (b[3] - a[3]) * t;
+      best = min(best, sqrt(cx * cx + cy * cy + cz * cz) - r);
+    }
+    return best;
+  }
+  W.definePlace('darkcave', {
+    r: 72, w: 0,
+    init(p) {
+      p.yaw = Math.PI + 0.15;   // local +z runs south, away from where you start, into the rock
+      const f = p.floor;
+      p.f = f;
+      // y relative to the floor at the mouth; [lx, y, lz, radius]
+      p.main = [[0, f + 1.0, -9, 2.4], [0, f + 0.9, 1, 2.4], [2.2, f - 1.2, 9, 2.6], [-1.8, f - 4.6, 17, 2.4], [1.2, f - 8.2, 25, 2.5], [4.2, f - 10.6, 31, 2.8]];
+      p.exit = [[8.5, f - 8.6, 41, 2.1], [10.5, f - 5.2, 48, 2.0], [9.2, f - 2.2, 54, 2.0], [8.2, f + 1.4, 59, 2.2], [8.0, f + 4, 60, 2.4]];
+      p.chimney = [[3.0, f - 6.5, 36.5, 0.75], [3.4, f - 2.0, 36.0, 0.65], [3.2, f + 3.5, 35.8, 0.75]];
+      p.ch = [5.2, f - 11.2, 37.5];   // the chamber's middle
+      p.yMin = f - 20; p.yMax = f + 9;
+    },
+    density(p, x, y, z, d, dx, dz) {
+      const [lx, lz] = rot(p, dx, dz);
+      const f = p.f;
+      // the outcrop: a long, steep-faced reef ridge across the way, its face toward you, honeycombed and rough
+      const ox = lx / 21, oz = (lz - 10) / 13;
+      const rr = ox * ox + oz * oz;
+      let dd = d;
+      if (rr < 2.2) {
+        const top = f + 6.6 * Math.pow(Math.max(0, 1 - rr), 0.45) + 0.9 * n3(x / 4.3, y / 3.1, z / 4.3) + 0.4 * n3(x / 1.7, y / 1.5, z / 1.7);
+        dd = smax(dd, (top - y) * 0.9, 1.6);
+        // the rock under the reef flat is solid well down: the floor's own sculpture does not reach that deep
+        dd = max(dd, min(f - 1.5 - y, 3) * sm(2.2, 1.4, rr));
+      }
+      // carve: the winding tunnel down, the chamber, the chimney, the way out
+      if (lz > -14 && lz < 66 && y < f + 9 && y > f - 19) {
+        const w = 0.35 * n3(x / 2.3, y / 2.0, z / 2.3) + 0.18 * n3(x / 0.9, y / 0.9, z / 0.9);
+        let cave = tube(p.main, lx, y, lz) + w;
+        // the chamber: a dome some fifteen metres across, its floor of sand a little lower at the middle
+        const cx = (lx - p.ch[0]) / 8.4, cy = (y - p.ch[1]) / 6.0, cz = (lz - p.ch[2]) / 7.8;
+        const ch = (sqrt(cx * cx + cy * cy + cz * cz) - 1) * 6.0 + w * 1.4;
+        cave = smin(cave, max(ch, (p.ch[1] - 4.6) - y), 1.8);
+        cave = smin(cave, tube(p.exit, lx, y, lz) + w * 0.8, 1.2);
+        cave = min(cave, tube(p.chimney, lx, y, lz) + w * 0.3);
+        dd = min(dd, cave);
+      }
+      return dd;
+    },
+    rel(p, x, z, dx, dz, rel) { const [lx, lz] = rot(p, dx, dz); const ox = lx / 21, oz = (lz - 10) / 13; return ox * ox + oz * oz < 1 ? 3 : rel; },
+    plant(p, x, y, z, dx, dz, rates, S, sand, ny, sky) {
+      // nothing grows where no light reaches; round the mouth, the colours of a cave: sponges, soft corals, fans
+      let t = 0;
+      if (sky < 0.12) { for (let i = 0; i < rates.length; i++) rates[i] = 0; if (S.rubble !== undefined) rates[S.rubble] = sand > 0.5 ? 0.05 : 0.02; }
+      else if (sky < 0.5) { for (let i = 0; i < rates.length; i++) rates[i] *= 0.3; if (S.tubesponge !== undefined) rates[S.tubesponge] += 0.25; if (S.softcoral !== undefined) rates[S.softcoral] += 0.15; if (S.fan !== undefined) rates[S.fan] += 0.06; }
+      for (let i = 0; i < rates.length; i++) t += rates[i];
+      return t;
+    },
+    // the fish that belong inside (absolute positions: Fauna places these as they are)
+    faunaAt(p) {
+      const c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+      const at = (lx, y, lz) => [p.x + c * lx - s * lz, y, p.z + s * lx + c * lz];
+      return [
+        { kind: 'school', sp: 'sweeper', at: at(0.6, p.f - 0.8, 8), n: 60, r: 1.6, mill: 1 },
+        { kind: 'school', sp: 'lantern', at: at(p.ch[0], p.ch[1] + 1.5, p.ch[2]), n: 70, r: 2.6, mill: 1 },
+      ];
+    },
+    fauna: ['reefMix'],
+  });
+  // the hadal floor's own life, all along the bottom of the great trench (and of the other trenches' deepest reaches)
+  W.addSpecies({ n: 'dp_elpidia', b: { abyss: 0.035 }, sub: 'sand', ny: 0.7, up: 0.15, d: [6200, 11500], s: [1.1, 1.7], cl: 0.85, sky: 0.0 });
+  W.addSpecies({ n: 'xeno', b: { abyss: 0.06, twilight: 0.004 }, sub: 'sand', ny: 0.7, up: 0.3, d: [200, 11500], s: [0.7, 1.6], cl: 0.5, sky: 0.0 });
+  W.addSpecies({ n: 'brittlestars', b: { polar: 0.05, sponge: 0.01, twilight: 0.01, abyss: 0.03 }, sub: 'any', ny: 0.6, up: 0, d: [5, 11500], s: [0.7, 1.5], cl: 0.8, sky: 0.0 });
+  // the floor of the great trench, nearly eleven kilometres down: pale ooze, the lumps of giant single cells
+  // (xenophyophores), see-through sea cucumbers grazing, brittle stars; snailfish and swarms of amphipods come to a light
+  W.definePlace('hadal', {
+    r: 55, w: 4, biomes: { abyss: 2 }, minD: 9600, steep: true,
+    plant(p, x, y, z, dx, dz, rates, S, sand, ny) {
+      for (let i = 0; i < rates.length; i++) rates[i] *= 0.15;
+      if (ny > 0.75) {
+        if (S.xeno !== undefined) rates[S.xeno] = 0.018;
+        if (S.dp_elpidia !== undefined) rates[S.dp_elpidia] = 0.03;
+        if (S.brittlestars !== undefined) rates[S.brittlestars] = 0.012;
+      }
+      let t = 0; for (let i = 0; i < rates.length; i++) t += rates[i];
+      return t;
+    },
+    fauna: ['snailfish', 'amphipods', 'amphipods?'],
+  });
+  // where it is: just south of the start, where the shelf is about eleven metres deep
+  W.FORCED = W.FORCED || {};
+  W.FORCED['-1,-1'] = { type: 'darkcave', x: -28, z: -104 };
+}
+
 // ---- 20-env.js ----
 // The water itself: its colour, clarity and light, blended from the biomes around the swimmer and their depth.
 // Every number moves slowly toward its target so a crossing between biomes is never a step.
 const WATER = {
   //            absorption /m           scattering /m          gain  caustic
-  reef:     { a: [0.040, 0.019, 0.008], s: [0.0035, 0.0080, 0.0145], g: 1.0, c: 1.0, tint: 0 },
-  lagoon:   { a: [0.034, 0.016, 0.010], s: [0.0045, 0.0100, 0.0150], g: 1.1, c: 1.15, tint: 0 },
-  karst:    { a: [0.040, 0.019, 0.008], s: [0.0035, 0.0080, 0.0140], g: 1.0, c: 1.0, tint: 0 },
-  volcanic: { a: [0.042, 0.020, 0.008], s: [0.0035, 0.0075, 0.0135], g: 1.0, c: 0.95, tint: 0 },
+  // (4 Dec 2026: the warm water clearer and a little less greedy for red, so colour carries further: Alex asked for
+  // "much more vibrant")
+  reef:     { a: [0.033, 0.0165, 0.0075], s: [0.0027, 0.0064, 0.0122], g: 1.0, c: 1.1, tint: 0 },
+  lagoon:   { a: [0.029, 0.0145, 0.0095], s: [0.0036, 0.0082, 0.0128], g: 1.1, c: 1.2, tint: 0 },
+  karst:    { a: [0.033, 0.0165, 0.0075], s: [0.0027, 0.0064, 0.0118], g: 1.0, c: 1.1, tint: 0 },
+  volcanic: { a: [0.036, 0.018, 0.0078], s: [0.0029, 0.0062, 0.0115], g: 1.0, c: 1.0, tint: 0 },
   kelp:     { a: [0.068, 0.026, 0.024], s: [0.0060, 0.0110, 0.0150], g: 1.0, c: 0.95, tint: 0.3 },
   tempsand: { a: [0.066, 0.028, 0.028], s: [0.0095, 0.0190, 0.0215], g: 1.0, c: 0.9, tint: 1 },
   polar:    { a: [0.065, 0.024, 0.010], s: [0.0030, 0.0060, 0.0120], g: 1.0, c: 0.6, tint: 0 },
@@ -5409,9 +5631,9 @@ const Env = {
   sun: [9, 8.7, 8.1], sky: [2.6, 3.3, 3.9], skyBright: 3.2, skyTint: [1, 1, 1], night: 0, dark: 0,
   DAY: 48 * 60, dayStart: 0.43,          // a day is 48 minutes; the first starts mid-morning
   abs: [0.15, 0.042, 0.03], scat: [0.011, 0.021, 0.031], kd: [0.15, 0.05, 0.04], gain: 1, caustic: 1,
-  current: [0, 0, 0], surge: 0, torch: 0, torchDir: [0, 0, 1], glow: 0, green: 0,
+  current: [0, 0, 0], surge: 0, torch: 0, torchDir: [0, 0, 1], torchO: [0, 0, 0], torchNarrow: 0, glow: 0, green: 0,
   flow: [0, 0, 0], flowT: [0, 0, 0], drift: [0, 0, 0], player: [0, 0, 0], speed: 0, floorDepth: 20, floorCol: [0.5, 0.6, 0.6],
-  expMin: 0.06, expMax: 7.0, sat: 1.18,
+  expMin: 0.06, expMax: 7.0, sat: 1.3,
   bw: new Float32Array(World.NB), bwS: null,
   update(dt, cam, look, t) {
     if (!this.bwS) { this.bwS = new Float32Array(World.NB); World.biomeAt(cam[0], cam[2], this.bwS); }
@@ -5467,14 +5689,21 @@ const Env = {
       }
       this.openT = open;
     }
-    this.open = (this.open === undefined ? 1 : this.open) + ((this.openT === undefined ? 1 : this.openT) - this.open) * (1 - Math.exp(-dt * 1.5));
+    // (until 4 Dec 2026 this started out undefined and stayed NaN, so the light never came on by itself in caves)
+    if (!(this.open >= 0)) this.open = 1;
+    this.open += ((this.openT === undefined ? 1 : this.openT) - this.open) * (1 - Math.exp(-dt * 1.5));
     const dd = Math.exp(-Math.max(depth - 40, 0) * 0.024);
     const ambient = (this.sky[1] * Math.exp(-this.kd[1] * depth) + this.sun[1] * Math.exp(-(this.abs[1] + this.scat[1]) * depth / 0.9) * 0.3) * dd * (0.12 + 0.88 * this.open);
     const redGone = smooth(28, 48, depth);
     const want = Math.max(ambient < 0.08 ? 1 : ambient < 0.5 ? (0.5 - ambient) / 0.42 : 0, redGone * 0.85);
-    const target = Input.torchOff ? 0 : want * 18;
-    this.torch += (target - this.torch) * (1 - Math.exp(-dt * 2.5));
-    this.torchDir[0] = look[0]; this.torchDir[1] = look[1]; this.torchDir[2] = look[2];
+    // the light: the one in your hand while you hold it (narrow and strong, on until you switch it off), otherwise the
+    // lamp on your mask, which comes on by itself as the water darkens; none in the boat or with your head out
+    const lp = Tools.lightPose();
+    const target = Player.mode === 'boat' ? 0 : lp ? (Tools.lightOn ? 24 : 0) : (Input.torchOff || Player.air > 0.5 ? 0 : want * 13);
+    this.torch += (target - this.torch) * (1 - Math.exp(-dt * (lp ? 10 : 2.5)));
+    const to = lp ? lp.p : [cam[0], cam[1] + 0.18, cam[2]], td = lp ? lp.d : look;
+    for (let i = 0; i < 3; i++) { this.torchO[i] = to[i]; this.torchDir[i] = td[i]; }
+    this.torchNarrow += ((lp ? 1 : 0) - this.torchNarrow) * (1 - Math.exp(-dt * 6));
     this.glow = Math.max(clamp((depth - 80) / 200, 0, 1), this.night * 0.7);
     this.expMax = 7.0 - 4.4 * Math.max(smooth(25, 160, depth), this.night * 0.75);
     this.dark = clamp((0.3 - ambient) / 0.25, 0, 1);
@@ -5488,6 +5717,73 @@ const Env = {
       this.floorCol[c] = lit * [0.62, 0.58, 0.48][c] * 0.6;
     }
     this.player[0] = cam[0]; this.player[1] = cam[1]; this.player[2] = cam[2];
+  },
+};
+
+// ---- 22-sea.js ----
+// The sea's surface: its swell (the same sum of waves here and in the shaders, so a boat rides the waves you see), and
+// a map of how deep the floor is around you, for the colour of the water seen from above (turquoise over sand, ink
+// over the deep) out past the ground that is loaded.
+// [direction (radians), wavelength (m), amplitude (m)]: a long swell from one side, a cross swell, then shorter chop.
+const SEA_WAVES = [[0.42, 52, 0.28], [-0.31, 33, 0.17], [1.12, 21, 0.1], [0.05, 12.5, 0.055], [-0.95, 7.6, 0.032], [0.74, 4.7, 0.018]];
+const Sea = {
+  amp: 1,
+  W: SEA_WAVES.map(([a, L, A], i) => { const k = TAU / L; return { dx: Math.cos(a), dz: Math.sin(a), k, A, om: Math.sqrt(9.81 * k), ph: i * 1.7 }; }),
+  height(x, z, t) {
+    let h = 0;
+    for (const w of this.W) h += w.A * Math.sin(w.k * (w.dx * x + w.dz * z) - w.om * t + w.ph);
+    return h * this.amp;
+  },
+  // the slope of the water (dh/dx, dh/dz), and how fast it is rising (dh/dt)
+  grad(x, z, t, out) {
+    let gx = 0, gz = 0, gt = 0;
+    for (const w of this.W) { const ph = w.k * (w.dx * x + w.dz * z) - w.om * t + w.ph, c = w.A * Math.cos(ph); gx += c * w.k * w.dx; gz += c * w.k * w.dz; gt -= c * w.om; }
+    out[0] = gx * this.amp; out[1] = gz * this.amp; out[2] = gt * this.amp; return out;
+  },
+  // GLSL: the same waves (uSea.x scales them), returning (height, dh/dx, dh/dz)
+  glsl() {
+    const v = this.W.map((w) => `vec4(${w.dx.toFixed(6)}, ${w.dz.toFixed(6)}, ${w.k.toFixed(6)}, ${w.A.toFixed(6)})`).join(', ');
+    return `
+const vec4 SEAW[${this.W.length}] = vec4[${this.W.length}](${v});
+vec3 seaWave(vec2 x, float t) {
+  float h = 0.0; vec2 g = vec2(0.0);
+  for (int i = 0; i < ${this.W.length}; i++) {
+    vec4 w = SEAW[i];
+    float ph = w.z * dot(w.xy, x) - sqrt(9.81 * w.z) * t + float(i) * 1.7;
+    h += w.w * sin(ph); g += w.w * w.z * cos(ph) * w.xy;
+  }
+  return vec3(h, g) * uSea.x;
+}
+`;
+  },
+  // ---- the floor map: depth of the floor on a 10 m lattice around the swimmer, worked out by a worker ----
+  F: { n: 192, step: 10, x0: 0, z0: 0, cx: 1e9, cz: 1e9, busy: false, tex: null, valid: 0, worker: null },
+  updateFloor(cam, need) {
+    const F = this.F;
+    if (!need || F.busy) return;
+    const half = F.n * F.step / 2;
+    if (Math.hypot(cam[0] - F.cx, cam[2] - F.cz) < half * 0.4) return;
+    if (!F.worker) {
+      F.worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
+      F.worker.onmessage = (ev) => this.onFloor(ev.data);
+    }
+    F.busy = true;
+    const cx = Math.round(cam[0] / 50) * 50, cz = Math.round(cam[2] / 50) * 50;
+    F.worker.postMessage({ type: 'floor', x0: cx - half, z0: cz - half, n: F.n, step: F.step, cx, cz });
+  },
+  onFloor(m) {
+    const F = this.F;
+    F.busy = false;
+    if (m.type !== 'floor') return;
+    if (!F.tex) {
+      F.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, F.tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RG32F, F.n, F.n);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, F.tex);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, F.n, F.n, gl.RG, gl.FLOAT, m.d);
+    F.x0 = m.x0; F.z0 = m.z0; F.cx = m.cx; F.cz = m.cz; F.valid = 1;
   },
 };
 
@@ -5511,13 +5807,16 @@ layout(std140) uniform Frame {
   vec4 uPlayer;     // xyz player position, w player speed
   vec4 uFloor;      // x water depth below the swimmer, yzw lit floor colour seen from above
   vec4 uSkyTint;    // rgb colour of the hour, w night
+  vec4 uSea;        // x swell scale, y 1 with the eye above the water, z how open the water is round the eye, w wind
+  vec4 uTorchO;     // xyz where the light is, w 1 for the hand light's narrow beam
+  vec4 uFloorMap;   // x0, z0, 1 / size of the floor map, 1 when there is one
 };
 uniform highp sampler3D uNoise;
 uniform sampler2D uCaustic;
 uniform sampler2DShadow uShadow;
 `;
 
-const GL_COMMON = GL_FRAME + `
+const GL_COMMON = GL_FRAME + Sea.glsl() + `
 const float PI = 3.14159265;
 float n3t(vec3 p) { return texture(uNoise, p).r; }
 vec4 n3v(vec3 p) { return texture(uNoise, p); }
@@ -5559,10 +5858,10 @@ float shadowAt(vec3 p, vec3 n) {
 // torch: a spot from just above the camera
 vec3 torchAt(vec3 p, vec3 n) {
   if (uTorch.w <= 0.001) return vec3(0.0);
-  vec3 o = uCam.xyz + vec3(0.0, 0.18, 0.0);
-  vec3 d = p - o; float dist = length(d); d /= dist;
-  float spot = smoothstep(0.80, 0.97, dot(d, uTorch.xyz));
-  spot = spot * 0.85 + 0.15 * smoothstep(0.55, 0.85, dot(d, uTorch.xyz));
+  vec3 o = uTorchO.xyz;
+  vec3 d = p - o; float dist = max(length(d), 1e-4); d /= dist;
+  float cs = dot(d, uTorch.xyz);
+  float spot = mix(smoothstep(0.80, 0.97, cs) * 0.85 + 0.15 * smoothstep(0.55, 0.85, cs), smoothstep(0.905, 0.985, cs) * 0.88 + 0.12 * smoothstep(0.72, 0.93, cs), uTorchO.w);
   float ndl = max(dot(n, -d), 0.0) * 0.85 + 0.15;
   vec3 att = exp(-extinction() * dist) / (1.0 + dist * dist * 0.06);
   float near = dist * dist / (dist * dist + 1.2);
@@ -5582,6 +5881,27 @@ vec3 lightAtG(vec3 P, vec3 N, vec3 Ng, float ao, float sky, float trans, out vec
   return sunPart + amb + bounce + torchAt(P, N);
 }
 vec3 lightAt(vec3 P, vec3 N, float ao, float sky, float trans, out vec3 sunPart) { return lightAtG(P, N, N, ao, sky, trans, sunPart); }
+// the sky above the water: blue overhead, pale at the horizon, fair-weather clouds, the sun, the moon and stars at night
+vec3 skyAbove(vec3 d) {
+  float h = clamp(d.y, 0.0, 1.0);
+  vec3 sky = mix(vec3(0.72, 0.85, 1.0) * uSkyTint.rgb, vec3(0.16, 0.40, 0.96), pow(h, 0.45)) * uSunAir.w * 0.75;
+  float s = max(dot(d, uSunAir.xyz), 0.0);
+  vec2 cp = d.xz / max(d.y, 0.08) * 0.18 + vec2(uCam.w * 0.004, uCam.w * 0.0017);
+  float cl = texture(uNoise, vec3(cp, 0.3)).r * 0.6 + texture(uNoise, vec3(cp * 2.7, 0.7)).g * 0.3 + texture(uNoise, vec3(cp * 6.1, 0.1)).b * 0.1;
+  cl = smoothstep(0.52, 0.72, cl) * smoothstep(0.02, 0.3, d.y);
+  vec3 cloud = vec3(1.0, 0.98, 0.96) * uSkyTint.rgb * max(uSunAir.w, 0.04) * 1.35 * (0.75 + 0.7 * pow(s, 6.0)) * (0.82 + 0.3 * smoothstep(0.0, 0.5, d.y));
+  sky = mix(sky, cloud, cl * 0.85);
+  sky += uSkyTint.rgb * vec3(1.0, 0.95, 0.85) * (pow(s, 12.0) * 1.2 + pow(s, 180.0) * 8.0 + pow(s, 3000.0) * 400.0) * max(uSunAir.w, 0.6) * 0.25 * (1.0 - uSkyTint.w * 0.7) * (1.0 - cl * 0.8);
+  if (uSkyTint.w > 0.05) {
+    // stars, and the moon opposite where the sun went down
+    vec3 q = d * 260.0; vec3 c = floor(q); float r = hash12(c.xy + c.z * 17.31);
+    float st = step(0.9965, r) * smoothstep(0.42, 0.0, length(fract(q) - 0.5)) * (0.6 + 0.4 * sin(uCam.w * (2.0 + r * 5.0) + r * 40.0));
+    sky += vec3(0.8, 0.85, 1.0) * st * 2.2 * uSkyTint.w * smoothstep(0.0, 0.15, d.y) * (1.0 - cl);
+    float m = max(dot(d, normalize(vec3(-uSunAir.x, abs(uSunAir.y) + 0.25, -uSunAir.z))), 0.0);
+    sky += vec3(0.75, 0.82, 1.0) * (pow(m, 2400.0) * 30.0 + pow(m, 60.0) * 0.06) * uSkyTint.w;
+  }
+  return sky;
+}
 // water seen to infinity along a direction from a point (no geometry): the colour of open water
 float hg(float c, float g) { float g2 = g * g; return (1.0 - g2) / (4.0 * PI * pow(1.0 + g2 - 2.0 * g * c, 1.5)); }
 vec3 expInt(vec3 k, float D) { vec3 r; for (int i = 0; i < 3; i++) { float kk = k[i]; r[i] = abs(kk) < 1e-4 ? D : (1.0 - exp(-kk * D)) / kk; } return r; }
@@ -5833,6 +6153,7 @@ layout(location = 0) in vec2 aXZ;
 out vec3 vP;
 void main() {
   vec3 p = vec3(aXZ.x + uCam.x, 0.0, aXZ.y + uCam.z);
+  p.y = seaWave(p.xz, uCam.w).x * smoothstep(900.0, 250.0, length(aXZ));
   vP = p;
   gl_Position = uViewProj * vec4(p, 1.0);
 }
@@ -5840,32 +6161,13 @@ void main() {
 const FS_SURFACE = `
 in vec3 vP; out vec4 o;
 vec3 waveN(vec2 x, float t) {
-  vec2 g = vec2(0.0);
-  // a handful of swells and chop
-  const int K = 7;
-  vec3 W[7] = vec3[7](vec3(0.9, 0.42, 14.0), vec3(-0.35, 0.94, 9.0), vec3(0.62, -0.78, 6.1), vec3(-0.92, -0.38, 4.3), vec3(0.2, 0.98, 2.7), vec3(0.98, -0.2, 1.9), vec3(-0.6, 0.8, 1.3));
-  for (int i = 0; i < K; i++) {
-    vec2 d = normalize(W[i].xy); float L = W[i].z; float k = 6.2831853 / L; float c = sqrt(9.81 / k);
-    float A = 0.0042 * L * (i < 2 ? 1.0 : 0.8);
-    g += d * k * A * cos(k * dot(d, x) - c * k * t * 1.0);
-  }
+  // the swell (the same waves the boat rides), then chop from the noise
+  vec2 g = seaWave(x, t).yz;
   vec4 n1 = n3v(vec3(x * 0.06 + vec2(t * 0.013, t * 0.009), t * 0.006));
   vec4 n2 = n3v(vec3(x * 0.23 - vec2(t * 0.03, -t * 0.021), 0.5 + t * 0.011));
   vec4 n3 = n3v(vec3(x * 0.61 + vec2(t * 0.05, t * 0.04), 0.25 + t * 0.02));
   g += (n1.rg - 0.5) * 0.08 + (n2.gb - 0.5) * 0.07 + (n3.rg - 0.5) * 0.05;
   return normalize(vec3(-g.x, 1.0, -g.y));
-}
-vec3 skyAbove(vec3 d) {
-  float h = clamp(d.y, 0.0, 1.0);
-  vec3 sky = mix(vec3(0.86, 0.93, 1.0) * uSkyTint.rgb, vec3(0.42, 0.66, 0.98), pow(h, 0.6)) * uSunAir.w * 2.6;
-  float s = max(dot(d, uSunAir.xyz), 0.0);
-  // fair-weather clouds drifting over, brighter where the sun is behind them
-  vec2 cp = d.xz / max(d.y, 0.08) * 0.18 + vec2(uCam.w * 0.004, uCam.w * 0.0017);
-  float cl = n3v(vec3(cp, 0.3)).r * 0.6 + n3v(vec3(cp * 2.7, 0.7)).g * 0.3 + n3v(vec3(cp * 6.1, 0.1)).b * 0.1;
-  cl = smoothstep(0.52, 0.72, cl) * smoothstep(0.05, 0.3, d.y);
-  sky = mix(sky, vec3(1.0, 0.98, 0.96) * uSkyTint.rgb * uSunAir.w * 3.0 * (0.8 + 0.6 * pow(s, 6.0)), cl * 0.85);
-  sky += uSkyTint.rgb * vec3(1.0, 0.95, 0.85) * (pow(s, 12.0) * 1.2 + pow(s, 180.0) * 8.0 + pow(s, 3000.0) * 400.0) * max(uSunAir.w, 0.6) * 0.25 * (1.0 - uSkyTint.w * 0.7);
-  return sky;
 }
 void main() {
   float t = uCam.w;
@@ -5895,7 +6197,7 @@ void main() {
     vec3 Rn = normalize(R);
     float cosT = clamp(dot(Rn, n), 0.0, 1.0);
     float r0 = 0.02; float F = r0 + (1.0 - r0) * pow(1.0 - cosT, 5.0);
-    vec3 sky = skyAbove(Rn);
+    vec3 sky = skyAbove(Rn) * 2.6;
     // the rim of the window splits a little into colours
     float rim = smoothstep(0.25, 0.0, cosT);
     sky *= 1.0 + rim * vec3(0.25, 0.0, -0.2);
@@ -5905,17 +6207,70 @@ void main() {
 }
 `;
 
+// ---------- the sea from above (the eye above the water): how far to the surface along each pixel, its slope ----------
+const VS_SURFTOP = `
+layout(location = 0) in vec2 aXZ;
+out vec3 vP;
+void main() {
+  vec3 p = vec3(aXZ.x + uCam.x, 0.0, aXZ.y + uCam.z);
+  p.y = seaWave(p.xz, uCam.w).x * smoothstep(900.0, 250.0, length(aXZ));
+  vP = p;
+  gl_Position = uViewProj * vec4(p, 1.0);
+}
+`;
+const FS_SURFTOP = `
+in vec3 vP; out vec4 o;
+uniform vec4 uHull;   // the boat: x, z, heading, 1 when there is one (no water inside its hull)
+void main() {
+  if (uHull.w > 0.5) {
+    vec2 d = vP.xz - uHull.xy; float c = cos(uHull.z), s = sin(uHull.z);
+    float lz = -d.x * s - d.y * c, lx = d.x * c - d.y * s;
+    float u = clamp((lz + 3.0) / 6.0, 0.0, 1.0);
+    float b = u < 0.38 ? 0.9 + 0.1 * smoothstep(0.0, 0.38, u) : 1.0 - pow((u - 0.38) / 0.62, 1.85);
+    if (abs(lz) < 3.0 && abs(lx) < b - 0.03) discard;
+  }
+  float t = uCam.w;
+  float dist = length(vP - uCam.xyz);
+  vec2 g = seaWave(vP.xz, t).yz;
+  float fine = 1.0 - smoothstep(25.0, 220.0, dist);
+  vec4 n1 = n3v(vec3(vP.xz * 0.06 + vec2(t * 0.013, t * 0.009), t * 0.006));
+  vec4 n2 = n3v(vec3(vP.xz * 0.23 - vec2(t * 0.03, -t * 0.021), 0.5 + t * 0.011));
+  vec4 n3 = n3v(vec3(vP.xz * 0.61 + vec2(t * 0.05, t * 0.04), 0.25 + t * 0.02));
+  g += (n1.rg - 0.5) * 0.06 * (0.4 + 0.6 * fine) + ((n2.gb - 0.5) * 0.055 + (n3.rg - 0.5) * 0.04) * fine;
+  o = vec4(dist, g, 0.0);
+}
+`;
+// the boat's wake: foam laid on the surface pass (alpha only, kept at its strongest)
+const VS_WAKE = `
+layout(location = 0) in vec4 aP;
+layout(location = 1) in float aAcross;
+out vec3 vP; out float vF; out float vA;
+void main() { vP = aP.xyz; vF = aP.w; vA = aAcross; gl_Position = uViewProj * vec4(aP.xyz, 1.0); }
+`;
+const FS_WAKE = `
+in vec3 vP; in float vF; in float vA; out vec4 o;
+void main() {
+  // churned foam: broken into lace by two scales of noise, solid only where it is freshest
+  float n = texture(uNoise, vec3(vP.xz * 0.17, uCam.w * 0.025)).r * 0.55 + texture(uNoise, vec3(vP.xz * 0.75, uCam.w * 0.06 + 0.3)).g * 0.3 + texture(uNoise, vec3(vP.xz * 2.6, 0.7)).b * 0.15;
+  float edge = smoothstep(1.0, 0.2, abs(vA));
+  float f = vF * edge;
+  float lace = smoothstep(0.55 - 0.35 * f, 0.72 - 0.25 * f, n);
+  o = vec4(0.0, 0.0, 0.0, clamp(f * (0.35 + 0.9 * lace), 0.0, 0.9));
+}
+`;
+
 // ---------- light shafts: raymarched sun in-scatter, shadowed by everything, patterned by the waves ----------
 const FS_SHAFTS = `
 in vec2 vUv; out vec4 o;
 uniform sampler2D uDepth;
 void main() {
+  if (uSea.y > 0.5) { o = vec4(0.0); return; }
   float dz = texture(uDepth, vUv).r;
   vec4 clip = vec4(vUv * 2.0 - 1.0, dz * 2.0 - 1.0, 1.0);
   vec4 wp = uInvViewProj * clip; wp /= wp.w;
   vec3 ro = uCam.xyz; vec3 rd = normalize(wp.xyz - ro);
   float D = dz >= 0.99999 ? 1e4 : length(wp.xyz - ro);
-  if (rd.y > 0.0) D = min(D, (-0.2 - ro.y) / rd.y);
+  if (rd.y > 0.0) D = min(D, max(-0.2 - ro.y, 0.05) / rd.y);
   float Dm = min(D, 120.0);
   vec3 ext = extinction();
   float L_y = max(uSunDir.y, 0.25);
@@ -5946,9 +6301,8 @@ void main() {
     acc += (vis * pat - 1.0) * sun * exp(-ext * s) * ds * ph * 0.9;
     // the torch beam: light scattered back toward the eye from inside its cone
     if (uTorch.w > 0.01 && s < 40.0) {
-      vec3 to = p - (uCam.xyz + vec3(0.0, 0.18, 0.0)); float dt2 = length(to); to /= max(dt2, 1e-3);
-      float spot = smoothstep(0.80, 0.97, dot(to, uTorch.xyz)) * 0.85 + 0.15 * smoothstep(0.55, 0.85, dot(to, uTorch.xyz));
-      float sp2 = smoothstep(0.86, 0.985, dot(to, uTorch.xyz));
+      vec3 to = p - uTorchO.xyz; float dt2 = length(to); to /= max(dt2, 1e-3);
+      float sp2 = mix(smoothstep(0.86, 0.985, dot(to, uTorch.xyz)), smoothstep(0.93, 0.99, dot(to, uTorch.xyz)) * 1.6, uTorchO.w);
       acc += vec3(1.0, 0.95, 0.86) * uTorch.w * sp2 * exp(-ext * (dt2 + s)) / (1.0 + dt2 * dt2 * 0.12) * ds * 0.010;
     }
   }
@@ -5997,17 +6351,112 @@ void main() {
 const FS_COMPOSITE = `
 in vec2 vUv; out vec4 o;
 uniform sampler2D uScene; uniform sampler2D uDepth; uniform sampler2D uShafts; uniform sampler2D uAO;
+uniform sampler2D uSurf;       // the eye above the water: distance to the surface along each pixel, its slope, foam
+uniform sampler2D uFloorTex;   // the floor's height around the swimmer (from the floor map)
+vec3 airHaze(vec3 c, float d, vec3 rd) {
+  vec3 hz = skyAbove(normalize(vec3(rd.x, 0.02, rd.z))) * 0.9;
+  return mix(c, hz, 1.0 - exp(-d * 0.00015));
+}
+vec3 worldAt(vec2 uv, out bool sky) {
+  float dz = texture(uDepth, uv).r; sky = dz >= 0.99999;
+  vec4 w = uInvViewProj * vec4(uv * 2.0 - 1.0, dz * 2.0 - 1.0, 1.0); return w.xyz / w.w;
+}
+// looking at the sea from above: the sky mirrored in it, and through it whatever is below, as far as the light goes
+vec3 aboveWater(vec2 uv, vec3 ro, vec3 rd, vec3 col, bool sky, float Dg, float ao) {
+  vec4 sf = texture(uSurf, uv);
+  float Ds = sf.r; bool hit = Ds > 0.0, far = false;
+  vec2 g = sf.gb;
+  if (!hit && rd.y < -1e-4) { Ds = ro.y / -rd.y; hit = true; far = true; g = vec2(0.0); }
+  if (!hit || (!sky && Dg < Ds)) {
+    // the sky, or something standing out of the water (the boat)
+    vec3 c = sky ? skyAbove(rd) : col * mix(1.0, ao * ao, 0.5);
+    return sky ? airHaze(c, max(0.0, 9000.0 * (1.0 - smoothstep(0.0, 0.25, rd.y))), rd) : airHaze(c, Dg, rd);
+  }
+  vec3 P = ro + rd * Ds;
+  if (far) {   // past the mesh: the far swell from the waves and a little chop
+    vec3 w = seaWave(P.xz, uCam.w); g = w.yz * 0.6 + (texture(uNoise, vec3(P.xz * 0.011, uCam.w * 0.004)).rg - 0.5) * 0.05;
+  }
+  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  vec3 R = refract(rd, n, 0.7502);
+  // what is under the water: the scene a little displaced by the waves (unless that lands on something above it)
+  // (the shift grows with how far below the surface the thing is, and fades with distance, where the chop is finer
+  // than a pixel and a shift would only scatter speckles)
+  vec2 off = n.xz * 0.035 * clamp((Dg - Ds) / 5.0, 0.0, 1.0) * (1.0 - smoothstep(8.0, 45.0, Ds));
+  vec3 c2 = col; bool sky2 = sky; float D2 = Dg;
+  if (!sky && dot(off, off) > 1e-8) {
+    bool s3; vec3 w3 = worldAt(uv + off, s3); float D3 = length(w3 - ro);
+    vec4 t2 = texture(uScene, uv + off);
+    if (!s3 && D3 > Ds && t2.a > 0.9) { c2 = t2.rgb / t2.a; D2 = D3; }
+  }
+  // the floor from the map (out past the ground that is loaded): pale sand or darker reef, lit through the water;
+  // or the deep, where the water itself is all you see. The light that comes back up out of deep water is only what
+  // scatters backward, so seen from above it is darker and bluer than the same water seen from inside it
+  float LwM = 1e4; vec3 fcM = vec3(0.0); bool onMap = false;
+  if (uFloorMap.w > 0.5) {
+    vec2 fu = (P.xz - uFloorMap.xy) * uFloorMap.z;
+    if (all(greaterThan(fu, vec2(0.002))) && all(lessThan(fu, vec2(0.998)))) {
+      vec2 fm = texture(uFloorTex, fu).rg;
+      LwM = max(-fm.r, 0.5) / max(-R.y, 0.05);
+      vec3 F = P + R * LwM;
+      vec4 nz = texture(uNoise, vec3(F.xz * 0.011, 0.2));
+      float pale = clamp(fm.g + (nz.r - 0.5) * 0.5, 0.0, 1.0);
+      vec3 bed = mix(vec3(0.24, 0.22, 0.24) * (0.8 + 0.5 * nz.g), vec3(0.66, 0.62, 0.5), pale);
+      fcM = bed * (sunAt(F) * max(uSunDir.y, 0.0) * causticAt(F) + skyAt(F) * 0.8);
+      onMap = true;
+    }
+  }
+  vec3 deepK = vec3(0.55, 0.62, 0.78);
+  vec3 underMap = fcM * exp(-extinction() * LwM) + inscatter(P - vec3(0.0, 0.02, 0.0), R, LwM) * mix(deepK, vec3(1.0), exp(-LwM / 60.0));
+  vec3 under = underMap;
+  if (!sky2) {
+    float Lw = max(D2 - Ds, 0.0);
+    vec3 underG = c2 * exp(-extinction() * Lw) + inscatter(P - vec3(0.0, 0.02, 0.0), R, Lw);
+    // the loaded ground gives way to the map before it runs out, so its edge is never a line on the sea
+    float hd = length(rd.xz) * D2;
+    under = onMap ? mix(underG, underMap, smoothstep(68.0, 104.0, hd)) : underG;
+  }
+  float cosI = clamp(dot(-rd, n), 0.0, 1.0);
+  float F = (0.02 + 0.98 * pow(1.0 - cosI, 5.0)) * mix(1.0, 0.72, smoothstep(60.0, 900.0, Ds));
+  vec3 Rr = reflect(rd, n); Rr.y = abs(Rr.y);
+  vec3 refl = skyAbove(Rr);
+  float sg = max(dot(Rr, uSunAir.xyz), 0.0);
+  vec3 glint = uSunCol.rgb * (pow(sg, 1400.0) * 70.0 + pow(sg, 90.0) * 0.9) * (1.0 - uSkyTint.w);
+  vec3 c = mix(under, refl, F) + glint * (0.2 + F);
+  // foam: the boat's wake and spray, white and lit by the sky and sun
+  float foam = sf.a * (far ? 0.0 : 1.0);
+  if (foam > 0.001) c = mix(c, (uSunCol.rgb * max(uSunAir.y, 0.0) * 0.55 + skyAbove(vec3(0.0, 1.0, 0.0)) * 0.6) * 0.85, clamp(foam, 0.0, 1.0));
+  return airHaze(c, Ds, rd);
+}
 void main() {
-  vec3 col = texture(uScene, vUv).rgb;
+  // the scene's colour is premultiplied by how much of the pixel was covered (alpha): undo that, keep the coverage
+  vec4 sc = texture(uScene, vUv);
   float dz = texture(uDepth, vUv).r;
+  bool sky = dz >= 0.99999;
+  float cov = sky ? 0.0 : clamp(sc.a, 0.0, 1.0);
+  vec3 col = sc.rgb / max(cov, 0.05);
+  if (any(isnan(col))) { col = vec3(0.0); cov = 0.0; }
   vec4 clip = vec4(vUv * 2.0 - 1.0, dz * 2.0 - 1.0, 1.0);
   vec4 wp = uInvViewProj * clip; wp /= wp.w;
   vec3 ro = uCam.xyz; vec3 rd = normalize(wp.xyz - ro);
-  bool sky = dz >= 0.99999;
-  float D = sky ? 1e4 : length(wp.xyz - ro);
-  if (rd.y > 0.0) D = min(D, (-0.0 - ro.y) / rd.y);
+  float Dg = sky ? 1e9 : length(wp.xyz - ro);
+  if (uSea.y > 0.5) {
+    float ao0 = 0.0, aw0 = 0.0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 uv = vUv + vec2(float(x), float(y)) * uRes.zw * 2.0; float w = 1.0 / (1.0 + float(x * x + y * y)); ao0 += texture(uAO, uv).r * w; aw0 += w; }
+    vec3 g = aboveWater(vUv, ro, rd, col, sky, Dg, ao0 / aw0);
+    if (!sky && cov < 0.995) g = mix(aboveWater(vUv, ro, rd, vec3(0.0), true, 1e9, 1.0), g, cov);
+    o = vec4(max(g, vec3(0.0)), 1.0);
+#ifdef DBG
+    o = vec4(col, 1.0);
+#endif
+    return;
+  }
+  float D = sky ? 1e4 : Dg;
+  if (rd.y > 0.0) D = min(D, max(-ro.y, 0.05) / rd.y);
   vec3 T = exp(-extinction() * D);
   vec3 ins = inscatter(ro, rd, D);
+  // inside rock (a cave, a tunnel, under an overhang) the water near the eye is not lit from above: it is dark there,
+  // and brightens only toward the mouth
+  ins *= mix(1.0, 0.1 + 0.9 * smoothstep(4.0, 40.0, D), 1.0 - uSea.z);
   // upsample the half-resolution shafts, guided by depth
   vec2 hp = uRes.zw * 2.0;
   vec3 sh = vec3(0.0); float wsum = 0.0;
@@ -6029,7 +6478,11 @@ void main() {
   ao /= aw;
   col *= mix(1.0, ao * ao, 0.7);
   vec3 c = (sky ? vec3(0.0) : col * T) + ins + sh;
-  if (sky && rd.y > 0.0) c = col * T + ins + sh;
+  if (!sky && cov < 0.995) {
+    float Db = rd.y > 0.0 ? max(-ro.y, 0.05) / rd.y : 1e4;
+    vec3 insB = inscatter(ro, rd, Db) * mix(1.0, 0.1 + 0.9 * smoothstep(4.0, 40.0, Db), 1.0 - uSea.z);
+    c = mix(insB + sh, c, cov);
+  }
   o = vec4(max(c, vec3(0.0)), 1.0);
 #ifdef DBG
   o = vec4(col, 1.0);
@@ -6109,7 +6562,7 @@ void main() {
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   c = mix(vec3(l), c, uSat);
   float maxc = max(c.r, max(c.g, c.b)), minc = min(c.r, min(c.g, c.b));
-  c = mix(vec3(l), c, 1.0 + 0.25 * (1.0 - (maxc - minc)));
+  c = mix(vec3(l), c, 1.0 + 0.38 * (1.0 - (maxc - minc)));
   c = clamp(c, 0.0, 1.0);
   // vignette, grain
   vec2 q = vUv - 0.5;
@@ -6137,7 +6590,7 @@ void main() {
   float sz = (0.012 + 0.03 * fract(aSeed.w * 13.7)) * uRes.y / max(d, 0.1) * 1.4;
   gl_PointSize = clamp(sz, 1.0, 9.0);
   float edge = smoothstep(uBox * 0.5, uBox * 0.3, d) * smoothstep(0.15, 0.6, d);
-  vec3 tdir = normalize(p - (uCam.xyz + vec3(0.0, 0.18, 0.0)));
+  vec3 tdir = normalize(p - uTorchO.xyz);
   float beam = smoothstep(0.9, 0.985, dot(tdir, uTorch.xyz));
   vec3 light = sunAt(p) * 0.5 + skyAt(p) * 0.5 + torchAt(p, -tdir) * 0.35 * beam;
   vec3 T = exp(-extinction() * d);
@@ -6161,7 +6614,7 @@ const Render = {
 
   init() {
     // frame uniform buffer
-    this.uboData = new Float32Array(6 * 16 + 15 * 4);
+    this.uboData = new Float32Array(6 * 16 + 18 * 4);
     this.ubo = gl.createBuffer();
     gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo);
     gl.bufferData(gl.UNIFORM_BUFFER, this.uboData.byteLength, gl.DYNAMIC_DRAW);
@@ -6173,6 +6626,7 @@ const Render = {
     this.progTerrain = P('terrain', GL_COMMON + VS_TERRAIN, GL_COMMON + FS_TERRAIN);
     this.progTerrainS = P('terrainS', GL_COMMON + VS_TERRAIN, GL_COMMON + FS_TERRAIN, '#define SHADOW\n');
     this.progSurface = P('surface', GL_COMMON + VS_SURFACE, GL_COMMON + FS_SURFACE);
+    this.progSurfTop = P('surftop', GL_COMMON + VS_SURFTOP, GL_COMMON + FS_SURFTOP);
     this.progShafts = P('shafts', VS_FS, GL_COMMON + FS_SHAFTS);
     this.progSSAO = P('ssao', VS_FS, GL_COMMON + FS_SSAO);
     this.progComp = P('composite', VS_FS, GL_COMMON + FS_COMPOSITE, (Q.get('dbg') ? '#define DBG\n' : '') + (Q.get('shafts') ? '#define DBGSH\n' : ''));
@@ -6261,6 +6715,12 @@ const Render = {
     this.aoFbo = fbo([this.aoTex]);
     this.hdrTex = tex2D(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT);
     this.hdrFbo = fbo([this.hdrTex]);
+    // the sea from above: distance to the surface, its slope and foam, with its own depth
+    if (this.surfTex) { gl.deleteTexture(this.surfTex); gl.deleteRenderbuffer(this.surfDepth); gl.deleteFramebuffer(this.surfFbo); }
+    this.surfTex = tex2D(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, { filter: gl.NEAREST });
+    this.surfDepth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, this.surfDepth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+    this.surfFbo = fbo([this.surfTex]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.surfFbo); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.surfDepth); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     this.hdrDepthFbo = fbo([this.hdrTex], this.depthTex);
     // bloom chain
     if (this.bloom) for (const b of this.bloom) { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); }
@@ -6340,6 +6800,9 @@ const Render = {
     v4(env.player[0], env.player[1], env.player[2], env.speed);
     v4(env.floorDepth, env.floorCol[0], env.floorCol[1], env.floorCol[2]);
     v4(env.skyTint[0], env.skyTint[1], env.skyTint[2], env.night);
+    v4(Sea.amp, Player.air > 0.5 ? 1 : 0, env.open === undefined ? 1 : env.open, 0);
+    v4(env.torchO[0], env.torchO[1], env.torchO[2], env.torchNarrow);
+    const F = Sea.F; v4(F.x0, F.z0, 1 / (F.n * F.step), F.valid);
     gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo);
     gl.bufferSubData(gl.UNIFORM_BUFFER, 0, d);
   },
@@ -6412,12 +6875,16 @@ const Render = {
     this.drawTerrain(this.progTerrainS, true);
     Flora.draw(true);
     Fauna.draw(true);
+    Boat.draw(true);
     gl.disable(gl.POLYGON_OFFSET_FILL);
+    const above = this.above = Player.air > 0.5;
     this.gpuMark('terrain');
     // scene
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.ms ? this.ms.f : this.resolveFbo);
     gl.viewport(0, 0, this.w, this.h);
-    gl.clearColor(0, 0, 0, 1);
+    // alpha 0 where nothing is drawn: after the resolve, alpha is how much of each pixel something covers, so the
+    // composite can blend an edge with the water behind it instead of with black
+    gl.clearColor(0, 0, 0, 0);
     gl.clearDepth(1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.CULL_FACE);
@@ -6426,10 +6893,11 @@ const Render = {
     Flora.draw(false);
     this.gpuMark('fauna');
     Fauna.draw(false);
+    Boat.draw(false);
+    Tools.draw();
     this.gpuMark('surface');
     gl.disable(gl.CULL_FACE);
-    gl.useProgram(this.progSurface.p); this.bindCommon(this.progSurface);
-    gl.bindVertexArray(this.surfVao); gl.drawArrays(gl.TRIANGLES, 0, this.surfN);
+    if (!above) { gl.useProgram(this.progSurface.p); this.bindCommon(this.progSurface); gl.bindVertexArray(this.surfVao); gl.drawArrays(gl.TRIANGLES, 0, this.surfN); }
     this.gpuMark('resolve');
     // resolve
     if (this.ms) {
@@ -6454,24 +6922,44 @@ const Render = {
     gl.useProgram(this.progShafts.p); this.bindCommon(this.progShafts);
     bindTex(0, this.depthTex, this.progShafts.u.uDepth);
     drawFS();
+    // the eye above the water: the sea's surface (and the boat's wake on it) into its own target
+    if (above) {
+      this.gpuMark('surftop');
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.surfFbo);
+      gl.viewport(0, 0, this.w, this.h);
+      gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE);
+      gl.useProgram(this.progSurfTop.p); this.bindCommon(this.progSurfTop);
+      gl.uniform4f(this.progSurfTop.u.uHull, Boat.pos[0], Boat.pos[2], Boat.yaw, Boat.ready ? 1 : 0);
+      gl.bindVertexArray(this.surfVao); gl.drawArrays(gl.TRIANGLES, 0, this.surfN);
+      gl.depthMask(false); gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.colorMask(false, false, false, true);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4);
+      Boat.drawWake();
+      gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); gl.depthMask(true);
+      gl.disable(gl.DEPTH_TEST);
+    }
     this.gpuMark('composite');
     // composite the water
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.hdrFbo);
     gl.viewport(0, 0, this.w, this.h);
     gl.useProgram(this.progComp.p); this.bindCommon(this.progComp);
     bindTex(0, this.sceneTex, this.progComp.u.uScene); bindTex(1, this.depthTex, this.progComp.u.uDepth); bindTex(2, this.shaftTex, this.progComp.u.uShafts); bindTex(3, this.aoTex, this.progComp.u.uAO);
+    bindTex(4, this.surfTex, this.progComp.u.uSurf);
+    bindTex(8, Sea.F.tex || this.surfTex, this.progComp.u.uFloorTex);
     drawFS();
     this.gpuMark('particles');
     // particles and see-through things, depth-tested against the scene
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.hdrDepthFbo);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(false);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    Fauna.drawTransparent();
+    if (!above) Fauna.drawTransparent();
     Particles.draw();
-    gl.useProgram(this.progSnow.p); this.bindCommon(this.progSnow);
-    gl.uniform1f(this.progSnow.u.uBox, 26);
-    gl.uniform3f(this.progSnow.u.uDrift, Env.drift[0], Env.drift[1], Env.drift[2]);
-    gl.bindVertexArray(this.snowVao); gl.drawArrays(gl.POINTS, 0, this.snowN);
+    if (!above) {
+      gl.useProgram(this.progSnow.p); this.bindCommon(this.progSnow);
+      gl.uniform1f(this.progSnow.u.uBox, 26);
+      gl.uniform3f(this.progSnow.u.uDrift, Env.drift[0], Env.drift[1], Env.drift[2]);
+      gl.bindVertexArray(this.snowVao); gl.drawArrays(gl.POINTS, 0, this.snowN);
+    }
     gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
     this.gpuMark('bloom');
     // bloom
@@ -6527,32 +7015,45 @@ const Render = {
 // ---- 50-player.js ----
 // The swimmer: mouse looks, WASD swims where you look, Space rises, C or Ctrl sinks, Shift kicks hard.
 // Thrust comes in kicks; the water carries you a little after you stop. It should never feel like floating.
+// Swim up into the surface and your head comes out: you float there riding the swell, WASD swims on the surface, and
+// C (or Ctrl, or swimming on with your eyes turned down) takes you under again. Against the boat's side you climb in.
+// 1, 2, 3 and the wheel: what you carry (Tools); the left button uses it.
 const Input = {
   keys: new Set(), dx: 0, dy: 0, locked: false, torchOff: false,
   init() {
     addEventListener('keydown', (e) => {
       this.keys.add(e.code);
+      if (e.repeat) return;
       if (e.code === 'KeyT') this.toggleTorch();
       if (e.code === 'KeyF') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().then(() => { if (Game.started && !Game.paused) canvas.requestPointerLock(); }).catch(() => {}); }
       if (e.code === 'KeyM') Audio2 && Audio2.toggleMute && Audio2.toggleMute();
-      if (['Space', 'ControlLeft', 'Tab', 'KeyS', 'KeyW'].includes(e.code) && this.locked) e.preventDefault();
+      const n = { Digit1: 1, Digit2: 2, Digit3: 3, Numpad1: 1, Numpad2: 2, Numpad3: 3 }[e.code];
+      if (n && this.locked) Tools.select(n);
+      if (Player.mode === 'boat' && this.locked && ['KeyE', 'KeyC', 'ControlLeft', 'ControlRight'].includes(e.code)) Boat.leave();
+      if (['Space', 'ControlLeft', 'Tab', 'KeyS', 'KeyW', 'Digit1', 'Digit2', 'Digit3'].includes(e.code) && this.locked) e.preventDefault();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
     addEventListener('mousemove', (e) => { if (this.locked) { this.dx += e.movementX; this.dy += e.movementY; } });
-    addEventListener('mousedown', (e) => { if (e.button === 2 && this.locked) this.toggleTorch(); });
+    addEventListener('mousedown', (e) => { if (!this.locked) return; if (e.button === 2) this.toggleTorch(); else if (e.button === 0) Tools.use(); });
+    addEventListener('wheel', (e) => { if (this.locked && Math.abs(e.deltaY) > 0) { Tools.wheel(Math.sign(e.deltaY)); e.preventDefault(); } }, { passive: false });
     addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('pointerlockchange', () => { this.locked = document.pointerLockElement === canvas; Game.onLock(this.locked); });
   },
   down(c) { return this.keys.has(c); },
-  toggleTorch() { this.torchOff = !this.torchOff; Audio2.event('torch', { on: !this.torchOff }); },
+  toggleTorch() {
+    if (Tools.slot === 1) { Tools.lightOn = !Tools.lightOn; Audio2.event('torch', { on: Tools.lightOn }); return; }
+    this.torchOff = !this.torchOff; Audio2.event('torch', { on: !this.torchOff });
+  },
 };
 
 const Player = {
   pos: [-1.5, -6.2, 14], vel: [0, 0, 0], yaw: 0.05, pitch: -0.12, look: [0, 0, -1],
   kick: 0, kickPhase: 0, bob: [0, 0, 0], roll: 0, speed: 0, effort: 0,
-  cam: [0, 0, 0], camLook: [0, 0, -1], fovK: 0,
+  cam: [0, 0, 0], camLook: [0, 0, -1], fovK: 0, mode: 'swim', air: 0, lap: 0, floatT: -9, leftBoatT: -9,
   update(dt) {
+    if (this.mode === 'boat') return;   // the boat drives the camera (Boat.camera)
+    if (this.mode === 'float') { this.floatUpdate(dt); return; }
     // look
     const sens = 0.0021;
     this.yawRate = dt > 0 ? (-Input.dx * sens) / dt : 0;
@@ -6581,7 +7082,11 @@ const Player = {
     else if (vy > 0.8) clear = -this.pos[1] - 15 - 70 * (Env.bwS ? Env.bwS[World.B.polar] : 0);
     const want = smooth(10, 110, clear);
     this.plunge = (this.plunge || 0) + (want - (this.plunge || 0)) * (1 - Math.exp(-dt * (want > (this.plunge || 0) ? 0.55 : 3.5)));
-    const top = (fast ? 7.4 : 3.3) * (1 + this.plunge * 2.4);
+    // kilometres from the floor (or the surface) it goes on getting faster, so the deepest trench is a fall of a
+    // couple of minutes, not ten; it slows as the floor comes up out of the dark
+    const deepT = this.plunge > 0.5 ? smooth(150, 1600, clear) : 0;
+    this.deepK = (this.deepK || 0) + (deepT - (this.deepK || 0)) * (1 - Math.exp(-dt * (deepT > (this.deepK || 0) ? 0.35 : 2.5)));
+    const top = (fast ? 7.4 : 3.3) * (1 + this.plunge * 2.4) * (1 + this.deepK * (fast ? 2.6 : 1.8));
     // kicks: thrust comes in strokes; their rate rises with effort
     this.effort += ((moving ? (fast ? 1 : 0.5) : 0) - this.effort) * (1 - Math.exp(-dt * 3));
     const rate = 0.9 + this.effort * 1.4;
@@ -6603,7 +7108,12 @@ const Player = {
     this.pos[2] += (this.vel[2] + cur[2] * carry + fl[2]) * dt;
     this.collide();
     Flora.collide(this.pos, this.vel, 0.45);
-    if (this.pos[1] > -0.5) { this.pos[1] = -0.5; if (this.vel[1] > 0) this.vel[1] *= 0.3; }
+    // the surface: swimming up into it brings your head out; otherwise it stops you just under it
+    const hs = Sea.height(this.pos[0], this.pos[2], Game.t);
+    if (this.pos[1] > hs - 0.48) {
+      if (this.vel[1] > 0.25 && dy > 0.2 && Game.started) { this.surface(hs); return; }
+      this.pos[1] = hs - 0.48; if (this.vel[1] > 0) this.vel[1] *= 0.3;
+    }
     this.speed = Math.hypot(this.vel[0], this.vel[1], this.vel[2]);
     // camera: a slight lift with each stroke, a little roll into turns and strafes
     const kb = moving ? Math.sin(this.kickPhase) : 0;
@@ -6613,6 +7123,65 @@ const Player = {
     this.cam[0] = this.pos[0]; this.cam[1] = this.pos[1] + this.bob[1]; this.cam[2] = this.pos[2];
     this.camLook = fwd;
     this.fovK += (Math.max(fast && moving ? 1 : 0, this.plunge) - this.fovK) * (1 - Math.exp(-dt * 2.2));
+  },
+  // the head comes out of the water
+  surface(h) {
+    this.mode = 'float'; this.floatT = Game.t;
+    this.pos[1] = h - 0.42; this.vel[1] = Math.min(this.vel[1], 0.6);
+    Audio2.event('splash', { k: clamp(0.35 + this.speed / 5, 0.3, 1) });
+  },
+  // under again
+  dive(h) {
+    this.mode = 'swim';
+    const f = this.look;
+    this.pos[1] = h - 0.85;
+    this.vel = [f[0] * 1.2, -1.5, f[2] * 1.2];
+    Audio2.event('splash', { k: 0.75, under: true });
+    for (let i = 0; i < 26; i++) Particles.add(0, this.pos[0] + (Math.random() - 0.5) * 0.8, this.pos[1] + 0.3 + Math.random() * 0.5, this.pos[2] + (Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 0.3, 0.6 + Math.random() * 0.5, (Math.random() - 0.5) * 0.3, 0.002 + Math.random() * 0.01, 3);
+  },
+  // at the surface: swimming along it (the look's heading only), riding the swell with the eyes just out of the water
+  floatUpdate(dt) {
+    const t = Game.t, sens = 0.0021;
+    this.yawRate = dt > 0 ? (-Input.dx * sens) / dt : 0;
+    this.yaw -= Input.dx * sens; this.pitch = clamp(this.pitch - Input.dy * sens, -1.53, 1.53);
+    Input.dx = 0; Input.dy = 0;
+    const cp = Math.cos(this.pitch);
+    const fwd = [Math.sin(this.yaw) * cp * -1, Math.sin(this.pitch), Math.cos(this.yaw) * cp * -1];
+    this.look = fwd;
+    const right = [Math.cos(this.yaw), 0, -Math.sin(this.yaw)];
+    const f = (Input.down('KeyW') || Input.down('ArrowUp') ? 1 : 0) - (Input.down('KeyS') || Input.down('ArrowDown') ? 1 : 0);
+    const s = (Input.down('KeyD') || Input.down('ArrowRight') ? 1 : 0) - (Input.down('KeyA') || Input.down('ArrowLeft') ? 1 : 0);
+    const fast = Input.down('ShiftLeft') || Input.down('ShiftRight');
+    const hx = -Math.sin(this.yaw), hz = -Math.cos(this.yaw);
+    let dx = hx * f + right[0] * s, dz = hz * f + right[2] * s;
+    const dl = Math.hypot(dx, dz), moving = dl > 0.01;
+    if (moving) { dx /= dl; dz /= dl; }
+    this.effort += ((moving ? (fast ? 1 : 0.5) : 0) - this.effort) * (1 - Math.exp(-dt * 3));
+    this.kickPhase += dt * (0.75 + this.effort * 1.1) * TAU;
+    const stroke = Math.max(0, Math.sin(this.kickPhase));
+    const top = fast ? 2.3 : 1.3, surge = moving ? 0.7 + 0.55 * stroke * stroke : 0;
+    const k = 1 - Math.exp(-dt * (moving ? 2.4 + 1.6 * stroke : 1.0));
+    this.vel[0] += (dx * top * surge - this.vel[0]) * k; this.vel[2] += (dz * top * surge - this.vel[2]) * k;
+    this.pos[0] += (this.vel[0] + Env.current[0] * 0.3) * dt; this.pos[2] += (this.vel[2] + Env.current[2] * 0.3) * dt;
+    const h = Sea.height(this.pos[0], this.pos[2], t);
+    this.vel[1] += ((h - 0.32 - this.pos[1]) * 20 - this.vel[1] * 6.5) * dt;
+    this.pos[1] += this.vel[1] * dt;
+    this.collide();
+    this.speed = Math.hypot(this.vel[0], this.vel[2]);
+    this.lap = moving ? 0.25 + 0.75 * stroke : 0.25 + 0.2 * Math.sin(t * 1.3);
+    // the camera: the eyes just above the water, a little lift and roll with each stroke and with the swell
+    const g = Sea.grad(this.pos[0], this.pos[2], t, this.g3 || (this.g3 = [0, 0, 0]));
+    this.bob[1] += ((stroke * 0.05 * (moving ? 1 : 0)) - this.bob[1]) * (1 - Math.exp(-dt * 8));
+    const rollT = -s * 0.03 - clamp(this.yawRate || 0, -3, 3) * 0.01 + (g[0] * Math.cos(this.yaw) - g[1] * Math.sin(this.yaw)) * 0.6;
+    this.roll += (rollT - this.roll) * (1 - Math.exp(-dt * 3));
+    this.cam[0] = this.pos[0]; this.cam[1] = Math.max(this.pos[1] + 0.54 + this.bob[1], h + 0.12); this.cam[2] = this.pos[2];
+    this.camLook = fwd;
+    this.fovK += (0 - this.fovK) * (1 - Math.exp(-dt * 2.2));
+    // under again: C or Ctrl, or swimming on with your eyes turned well down
+    const down = Input.down('KeyC') || Input.down('ControlLeft') || Input.down('ControlRight');
+    if ((down && t - this.floatT > 0.4) || (f > 0 && this.pitch < -0.6)) { this.dive(h); return; }
+    // the boat: against its side you climb aboard
+    if (Boat.ready && t - this.leftBoatT > 1.5 && Boat.touching(this.pos)) Boat.board();
   },
   collide() {
     const p = this.pos, R = 0.55;
@@ -6633,6 +7202,805 @@ const Player = {
     }
   },
 };
+
+// ---- 54-prop.js ----
+// Things that are not of the sea: the boat, and what you carry. Meshes built with MB (the mesh kit), with their own
+// materials (vertex colour c = albedo + occlusion; e = gloss, glow, t, material), lit in the air above the water and
+// through the water below it, whichever side of the waves each pixel is on.
+//   materials: 0 varnished wood along its length, 1 paint, 2 chrome, 3 glass, 4 cushion, 5 rubber, 6 cloth,
+//              7 deck planking, 8 lamp, 9 net mesh, 10 steel, 11 teak
+const VS_PROP = `
+layout(location = 0) in vec3 aPos;
+layout(location = 1) in vec4 aNrm;
+layout(location = 2) in vec4 aCol;
+layout(location = 3) in vec4 aExt;
+layout(location = 4) in vec2 aUV;
+uniform mat4 uModel;
+uniform vec4 uAnim;   // x time, y flag wind, z net bag swing, w -
+out vec3 vP; out vec3 vN; out vec4 vCol; out vec4 vExt; out vec2 vUV; out vec3 vL;
+void main() {
+  vec3 lp = aPos, ln = aNrm.xyz;
+  int mat = int(aExt.w * 255.0 + 0.5);
+  if (mat == 6) {   // cloth: ripples running out from the pole, stronger at the free end
+    float u = aUV.x;
+    lp.x += (sin(uAnim.x * 9.0 - u * 7.0) * 0.05 + sin(uAnim.x * 13.0 - u * 11.0) * 0.02) * u * (0.4 + uAnim.y);
+  }
+  if (mat == 9) {   // the net's bag trails behind the hoop as it moves
+    float t = aExt.b;
+    lp.y += -uAnim.z * t * t * 0.18; lp.x += sin(uAnim.x * 3.0 + t * 4.0) * 0.015 * t;
+  }
+  vec4 wp = uModel * vec4(lp, 1.0);
+  vP = wp.xyz; vN = normalize(mat3(uModel) * ln); vCol = aCol; vExt = aExt; vUV = aUV; vL = aPos;
+#ifdef SHADOW
+  gl_Position = uShadowVP * wp;
+#else
+  gl_Position = uViewProj * wp;
+#endif
+}
+`;
+const FS_PROP = `
+in vec3 vP; in vec3 vN; in vec4 vCol; in vec4 vExt; in vec2 vUV; in vec3 vL;
+uniform vec4 uProp;   // x lamp on, y night lights on, z wet (fresh out of the water), w -
+out vec4 o;
+vec3 srgb(vec3 c) { return pow(max(c, vec3(0.0)), vec3(2.2)); }
+void main() {
+#ifdef SHADOW
+  o = vec4(1.0);
+#else
+  int mat = int(vExt.w * 255.0 + 0.5);
+  vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+  vec3 V = normalize(vP - uCam.xyz);
+  vec3 alb = srgb(vCol.rgb);
+  float ao = vCol.a, gloss = vExt.r, glow = vExt.g, metal = 0.0, F0 = 0.04;
+  // the look of each material, worked out from the object's own coordinates so it moves with it
+  bool wood = mat == 0 || mat == 7 || mat == 11;
+  if (mat == 12) {
+    // the hull: navy below the waterline, a white boot stripe, varnished planking above
+    float wl = 0.03 + 0.03 * clamp(vL.z / 3.0, -1.0, 1.0);
+    if (vL.y < wl) { alb = srgb(vec3(0.05, 0.1, 0.2)); gloss = 0.4; }
+    else if (vL.y < wl + 0.075) { alb = srgb(vec3(0.95, 0.94, 0.9)); gloss = 0.7; }
+    else wood = true;
+  }
+  if (wood) {
+    // varnished wood: planks with fine dark seams (pale caulking on a deck), long grain, a deep clear coat
+    float across = mat == 7 ? vL.x : mat == 11 ? vL.x * 3.0 : vL.y;
+    float pw = mat == 7 ? 0.095 : mat == 11 ? 0.06 : 0.115;
+    float q = across / pw, f = fract(q), id = floor(q);
+    float fw = max(fwidth(q), 1e-4);
+    // a seam is a hairline: anti-aliased over a pixel, and faded out when the planks are only a few pixels wide
+    float seam = (1.0 - smoothstep(0.025 - fw, 0.025 + fw, min(f, 1.0 - f))) * (1.0 - smoothstep(0.12, 0.4, fw));
+    float grain = texture(uNoise, vec3(vL.z * 0.6 + id * 0.37, vL.x * 9.0 + id * 1.3, vL.y * 9.0) * 0.5).r;
+    float streak = texture(uNoise, vec3(vL.z * 0.08 + id * 0.11, across * 2.0, 0.4)).g;
+    alb *= 0.72 + 0.4 * grain + 0.25 * (streak - 0.5) + 0.12 * (fract(id * 0.618) - 0.5);
+    alb = mix(alb, mat == 7 ? srgb(vec3(0.86, 0.82, 0.7)) : alb * 0.25, seam);
+    gloss = mix(gloss, 0.3, seam * 0.6);
+  } else if (mat == 2) { metal = 1.0; F0 = 0.9; }
+  else if (mat == 3) { F0 = 0.06; alb *= 0.25; }
+  else if (mat == 4) {   // cushions: buttoned, piped
+    vec2 b = abs(fract(vUV * vec2(5.0, 2.0)) - 0.5);
+    float btn = smoothstep(0.08, 0.03, length(b));
+    alb *= 1.0 - 0.35 * btn; ao *= 1.0 - 0.3 * btn;
+  } else if (mat == 9) {   // net mesh: a square knotted mesh you can see through
+    vec2 g = abs(fract(vUV * vec2(26.0, 10.0)) - 0.5);
+    float line = smoothstep(0.38, 0.47, max(g.x, g.y));
+    if (line < 0.5) discard;
+  } else if (mat == 10) { metal = 1.0; F0 = 0.6; }
+  float hw = seaWave(vP.xz, uCam.w).x;
+  vec3 col;
+  float F = F0 + (1.0 - F0) * pow(1.0 - clamp(dot(-V, N), 0.0, 1.0), 5.0);
+  vec3 R = reflect(V, N);
+  if (vP.y < hw - 0.02) {
+    // under the water: the sea's own light (sun through the waves, the sky's blue from above, the torch)
+    vec3 sunPart;
+    vec3 light = lightAt(vP, N, ao, 1.0, mat == 6 ? 0.5 : 0.0, sunPart);
+    col = alb * light * (1.0 - metal * 0.7);
+    vec3 env = skyAt(vP) * (0.25 + 1.1 * smoothstep(-0.2, 0.9, R.y)) + sunAt(vP) * pow(max(dot(R, uSunDir.xyz), 0.0), 60.0) * 2.0;
+    col += env * (metal > 0.0 ? alb * 0.8 : vec3(F * gloss));
+  } else {
+    // in the air: the sun, the sky all round, the sea below throwing back a little blue
+    vec3 sunA = uSunCol.rgb * 1.05, L = uSunAir.xyz;
+    float ndl = max(dot(N, L), 0.0) * smoothstep(-0.05, 0.05, uSunAir.y);
+    vec3 skyUp = skyAbove(vec3(0.0, 1.0, 0.0)), skyH = skyAbove(normalize(vec3(N.x + 0.001, 0.1, N.z)));
+    vec3 seaC = vec3(0.012, 0.05, 0.07) * uSunAir.w;
+    vec3 amb = mix(seaC, mix(skyH, skyUp, max(N.y, 0.0)), smoothstep(-0.7, 0.4, N.y)) * 0.85;
+    col = alb * (sunA * ndl + amb) * ao * (1.0 - metal);
+    vec3 env = (R.y > -0.02 ? skyAbove(R) : mix(seaC * 2.0, skyAbove(normalize(vec3(R.x, 0.03, R.z))), 0.35)) * (metal > 0.0 ? 1.0 : 0.6);
+    float sh = pow(max(dot(R, L), 0.0), mix(20.0, 900.0, gloss)) * mix(2.0, 60.0, gloss * gloss);
+    vec3 fr = metal > 0.0 ? alb * (0.35 + 0.65 * F) : vec3(F * gloss);
+    col += (env + sunA * sh * smoothstep(-0.05, 0.05, uSunAir.y)) * fr * ao;
+  }
+  // the hand light's lens, the boat's lamps at night
+  if (mat == 8) col += alb * glow * 30.0 * max(uProp.x, uProp.y * uSkyTint.w);
+  if (uProp.z > 0.0 && vP.y > hw) col *= 1.0 - 0.18 * uProp.z;
+  o = vec4(col, 1.0);
+#endif
+}
+`;
+const Prop = {
+  init() {
+    this.prog = Render.P('prop', GL_COMMON + VS_PROP, GL_COMMON + FS_PROP);
+    this.progS = Render.P('propS', GL_COMMON + VS_PROP, GL_COMMON + FS_PROP, '#define SHADOW\n');
+    this.model = new Float32Array(16);
+  },
+  upload(mb) {
+    const m = mb.build();
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    const vbo = buffer(gl.ARRAY_BUFFER, m.vbuf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 28, 12);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 28, 16);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.UNSIGNED_BYTE, true, 28, 20);
+    gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 2, gl.UNSIGNED_SHORT, true, 28, 24);
+    const ibo = buffer(gl.ELEMENT_ARRAY_BUFFER, m.idx);
+    gl.bindVertexArray(null);
+    return { vao, ni: m.ni, itype: m.idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, tris: m.tris };
+  },
+  // a model matrix from a position and three axes (right, up, forward)
+  basis(out, p, r, u, f, s = 1) {
+    out[0] = r[0] * s; out[1] = r[1] * s; out[2] = r[2] * s; out[3] = 0;
+    out[4] = u[0] * s; out[5] = u[1] * s; out[6] = u[2] * s; out[7] = 0;
+    out[8] = f[0] * s; out[9] = f[1] * s; out[10] = f[2] * s; out[11] = 0;
+    out[12] = p[0]; out[13] = p[1]; out[14] = p[2]; out[15] = 1;
+    return out;
+  },
+  begin(shadow) {
+    const prog = shadow ? this.progS : this.prog;
+    gl.useProgram(prog.p); Render.bindCommon(prog);
+    gl.disable(gl.CULL_FACE);
+    return prog;
+  },
+  draw(prog, mesh, model, anim, prop) {
+    gl.uniformMatrix4fv(prog.u.uModel, false, model);
+    if (prog.u.uAnim) gl.uniform4fv(prog.u.uAnim, anim || [0, 0, 0, 0]);
+    if (prog.u.uProp) gl.uniform4fv(prog.u.uProp, prop || [0, 0, 0, 0]);
+    gl.bindVertexArray(mesh.vao);
+    gl.drawElements(gl.TRIANGLES, mesh.ni, mesh.itype, 0);
+    Render.tris += mesh.tris;
+  },
+  end() { gl.enable(gl.CULL_FACE); },
+};
+// attributes for prop meshes: colour (sRGB 0..1), occlusion, gloss, glow, material
+const PA = (r, g, b, mat, gloss = 0.5, ao = 1, glow = 0, t = 0) => ({ c: [r, g, b, ao], e: [gloss, glow, t, mat] });
+// a rounded box (a superquadric on the icosphere) centred at (cx, cy, cz) with half sizes (sx, sy, sz)
+function roundBox(mb, cx, cy, cz, sx, sy, sz, pw, at, sub = 3) {
+  mb.blob(cx, cy, cz, sx, sy, sz, sub, (x, y, z) => 1 / Math.pow(Math.pow(Math.abs(x), pw) + Math.pow(Math.abs(y), pw) + Math.pow(Math.abs(z), pw), 1 / pw), () => at);
+}
+
+// ---- 56-boat.js ----
+// The boat. On 4 Dec 2026 Alex asked for "a really nice looking and easy to use and fun to use boat that you can control
+// quite easily and smoothly". A little varnished runabout: mahogany planked topsides and deck, a navy bottom under a
+// white boot stripe, a teak cockpit with cream seats, chrome rails and a windshield, a pennant at the stern.
+// It waits on the surface above the start. Swim up to it at the surface and you are aboard; C (or Ctrl, or E) and you
+// are over the side. W and S throttle and brake, A and D steer, Shift opens it right up; the mouse looks round it.
+// Come up anywhere far from it and after a moment it comes to find you.
+const Boat = {
+  pos: [5, 0, 6], yaw: 0.9, speed: 0, slip: 0, yawRate: 0, throttle: 0, steer: 0, rpm: 0, running: false, on: false, ready: false,
+  vy: 0, pitch: 0, roll: 0, vp: 0, vr: 0, camYaw: 0, camPitch: -0.16, camDist: 7.5, idleLook: 0, fetch: false, surfacedAt: -1,
+  wakeL: [], spray: 0, lastHit: 0, enterT: -9, camFrom: null,
+  init() {
+    this.mesh = Prop.upload(buildBoat());
+    this.model = new Float32Array(16);
+    // the wake: a strip on the water behind the stern and the two arms of the bow wave
+    this.wakeProg = Render.P('wake', GL_COMMON + VS_WAKE, GL_COMMON + FS_WAKE);
+    this.wakeVao = gl.createVertexArray(); gl.bindVertexArray(this.wakeVao);
+    this.wakeBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.wakeBuf);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, 16);
+    gl.bindVertexArray(null);
+    this.wakeData = new Float32Array(5 * 4000);
+    const s = Q.has('boat') ? Q.get('boat').split(',').map(Number) : null;
+    if (s && s.length >= 2) { this.pos[0] = s[0]; this.pos[2] = s[1]; }
+    this.ready = true;
+  },
+  fwd() { return [-Math.sin(this.yaw), 0, -Math.cos(this.yaw)]; },
+  right() { return [Math.cos(this.yaw), 0, -Math.sin(this.yaw)]; },
+  // is a point (a swimmer at the surface) against the hull?
+  touching(p) {
+    const f = this.fwd(), r = this.right(), dx = p[0] - this.pos[0], dz = p[2] - this.pos[2];
+    const lz = dx * f[0] + dz * f[2], lx = dx * r[0] + dz * r[2];
+    if (Math.abs(lz) > 3.6) return false;
+    const s = clamp((lz + 3) / 6, 0, 1);
+    return Math.abs(lx) < boatBeam(s) + 0.75 && Math.abs(p[1] - this.pos[1]) < 2;
+  },
+  board() {
+    this.on = true; this.running = true; this.fetch = false; this.enterT = Game.t;
+    this.camFrom = { p: Player.cam.slice(), l: Player.camLook.slice() };
+    this.camYaw = 0; this.camPitch = -0.16;
+    Player.mode = 'boat'; Player.vel = [0, 0, 0];
+    Tools.stow();
+    Audio2.event('splash', { k: 0.5 }); Audio2.event('thud', { k: 0.4 });
+  },
+  // over the side: into the water beside the cockpit, facing the way the boat does
+  leave() {
+    const r = this.right(), f = this.fwd();
+    const side = Math.sin(this.camYaw) > 0 ? -1 : 1;
+    Player.pos = [this.pos[0] + r[0] * side * 2.0 - f[0] * 0.4, Sea.height(this.pos[0], this.pos[2], Game.t) - 0.3, this.pos[2] + r[2] * side * 2.0 - f[2] * 0.4];
+    Player.vel = [r[0] * side * 1.2 + f[0] * this.speed * 0.3, -0.4, r[2] * side * 1.2 + f[2] * this.speed * 0.3];
+    Player.yaw = this.yaw + this.camYaw; Player.pitch = -0.15;
+    Player.mode = 'float'; Player.floatT = Game.t; Player.leftBoatT = Game.t;
+    this.on = false; this.throttle = 0; this.steer = 0;
+    Audio2.event('splash', { k: 0.9 });
+  },
+  update(dt) {
+    if (!this.ready) return;
+    const t = Game.t, f = this.fwd(), r = this.right();
+    // what drives it: you, or (when it comes to find you) itself
+    let thr = 0, st = 0, boost = false;
+    if (this.on) {
+      thr = (Input.down('KeyW') || Input.down('ArrowUp') ? 1 : 0) - (Input.down('KeyS') || Input.down('ArrowDown') ? 1 : 0);
+      st = (Input.down('KeyD') || Input.down('ArrowRight') ? 1 : 0) - (Input.down('KeyA') || Input.down('ArrowLeft') ? 1 : 0);
+      boost = Input.down('ShiftLeft') || Input.down('ShiftRight');
+    } else {
+      // come and find the swimmer when they surface far off and stay up a moment
+      const floating = Player.mode === 'float';
+      if (floating && this.surfacedAt < 0) this.surfacedAt = t;
+      if (!floating) this.surfacedAt = -1;
+      const dx = Player.pos[0] - this.pos[0], dz = Player.pos[2] - this.pos[2], d = Math.hypot(dx, dz);
+      if (floating && t - this.surfacedAt > 1.5 && d > 45) this.fetch = true;
+      if (this.fetch) {
+        if (!floating && d < 60) this.fetch = false;
+        this.running = true;
+        // aim for a spot just beside the swimmer, and ease off as it comes
+        const want = Math.atan2(-dx, -dz);
+        let da = want - this.yaw; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
+        st = clamp(-da * 2.2, -1, 1);
+        thr = clamp((d - 7) / 40, 0, 1) * clamp(1.2 - Math.abs(da), 0.15, 1);
+        boost = d > 220;
+        if (d < 8) { this.fetch = false; thr = 0; }
+      }
+    }
+    // the throttle and the wheel follow your hands smoothly
+    this.throttle += (thr - this.throttle) * (1 - Math.exp(-dt * (Math.abs(thr) > Math.abs(this.throttle) ? 2.2 : 3.5)));
+    this.steer += (st - this.steer) * (1 - Math.exp(-dt * 4.5));
+    const top = boost ? 25 : 15;
+    const want = this.throttle >= 0 ? this.throttle * top : this.throttle * 4.5;
+    const k = want > this.speed ? (this.speed < 0 ? 1.4 : 0.42 + 0.2 * (boost ? 1 : 0)) : (thr < 0 && this.speed > 0 ? 1.1 : 0.32);
+    this.speed += (want - this.speed) * (1 - Math.exp(-dt * k));
+    // turning: quickest at a middling speed, gentle at a crawl and flat out; reversed going astern
+    const sp = Math.abs(this.speed);
+    const turn = (0.35 + 0.85 * smooth(0, 5, sp)) * (1 - 0.3 * smooth(12, 25, sp)) * Math.sign(this.speed || 1);
+    this.yawRate += (-this.steer * turn - this.yawRate) * (1 - Math.exp(-dt * 3.2));
+    this.yaw += this.yawRate * dt;
+    // a planing hull slides a little out of a hard turn
+    this.slip += (this.yawRate * this.speed * 0.07 - this.slip) * (1 - Math.exp(-dt * 2.2));
+    const f2 = this.fwd(), r2 = this.right();
+    this.pos[0] += (f2[0] * this.speed + r2[0] * this.slip) * dt;
+    this.pos[2] += (f2[2] * this.speed + r2[2] * this.slip) * dt;
+    // ice and rock: a knock and a stop
+    if (sp > 0.3 && Render.frame % 2 === 0) {
+      const ahead = this.speed > 0 ? 3.2 : -3.2;
+      const hx = this.pos[0] + f2[0] * ahead, hz = this.pos[2] + f2[2] * ahead;
+      if (World.density(hx, -0.4, hz) > 0) {
+        this.pos[0] -= f2[0] * this.speed * dt * 2; this.pos[2] -= f2[2] * this.speed * dt * 2;
+        if (t - this.lastHit > 0.6) { Audio2.event('thud', { k: clamp(sp / 8, 0.3, 1.2) }); this.lastHit = t; this.shake = clamp(sp / 10, 0.2, 1); }
+        this.speed *= -0.25;
+      }
+    }
+    // riding the swell: height and tilt from the water under the bow, the stern and both sides
+    const hp = (lx, lz) => Sea.height(this.pos[0] + r2[0] * lx + f2[0] * lz, this.pos[2] + r2[2] * lx + f2[2] * lz, t);
+    const hb = hp(0, 2.3), hs = hp(0, -2.4), hl = hp(-0.95, -0.2), hr = hp(0.95, -0.2);
+    const plane = smooth(3, 10, sp) * (1 - 0.45 * smooth(13, 24, sp));   // the bow lifts as it gets up on the plane
+    const yT = (hb + hs + hl + hr) / 4 - 0.02 + 0.12 * smooth(6, 20, sp);
+    const pT = Math.atan2(hb - hs, 4.7) + 0.075 * plane + 0.03 * clamp(this.throttle - this.speed / top, -1, 1);
+    const rT = Math.atan2(hl - hr, 1.9) + clamp(this.yawRate * sp * 0.022, -0.22, 0.22);
+    this.vy += ((yT - this.pos[1]) * 22 - this.vy * 5.5) * dt; this.pos[1] += this.vy * dt;
+    this.vp += ((pT - this.pitch) * 30 - this.vp * 6.5) * dt; this.pitch += this.vp * dt;
+    this.vr += ((rT - this.roll) * 26 - this.vr * 5.0) * dt; this.roll += this.vr * dt;
+    // slapping through the chop at speed
+    if (sp > 6 && this.vp < -0.35 && t - (this.slapT || 0) > 0.35) { this.slapT = t; Audio2.event('splash', { k: clamp(sp / 30, 0.15, 0.6) }); this.spray += 1; }
+    this.rpm += ((this.running ? 0.12 + 0.88 * Math.abs(this.throttle) * (boost ? 1.25 : 1) : 0) - this.rpm) * (1 - Math.exp(-dt * 3));
+    if (!this.on && !this.fetch && Math.abs(this.throttle) < 0.02 && sp < 0.3) this.running = this.on;
+    this.wake(dt, sp);
+    if (this.on) this.camera(dt);
+  },
+  // the chase camera: behind and above, the mouse turns it round the boat; it settles back behind when you drive
+  camera(dt) {
+    const sens = 0.0021;
+    const mx = Input.dx * sens, my = Input.dy * sens; Input.dx = 0; Input.dy = 0;
+    this.camYaw -= mx; this.camPitch = clamp(this.camPitch - my, -1.1, 0.5);
+    if (Math.abs(mx) + Math.abs(my) > 1e-4) this.idleLook = 0; else this.idleLook += dt;
+    if (this.idleLook > 1.6 && Math.abs(this.throttle) > 0.1) {
+      let a = this.camYaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; this.camYaw = a;
+      this.camYaw += (0 - this.camYaw) * (1 - Math.exp(-dt * 1.1));
+      this.camPitch += (-0.16 - this.camPitch) * (1 - Math.exp(-dt * 0.8));
+    }
+    const a = this.yaw + this.camYaw, cp = Math.cos(this.camPitch);
+    const look = [-Math.sin(a) * cp, Math.sin(this.camPitch), -Math.cos(a) * cp];
+    const sp = Math.abs(this.speed);
+    const dist = this.camDist + sp * 0.12;
+    const tgt = [this.pos[0], this.pos[1] + 1.25, this.pos[2]];
+    const want = [tgt[0] - look[0] * dist, tgt[1] - look[1] * dist + 0.55, tgt[2] - look[2] * dist];
+    const hw = Sea.height(want[0], want[2], Game.t);
+    if (want[1] < hw + 0.6) want[1] = hw + 0.6;
+    // a short ease from the swimmer's eye into the chase position
+    const k = smooth(0, 0.9, Game.t - this.enterT);
+    const cam = Player.cam, sh = (this.shake || 0); this.shake = sh * Math.exp(-dt * 6);
+    const lag = 1 - Math.exp(-dt * 7);
+    if (!this.camInit || k < 1) { for (let i = 0; i < 3; i++) cam[i] = this.camFrom ? lerp(this.camFrom.p[i], want[i], k) : want[i]; this.camInit = k >= 1; }
+    else for (let i = 0; i < 3; i++) cam[i] += (want[i] - cam[i]) * lag;
+    cam[1] += Math.sin(Game.t * 47) * sh * 0.05;
+    const lk = [tgt[0] + this.fwd()[0] * 2 - cam[0], tgt[1] - cam[1] - 0.2, tgt[2] + this.fwd()[2] * 2 - cam[2]];
+    const ll = Math.hypot(...lk) || 1;
+    Player.camLook = this.camFrom && k < 1 ? [lerp(this.camFrom.l[0], lk[0] / ll, k), lerp(this.camFrom.l[1], lk[1] / ll, k), lerp(this.camFrom.l[2], lk[2] / ll, k)] : [lk[0] / ll, lk[1] / ll, lk[2] / ll];
+    Player.look = Player.camLook;
+    Player.pos[0] = this.pos[0]; Player.pos[1] = this.pos[1] + 0.6; Player.pos[2] = this.pos[2];
+    Player.speed = sp; Player.yaw = Math.atan2(-Player.camLook[0], -Player.camLook[2]); Player.pitch = Math.asin(clamp(Player.camLook[1], -1, 1));
+    Player.fovK += (smooth(6, 25, sp) - Player.fovK) * (1 - Math.exp(-dt * 2));
+  },
+  // the wake: where the stern has been (a widening, fading strip), and the bow wave's two arms
+  wake(dt, sp) {
+    const t = Game.t, f = this.fwd(), r = this.right();
+    this.wakeT = (this.wakeT || 0) + dt;
+    if (this.wakeT > 0.08) {
+      this.wakeT = 0;
+      const k = smooth(1.5, 9, sp);
+      this.wakeL.push({ x: this.pos[0] - f[0] * 2.9, z: this.pos[2] - f[2] * 2.9, bx: this.pos[0] + f[0] * 2.2, bz: this.pos[2] + f[2] * 2.2, rx: r[0], rz: r[2], t, k, sp });
+      while (this.wakeL.length > 180 || (this.wakeL.length && t - this.wakeL[0].t > 14)) this.wakeL.shift();
+    }
+    // spray off the bow when it is going fast, more as it slams
+    this.spray += dt * smooth(9, 22, sp) * 25;
+    while (this.spray > 1) {
+      this.spray -= 1;
+      const side = Math.random() < 0.5 ? -1 : 1, bx = this.pos[0] + f[0] * 1.6 + r[0] * side * 0.7, bz = this.pos[2] + f[2] * 1.6 + r[2] * side * 0.7;
+      const out = 1.5 + Math.random() * 2.5;
+      Particles.add(3, bx, this.pos[1] + 0.1, bz, r[0] * side * out + f[0] * this.speed * 0.5, 1.5 + Math.random() * 2.2, r[2] * side * out + f[2] * this.speed * 0.5, 0.03 + Math.random() * 0.05, 0.9 + Math.random() * 0.6);
+    }
+  },
+  // draw the wake into the surface pass (foam only)
+  drawWake() {
+    if (!this.ready) return;
+    const t = Game.t, d = this.wakeData; let n = 0;
+    const put = (x, z, foam, across) => { if (n >= 3990) return; const o = n * 5; d[o] = x; d[o + 1] = Sea.height(x, z, t) + 0.03; d[o + 2] = z; d[o + 3] = foam; d[o + 4] = across; n++; };
+    const strips = [];
+    const W = this.wakeL;
+    // the stern's track
+    if (W.length > 1) {
+      const s0 = n;
+      for (let i = W.length - 1; i >= 0; i--) {
+        const w = W[i], age = t - w.t, wid = 0.9 + age * 0.35, fo = w.k * Math.exp(-age / 3.2) * 0.9;
+        put(w.x - w.rx * wid, w.z - w.rz * wid, fo, -1); put(w.x + w.rx * wid, w.z + w.rz * wid, fo, 1);
+      }
+      strips.push([s0, n - s0]);
+      // the bow wave's arms: each piece of it spreads out sideways at about a third of the boat's speed, so behind a
+      // fast boat they open into the wake's V (some 20 degrees each side)
+      for (const side of [-1, 1]) {
+        const s1 = n;
+        for (let i = W.length - 1; i >= 0; i--) {
+          const w = W[i], age = t - w.t, out = 0.9 + age * (0.6 + 0.33 * w.sp), fo = w.k * Math.exp(-age / 2.2) * 0.7;
+          const cx = w.bx + w.rx * side * out, cz = w.bz + w.rz * side * out, wid = 0.3 + age * 0.3;
+          put(cx - w.rx * wid, cz - w.rz * wid, fo, -1); put(cx + w.rx * wid, cz + w.rz * wid, fo, 1);
+        }
+        strips.push([s1, n - s1]);
+      }
+    }
+    // a ring of foam round the hull itself at speed
+    const sp = Math.abs(this.speed);
+    if (sp > 1.5) {
+      const f = this.fwd(), r = this.right(), s2 = n, k = smooth(1.5, 10, sp) * 0.8;
+      for (let i = 0; i <= 24; i++) {
+        const s = i / 24, lz = -3 + 6 * s, b = boatBeam(s) + 0.15;
+        for (const side of [-1, 1]) { const x = this.pos[0] + f[0] * lz + r[0] * b * side, z = this.pos[2] + f[2] * lz + r[2] * b * side; put(x, z, k * (0.4 + 0.6 * s), side); }
+      }
+      strips.push([s2, n - s2]);
+    }
+    if (!n) return;
+    gl.useProgram(this.wakeProg.p); Render.bindCommon(this.wakeProg);
+    gl.bindVertexArray(this.wakeVao); gl.bindBuffer(gl.ARRAY_BUFFER, this.wakeBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, d.subarray(0, n * 5), gl.STREAM_DRAW);
+    for (const [s0, c] of strips) gl.drawArrays(gl.TRIANGLE_STRIP, s0, c);
+    gl.bindVertexArray(null);
+  },
+  matrix() {
+    const f = this.fwd(), r = this.right();
+    // pitch about the boat's right axis, then roll about its length
+    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch), cr = Math.cos(this.roll), sr = Math.sin(this.roll);
+    let F = [f[0] * cp, sp, f[2] * cp], U = [-f[0] * sp, cp, -f[2] * sp], R = r.slice();
+    const U2 = [U[0] * cr + R[0] * sr, U[1] * cr + R[1] * sr, U[2] * cr + R[2] * sr], R2 = [R[0] * cr - U[0] * sr, R[1] * cr - U[1] * sr, R[2] * cr - U[2] * sr];
+    return Prop.basis(this.model, this.pos, R2, U2, F);
+  },
+  draw(shadow) {
+    if (!this.ready) return;
+    const c = Player.cam;
+    if (Math.hypot(this.pos[0] - c[0], this.pos[2] - c[2]) > 700) return;
+    if (!shadow && !sphereInFrustum(Render.planes, this.pos[0], this.pos[1], this.pos[2], 4)) return;
+    const prog = Prop.begin(shadow);
+    Prop.draw(prog, this.mesh, this.matrix(), [Game.t, 0.4 + Math.abs(this.speed) / 15, 0, 0], [0, 1, 0, 0]);
+    Prop.end();
+  },
+};
+// half the boat's beam at the sheer, s from the transom (0) to the stem (1)
+function boatBeam(s) { return s < 0.38 ? 0.9 + 0.1 * smooth(0, 0.38, s) : 1.0 - Math.pow((s - 0.38) / 0.62, 1.85); }
+function buildBoat() {
+  const mb = new MB();
+  const Z = (s) => -3 + 6 * s;
+  const B = boatBeam, Hs = (s) => 0.5 + 0.32 * s * s;
+  const K = (s) => -0.33 + 1.1 * Math.pow(smooth(0.66, 1.0, s), 1.6);
+  const Bc = (s) => B(s) * 0.84;
+  const Kc = (s) => Math.min(K(s) + Bc(s) * lerp(0.27, 0.62, s), Hs(s) - 0.12);
+  const HULL = PA(0.7, 0.33, 0.15, 12, 0.7), WOOD = PA(0.7, 0.33, 0.15, 0, 0.7), DECK = PA(0.8, 0.52, 0.27, 7, 0.42);
+  const CREAM = PA(0.93, 0.9, 0.82, 4, 0.25), PANEL = PA(0.9, 0.87, 0.79, 1, 0.3), CHROME = PA(0.93, 0.94, 0.96, 2, 0.95);
+  const GLASS = PA(0.55, 0.72, 0.72, 3, 0.98), TEAK = PA(0.62, 0.42, 0.24, 11, 0.35), DARK = PA(0.08, 0.08, 0.09, 5, 0.35);
+  // a surface on a grid of points (rows of columns) with normals from its own slopes
+  const panel = (nu, nv, P, at, flip) => {
+    const pts = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) pts.push(P(i / nu, j / nv));
+    const at2 = (i, j) => pts[Math.min(nv, Math.max(0, j)) * (nu + 1) + Math.min(nu, Math.max(0, i))];
+    const base = mb.count;
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const p = at2(i, j), a = at2(i + 1, j), b = at2(i - 1, j), c = at2(i, j + 1), d = at2(i, j - 1);
+      const ux = a[0] - b[0], uy = a[1] - b[1], uz = a[2] - b[2], vx = c[0] - d[0], vy = c[1] - d[1], vz = c[2] - d[2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1;
+      if (flip) { nx = -nx; ny = -ny; nz = -nz; }
+      const A = typeof at === 'function' ? at(i / nu, j / nv) : at;
+      mb.v(p[0], p[1], p[2], nx / l, ny / l, nz / l, A.c, A.e, i / nu, j / nv);
+    }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = base + j * (nu + 1) + i; mb.quad(a, a + 1, a + nu + 2, a + nu + 1); }
+  };
+  const NS = 44;
+  for (const side of [1, -1]) {
+    // the bottom, keel to chine (a deep vee that flattens aft), and the topsides, chine to sheer, flaring a little
+    panel(NS, 6, (u, v) => { const s = u, x = Bc(s) * v, y = K(s) + (Kc(s) - K(s)) * v; return [x * side, y, Z(s)]; }, HULL, side < 0);
+    panel(NS, 8, (u, v) => { const s = u, x = Bc(s) + (B(s) - Bc(s)) * (v * (2 - v)), y = Kc(s) + (Hs(s) - Kc(s)) * v; return [x * side, y, Z(s)]; }, HULL, side < 0);
+    // the chrome rubbing strake along the sheer
+    const rail = []; for (let i = 0; i <= 40; i++) { const s = 0.01 + 0.97 * i / 40; rail.push({ x: (B(s) + 0.012) * side, y: Hs(s) - 0.015, z: Z(s), r: 0.016 }); }
+    mb.tube(rail, 6, () => CHROME);
+    // the side deck beside the cockpit and the cockpit's lining below it
+    panel(24, 2, (u, v) => { const s = 0.14 + 0.46 * u, b = B(s); const x = b - 0.17 * v; return [x * side, Hs(s) + 0.035 * (1 - (x / b) * (x / b)) + 0.004, Z(s)]; }, DECK, side < 0);
+    panel(24, 3, (u, v) => { const s = 0.14 + 0.46 * u, x = B(s) - 0.17; return [x * side, Hs(s) - (Hs(s) - 0.08) * v, Z(s)]; }, PANEL, side > 0);
+    // a navigation lamp each side of the bow: red to port, green to starboard
+    mb.blob(B(0.84) * side + 0.02 * side, Hs(0.84) + 0.04, Z(0.84), 0.035, 0.03, 0.05, 1, null, () => side > 0 ? PA(0.2, 0.95, 0.35, 8, 0.9, 1, 0.5) : PA(0.98, 0.15, 0.1, 8, 0.9, 1, 0.5));
+  }
+  // the transom: varnished, with two chrome exhausts
+  {
+    const ring = [];
+    const s = 0, n = 10;
+    for (let i = 0; i <= n; i++) { const v = i / n; ring.push([(Bc(s) + (B(s) - Bc(s)) * (v * (2 - v))), Kc(s) + (Hs(s) - Kc(s)) * v]); }
+    const bottom = []; for (let i = 0; i <= 6; i++) { const v = i / 6; bottom.push([Bc(s) * v, K(s) + (Kc(s) - K(s)) * v]); }
+    const outline = [...bottom.slice().reverse().map(([x, y]) => [-x, y]), ...bottom.slice(1), ...ring.slice(1), ...ring.slice().reverse().map(([x, y]) => [-x, y])];
+    const c = mb.v(0, (K(0) + Hs(0)) / 2, Z(0) - 0.002, 0, 0, -1, WOOD.c, WOOD.e, 0.5, 0.5);
+    const ids = outline.map(([x, y]) => mb.v(x, y, Z(0) - 0.002, 0, 0, -1, WOOD.c, WOOD.e, x, y));
+    for (let i = 0; i < ids.length; i++) mb.tri(c, ids[i], ids[(i + 1) % ids.length]);
+    for (const x of [-0.35, 0.35]) mb.tube([{ x, y: 0.12, z: Z(0) + 0.05 }, { x, y: 0.12, z: Z(0) - 0.07 }], 10, () => CHROME);
+  }
+  // decks: the stern deck over the engine (with its hatch and vents), the long bow deck, crowned
+  panel(10, 12, (u, v) => { const s = 0.14 * u, b = B(s), x = (v * 2 - 1) * b; return [x, Hs(s) + 0.035 * (1 - (x / b) * (x / b)), Z(s)]; }, DECK);
+  panel(36, 14, (u, v) => { const s = 0.6 + 0.4 * u, b = Math.max(B(s), 0.002), x = (v * 2 - 1) * b; return [x, Hs(s) + 0.035 * (1 - (x / b) * (x / b)), Z(s)]; }, DECK);
+  roundBox(mb, 0, Hs(0.07) + 0.06, Z(0.07), 0.55, 0.05, 0.3, 6, WOOD);
+  for (let k = -2; k <= 2; k++) roundBox(mb, k * 0.17, Hs(0.07) + 0.112, Z(0.07), 0.05, 0.01, 0.2, 4, CHROME, 2);
+  // the cockpit: a teak floor, the bulkheads fore and aft, the dashboard with its gauges
+  const fl = 0.08;
+  panel(16, 8, (u, v) => { const s = 0.14 + 0.46 * u, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl, Z(s)]; }, TEAK);
+  panel(1, 8, (u, v) => { const s = 0.14, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl + (Hs(s) + 0.03 - fl) * u, Z(s) + 0.001]; }, PANEL);
+  panel(1, 8, (u, v) => { const s = 0.6, b = B(s) - 0.17, x = (v * 2 - 1) * b; return [x, fl + (Hs(s) + 0.03 - fl) * u, Z(s) - 0.001]; }, WOOD, true);
+  for (const gx of [-0.55, -0.32, 0.32]) {
+    mb.tube([{ x: gx, y: Hs(0.6) - 0.17, z: Z(0.6) - 0.003 }, { x: gx, y: Hs(0.6) - 0.17, z: Z(0.6) - 0.03 }], 16, () => CHROME, { capTip: true });
+    mb.blob(gx, Hs(0.6) - 0.17, Z(0.6) - 0.031, 0.045, 0.045, 0.004, 2, null, () => PA(0.96, 0.95, 0.9, 1, 0.8));
+  }
+  // the seats: a bench aft against the engine and one forward at the wheel, buttoned cream, with backs
+  const bench = (s0, s1, back) => {
+    const z0 = Z(s0), z1 = Z(s1), b = Math.min(B(s0), B(s1)) - 0.2;
+    roundBox(mb, 0, fl + 0.19, (z0 + z1) / 2, b, 0.13, (z1 - z0) / 2, 5, CREAM);
+    roundBox(mb, 0, fl + 0.5, back, b, 0.2, 0.07, 5, CREAM);
+  };
+  bench(0.155, 0.26, Z(0.15) + 0.07);
+  bench(0.41, 0.51, Z(0.405) + 0.07);
+  // the wheel, on the port side of the front bench, raked back toward the driver
+  {
+    const cx = -0.45, cy = Hs(0.6) + 0.02, cz = Z(0.6) - 0.22, R = 0.2, tilt = 0.45, ring = [];
+    const at = (a, r) => { const lx = Math.cos(a) * r, ly = Math.sin(a) * r; return { x: cx + lx, y: cy + ly * Math.cos(tilt), z: cz - ly * Math.sin(tilt) - 0.0 }; };
+    for (let i = 0; i <= 36; i++) { const p = at(i / 36 * TAU, R); ring.push({ x: p.x, y: p.y, z: p.z, r: 0.016 }); }
+    mb.tube(ring, 8, () => PA(0.94, 0.92, 0.86, 1, 0.7));
+    for (let k = 0; k < 3; k++) { const p = at(k / 3 * TAU + 1.57, R); mb.tube([{ x: cx, y: cy, z: cz, r: 0.01 }, { x: p.x, y: p.y, z: p.z, r: 0.008 }], 6, () => CHROME); }
+    mb.tube([{ x: cx, y: cy, z: cz, r: 0.025 }, { x: cx, y: cy - 0.12, z: Z(0.6) - 0.005, r: 0.03 }], 10, () => CHROME);
+  }
+  // the windshield: one curved pane, raked back, in a chrome frame
+  {
+    const s = 0.62, b = B(s) * 0.93, base = Hs(s) + 0.035, h = 0.33, rake = 0.17, z0 = Z(s);
+    panel(20, 1, (u, v) => { const x = (u * 2 - 1) * b, w = Math.pow(Math.abs(x / b), 2); return [x, base + h * v, z0 - 0.16 * w - rake * v]; }, GLASS);
+    const top = []; for (let i = 0; i <= 20; i++) { const x = (i / 20 * 2 - 1) * b, w = Math.pow(Math.abs(x / b), 2); top.push({ x, y: base + h, z: z0 - 0.16 * w - rake, r: 0.014 }); }
+    mb.tube(top, 6, () => CHROME);
+    for (const sx of [-1, 1]) mb.tube([{ x: sx * b, y: base, z: z0 - 0.16, r: 0.016 }, { x: sx * b, y: base + h, z: z0 - 0.16 - rake, r: 0.014 }], 6, () => CHROME);
+  }
+  // a cleat and a lamp on the bow, and the flagstaff with its pennant at the stern
+  roundBox(mb, 0, Hs(0.93) + 0.05, Z(0.93), 0.03, 0.02, 0.09, 4, CHROME, 2);
+  mb.blob(0, Hs(0.97) + 0.06, Z(0.97), 0.025, 0.04, 0.025, 2, null, () => PA(1, 0.97, 0.88, 8, 0.9, 1, 0.6));
+  {
+    const x0 = 0, y0 = Hs(0) + 0.05, z0 = Z(0) + 0.08;
+    mb.tube([{ x: x0, y: y0, z: z0, r: 0.012 }, { x: x0, y: y0 + 0.85, z: z0 - 0.12, r: 0.008 }], 6, () => CHROME);
+    // the pennant: a long red triangle with a white disc, its free end toward the stern
+    panel(10, 4, (u, v) => { const half = 0.11 * (1 - u); return [0, y0 + 0.74 - 0.02 * u + (v * 2 - 1) * half, z0 - 0.11 - 0.45 * u]; }, (u, v) => { const dx = u - 0.25, dy = (v - 0.5) * 0.5; return Math.hypot(dx, dy) < 0.08 ? PA(0.97, 0.96, 0.92, 6, 0.1, 1, 0, u) : PA(0.82, 0.08, 0.06, 6, 0.1, 1, 0, u); });
+  }
+  return mb;
+}
+
+// ---- 57-tools.js ----
+// What you carry. On 4 Dec 2026 Alex asked for "some kind of flashlight", "A net. A harpoon. The last 2 to catch fish.
+// you should be able to use a number key to take them out, or just the scroll thing." As in IN EVERY DIRECTION: 1 the
+// light, 2 the net, 3 the speargun; the same number again puts it away; the wheel goes round them and empty hands.
+// The left button uses what is in your hand: the light goes on and off, the net sweeps, the gun fires its spear on a
+// line and winds it back. A fish in the net or on the spear is kept: the pause shows it with the places you have found.
+// Turtles, rays, sharks, dolphins and whales are too big: the spear glances off them and they leave in a hurry.
+const Tools = {
+  slot: 0, want: 0, raise: 0, lightOn: true, t: 0,
+  sway: [0, 0], swayV: [0, 0], lastLook: null, bob: 0, pull: 0,
+  net: { t: -1, caught: [], hold: 0 },
+  gun: { state: 'ready', t: 0, spear: null, cock: 1 },
+  init() {
+    this.mLight = Prop.upload(buildLight());
+    this.mNet = Prop.upload(buildNet());
+    this.mGun = Prop.upload(buildGun());
+    this.mSpear = Prop.upload(buildSpear());
+    this.mLine = Prop.upload(buildLine());
+    this.mat = new Float32Array(16); this.mat2 = new Float32Array(16);
+    this.held = { key: 'held', kind: 'held', sp: 'chromis', home: [0, 0, 0], r: 0, members: [], c: [0, 0, 0], v: [0, 0, 0], t: 0 };
+  },
+  select(n) {
+    if (Player.mode === 'boat') return;
+    this.want = n === this.want ? 0 : n;
+  },
+  wheel(dir) {
+    if (Player.mode === 'boat') { Boat.camDist = clamp(Boat.camDist + dir * 1.2, 5, 18); return; }
+    this.want = ((this.want + (dir > 0 ? 1 : -1)) % 4 + 4) % 4;
+  },
+  stow() { this.want = 0; this.slot = 0; this.raise = 0; this.dropCatch(); },
+  use() {
+    if (Player.mode === 'boat' || this.raise < 0.8) return;
+    if (this.slot === 1) { this.lightOn = !this.lightOn; Audio2.event('torch', { on: this.lightOn }); }
+    else if (this.slot === 2 && this.net.t < 0) { this.net.t = 0; this.net.done = false; Audio2.event('net', { k: 1 }); }
+    else if (this.slot === 3 && this.gun.state === 'ready') this.fire();
+  },
+  // the camera's frame: right, up, forward
+  frame() {
+    const f = Player.camLook, y = Player.yaw, r = [Math.cos(y), 0, -Math.sin(y)];
+    const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    const ul = Math.hypot(...u) || 1;
+    return { r, u: [u[0] / ul, u[1] / ul, u[2] / ul], f };
+  },
+  // a point held in the hand: right, up, forward of the eye (with the sway and the raise)
+  at(F, x, y, z) {
+    const c = Player.cam, lo = (1 - this.raise) * 0.45 + this.pull * 0.25;
+    x += this.sway[0] * 0.6; y += this.sway[1] * 0.6 - lo + this.bob; z -= this.pull * 0.15;
+    return [c[0] + F.r[0] * x + F.u[0] * y + F.f[0] * z, c[1] + F.r[1] * x + F.u[1] * y + F.f[1] * z, c[2] + F.r[2] * x + F.u[2] * y + F.f[2] * z];
+  },
+  update(dt) {
+    this.t += dt;
+    if (Player.mode === 'boat') { this.slot = 0; this.raise = 0; this.want = 0; }
+    // put one away before the next comes up
+    if (this.slot !== this.want) { this.raise -= dt * 5; if (this.raise <= 0) { this.raise = 0; this.dropCatch(); this.slot = this.want; if (this.slot === 1) this.lightOn = true; } }
+    else this.raise = Math.min(1, this.raise + dt * 3.5);
+    // the hand lags the head a little when you turn, and rises and falls with each kick
+    const look = Player.camLook;
+    if (this.lastLook) {
+      const F = this.frame(), dl = [look[0] - this.lastLook[0], look[1] - this.lastLook[1], look[2] - this.lastLook[2]];
+      const sx = -(dl[0] * F.r[0] + dl[2] * F.r[2]) * 0.9, sy = -dl[1] * 0.9;
+      for (let i = 0; i < 2; i++) { const tgt = i ? sy : sx; this.swayV[i] += (tgt * 6 - this.sway[i] * 40 - this.swayV[i] * 9) * dt; this.sway[i] = clamp(this.sway[i] + this.swayV[i] * dt, -0.08, 0.08); }
+    }
+    this.lastLook = look.slice();
+    this.bob = Math.sin(Player.kickPhase) * 0.008 * Player.effort;
+    // keep it out of the rock right in front of you
+    if (Render.frame % 6 === 0 && this.slot) { const c = Player.cam, f = look; this.pullT = World.density(c[0] + f[0] * 0.9, c[1] + f[1] * 0.9 - 0.2, c[2] + f[2] * 0.9) > -0.2 ? 1 : 0; }
+    this.pull += ((this.pullT || 0) - this.pull) * (1 - Math.exp(-dt * 8));
+    if (this.slot === 2) this.netStep(dt);
+    if (this.slot === 3 || this.gun.spear) this.gunStep(dt);
+    this.heldStep(dt);
+  },
+  // ---- the net ----
+  hoop(F) {
+    // the hoop sweeps from the right across the front and back again; with something in it, it comes up into view
+    const n = this.net, k = n.t < 0 ? 0 : n.t < 0.28 ? Math.sin(n.t / 0.28 * Math.PI / 2) : n.t < 0.7 ? 1 - smooth(0.28, 0.7, n.t) : 0;
+    const show = this.netShow || 0;
+    const a = lerp(lerp(0.42, -0.45, k), 0.05, show), lift = Math.sin(k * Math.PI) * 0.08 + show * 0.13;
+    return { a, k, lift };
+  },
+  netStep(dt) {
+    const n = this.net;
+    this.netShow = (this.netShow || 0) + (((n.caught.length && n.t < 0) ? 1 : 0) - (this.netShow || 0)) * (1 - Math.exp(-dt * 5));
+    if (n.t >= 0) {
+      n.t += dt;
+      const F = this.frame(), h = this.hoop(F);
+      // while the hoop is crossing the front, anything small it passes through is in the bag
+      if (n.t > 0.06 && n.t < 0.3 && n.caught.length < 3) {
+        const hc = this.netMouth(F, h);
+        Fauna.take(hc, 0.42, 0.5, 3 - n.caught.length, (f, g) => { n.caught.push({ f, sp: g.sp, t: 0 }); });
+        Fauna.scare(hc, 2.5);
+      }
+      if (n.t > 0.75) { n.t = -1; if (n.caught.length && !n.done) { n.done = true; n.keepAt = this.t + 1.9; n.snapped = false; } }
+    }
+    // the picture of the catch: when the net has come up with it
+    if (n.caught.length && !n.snapped && this.netShow > 0.85) { n.snapped = true; Journal.snap('catch'); }
+    if (n.keepAt && this.t > n.keepAt) { n.keepAt = 0; for (const c of n.caught) Journal.keep(c.sp); if (n.caught.length) Audio2.event('catch', {}); n.caught.length = 0; }
+  },
+  netMouth(F, h) {
+    // the hoop's centre: out along the handle, swung round the eye
+    const ca = Math.cos(h.a), sa = Math.sin(h.a);
+    const x = 0.16 + sa * 0.78, z = 0.3 + ca * 0.78;
+    return this.at(F, x, -0.12 + h.lift, z);
+  },
+  // ---- the speargun ----
+  fire() {
+    const F = this.frame(), g = this.gun;
+    const muzzle = this.at(F, 0.14, -0.13, 0.95);
+    // aim at what is under the dot in the middle of the view: the first fish or rock along the eye's line (or a point
+    // 11 m out), and send the spear from the muzzle to it
+    const c = Player.cam, far = 11;
+    let tgt = [c[0] + F.f[0] * far, c[1] + F.f[1] * far, c[2] + F.f[2] * far];
+    const hit = Fauna.hitSeg(c, tgt, 0.06);
+    if (hit) tgt = hit.f.p.slice();
+    else for (let d = 1; d < far; d += 0.35) { const q = [c[0] + F.f[0] * d, c[1] + F.f[1] * d, c[2] + F.f[2] * d]; if (World.density(q[0], q[1], q[2]) > 0) { tgt = q; break; } }
+    const dv = [tgt[0] - muzzle[0], tgt[1] - muzzle[1], tgt[2] - muzzle[2]], dl = Math.hypot(...dv) || 1, aim = [dv[0] / dl, dv[1] / dl, dv[2] / dl];
+    g.spear = { p: muzzle.slice(), v: [aim[0] * 24, aim[1] * 24, aim[2] * 24], state: 'fly', t: 0, fish: null, dir: aim.slice() };
+    g.state = 'out'; g.cock = 0;
+    Audio2.event('harpoon', {});
+    this.kick = 1;
+  },
+  gunStep(dt) {
+    const g = this.gun, s = g.spear;
+    this.kick = (this.kick || 0) * Math.exp(-dt * 9);
+    if (g.state === 'cock') { g.cock = Math.min(1, g.cock + dt * 2.5); if (g.cock >= 1) g.state = 'ready'; }
+    if (!s) return;
+    s.t += dt;
+    const F = this.frame(), muzzle = this.at(F, 0.14, -0.13, 0.95);
+    if (s.state === 'fly') {
+      const p0 = s.p.slice();
+      s.v[1] -= 0.6 * dt;
+      const drag = Math.exp(-dt * 0.5); s.v[0] *= drag; s.v[1] *= drag; s.v[2] *= drag;
+      s.p[0] += s.v[0] * dt; s.p[1] += s.v[1] * dt; s.p[2] += s.v[2] * dt;
+      const vl = Math.hypot(...s.v) || 1; s.dir = [s.v[0] / vl, s.v[1] / vl, s.v[2] / vl];
+      // a fish on the way?
+      const hit = Fauna.hitSeg(p0, s.p, 0.05);
+      if (!hit) Fauna.scare(s.p, 0.9);
+      if (hit) {
+        if (hit.big) { Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2], rock: true }); hit.flee(); s.state = 'back'; }
+        else { s.fish = { f: hit.f, sp: hit.sp }; Fauna.remove(hit.f, hit.g); this.held.members.push(hit.f); hit.f.held = 'spear'; Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2] }); s.state = 'stuck'; s.t = 0; }
+      } else if (World.density(s.p[0], s.p[1], s.p[2]) > 0 || s.p[1] > Sea.height(s.p[0], s.p[2], Game.t)) {
+        s.state = 'stuck'; s.t = 0; Audio2.event('hit', { x: s.p[0], y: s.p[1], z: s.p[2], rock: true });
+      } else if (Math.hypot(s.p[0] - muzzle[0], s.p[1] - muzzle[1], s.p[2] - muzzle[2]) > 11) { s.state = 'back'; }
+    } else if (s.state === 'stuck') {
+      if (s.t > 0.35) { s.state = 'back'; Audio2.event('reel', { dur: Math.hypot(s.p[0] - muzzle[0], s.p[1] - muzzle[1], s.p[2] - muzzle[2]) / 8 }); }
+    } else if (s.state === 'back') {
+      const d = [muzzle[0] - s.p[0], muzzle[1] - s.p[1], muzzle[2] - s.p[2]], l = Math.hypot(...d);
+      const step = Math.min(l, 8 * dt);
+      s.p[0] += d[0] / (l || 1) * step; s.p[1] += d[1] / (l || 1) * step; s.p[2] += d[2] / (l || 1) * step;
+      if (l > 0.3) s.dir = [-d[0] / l, -d[1] / l, -d[2] / l];
+      if (l < 0.15) {
+        if (s.fish) { const sp = s.fish.sp; this.releaseHeld(s.fish.f); Journal.snap('catch'); setTimeout(() => { Journal.keep(sp); Audio2.event('catch', {}); }, 250); }
+        g.spear = null; g.state = 'cock';
+      }
+    }
+    // a fish on the spear rides on its tip, struggling
+    if (s && s.fish) { const f = s.fish.f; f.p[0] = s.p[0] + s.dir[0] * 0.05; f.p[1] = s.p[1] + s.dir[1] * 0.05; f.p[2] = s.p[2] + s.dir[2] * 0.05; f.f = [s.dir[2], 0.2, -s.dir[0]]; }
+  },
+  // fish in your hands: in the net's bag, or on the spear
+  heldStep(dt) {
+    const F = this.frame(), n = this.net;
+    if (n.caught.length) {
+      const h = this.hoop(F), m = this.netMouth(F, h);
+      const back = [F.r[0] * 0.14, F.r[1] * 0.14 - 0.06, F.r[2] * 0.14];
+      n.caught.forEach((c, i) => {
+        const f = c.f; if (!f.held) { this.held.members.push(f); f.held = 'net'; }
+        f.p[0] = m[0] + back[0] + Math.sin(this.t * 7 + i * 2) * 0.03; f.p[1] = m[1] + back[1] + i * 0.03; f.p[2] = m[2] + back[2] + Math.cos(this.t * 6 + i) * 0.03;
+        f.f = [F.f[0] * Math.cos(this.t * 3 + i) + F.r[0] * Math.sin(this.t * 3 + i), 0.1, F.f[2] * Math.cos(this.t * 3 + i) + F.r[2] * Math.sin(this.t * 3 + i)];
+      });
+    }
+    // struggling: a quick beat, a hard bend
+    for (const f of this.held.members) { f.ph += dt * 22; f.amp = 0.12; f.turn = Math.sin(this.t * 9 + f.seed * 10) * 0.8; }
+    this.held.members = this.held.members.filter((f) => f.held && (n.caught.some((c) => c.f === f) || (this.gun.spear && this.gun.spear.fish && this.gun.spear.fish.f === f)));
+    const inList = Fauna.groups.includes(this.held);
+    if (this.held.members.length && !inList) Fauna.groups.push(this.held);
+    if (!this.held.members.length && inList) Fauna.groups.splice(Fauna.groups.indexOf(this.held), 1);
+  },
+  releaseHeld(f) { f.held = null; },
+  dropCatch() { const n = this.net; for (const c of n.caught) Journal.keep(c.sp); if (n.caught.length) Audio2.event('catch', {}); n.caught.length = 0; n.keepAt = 0; },
+  // the light in your hand: where it is and where it points (Env reads this for the torch)
+  lightPose() {
+    if (this.slot !== 1 || this.raise < 0.05) return null;
+    const F = this.frame();
+    return { p: this.at(F, 0.2, -0.14, 0.5), d: this.aimDir(F) };
+  },
+  aimDir(F) { const s = this.sway; const d = [F.f[0] - F.r[0] * s[0] * 0.8 - F.u[0] * s[1] * 0.8, F.f[1] - F.r[1] * s[0] * 0.8 - F.u[1] * s[1] * 0.8, F.f[2] - F.r[2] * s[0] * 0.8 - F.u[2] * s[1] * 0.8]; const l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l, d[2] / l]; },
+  // a matrix for a hand-held thing at (x, y, z) in the eye's frame, turned by yaw (about up) and pitch (about right)
+  handMat(out, F, x, y, z, yaw = 0, pitch = 0) {
+    const p = this.at(F, x, y, z);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const fx = F.f.map((v, i) => v * cy + F.r[i] * sy), rx = F.r.map((v, i) => v * cy - F.f[i] * sy);
+    const f2 = fx.map((v, i) => v * cp + F.u[i] * sp), u2 = F.u.map((v, i) => v * cp - fx[i] * sp);
+    return Prop.basis(out, p, rx, u2, f2);
+  },
+  draw() {
+    if (Player.mode === 'boat') return;
+    const F = this.frame(), prog = Prop.begin(false), t = this.t;
+    const lamp = Env.torch > 0.5 && this.slot === 1 ? 1 : 0;
+    if (this.slot === 1 && this.raise > 0.01) {
+      const d = this.aimDir(F), p = this.at(F, 0.2, -0.14, 0.45);
+      const u = [F.u[0], F.u[1], F.u[2]], r = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]], rl = Math.hypot(...r) || 1;
+      const R = [r[0] / rl, r[1] / rl, r[2] / rl], U = [R[1] * d[2] - R[2] * d[1], R[2] * d[0] - R[0] * d[2], R[0] * d[1] - R[1] * d[0]];
+      Prop.draw(prog, this.mLight, Prop.basis(this.mat, p, R, U, d), [t, 0, 0, 0], [lamp, 0, 0, 0]);
+    } else if (this.slot === 2 && this.raise > 0.01) {
+      const h = this.hoop(F);
+      Prop.draw(prog, this.mNet, this.handMat(this.mat, F, 0.16, -0.2 + h.lift, 0.3, h.a, 0.18 + h.lift), [t, 0, Math.sin(h.k * Math.PI) * 1.5 + 0.3, 0], [0, 0, 0, 0]);
+    } else if (this.slot === 3 && this.raise > 0.01) {
+      const g = this.gun, kick = this.kick || 0;
+      Prop.draw(prog, this.mGun, this.handMat(this.mat, F, 0.14, -0.15 - kick * 0.02, 0.32 - kick * 0.06, 0, 0.02 + kick * 0.08), [t, g.cock, 0, 0], [0, 0, 0, 0]);
+      // the spear lying loaded along the top, or out on its line
+      if (!g.spear && g.state !== 'cock') Prop.draw(prog, this.mSpear, this.handMat(this.mat2, F, 0.14, -0.125, 0.55, 0, 0.02 + kick * 0.08), [t, 0, 0, 0], [0, 0, 0, 0]);
+    }
+    const s = this.gun.spear;
+    if (s) {
+      const d = s.dir, up = Math.abs(d[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
+      let r = [up[1] * d[2] - up[2] * d[1], up[2] * d[0] - up[0] * d[2], up[0] * d[1] - up[1] * d[0]]; const rl = Math.hypot(...r) || 1; r = r.map((v) => v / rl);
+      const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]];
+      Prop.draw(prog, this.mSpear, Prop.basis(this.mat2, [s.p[0] - d[0] * 0.55, s.p[1] - d[1] * 0.55, s.p[2] - d[2] * 0.55], r, u, d), [t, 0, 0, 0], [0, 0, 0, 0]);
+      // the line from the muzzle to the spear's tail, sagging a little
+      const m = this.at(F, 0.14, -0.13, 0.95), tail = [s.p[0] - d[0] * 1.05, s.p[1] - d[1] * 1.05, s.p[2] - d[2] * 1.05];
+      const L = [tail[0] - m[0], tail[1] - m[1], tail[2] - m[2]], ll = Math.hypot(...L);
+      if (ll > 0.05) {
+        const ld = L.map((v) => v / ll), up2 = Math.abs(ld[1]) < 0.95 ? [0, 1, 0] : [1, 0, 0];
+        let lr = [up2[1] * ld[2] - up2[2] * ld[1], up2[2] * ld[0] - up2[0] * ld[2], up2[0] * ld[1] - up2[1] * ld[0]]; const lrl = Math.hypot(...lr) || 1; lr = lr.map((v) => v / lrl);
+        const lu = [ld[1] * lr[2] - ld[2] * lr[1], ld[2] * lr[0] - ld[0] * lr[2], ld[0] * lr[1] - ld[1] * lr[0]];
+        const M = this.mat2;
+        Prop.basis(M, m, lr, lu, ld); for (let i = 8; i < 11; i++) M[i] *= ll;
+        Prop.draw(prog, this.mLine, M, [t, 0, 0, 0], [0, 0, 0, 0]);
+      }
+    }
+    Prop.end();
+  },
+};
+// ---- the meshes, all pointing along +z (forward), +x right, +y up, the hand at the origin ----
+function buildLight() {
+  // a dive light: a slim anodised body with a knurled grip, a chrome bezel, the lens
+  const mb = new MB(), BODY = PA(0.2, 0.22, 0.25, 10, 0.55), GRIP = PA(0.08, 0.08, 0.09, 5, 0.3), CH = PA(0.88, 0.89, 0.92, 2, 0.95), LENS = PA(1, 0.97, 0.88, 8, 0.95, 1, 1);
+  mb.lathe([[0.0, -0.11], [0.014, -0.108], [0.017, -0.1], [0.017, 0.04], [0.021, 0.06], [0.026, 0.085]], 20, () => BODY);
+  mb.lathe([[0.0175, -0.085], [0.0185, -0.08], [0.0185, -0.01], [0.0175, -0.005]], 20, () => GRIP);
+  mb.lathe([[0.026, 0.085], [0.029, 0.089], [0.029, 0.104], [0.024, 0.107]], 24, () => CH);
+  mb.lathe([[0.0, 0.103], [0.0245, 0.103]], 24, () => LENS);
+  roundBox(mb, 0, 0.019, 0.02, 0.006, 0.004, 0.011, 4, PA(0.95, 0.45, 0.1, 1, 0.5), 2);
+  for (let k = 0; k < mb.count; k++) { const y = mb.p[k * 3 + 1], z = mb.p[k * 3 + 2]; mb.p[k * 3 + 1] = -z; mb.p[k * 3 + 2] = y; const ny = mb.n[k * 3 + 1], nz = mb.n[k * 3 + 2]; mb.n[k * 3 + 1] = -nz; mb.n[k * 3 + 2] = ny; }
+  return mb;
+}
+function buildNet() {
+  const mb = new MB(), POLE = PA(0.8, 0.82, 0.85, 10, 0.7), GRIP = PA(0.12, 0.12, 0.13, 5, 0.3), RIM = PA(0.2, 0.55, 0.45, 1, 0.6);
+  mb.tube([{ x: 0, y: 0, z: -0.25, r: 0.013 }, { x: 0, y: 0, z: 0.58, r: 0.01 }], 8, () => POLE);
+  mb.tube([{ x: 0, y: 0, z: -0.25, r: 0.017 }, { x: 0, y: 0, z: 0.0, r: 0.017 }], 8, () => GRIP, { capTip: true });
+  // the hoop stands in the plane of the handle, its mouth facing left (the way it sweeps)
+  const R = 0.19, cz = 0.58 + R, ring = [];
+  for (let i = 0; i <= 32; i++) { const a = i / 32 * TAU; ring.push({ x: 0, y: Math.sin(a) * R, z: cz - Math.cos(a) * R, r: 0.008 }); }
+  mb.tube(ring, 6, () => RIM);
+  // the bag trails out to the right of the hoop, narrowing
+  const rows = 7, cols = 28, base = mb.count;
+  for (let j = 0; j <= rows; j++) {
+    const t = j / rows, rr = R * (1 - 0.75 * t * t) , x = 0.32 * t;
+    for (let i = 0; i <= cols; i++) {
+      const a = i / cols * TAU, y = Math.sin(a) * rr, z = cz - Math.cos(a) * rr;
+      mb.v(x, y, z, 0.3, Math.sin(a), -Math.cos(a), [0.88, 0.86, 0.8, 1], [0.2, 0, t, 9], i / cols, t);
+    }
+  }
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = base + j * (cols + 1) + i; mb.quad(a, a + 1, a + cols + 2, a + cols + 1); }
+  return mb;
+}
+function buildGun() {
+  const mb = new MB(), TEAK = PA(0.6, 0.38, 0.2, 11, 0.6), BLK = PA(0.06, 0.06, 0.07, 5, 0.35), BAND = PA(0.85, 0.5, 0.12, 5, 0.35), CH = PA(0.86, 0.87, 0.9, 2, 0.9);
+  roundBox(mb, 0, 0, 0.25, 0.018, 0.02, 0.5, 6, TEAK);
+  roundBox(mb, 0, -0.06, -0.02, 0.016, 0.055, 0.03, 5, BLK);              // the grip
+  mb.tube([{ x: 0, y: -0.02, z: 0.06, r: 0.004 }, { x: 0, y: -0.06, z: 0.07, r: 0.004 }, { x: 0, y: -0.075, z: 0.03, r: 0.004 }], 6, () => BLK);
+  roundBox(mb, 0, 0.0, 0.76, 0.024, 0.024, 0.03, 4, BLK);                 // the muzzle
+  roundBox(mb, 0, 0.026, 0.25, 0.006, 0.006, 0.48, 4, CH, 2);              // the shaft's track
+  // two bands from the muzzle, stretched back to the shaft (they slacken when the shaft has gone)
+  for (const side of [-1, 1]) mb.tube([{ x: side * 0.025, y: 0.0, z: 0.76, r: 0.006 }, { x: side * 0.018, y: 0.025, z: 0.42, r: 0.005 }, { x: side * 0.006, y: 0.034, z: 0.2, r: 0.005 }], 6, () => BAND);
+  return mb;
+}
+function buildSpear() {
+  const mb = new MB(), ST = PA(0.78, 0.8, 0.83, 10, 0.85), BLK = PA(0.08, 0.08, 0.09, 5, 0.4);
+  mb.tube([{ x: 0, y: 0, z: -0.55, r: 0.0055 }, { x: 0, y: 0, z: 0.5, r: 0.0055 }, { x: 0, y: 0, z: 0.57, r: 0.0008 }], 8, () => ST);
+  mb.tube([{ x: 0, y: 0, z: 0.47, r: 0.001 }, { x: 0.012, y: 0, z: 0.42, r: 0.001 }], 4, () => ST);   // the flopper
+  for (const a of [0, 2.1, 4.2]) mb.tube([{ x: 0, y: 0, z: -0.53, r: 0.001 }, { x: Math.cos(a) * 0.012, y: Math.sin(a) * 0.012, z: -0.5, r: 0.0008 }], 3, () => BLK);
+  return mb;
+}
+// a unit line along +z (its length set by the matrix)
+function buildLine() {
+  const mb = new MB();
+  mb.tube([{ x: 0, y: 0, z: 0, r: 0.003 }, { x: 0, y: 0, z: 1, r: 0.003 }], 5, () => PA(0.95, 0.93, 0.85, 1, 0.3));
+  return mb;
+}
 
 // ---- 60-flora.js ----
 // Corals, sponges, plants: meshes built in code at load (3 variants x 2 levels of detail per species), drawn instanced.
@@ -6690,8 +8058,21 @@ void main() {
   vVar = int(fract(iC.x * 3.0) * 3.0 * 0.999);
   vec3 a = uPalA[k], b = uPalB[k];
   vec3 alb = mix(a, b, aCol.g) * aCol.r * (0.82 + 0.36 * iC.y);
+  vec3 albB = b * aCol.r * (0.82 + 0.36 * iC.y);
+  // the region's mood (instance slot iD.w: tint 1 rose, 2 violet, 3 gold, 4 teal, + its strength), kept at the same
+  // brightness; then a little more colour than life
+  float tw = iD.w;
+  if (tw > 0.5) {
+    int ti = int(floor(tw)); float ts = fract(tw) * 0.6;
+    vec3 tc = ti == 1 ? vec3(1.22, 0.8, 1.0) : ti == 2 ? vec3(0.9, 0.8, 1.26) : ti == 3 ? vec3(1.22, 1.04, 0.7) : vec3(0.76, 1.08, 1.14);
+    vec3 L3 = vec3(0.3, 0.55, 0.15);
+    vec3 t1 = alb * tc; t1 *= dot(alb, L3) / max(dot(t1, L3), 1e-4); alb = mix(alb, t1, ts);
+    vec3 t2 = albB * tc; t2 *= dot(albB, L3) / max(dot(t2, L3), 1e-4); albB = mix(albB, t2, ts);
+  }
+  float la = dot(alb, vec3(0.3, 0.55, 0.15)), lb = dot(albB, vec3(0.3, 0.55, 0.15));
+  alb = max(mix(vec3(la), alb, 1.15), vec3(0.0)); albB = max(mix(vec3(lb), albB, 1.15), vec3(0.0));
   vAlb = pow(max(alb, vec3(0.0)), vec3(2.2));
-  vAlbB = pow(max(b * aCol.r * (0.82 + 0.36 * iC.y), vec3(0.0)), vec3(2.2));
+  vAlbB = pow(max(albB, vec3(0.0)), vec3(2.2));
 #ifdef SHADOW
   gl_Position = uShadowVP * vec4(wp, 1.0);
 #else
@@ -6755,7 +8136,9 @@ void main() {
     alb *= 0.82 + 0.25 * rows;
   } else if (kind == 49) { // acropora branch: tubular radial corallites crowding the skin, a pale growing tip (t = tip)
 // shared by the reef kinds 32-49: bump a height h (local metres x k) through screen-space derivatives; fade fine detail
-#define RB_BUMP(h, k) { vec3 px_ = dFdx(vP), py_ = dFdy(vP); vec3 r1_ = cross(py_, N), r2_ = cross(N, px_); float dt_ = dot(px_, r1_); N = normalize(abs(dt_) * N - (k) * sign(dt_) * (dFdx(h) * r1_ + dFdy(h) * r2_)); }
+// (the tilt is capped, and skipped where the footprint vanishes: far off and edge-on it is a sliver or nothing, and the
+// bump either turned whole plates black or made a NaN: black specks, hidden by the water until you looked from above)
+#define RB_BUMP(h, k) { vec3 px_ = dFdx(vP), py_ = dFdy(vP); vec3 r1_ = cross(py_, N), r2_ = cross(N, px_); float dt_ = dot(px_, r1_); vec3 g_ = (k) * sign(dt_) * (dFdx(h) * r1_ + dFdy(h) * r2_); float al_ = abs(dt_); g_ *= min(1.0, al_ * 1.2 / max(length(g_), 1e-20)); if (al_ > 1e-14) N = normalize(al_ * N - g_); }
 #define RB_DET(q) (1.0 - smoothstep(0.035, 0.085, length(fwidth(q))))
     float tip = vExt.b;
     vec3 q = vLoc * 17.0 + float(vVar) * 0.31;
@@ -7085,7 +8468,10 @@ void main() {
   col += alb * skyAt(vP) * pow(1.0 - abs(dot(V, N)), 3.0) * uMat.w * vI.x;
   // bioluminescence
   if (glow > 0.0) col += uGlow * glow * (0.75 + 0.25 * sin(uCam.w * 1.3 + vLoc.y * 4.0 + float(vVar) * 2.0)) * (0.35 + uParams.y);
-  o = vec4(col, alpha);
+  // premultiplied, at the square root: alpha-to-coverage spends the root as coverage, the stored alpha the other
+  // root, so after the resolve the colour is right and alpha is the coverage the composite blends with
+  float aa = sqrt(clamp(alpha, 0.0, 1.0));
+  o = vec4(col * aa, aa);
 #endif
 }
 `;
@@ -11638,7 +13024,10 @@ void main() {
     float ray = abs(fract((part == 3 ? v * 7.0 : u * 38.0)) - 0.5);
     alpha = mix(0.55, 1.0, smoothstep(0.32, 0.12, ray)) * (part == 3 ? mix(1.0, 0.75, smoothstep(1.05, 1.3, u)) : 1.0);
   }
-  o = vec4(col, alpha);
+  // premultiplied, at the square root: alpha-to-coverage spends the root as coverage, the stored alpha the other
+  // root, so after the resolve the colour is right and alpha is the coverage the composite blends with
+  float aa = sqrt(clamp(alpha, 0.0, 1.0));
+  o = vec4(col * aa, aa);
 #endif
 }
 `;
@@ -11759,8 +13148,9 @@ const Fauna = {
     const pl = Render.planes;
     let total = 0;
     for (const g of this.groups) {
-      const e = this.sp[g.sp];
+      const e0 = this.sp[g.sp];
       for (const f of g.members) {
+        const e = f.sp ? this.sp[f.sp] : e0;
         const dx = f.p[0] - cam[0], dy = f.p[1] - cam[1], dz = f.p[2] - cam[2];
         const dist = Math.hypot(dx, dy, dz);
         if (dist > 95) continue;
@@ -11816,6 +13206,8 @@ const Fauna = {
       const made = [];
       const rnd = mulberry32(Math.floor(p.seed * 1e9));
       const at = (r, up) => { const a = rnd() * TAU, rr = Math.sqrt(rnd()) * r; const x = p.x + Math.cos(a) * rr, z = p.z + Math.sin(a) * rr; const fy = World.floorAt(x, z); return [x, Math.min(-1.5, fy + (up || 1.2)), z]; };
+      // a place can put its fish exactly where they belong (inside a cave, say)
+      if (p.t.faunaAt) for (const fa of p.t.faunaAt(p)) { const g = this.spawnGroup({ kind: fa.kind, sp: fa.sp, x: fa.at[0], y: fa.at[1], z: fa.at[2], n: fa.n, r: fa.r, spread: fa.r, mill: fa.mill }, 'pa' + p.id + fa.sp); if (g) { g.home = fa.at.slice(); g.speed = 0.25; g.stay = true; made.push(g); } }
       const school = (sp, n, r, mill) => { const c = at(p.r * 0.5, 5); const g = this.spawnGroup({ kind: 'school', sp, x: c[0], y: c[1], z: c[2], n, r, spread: r, mill }, 'pl' + p.id + sp); if (g) { g.home = [p.x, c[1], p.z]; made.push(g); } };
       for (const tag of p.t.fauna) {
         const [k, arg] = tag.replace('?', '').split(':');
@@ -11939,7 +13331,8 @@ const Fauna = {
     const r = Math.random();
     // over the deep it is the swimmer's own depth that decides: the lanternfish and hatchetfish below the light, the
     // open ocean's own near the surface (cold or warm by the compass)
-    if (deep > 0.5 && -cam[1] > 150) sp = r < 0.6 ? 'lantern' : 'hatchet';
+    if (deep > 0.5 && -cam[1] > 6000) sp = r < 0.65 ? 'amphipod' : 'snailfish';   // the trenches: swarms that come to a light
+    else if (deep > 0.5 && -cam[1] > 150) sp = r < 0.6 ? 'lantern' : 'hatchet';
     else if (polar > 0.5) sp = 'icefish';
     else if (cold > 0.4) sp = r < 0.7 ? 'sardine' : 'jack';
     else if (deep > 0.5) sp = World.compass(cam[0], cam[2])[0] > 1.2 ? (r < 0.7 ? 'sardine' : 'jack') : r < 0.45 ? 'jack' : r < 0.7 ? 'sardine' : r < 0.88 ? 'barracuda' : 'fusilier';
@@ -11949,40 +13342,46 @@ const Fauna = {
     const dist = 45 + Math.random() * 25;
     const x = cam[0] - Math.sin(a) * dist, z = cam[2] - Math.cos(a) * dist;
     const fy = World.floorAt(x, z);
-    const y = Math.min(-2.5, Math.max(fy + 3, cam[1] + (Math.random() - 0.4) * 8));
-    const n = sp === 'sardine' ? 700 + Math.floor(Math.random() * 700) : sp === 'lantern' ? 120 : sp === 'barracuda' ? 18 + Math.floor(Math.random() * 30) : sp === 'jack' ? 40 + Math.floor(Math.random() * 60) : 60 + Math.floor(Math.random() * 90);
-    const spacing = sp === 'sardine' ? 0.35 : sp === 'jack' ? 1.4 : sp === 'barracuda' ? 1.6 : 0.8;
+    const y = sp === 'amphipod' || sp === 'snailfish' ? Math.min(cam[1] + 6, fy + 1.5 + Math.random() * 4) : Math.min(-2.5, Math.max(fy + 3, cam[1] + (Math.random() - 0.4) * 8));
+    const n = sp === 'amphipod' ? 260 + Math.floor(Math.random() * 300) : sp === 'snailfish' ? 2 + Math.floor(Math.random() * 4) : sp === 'sardine' ? 700 + Math.floor(Math.random() * 700) : sp === 'lantern' ? 120 : sp === 'barracuda' ? 18 + Math.floor(Math.random() * 30) : sp === 'jack' ? 40 + Math.floor(Math.random() * 60) : 60 + Math.floor(Math.random() * 90);
+    const spacing = sp === 'sardine' ? 0.35 : sp === 'amphipod' ? 0.12 : sp === 'snailfish' ? 1.2 : sp === 'jack' ? 1.4 : sp === 'barracuda' ? 1.6 : 0.8;
     const R = Math.cbrt(n) * spacing * 1.1;
     this.spawnGroup({ kind: 'school', sp, x, y, z, n, r: R, spread: R, mill: (sp === 'barracuda' || sp === 'jack' || (sp === 'sardine' && Math.random() < 0.5)) ? 1 : 0 }, 'school' + Math.random());
   },
   step(g, dt, t, px, py, pz, pspd) {
+    if (g.kind === 'held') return;   // in your net or on your spear (Tools moves them)
     const d = FISH[g.sp];
     g.t += dt;
-    const fleeR = 1.4 + pspd * 0.7;
+    // a slow, careful swimmer can come close; a fast one scatters everything (since 4 Dec 2026, for the net)
+    const fleeR = 0.95 + pspd * 0.85;
     // group centre
     if (g.kind === 'school') {
       // wander toward a slowly changing heading; keep off the floor and under the surface
       g.wt = (g.wt || 0) - dt;
       if (g.wt <= 0 || !g.goal) {
         g.wt = 6 + Math.random() * 10;
-        const a = Math.random() * TAU, r = 10 + Math.random() * 25;
-        g.goal = [g.home[0] + Math.cos(a) * r, g.home[1] + (Math.random() - 0.5) * 6, g.home[2] + Math.sin(a) * r];
+        const a = Math.random() * TAU, r = g.stay ? 0.5 + Math.random() * 1.5 : 10 + Math.random() * 25;
+        g.goal = [g.home[0] + Math.cos(a) * r, g.home[1] + (Math.random() - 0.5) * (g.stay ? 1.5 : 6), g.home[2] + Math.sin(a) * r];
       }
       const sp = g.speed || (g.mill ? 0.35 : 0.9);
       let ax = g.goal[0] - g.c[0], ay = g.goal[1] - g.c[1], az = g.goal[2] - g.c[2]; const al = Math.hypot(ax, ay, az) || 1;
       g.v[0] += (ax / al * sp - g.v[0]) * dt * 0.4; g.v[1] += (ay / al * sp * 0.3 - g.v[1]) * dt * 0.4; g.v[2] += (az / al * sp - g.v[2]) * dt * 0.4;
       // the swimmer pushes a school away
       const dx = g.c[0] - px, dy = g.c[1] - py, dz = g.c[2] - pz, dd = Math.hypot(dx, dy, dz);
-      if (dd < g.r + 6) { const k = (g.r + 6 - dd) / (g.r + 6) * 1.5 * dt; g.v[0] += dx / dd * k; g.v[1] += dy / dd * k * 0.5; g.v[2] += dz / dd * k; }
+      if (dd < g.r + 6) {
+        const k = (g.r + 6 - dd) / (g.r + 6) * 1.5 * dt; g.v[0] += dx / dd * k; g.v[1] += dy / dd * k * 0.5; g.v[2] += dz / dd * k;
+        // a school parting round a swimmer coming at it fast is heard as a soft rush of tails
+        if (pspd > 1.3 && t - (g.partT || -99) > 6 && g.members.length > 5 && !g.pass) { g.partT = t; Audio2.event('scatter', { x: g.c[0], y: g.c[1], z: g.c[2], n: g.members.length }); }
+      }
       g.c[0] += g.v[0] * dt; g.c[1] += g.v[1] * dt; g.c[2] += g.v[2] * dt;
       if (Render.frame % 20 === 0) g.floorY = World.floorAt(g.c[0], g.c[2]);
-      if (g.floorY !== undefined) { const lo = g.floorY + 2 + g.r * 0.6; if (g.c[1] < lo) { g.c[1] += (lo - g.c[1]) * dt * 0.8; g.v[1] = Math.max(g.v[1], 0); } }
+      if (g.floorY !== undefined && !g.stay) { const lo = g.floorY + 2 + g.r * 0.6; if (g.c[1] < lo) { g.c[1] += (lo - g.c[1]) * dt * 0.8; g.v[1] = Math.max(g.v[1], 0); } }
       if (g.c[1] > -1.5 - g.r * 0.3) g.c[1] = -1.5 - g.r * 0.3;
     }
     // hiding: corals take their fish back when the swimmer comes close
     if (g.kind === 'cloud' || g.kind === 'anemone') {
       const dh = Math.hypot(g.home[0] - px, g.home[1] - py, g.home[2] - pz);
-      const near = g.kind === 'anemone' ? 1.3 + pspd * 0.3 : 2.6 + pspd * 0.9;
+      const near = g.kind === 'anemone' ? 1.1 + pspd * 0.35 : 1.9 + pspd * 1.1;
       const want = dh < near ? 1 : 0;
       if (want && !g.hide && g.kind === 'cloud' && g.members.length > 8) Audio2.event('scatter', { x: g.home[0], y: g.home[1], z: g.home[2], n: g.members.length });
       g.hide += (want - g.hide) * (1 - Math.exp(-dt * (want ? 6 : 0.5)));
@@ -12050,7 +13449,10 @@ const Fauna = {
       if (ed < fleeR * (g.kind === 'school' ? 1.6 : 1) && ed > 0.01) {
         const k = (1 - ed / (fleeR * 1.6)) * (g.kind === 'school' ? 4.5 : 3.0);
         vx += ex / ed * k; vy += ey / ed * k * 0.6; vz += ez / ed * k; resp = 6;
-      }
+        if (!f.fled && g.kind !== 'school' && g.kind !== 'cloud' && g.kind !== 'anemone') { f.fled = true; Audio2.event('dart', { x: f.p[0], y: f.p[1], z: f.p[2], len: f.len }); }
+      } else if (f.fled && ed > fleeR * 1.8) f.fled = false;
+      // something frightened it (a net, a spear going by): it bolts
+      if (f.bolt > 0) { f.bolt -= dt; vx += f.boltV[0]; vy += f.boltV[1]; vz += f.boltV[2]; resp = 7; }
       const kr = 1 - Math.exp(-dt * resp);
       f.v[0] += (vx - f.v[0]) * kr; f.v[1] += (vy - f.v[1]) * kr; f.v[2] += (vz - f.v[2]) * kr;
       f.p[0] += f.v[0] * dt; f.p[1] += f.v[1] * dt; f.p[2] += f.v[2] * dt;
@@ -12073,6 +13475,57 @@ const Fauna = {
       f.ph += dt * Math.min(beat, 28);
       f.amp = 0.035 + Math.min(0.08, sp * 0.05 / Math.max(f.len, 0.1));
     }
+  },
+  // ---- for the net and the spear ----
+  // take up to n small fish within r of a point (a net's mouth); each is handed to keep(f, g) and leaves its group
+  take(p, r, maxLen, n, keep) {
+    let got = 0;
+    for (const g of this.groups) {
+      if (got >= n) break;
+      if (g.kind === 'held' || g.kind === 'eels' || g.kind === 'still' || g.pass) continue;
+      const d = FISH[g.sp]; if (!d || d.len[1] > 1.0) continue;
+      if (Math.hypot(g.c[0] - p[0], g.c[1] - p[1], g.c[2] - p[2]) > g.r + 20 && Math.hypot(g.home[0] - p[0], g.home[1] - p[1], g.home[2] - p[2]) > g.r + 20) continue;
+      for (let i = g.members.length - 1; i >= 0 && got < n; i--) {
+        const f = g.members[i];
+        if (f.len > maxLen || Math.hypot(f.p[0] - p[0], f.p[1] - p[1], f.p[2] - p[2]) > r + f.len * 0.3) continue;
+        g.members.splice(i, 1); f.sp = g.sp; f.held = 'net'; got++; keep(f, g);
+      }
+    }
+    return got;
+  },
+  remove(f, g) { const i = g.members.indexOf(f); if (i >= 0) g.members.splice(i, 1); f.sp = f.sp || g.sp; },
+  // everything near a point darts away from it
+  scare(p, r) {
+    for (const g of this.groups) {
+      if (g.kind === 'held' || g.kind === 'still') continue;
+      if (g.kind === 'cloud' || g.kind === 'anemone') { if (Math.hypot(g.home[0] - p[0], g.home[1] - p[1], g.home[2] - p[2]) < r + 1.5) g.hide = 1; continue; }
+      for (const f of g.members) {
+        const dx = f.p[0] - p[0], dy = f.p[1] - p[1], dz = f.p[2] - p[2], d = Math.hypot(dx, dy, dz);
+        if (d > r || d < 1e-3 || f.bolt > 0) continue;
+        const k = (1 - d / r) * 4 + 1.5; f.bolt = 0.6 + Math.random() * 0.4; f.boltV = [dx / d * k, dy / d * k * 0.5, dz / d * k];
+      }
+    }
+  },
+  // the first animal along a segment (a spear's flight): a fish you can keep, or something big it glances off
+  hitSeg(a, b, pad = 0) {
+    const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1e-6;
+    let best = null, bt = 2;
+    const test = (q, rad) => { const t = clamp(((q[0] - a[0]) * ab[0] + (q[1] - a[1]) * ab[1] + (q[2] - a[2]) * ab[2]) / L2, 0, 1); const c = [a[0] + ab[0] * t - q[0], a[1] + ab[1] * t - q[1], a[2] + ab[2] * t - q[2]]; return Math.hypot(...c) < rad ? t : -1; };
+    const BIG = { reefshark: 1, whaleshark: 1, dolphin: 1, humpback: 1, orca: 1, sealion: 1, seal: 1, sleepershark: 1, penguin: 1 };
+    for (const g of this.groups) {
+      if (g.kind === 'held' || g.kind === 'still') continue;
+      for (const f of g.members) {
+        if (Math.abs(f.p[0] - a[0]) > 4 + f.len && Math.abs(f.p[2] - a[2]) > 4 + f.len) continue;
+        const t = test(f.p, f.len * 0.3 + 0.05 + pad);
+        if (t >= 0 && t < bt) { bt = t; const big = !!BIG[g.sp] || f.len > 1.3 || g.kind === 'eels'; best = { f, g, sp: g.sp, big, flee: () => { this.scare(f.p, 6); if (g.pass || g.kind === 'school') { const ax = g.c[0] - Player.pos[0], az = g.c[2] - Player.pos[2], al = Math.hypot(ax, az) || 1; g.goal = [g.c[0] + ax / al * 60, g.c[1], g.c[2] + az / al * 60]; g.wt = 20; g.speed = (g.speed || 1) * 2; } } }; }
+      }
+    }
+    for (const bb of Beasts.list) {
+      if (bb.d.type === 2) continue;
+      const t = test(bb.p, bb.s * 0.45);
+      if (t >= 0 && t < bt) { bt = t; best = { f: bb, g: null, sp: bb.kind, big: true, flee: () => { const ax = bb.p[0] - Player.pos[0], az = bb.p[2] - Player.pos[2], al = Math.hypot(ax, az) || 1; bb.rest = false; bb.curious = 0; bb.goal = [bb.p[0] + ax / al * 40, bb.p[1], bb.p[2] + az / al * 40]; bb.wt = 12; } }; }
+    }
+    return best;
   },
   draw(shadow) {
     if (!this.draws) return;
@@ -12742,6 +14195,11 @@ void main() {
     float a = exp(-r * r * 3.0) * vB.y * 0.32;
     vec3 c = (skyAt(vP) * 0.6 + sunAt(vP) * 0.25) * vec3(0.85, 0.82, 0.74) + torchAt(vP, vec3(0.0, 1.0, 0.0)) * 0.6;
     o = vec4(c * T * a, a);
+  } else if (vB.x > 2.5) {
+    // spray thrown off the boat's bow: white droplets in the air, lit by the sun and the sky
+    float a = exp(-r * r * 3.5) * vB.y * 0.7;
+    vec3 c = (uSunCol.rgb * max(uSunAir.y, 0.05) * 0.5 + skyAbove(vec3(0.0, 1.0, 0.0)) * 0.45) * a;
+    o = vec4(c, a * 0.5);
   } else {
     // a spark of bioluminescent plankton, stirred up by the swimmer: a blue-green flash that fades
     float a = exp(-r * r * 6.0) * vB.y;
@@ -12784,7 +14242,8 @@ const Particles = {
     if (!Game.started || (Game.paused && Game.started)) return;
     // breathing: slower at rest, quicker when working hard
     this.breath -= dt;
-    if (this.breath <= 0) { this.exhale(); this.breath = 4.8 - Player.effort * 2.4 + Math.random() * 0.8; }
+    // (calmer since 4 Dec 2026: a breath every eight seconds or so at rest; none with the head above the water)
+    if (this.breath <= 0) { if (!(Player.air > 0.5)) this.exhale(); this.breath = 8 - Player.effort * 3 + Math.random() * 2.5; }
     // kicked-up silt when you swim fast low over the floor
     if (Render.frame % 3 === 0) {
       const p = Player.pos, fy = Env.floorY !== undefined ? Env.floorY : -1e9;
@@ -12815,10 +14274,14 @@ const Particles = {
         q.v[1] += (rise - q.v[1]) * (1 - Math.exp(-dt * 2.5));
         q.v[0] += (cur[0] * 0.5 - q.v[0]) * dt * 0.8 + Math.sin(q.age * 9 + q.seed * 30) * dt * 0.6;
         q.v[2] += (cur[2] * 0.5 - q.v[2]) * dt * 0.8 + Math.cos(q.age * 8 + q.seed * 20) * dt * 0.6;
-        if (q.p[1] > -0.05) q.age = q.life;
+        if (q.p[1] > Sea.height(q.p[0], q.p[2], Game.t) - 0.05) q.age = q.life;
       } else if (q.type === 1) {
         q.v[0] *= Math.exp(-dt * 0.8); q.v[1] = q.v[1] * Math.exp(-dt * 0.6) - 0.01 * dt; q.v[2] *= Math.exp(-dt * 0.8);
         q.size += dt * 0.12;
+      } else if (q.type === 3) {
+        // spray: thrown up, falls back, and is gone when it meets the water
+        q.v[1] -= 9.8 * dt; q.v[0] *= Math.exp(-dt * 0.6); q.v[2] *= Math.exp(-dt * 0.6);
+        if (q.age > 0.1 && q.p[1] < Sea.height(q.p[0], q.p[2], Game.t)) q.age = q.life;
       } else { q.v[0] *= Math.exp(-dt * 2); q.v[2] *= Math.exp(-dt * 2); }
       q.p[0] += q.v[0] * dt; q.p[1] += q.v[1] * dt; q.p[2] += q.v[2] * dt;
     }
@@ -12829,7 +14292,7 @@ const Particles = {
     const st = this.st;
     for (let i = 0; i < n; i++) {
       const q = this.list[i], o = i * 8;
-      const fade = q.type === 0 ? Math.min(1, q.age * 6) * Math.min(1, (q.life - q.age) * 2) : q.type === 1 ? Math.min(1, q.age * 2) * Math.max(0, 1 - q.age / q.life) : Math.min(1, q.age * 12) * Math.pow(Math.max(0, 1 - q.age / q.life), 2);
+      const fade = q.type === 3 ? Math.min(1, q.age * 20) * Math.min(1, (q.life - q.age) * 4) : q.type === 0 ? Math.min(1, q.age * 6) * Math.min(1, (q.life - q.age) * 2) : q.type === 1 ? Math.min(1, q.age * 2) * Math.max(0, 1 - q.age / q.life) : Math.min(1, q.age * 12) * Math.pow(Math.max(0, 1 - q.age / q.life), 2);
       st[o] = q.p[0]; st[o + 1] = q.p[1]; st[o + 2] = q.p[2]; st[o + 3] = q.size;
       st[o + 4] = q.type; st[o + 5] = fade; st[o + 6] = q.age; st[o + 7] = q.seed;
     }
@@ -12843,10 +14306,14 @@ const Particles = {
 };
 
 // ---- 75-journal.js ----
-// The places you have found. Reaching one for the first time plays its sound and keeps a small picture of it;
-// the pause screen shows them all. Nothing is written in words but the count.
+// The places you have found, and the fish you have caught. Reaching a place for the first time plays its sound and
+// keeps a small picture of it; a fish in the net or on the spear is kept with a picture of the moment; the pause screen
+// shows them all. Nothing is written in words but the counts.
 const Journal = {
-  found: {}, pics: [], t: 0, pending: null,
+  found: {}, pics: [], t: 0, pending: null, caught: {},
+  // a picture in a moment (of a catch: the fish in the net, on the spear)
+  snap(kind) { if (!this.pending) this.pending = { id: (kind || 'pic') + ':' + Math.round(this.t * 10), at: this.t + 0.2 }; },
+  keep(sp) { this.caught[sp] = (this.caught[sp] || 0) + 1; Game.save(); },
   init() {
     try { this.pics = JSON.parse(localStorage.getItem('noshore.pics') || '[]'); } catch (e) { this.pics = []; }
     this.small = document.createElement('canvas'); this.small.width = 256; this.small.height = 144;
@@ -12880,11 +14347,32 @@ const Journal = {
     } catch (e) { /* storage full or blocked */ }
   },
   showWall() {
-    const n = Object.keys(this.found).length;
-    $('pause').querySelector('.count').textContent = n ? String(n) : '';
+    const n = Object.keys(this.found).length, c = Object.values(this.caught).reduce((a, b) => a + b, 0);
+    const fish = '<svg width="22" height="11" viewBox="0 0 22 11" style="vertical-align:-1px;margin-left:7px;opacity:.85"><path d="M1 5.5C5 0.5 12 0.5 16 5.5C12 10.5 5 10.5 1 5.5ZM15 5.5L21 1.5L21 9.5Z" fill="#cfe6ec"/></svg>';
+    $('pause').querySelector('.count').innerHTML = (n ? String(n) : '') + (c ? '<span style="margin-left:2.4em">' + c + fish + '</span>' : '');
     const wall = $('pause').querySelector('.wall');
     wall.innerHTML = '';
     for (const p of this.pics.slice(-60)) { const im = new Image(); im.src = p.src; wall.appendChild(im); }
+  },
+};
+
+// ---- 77-hud.js ----
+// Two small things on the screen, no words: how deep you are, in metres, once it matters (below 40 m, or when you are
+// falling fast through the deep), and a dot in the middle of the view while the speargun is up.
+const Hud = {
+  k: 0, last: '',
+  update(dt) {
+    const el = $('depth'), dot = $('dot');
+    if (!el) return;
+    const d = -Player.pos[1];
+    const want = Game.started && !Game.paused && Player.mode === 'swim' && (d > 40 || (Player.deepK || 0) > 0.05) ? 1 : 0;
+    this.k += (want - this.k) * (1 - Math.exp(-dt * (want ? 1.2 : 2.5)));
+    el.style.opacity = (this.k * 0.6).toFixed(3);
+    if (this.k > 0.01 && Render.frame % 4 === 0) {
+      const s = Math.round(Math.max(0, d)).toLocaleString('en-US').replace(/,/g, ' ') + ' m';
+      if (s !== this.last) { el.textContent = s; this.last = s; }
+    }
+    dot.style.opacity = Tools.slot === 3 && Tools.raise > 0.9 && Player.mode !== 'boat' && !Game.paused ? '0.5' : '0';
   },
 };
 
@@ -12906,14 +14394,20 @@ const Audio2 = (() => {
   const expo = (mean) => -Math.log(1 - R()) * mean;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
   // levels (dB, before the master); tuned by measuring with tools/listen.mjs
+  // On 4 Dec 2026 Alex: "its too annoying. it should be toned down. slightly more underwater reverb. kind of low pass
+  // filter. i bet we could find a calmer one. it sounds too bubbly." So the whole sea sits lower and darker, the breath's
+  // bubbles are a soft far-off rush instead of a gulping burst every few seconds, and the fizzy textures (shrimp, sand,
+  // surface fizz, the regulator's hiss) are nearly gone. Big animals are heard as they pass (the water their tails push),
+  // and fish darting away as a soft swish.
   const LV = {
-    master: -3.5,
-    bedLo: -15.5, bedHi: -20.5, swell: -12, fizz: -36, sand: -26, shrimp: -23.5, snap: -27, rush: -12, flow: -8,
-    rumble: -16, hiss: -19, hum: -14, humTone: -45,
-    inhale: -22, burst: -24, rise: -23, fin: -16, bump: -18.5, slosh: -14,
-    creak: -7, sealion: -15, groan: -28, crack: -16, seal: -39, seep: -20, tok: -19, dgroan: -34,
-    crunch: -12, grunt: -19, toad: -36, wave: -17, whale: -34, whistle: -32, clicks: -11,
-    discover: -33, scatter: -11.5, click: -19,
+    master: -6.5,
+    bedLo: -15.5, bedHi: -25, swell: -14, fizz: -50, sand: -38, shrimp: -34, snap: -42, rush: -19, flow: -12,
+    rumble: -18, hiss: -28, hum: -15, humTone: -46, calm: -19,
+    inhale: -37, burst: -38, rise: -39, fin: -26, bump: -21, slosh: -16,
+    creak: -11, sealion: -19, groan: -29, crack: -20, seal: -39, seep: -29, tok: -22, dgroan: -34,
+    crunch: -22, grunt: -24, toad: -37, wave: -22, whale: -31, whistle: -34, clicks: -19,
+    discover: -33, scatter: -20, click: -22, dart: -27, pass: -15,
+    wind: -27, lap: -22, engine: -21, hull: -20, splash: -14, net: -20, harpoon: -18, reel: -30, catch: -24, gull: -40,
   };
 
   let ctx = null, sr = 48000, muted = false, paused = false, sleepT = 0, failed = false;
@@ -13017,7 +14511,7 @@ const Audio2 = (() => {
       const d = b.getChannelData(c), ph = R() * TAU;
       let l1 = 0, l2 = 0, l3 = 0;
       for (let i = pd; i < n; i++) {
-        const t = (i - pd) / sr, fc = 160 + 2100 * Math.exp(-t * 1.5), a = 1 - Math.exp(-TAU * fc / sr);
+        const t = (i - pd) / sr, fc = 130 + 1500 * Math.exp(-t * 1.7), a = 1 - Math.exp(-TAU * fc / sr);
         const e = Math.exp(-t * 6.91 / rt) * Math.min(1, t / 0.08) * (1 + 0.24 * Math.sin(TAU * 0.4 * t + ph) * Math.min(1, t * 2));
         l1 += a * ((R() * 2 - 1) * e - l1); l2 += a * (l1 - l2); l3 += a * (l2 - l3); d[i] = l3;
       }
@@ -13142,7 +14636,7 @@ const Audio2 = (() => {
     const T = 1.1, b = mkbuf(2, T), Lc = b.getChannelData(0), Rc = b.getChannelData(1);
     for (let k = 0; k < 70; k++) {
       const t = 0.01 + 0.3 * Math.pow(R(), 1.7) + (R() < 0.25 ? rnd(0, 0.45) : 0);
-      const m = Math.floor(rnd(0.008, 0.022) * sr), i0 = Math.floor(t * sr), bp = biq('bp', rnd(450, 1300), 1.6);
+      const m = Math.floor(rnd(0.014, 0.034) * sr), i0 = Math.floor(t * sr), bp = biq('bp', rnd(240, 650), 1.3);
       const a = rnd(0.3, 1) * (1 - t / T), pan = rnd(-0.55, 0.55), al = Math.cos((pan + 1) * Math.PI / 4) * a, ar = Math.sin((pan + 1) * Math.PI / 4) * a;
       for (let j = 0; j < m + 400 && i0 + j < Lc.length; j++) { const s = bp(j < m ? (R() * 2 - 1) * Math.sin(Math.PI * j / m) : 0); Lc[i0 + j] += s * al; Rc[i0 + j] += s * ar; }
     }
@@ -13159,7 +14653,7 @@ const Audio2 = (() => {
   function makeWave(h) { const re = new Float32Array(h.length + 1), im = new Float32Array(h.length + 1); h.forEach((a, i) => { im[i + 1] = a; }); return ctx.createPeriodicWave(re, im); }
   function makeBuffers() {
     B.whiteM = noise(1, 3, 0); B.pinkM = noise(1, 4, 1); B.white2 = noise(2, 3.3, 0); B.pink2 = noise(2, 4.7, 1); B.brown2 = noise(2, 6.1, 2);
-    B.ir = impulse(5.4, 4.4);
+    B.ir = impulse(6.6, 5.6);
     B.snaps = makeSnaps(); B.crackA = crackle(7.3, 330); B.crackB = crackle(9.1, 260);
     B.burst = [0, 1, 2, 3].map(makeBurst); B.rise = [0, 1, 2, 3].map(makeRise); B.seep = [0, 1, 2].map(makeSeep);
     B.clicks = [makeClicks(false), makeClicks(false), makeClicks(true)]; B.tok = makeTok();
@@ -13178,7 +14672,7 @@ const Audio2 = (() => {
     N = {};
     N.pre = gainN(1);
     // under water: two lowpasses in a row (24 dB an octave), set lower as the light goes and inside rock (control)
-    N.tone = filt('lowpass', 3700, 0.5); N.tone2 = filt('lowpass', 3700, 0.71);
+    N.tone = filt('lowpass', 1500, 0.5); N.tone2 = filt('lowpass', 1500, 0.71);
     N.comp = ctx.createDynamicsCompressor();
     N.comp.threshold.value = -12; N.comp.knee.value = 8; N.comp.ratio.value = 4; N.comp.attack.value = 0.004; N.comp.release.value = 0.3;
     N.master = gainN(0);
@@ -13186,10 +14680,10 @@ const Audio2 = (() => {
     link(N.pre, filt('highpass', 24, 0.7), N.tone, N.tone2, N.comp, N.master, N.out, ctx.destination);
     // the reverb: dark going in; on the way out a slow watery sway, two voices of it a few milliseconds late whose
     // delay drifts so slowly that the pitch only wavers by a few cents
-    N.rev = gainN(1);
+    N.rev = gainN(1.5);
     N.conv = ctx.createConvolver(); N.conv.normalize = false; N.conv.buffer = B.ir;
     N.revOut = gainN(1);
-    link(N.rev, filt('highpass', 105, 0.6), filt('lowpass', 1900, 0.6), N.conv, N.revOut);
+    link(N.rev, filt('highpass', 90, 0.6), filt('lowpass', 1300, 0.6), N.conv, N.revOut);
     link(N.revOut, gainN(0.75), N.pre);
     for (const [base, rate, pan] of [[0.011, 0.13, -0.6], [0.017, 0.087, 0.6]]) {
       const d = ctx.createDelay(0.05), lfo = osc('sine', rate), depth = gainN(0.0035), p = ctx.createStereoPanner();
@@ -13255,13 +14749,49 @@ const Audio2 = (() => {
     L.humF = filt('bandpass', 62, 1.3); L.hum = mk(B.brown2, 0.8, [L.humF], N.place, 0.2);
     L.humT = gainN(0); L.humT.connect(N.place);
     for (const [f, a] of [[55, 1], [55.17, 0.8], [82.41, 0.5], [110.1, 0.22]]) { const o = osc('sine', f), g = gainN(a); link(o, g, L.humT); o.start(); }
+    // big animals passing close: the water their tails (or wings, or flippers) push, a voice each for the three nearest.
+    // Its level follows the beat of the tail you can see, so a whale shark goes by in slow heavy pushes.
+    L.pass = [0, 1, 2].map((i) => {
+      const src = bsrc(B.pink2, true, 0.9 + 0.06 * i), bp = filt('bandpass', 200, 1.1), lp = filt('lowpass', 520, 0.6), g = gainN(0), pn = ctx.createStereoPanner(), sg = gainN(0.7);
+      src.start(ctx.currentTime, R() * B.pink2.duration * 0.9);
+      link(src, bp, lp, g, pn, N.place); pn.connect(sg); sg.connect(N.rev);
+      return { bp, g, pn, who: null };
+    });
+    // above the water: wind over the sea and water lapping at the head, not through the sea's own reverb
+    N.air = gainN(0); N.air.connect(N.pre);
+    L.windF = filt('bandpass', 700, 0.5); L.windM = gainN(1);
+    L.wind = mk(B.pink2, 0.8, [filt('highpass', 160, 0.7), L.windF, filt('lowpass', 2600, 0.6), L.windM], N.air, 0);
+    modulate(L.windM.gain, 0.05, 0.6); modulate(L.windF.frequency, 0.03, 260);
+    L.lapF = filt('bandpass', 600, 0.7); L.lapM = gainN(0);
+    L.lap = mk(B.white2, 1, [L.lapF, filt('lowpass', 2400, 0.6), L.lapM], N.air, 0);
+    // the boat: a soft low putter that climbs with the throttle (nothing loud), and the water rushing along its hull
+    L.engF = filt('lowpass', 300, 1.1); L.engG = gainN(0); L.engP = ctx.createStereoPanner();
+    L.engO = osc('sawtooth', 16); L.engO2 = osc('triangle', 32); const eg2 = gainN(0.6);
+    link(L.engO, L.engF); link(L.engO2, eg2, L.engF); link(L.engF, filt('highpass', 28, 0.7), L.engG, L.engP, N.air);
+    L.engO.start(); L.engO2.start();
+    L.hullF = filt('bandpass', 500, 0.6); L.hullG = gainN(0);
+    L.hull = mk(B.pink2, 1, [L.hullF, filt('lowpass', 1800, 0.6), L.hullG], N.air, 0);
   }
+  function engineFrame() {
+    const bt = typeof Boat !== 'undefined' ? Boat : null;
+    if (!bt || !bt.ready) { ease(L.engG.gain, 0, 0.3); ease(L.hullG.gain, 0, 0.3); return; }
+    const p = Player.cam, dx = bt.pos[0] - p[0], dz = bt.pos[2] - p[2], dist = bt.on ? 0 : Math.hypot(dx, dz);
+    const near = bt.on ? 1 : 1 / (1 + dist / 25), rpm = clamp(bt.rpm, 0, 1.3), run = bt.running ? 1 : 0;
+    ease(L.engO.frequency, 13 + 62 * rpm, 0.15); ease(L.engO2.frequency, 26 + 124 * rpm, 0.15);
+    ease(L.engF.frequency, 220 + 1000 * rpm, 0.2);
+    ease(L.engG.gain, db(LV.engine) * (0.45 + 0.55 * rpm) * near * run, 0.25);
+    ease(L.engP.pan, bt.on ? 0 : panOf(dx, dz) * 0.8, 0.1);
+    const sp = clamp(Math.abs(bt.speed) / 16, 0, 1.4);
+    ease(L.hullG.gain, db(LV.hull) * sp * near, 0.2); ease(L.hullF.frequency, 350 + 700 * sp, 0.3);
+    set2('hull', L.hull, 1);
+  }
+  function set2(name, node, v) { ease(node.gain, v, 0.3); }
   function state() {
     S = {
       ct: 0, kick: null, side: 1, snapT: 0, snapRate: 0, enc: 0, encT: 0, bumpT: 0, top: false, lastDisc: -1e9, lv: {}, h: {}, placeDb: -25, byName: {},
       lastP: Player.pos.slice(), lastV: Player.vel.slice(),
       br: { phase: 3, end: 0, demand: 0, ev: -1e9, ownEx: -1e9, inAt: 0, inDur: 1, inDone: true, inh: null },
-      wk: new Float32Array(6), wkT: new Float32Array(6), wkN: 0,
+      wk: new Float32Array(6), wkT: new Float32Array(6), wkN: 0, air: 0, airWas: 0, dartT: 0, gullT: 20,
     };
   }
 
@@ -13302,7 +14832,7 @@ const Audio2 = (() => {
   }
   function inhale(t0, dur, d) {
     // the demand valve opens: a soft hiss that rises, holds and falls away
-    const f = rnd(650, 820) * (1 + 0.25 * d), s = bsrc(B.whiteM, true), bp = filt('bandpass', f, rnd(0.8, 1.0)), pk = filt('peaking', rnd(1300, 1600), 1.6, 2.5), lp = filt('lowpass', 1600 + 600 * d, 0.6), g = gainN(0);
+    const f = rnd(480, 600) * (1 + 0.2 * d), s = bsrc(B.whiteM, true), bp = filt('bandpass', f, rnd(0.7, 0.9)), pk = filt('peaking', rnd(900, 1100), 1.2, 1), lp = filt('lowpass', 800 + 300 * d, 0.6), g = gainN(0);
     link(s, bp, pk, lp, g);
     bp.frequency.setValueAtTime(f * 0.9, t0); bp.frequency.linearRampToValueAtTime(f * 1.15, t0 + dur);
     const end = env(g.gain, t0, db(LV.inhale + 3 * d + rnd(-1.5, 1.5)), dur * 0.38, dur * 0.3, dur * 0.5);
@@ -13313,20 +14843,20 @@ const Audio2 = (() => {
   function exhale(t0, dur, d) {
     const nodes = [];
     // the exhaust: a gulping burst of big bubbles for as long as the breath lasts
-    const s1 = bsrc(pick(B.burst), false, rnd(0.88, 1.12)), f1 = filt('lowpass', 1100 + 500 * d, 0.7), g1 = gainN(0);
+    const s1 = bsrc(pick(B.burst), false, rnd(0.8, 0.95)), f1 = filt('lowpass', 420 + 200 * d, 0.6), g1 = gainN(0);
     link(s1, f1, g1); nodes.push(s1, f1, g1);
     const end1 = env(g1.gain, t0 + 0.05, db(LV.burst + 2 * d + rnd(-1.5, 1)), 0.07, Math.max(0.1, dur - 0.35), 0.35);
-    route(g1, N.body, 0.25, rnd(-0.08, 0.08), nodes);
+    route(g1, N.body, 0.5, rnd(-0.08, 0.08), nodes, 0.7);
     // then they rise past the ears and away overhead
-    const s2 = bsrc(pick(B.rise), false, rnd(0.9, 1.1)), f2 = filt('lowpass', 2200, 0.6), g2 = gainN(0), t2 = t0 + Math.min(0.6, dur * 0.35);
+    const s2 = bsrc(pick(B.rise), false, rnd(0.78, 0.92)), f2 = filt('lowpass', 800, 0.6), g2 = gainN(0), t2 = t0 + Math.min(0.6, dur * 0.35);
     link(s2, f2, g2); nodes.push(s2, f2, g2);
     const end2 = env(g2.gain, t2, db(LV.rise + 2 * d + rnd(-1.5, 1.5)), 0.15, 0.5, 1.6);
-    route(g2, N.body, 0.35, rnd(-0.1, 0.1), nodes);
+    route(g2, N.body, 0.7, rnd(-0.1, 0.1), nodes, 0.6);
     s1.start(t0 + 0.05); s2.start(t2); voice([s1, s2], nodes, Math.max(end1, end2));
   }
   function stroke(t0, e, amt, period) {
     // a fin pushes water: a low swish whose band sweeps up as the stroke bites
-    const f = rnd(280, 340) * (1 + 0.5 * e), s = bsrc(B.pinkM, true), bp = filt('bandpass', f, rnd(0.5, 0.65)), lp = filt('lowpass', 600 + 400 * e, 0.6), g = gainN(0);
+    const f = rnd(220, 270) * (1 + 0.4 * e), s = bsrc(B.pinkM, true), bp = filt('bandpass', f, rnd(0.5, 0.65)), lp = filt('lowpass', 420 + 220 * e, 0.6), g = gainN(0);
     link(s, bp, lp, g);
     bp.frequency.setValueAtTime(f * 0.8, t0); bp.frequency.linearRampToValueAtTime(f * 1.2, t0 + period * 0.32);
     const end = env(g.gain, t0, db(LV.fin + 7 * e + rnd(-1.5, 1.5)) * amt, period * 0.26, period * 0.05, period * 0.55);
@@ -13602,6 +15132,7 @@ const Audio2 = (() => {
     const sun = 1 - smooth(25, 170, depth), surf = Math.exp(-depth / 9), sh = Math.exp(-depth / 14);
     const nearF = 1 / (1 + below / 18), open = smooth(15, 110, below);
     const deepZ = w.twilight + w.abyss + w.coldreef + w.vents;
+    const uw = 1 - S.air;   // 0 with the head above the water
     // slow random walks that keep the beds alive
     for (let i = 0; i < S.wk.length; i++) { if (R() < dtc / rnd(3, 9)) S.wkT[i] = rnd(-1, 1); S.wk[i] += (S.wkT[i] - S.wk[i]) * (1 - Math.exp(-dtc / 2.5)); }
     if ((S.encT -= dtc) <= 0) { S.encT = 0.3; S.encTarget = enclosure(); }
@@ -13648,10 +15179,10 @@ const Audio2 = (() => {
     ease(L.humF.frequency, 58 + 12 * (1 - smooth(100, 400, depth)) - 7 * abyssal, 3);
     set('humTone', L.humT, db(LV.humTone) * deep * smooth(110, 330, depth), 3);
     // space: more reverb over open water and inside rock, darker with depth
-    ease(N.revOut.gain, 0.8 + 0.5 * open + 0.5 * enc, 1.5);
+    ease(N.revOut.gain, (1.15 + 0.45 * open + 0.45 * enc) * (1 - 0.85 * S.air), 1.5);
     ease(N.enc.gain, 0.45 * enc, 0.4);
-    const tone = 3700 - 1500 * (1 - sun) - 500 * dark * sun - 900 * enc;
-    ease(N.tone.frequency, tone, 2); ease(N.tone2.frequency, tone, 2);
+    const tone = lerp(Math.max(520, 1500 - 420 * (1 - sun) - 180 * dark * sun - 450 * enc), 9000, S.air);
+    ease(N.tone.frequency, tone, S.air > 0.5 || S.airWas > 0.5 ? 0.08 : 2); ease(N.tone2.frequency, tone, S.air > 0.5 || S.airWas > 0.5 ? 0.08 : 2); S.airWas = S.air;
     lv.enc = +enc.toFixed(2); lv.open = +open.toFixed(2); lv.exhales = S.br.exN || 0;
     N.meter.getFloatTimeDomainData(N.meterBuf);
     let ms = 0; for (let i = 0; i < N.meterBuf.length; i++) ms += N.meterBuf[i] * N.meterBuf[i];
@@ -13659,6 +15190,13 @@ const Audio2 = (() => {
     S.placeDb += (pdb - S.placeDb) * (1 - Math.exp(-dtc / 4));
     const bodyK = 0.6 + 0.4 * smooth(-34, -24, S.placeDb);
     ease(N.body.gain, bodyK, 1.5); lv.body = +(20 * Math.log10(bodyK)).toFixed(1);
+    // above the water the sea's own sound goes and the air comes in: wind, the water lapping at your head, a far bird
+    ease(N.place.gain, 0.04 + 0.96 * uw, 0.1); ease(N.air.gain, S.air, 0.1);
+    const bs = (typeof Boat !== 'undefined' && Boat.on) ? clamp(Boat.speed / 18, 0, 1.4) : 0;
+    set('wind', L.wind, db(LV.wind) * (0.55 + 0.45 * Math.max(Env.windK || 0.5, bs)) * (1 + bs), 0.6);
+    set('lap', L.lap, db(LV.lap) * (Boat.on ? 0.35 : 1), 0.3);
+    if (S.air > 0.5 && (S.gullT -= dtc) < 0) { S.gullT = rnd(25, 70); if (R() < 0.6) gull(ctx.currentTime + 0.05); }
+    passAssign();
     // now and then
     const t0 = ctx.currentTime + 0.05;
     if (hz('creak', dtc, w.kelp * (0.4 + 0.6 * sh) / 7, 2.5)) creak(t0);
@@ -13669,12 +15207,140 @@ const Audio2 = (() => {
     if (hz('seep', dtc, (w.vents + 0.45 * w.volcanic) / 6, 1.5)) seep(t0, w.vents + 0.45 * w.volcanic);
     if (hz('tok', dtc, (w.abyss + w.twilight + 0.7 * w.coldreef + 0.3 * w.vents) * smooth(60, 160, depth) * (1 - 0.75 * smooth(1500, 3500, depth)) / 32, 12)) farClicks(t0);
     if (hz('dgroan', dtc, (w.abyss + 0.5 * w.twilight) * smooth(150, 300, depth) / 110, 50)) groan(t0, 0);
-    if (hz('crunch', dtc, (w.reef + 0.6 * w.karst + 0.4 * w.volcanic + 0.3 * w.meso + 0.3 * w.lagoon) * nearF / 14, 4)) crunch(t0, nearF);
-    if (hz('grunt', dtc, (0.7 * w.reef + 0.4 * w.lagoon + 0.5 * w.kelp + 0.6 * w.meso + 0.6 * w.sponge + 0.5 * w.tempsand + 0.5 * w.karst + 0.3 * w.coldreef) * (0.4 + 0.6 * nearF) * (1 + 0.8 * night) / 11, 3)) grunt(t0);
+    if (hz('crunch', dtc, (w.reef + 0.6 * w.karst + 0.4 * w.volcanic + 0.3 * w.meso + 0.3 * w.lagoon) * nearF * uw / 30, 6)) crunch(t0, nearF);
+    if (hz('grunt', dtc, (0.7 * w.reef + 0.4 * w.lagoon + 0.5 * w.kelp + 0.6 * w.meso + 0.6 * w.sponge + 0.5 * w.tempsand + 0.5 * w.karst + 0.3 * w.coldreef) * (0.4 + 0.6 * nearF) * (1 + 0.8 * night) * uw / 24, 5)) grunt(t0);
     if (hz('toad', dtc, (w.tempsand + 0.7 * w.sponge + 0.3 * w.kelp) * (1 + night) / 40, 15)) toad(t0);
-    if (hz('wave', dtc, surf * lid / 14, 6)) wave(t0, surf);
+    if (hz('wave', dtc, surf * lid * uw / 28, 9)) wave(t0, surf);
     whales(dtc, Math.max(open, 0.6 * (w.meso + w.twilight + w.abyss) + 0.4 * w.polar) * (1 - 0.6 * enc));
     dolphins(dtc, (w.reef + w.lagoon + w.karst + w.volcanic + 0.7 * w.meso) * (1 - smooth(25, 80, depth)) * (0.35 + 0.65 * open) * (1 - 0.7 * enc) * (1 - 0.5 * night));
+  }
+
+  // ---------- big animals going by ----------
+  function passAssign() {
+    const px = Player.pos[0], py = Player.pos[1], pz = Player.pos[2], cand = [];
+    for (const g of Fauna.groups) {
+      const d = FISH[g.sp]; if (!d || d.len[1] < 1.3 || g.kind === 'still' || g.kind === 'eels') continue;
+      for (const f of g.members) { const dist = Math.hypot(f.p[0] - px, f.p[1] - py, f.p[2] - pz); if (dist < 5 + f.len * 2.5) cand.push({ a: f, dist, size: f.len, kind: g.sp }); }
+    }
+    for (const b of Beasts.list) {
+      if (b.d.type === 2 || b.rest) continue;
+      const dist = Math.hypot(b.p[0] - px, b.p[1] - py, b.p[2] - pz); if (dist < 5 + b.s * 2.5) cand.push({ a: b, dist, size: b.s, kind: b.kind });
+    }
+    cand.sort((a, b) => a.dist - b.dist);
+    const top = cand.slice(0, 3), held = new Set();
+    for (const v of L.pass) { if (v.who && top.some((c) => c.a === v.who.a)) held.add(v.who.a); else v.who = null; }
+    for (const c of top) { if (held.has(c.a)) continue; const v = L.pass.find((q) => !q.who); if (v) { v.who = c; held.add(c.a); } }
+  }
+  function passFrame() {
+    const px = Player.pos[0], py = Player.pos[1], pz = Player.pos[2];
+    for (const v of L.pass) {
+      if (!v.who) { ease(v.g.gain, 0, 0.25); continue; }
+      const a = v.who.a, size = v.who.size;
+      const dx = a.p[0] - px, dy = a.p[1] - py, dz = a.p[2] - pz, dist = Math.hypot(dx, dy, dz);
+      const spd = Math.hypot(a.v[0], a.v[1], a.v[2]);
+      // the push of each stroke: twice a beat for a tail, once for a flipper or a wing
+      const flap = v.who.kind === 'turtle' || v.who.kind === 'manta' || v.who.kind === 'eagleray' || v.who.kind === 'stingray';
+      const st = flap ? Math.pow(Math.max(0, Math.sin(a.ph)), 2) : Math.pow(Math.abs(Math.sin(a.ph)), 1.5);
+      const near = 1 / (1 + Math.pow(dist / (1.5 + size * 0.7), 2));
+      const k = db(LV.pass) * Math.pow(clamp(size / 2, 0.35, 3), 0.6) * near * (0.35 + 0.65 * Math.min(1, spd / 1.1)) * (0.3 + 0.7 * st);
+      ease(v.g.gain, k, 0.05);
+      ease(v.bp.frequency, clamp(250 / Math.sqrt(Math.max(size, 0.3)), 60, 330), 0.3);
+      ease(v.pn.pan, panOf(dx, dz) * Math.min(1, Math.hypot(dx, dz) / Math.max(dist, 0.5)) * 0.8, 0.08);
+    }
+  }
+  // a fish darting away from you: a quick swish of water, a little thump from a bigger one
+  function dart(o) {
+    const now = ctx.currentTime;
+    if (now - S.dartT < 0.22 || voices > 50) return;
+    const p = Player.pos, dx = o.x - p[0], dy = o.y - p[1], dz = o.z - p[2], dist = Math.hypot(dx, dy, dz) || 1;
+    if (dist > 9) return;
+    S.dartT = now;
+    const len = o.len || 0.2, k = clamp(Math.sqrt(len / 0.25), 0.45, 1.6) / (1 + dist / 2.5), t0 = now + 0.01, pan = panOf(dx, dz) * 0.8;
+    const s = bsrc(B.pinkM, true), bp = filt('bandpass', 700, 1.2), g = gainN(0), nodes = [s, bp, g];
+    const f0 = clamp(900 / Math.sqrt(Math.max(len, 0.05) / 0.2), 260, 1100);
+    bp.frequency.setValueAtTime(f0, t0); bp.frequency.exponentialRampToValueAtTime(f0 * 0.35, t0 + 0.22);
+    link(s, bp, g);
+    const end = env(g.gain, t0, db(LV.dart) * k * rnd(0.8, 1.1), 0.012, 0.03, 0.22);
+    route(g, N.fx, 0.35, pan, nodes);
+    const srcs = [s];
+    if (len > 0.3) {
+      const o2 = osc('sine', 95), g2 = gainN(0); o2.frequency.setValueAtTime(rnd(90, 120), t0); o2.frequency.exponentialRampToValueAtTime(55, t0 + 0.09);
+      link(o2, g2); env(g2.gain, t0, db(LV.dart + 2) * k, 0.006, 0.01, 0.1); route(g2, N.fx, 0.3, pan, nodes); nodes.push(o2, g2); o2.start(t0); srcs.push([o2, t0 + 0.2]);
+    }
+    s.start(t0, R() * 3); voice(srcs, nodes, end + 0.05);
+  }
+  // a gull far off over the open sea (there is no land, but they range far)
+  function gull(t0) {
+    const pan = rnd(-0.9, 0.9), n = 1 + (R() * 3 | 0);
+    let t = t0;
+    for (let i = 0; i < n; i++) {
+      const dur = rnd(0.25, 0.5), f = rnd(1150, 1500), o = osc('sawtooth', f), bp = filt('bandpass', f * 1.5, 3), lp = filt('lowpass', 3200, 0.6), g = gainN(0);
+      o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 1.25, t + dur * 0.3); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + dur);
+      link(o, bp, lp, g);
+      const end = env(g.gain, t, db(LV.gull) * rnd(0.5, 1), 0.03, dur * 0.5, dur * 0.4);
+      const nodes = [o, bp, lp, g]; route(g, N.air, 0, pan, nodes);
+      o.start(t); voice([o], nodes, end); t += dur + rnd(0.08, 0.25);
+    }
+  }
+  // the head going under or coming up: a splash, bubbles if going under
+  function splash(t0, k, under) {
+    const s = bsrc(B.pinkM, true), bp = filt('bandpass', under ? 500 : 1400, 0.7), g = gainN(0), nodes = [s, bp, g], srcs = [s];
+    bp.frequency.setValueAtTime(under ? 900 : 2200, t0); bp.frequency.exponentialRampToValueAtTime(under ? 260 : 700, t0 + 0.4);
+    link(s, bp, g);
+    const end = env(g.gain, t0, db(LV.splash) * k, 0.01, 0.06, 0.45);
+    route(g, N.fx, under ? 0.5 : 0.05, rnd(-0.15, 0.15), nodes);
+    if (under) { const s2 = bsrc(pick(B.rise), false, rnd(0.7, 0.85)), lp = filt('lowpass', 900, 0.6), g2 = gainN(0); link(s2, lp, g2); env(g2.gain, t0 + 0.03, db(LV.splash - 10) * k, 0.03, 0.3, 0.9); route(g2, N.fx, 0.5, 0, nodes); nodes.push(s2, lp, g2); s2.start(t0 + 0.03); srcs.push(s2); }
+    s.start(t0, R() * 3); voice(srcs, nodes, end + 1.4);
+  }
+
+  // ---------- the net, the speargun ----------
+  function netSwing(o) {
+    // the net through the water: a push that rises and falls, the mesh hissing a little behind it
+    const t0 = ctx.currentTime + 0.01, k = clamp(o.k || 1, 0.3, 1.2);
+    const s = bsrc(B.pinkM, true), bp = filt('bandpass', 300, 0.8), g = gainN(0), s2 = bsrc(B.whiteM, true), bp2 = filt('bandpass', 1100, 1.5), g2 = gainN(0), nodes = [s, bp, g, s2, bp2, g2];
+    bp.frequency.setValueAtTime(260, t0); bp.frequency.exponentialRampToValueAtTime(620, t0 + 0.16); bp.frequency.exponentialRampToValueAtTime(240, t0 + 0.5);
+    link(s, bp, g); link(s2, bp2, g2);
+    const end = env(g.gain, t0, db(LV.net) * k, 0.1, 0.06, 0.35);
+    env(g2.gain, t0 + 0.05, db(LV.net - 16) * k, 0.08, 0.05, 0.25);
+    route(g, N.fx, 0.35, 0.3, nodes); route(g2, N.fx, 0.3, 0.3, nodes);
+    s.start(t0, R() * 3); s2.start(t0, R() * 2); voice([s, s2], nodes, end + 0.1);
+  }
+  function harpoonFire(o) {
+    // the band lets go: a dull thunk in the gun, the shaft hissing away, the line paying out behind it
+    const t0 = ctx.currentTime + 0.01, nodes = [], srcs = [];
+    const o1 = osc('sine', 150), g1 = gainN(0); o1.frequency.setValueAtTime(rnd(140, 170), t0); o1.frequency.exponentialRampToValueAtTime(55, t0 + 0.1);
+    link(o1, g1); env(g1.gain, t0, db(LV.harpoon), 0.004, 0.01, 0.12); route(g1, N.fx, 0.3, 0.3, nodes); nodes.push(o1, g1); o1.start(t0); srcs.push([o1, t0 + 0.25]);
+    const s = bsrc(B.pinkM, true), bp = filt('bandpass', 1000, 1.1), g = gainN(0);
+    bp.frequency.setValueAtTime(1100, t0); bp.frequency.exponentialRampToValueAtTime(320, t0 + 0.3);
+    link(s, bp, g); env(g.gain, t0 + 0.005, db(LV.harpoon - 5), 0.01, 0.05, 0.3); route(g, N.fx, 0.4, 0.15, nodes); nodes.push(s, bp, g); s.start(t0, R() * 3); srcs.push([s, t0 + 0.5]);
+    voice(srcs, nodes, t0 + 0.6);
+  }
+  function hit(o) {
+    // the spear finds something: soft in a fish, a tock off rock
+    const t0 = ctx.currentTime + 0.01, p = Player.pos, dx = (o.x || p[0]) - p[0], dz = (o.z || p[2]) - p[2], dist = Math.hypot(dx, dz), pan = panOf(dx, dz) * 0.6, k = 1 / (1 + dist / 6);
+    if (o.rock) {
+      const s = bsrc(pick(B.crunch), false, rnd(0.5, 0.7)), g = gainN(db(LV.harpoon - 4) * k), nodes = [s, g]; link(s, g); route(g, N.fx, 0.5, pan, nodes); s.start(t0); voice([s], nodes, t0 + 0.2);
+    } else {
+      const o1 = osc('sine', 120), g1 = gainN(0), nodes = [o1, g1]; o1.frequency.setValueAtTime(120, t0); o1.frequency.exponentialRampToValueAtTime(70, t0 + 0.08);
+      link(o1, g1); const end = env(g1.gain, t0, db(LV.harpoon - 3) * k, 0.004, 0.02, 0.1); route(g1, N.fx, 0.4, pan, nodes); o1.start(t0); voice([o1], nodes, end);
+    }
+  }
+  function reel(o) {
+    // the line winding back on its spool: a soft fast ratchet for as long as it takes
+    const dur = clamp(o.dur || 0.8, 0.1, 3), t0 = ctx.currentTime + 0.01, g = gainN(db(LV.reel)), lp = filt('lowpass', 1400, 0.7), nodes = [g, lp], srcs = [];
+    link(g, lp); route(lp, N.fx, 0.2, 0.35, nodes);
+    for (let t = 0; t < dur; t += 1 / 26) { const s = bsrc(pick(B.snaps), false, rnd(0.45, 0.6)), gi = gainN(rnd(0.5, 1) * (1 - 0.5 * t / dur)); link(s, gi, g); s.start(t0 + t); srcs.push([s, t0 + t + 0.03]); nodes.push(s, gi); }
+    voice(srcs, nodes, t0 + dur + 0.1);
+  }
+  function caught(o) {
+    // a fish kept: two soft notes from the place chords, and a little rush of bubbles as the bag closes
+    const t0 = ctx.currentTime + 0.02, nodes = [], srcs = [], base = pick([69, 71, 74, 76]);
+    const lp = filt('lowpass', 1800, 0.7), out = gainN(db(LV.catch)); link(lp, out); route(out, N.fx, 0.6, 0.1, nodes); nodes.push(lp, out);
+    [base, base + 5].forEach((m, i) => {
+      const ts = t0 + i * 0.11, f = mtof(m), o1 = osc(WAVE.soft, f), g = gainN(0); link(o1, g, lp);
+      env(g.gain, ts, i ? 0.6 : 0.8, 0.008, 0.04, 0.9); o1.start(ts); srcs.push([o1, ts + 1.2]); nodes.push(o1, g);
+    });
+    voice(srcs, nodes, t0 + 1.4);
   }
 
   // ---------- events ----------
@@ -13734,7 +15400,7 @@ const Audio2 = (() => {
     apolemia: { n: [50, 57, 62, 64, 69], c: 'glass' }, lanternhall: { n: [40, 47, 54, 59, 64, 66], c: 'glass' }, wallgarden: { n: [43, 50, 55, 62, 64], c: 'rise' },
     seepwall: { n: [40, 47, 52, 55, 59], c: 'dark' }, mudvolcano: { n: [36, 43, 48, 55, 58], c: 'rumble' }, octopusgarden: { n: [45, 52, 55, 57, 62], c: 'warm' },
     lavaflow: { n: [33, 40, 47, 52, 54], c: 'rumble' }, deepwreck: { n: [35, 42, 49, 54, 57], c: 'dark' }, trenchledges: { n: [31, 38, 45, 50, 52], c: 'vast' },
-    lander: { n: [36, 43, 50, 53, 57], c: 'dark' },
+    lander: { n: [36, 43, 50, 53, 57], c: 'dark' }, darkcave: { n: [38, 45, 50, 57, 62], c: 'dark' }, hadal: { n: [29, 36, 43, 48, 50], c: 'vast' },
   };
   function voicing(type) {
     if (PLACE[type]) return PLACE[type];
@@ -13826,7 +15492,10 @@ const Audio2 = (() => {
       try {
         const now = ctx.currentTime;
         S.ct += dt;
+        S.air = clamp(Player.air || 0, 0, 1);
         if (S.ct >= 0.1) { control(Math.min(S.ct, 0.5)); S.ct = 0; }
+        passFrame(); engineFrame();
+        if (S.air > 0.01) ease(L.lapM.gain, 0.15 + 0.85 * clamp(Player.lap || 0, 0, 1), 0.05);
         // a fin stroke with each turn of the kick cycle, louder and brighter with effort
         const e = clamp(Player.effort, 0, 1), amt = smooth(0.1, 0.45, e), idx = Math.floor(Player.kickPhase / TAU);
         const on = (k) => !S.solo || S.solo.has(k);
@@ -13843,6 +15512,14 @@ const Audio2 = (() => {
         if (name === 'discover') discover(o.type);
         else if (name === 'scatter') scatter(o);
         else if (name === 'torch') torch(!!o.on);
+        else if (name === 'dart') dart(o);
+        else if (name === 'splash') splash(ctx.currentTime + 0.01, clamp(o.k === undefined ? 1 : o.k, 0.1, 1.5), !!o.under);
+        else if (name === 'net') netSwing(o);
+        else if (name === 'harpoon') harpoonFire(o);
+        else if (name === 'hit') hit(o);
+        else if (name === 'reel') reel(o);
+        else if (name === 'catch') caught(o);
+        else if (name === 'thud') bump(ctx.currentTime + 0.01, clamp(o.k || 1, 0.1, 1.2));
         else if (name === 'exhale' && (!S.solo || S.solo.has('breath'))) exhaleEvent();
       } catch (e) { fail(e); }
     },
@@ -13875,14 +15552,18 @@ const Game = {
     if (g) { g.pass = true; g.home = [p[0] + fx * 12, p[1] + 2.2, p[2] + fz * 12]; g.goal = [p[0] + fx * 12 - rx * 40, p[1] + 2, p[2] + fz * 12 - rz * 40]; g.wt = 45; g.speed = 1.1; }
   },
   save() {
-    try { localStorage.setItem('noshore.v1', JSON.stringify({ p: Player.pos.map((v) => +v.toFixed(2)), yaw: +Player.yaw.toFixed(3), pitch: +Player.pitch.toFixed(3), t: +this.t.toFixed(1), found: Journal.found })); } catch (e) { /* private window */ }
+    try { localStorage.setItem('noshore.v1', JSON.stringify({ p: Player.pos.map((v) => +v.toFixed(2)), yaw: +Player.yaw.toFixed(3), pitch: +Player.pitch.toFixed(3), t: +this.t.toFixed(1), found: Journal.found, caught: Journal.caught, mode: Player.mode, boat: [+Boat.pos[0].toFixed(1), +Boat.pos[2].toFixed(1), +Boat.yaw.toFixed(3)] })); } catch (e) { /* private window */ }
   },
   load() {
     if (Q.has('fresh') || Q.has('auto')) return;
     try {
       const s = JSON.parse(localStorage.getItem('noshore.v1') || 'null');
       if (!s) return;
-      Player.pos = s.p; Player.yaw = s.yaw; Player.pitch = s.pitch; this.t = s.t || 0; Journal.found = s.found || {};
+      Player.pos = s.p; Player.yaw = s.yaw; Player.pitch = s.pitch; this.t = s.t || 0; Journal.found = s.found || {}; Journal.caught = s.caught || {};
+      if (s.boat) { Boat.pos[0] = s.boat[0]; Boat.pos[2] = s.boat[1]; Boat.yaw = s.boat[2]; }
+      // back where you were: aboard, or floating, or under
+      if (s.mode === 'boat') this.boardOnStart = true;
+      else if (s.mode === 'float') { Player.mode = 'float'; Player.floatT = -9; }
     } catch (e) { /* ignore */ }
   },
 };
@@ -13893,6 +15574,9 @@ function boot() {
   Flora.init();
   Fauna.init();
   Particles.init();
+  Prop.init();
+  Boat.init();
+  Tools.init();
   Input.init();
   Journal.init();
   Game.load();
@@ -13929,7 +15613,13 @@ function boot() {
       if (!Game.paused || !Game.started) {
         seg('player', () => { if (Game.started) Player.update(dt); else Player.update(0); });
         Game.t += dt;
+        seg('boat', () => { if (Game.boardOnStart && Game.started) { Game.boardOnStart = false; Boat.board(); } Boat.update(Game.started ? dt : 0); });
+        seg('tools', () => Tools.update(Game.started ? dt : 0));
       }
+      // is the eye above the water just here?
+      Player.air = Player.cam[1] > Sea.height(Player.cam[0], Player.cam[2], Game.t) + 0.01 ? 1 : 0;
+      Sea.updateFloor(Player.cam, Player.air > 0.5 || Player.mode === 'float');
+      Hud.update(dt);
       const t = Game.t;
       seg('env', () => Env.update(dt, Player.cam, Player.camLook, t));
       Render.fov = (62 + Player.fovK * 6) * Math.PI / 180;
@@ -13968,7 +15658,7 @@ function boot() {
     journal: () => Journal,
     profStart: () => { if (!PROF) return; const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'); if (ext) Render.gpuT = Render.gpuT || { ext, open: [], sum: {}, on: false }; if (Render.gpuT) { Render.gpuT.sum = {}; Render.gpuT.on = true; } PROF.on = true; PROF.seg = {}; PROF.frames = []; PROF.n = 0; PROF.lastNow = 0; Stream.uploadMs = { sum: 0, max: 0, n: 0 }; },
     profStop: () => { if (!PROF) return null; PROF.on = false; const gpu = Render.gpuT ? Object.fromEntries(Object.entries(Render.gpuT.sum).map(([k, v]) => [k, { mean: +(v.sum / v.n).toFixed(2), max: +v.max.toFixed(1) }])) : null; if (Render.gpuT) Render.gpuT.on = false; const up = Stream.uploadMs || { sum: 0, max: 0 }; return { gpu, frames: PROF.frames, seg: Object.assign({}, PROF.seg, { 'chunk upload': { sum: up.sum, max: up.max } }), n: PROF.n }; },
-    state: () => ({ p: Player.pos.map((v) => +v.toFixed(1)), chunks: Stream.chunks.size, wait: Stream.pending, tris: Render.tris, plants: Flora.drawn, built: Stream.stats.built, msPer: +(Stream.stats.ms / Math.max(1, Stream.stats.built)).toFixed(1), biome: World.BIOMES[Env.bwS ? Env.bwS.indexOf(Math.max(...Env.bwS)) : 0], depth: +(-Player.pos[1]).toFixed(1), fps: fpsShow.split('\n')[0] }),
+    state: () => ({ mode: Player.mode, air: Player.air, boat: Boat.pos.map((v) => +v.toFixed(1)), p: Player.pos.map((v) => +v.toFixed(1)), chunks: Stream.chunks.size, wait: Stream.pending, tris: Render.tris, plants: Flora.drawn, built: Stream.stats.built, msPer: +(Stream.stats.ms / Math.max(1, Stream.stats.built)).toFixed(1), biome: World.BIOMES[Env.bwS ? Env.bwS.indexOf(Math.max(...Env.bwS)) : 0], depth: +(-Player.pos[1]).toFixed(1), fps: fpsShow.split('\n')[0] }),
     tp: (x, y, z) => { Player.pos = [x, y, z]; Player.vel = [0, 0, 0]; },
     look: (yaw, pitch) => { if (yaw !== null && yaw !== undefined) Player.yaw = yaw; if (pitch !== null && pitch !== undefined) Player.pitch = pitch; },
     hold: (code, on) => { if (on) Input.keys.add(code); else Input.keys.delete(code); },
@@ -13977,6 +15667,8 @@ function boot() {
     surface: (x, z) => World.surfaceY(x, z),
     biome: (x, z) => { const b = new Float32Array(World.NB); World.biomeAt(x, z, b); return Object.fromEntries([...b].map((w, i) => [World.BIOMES[i], +w.toFixed(2)]).filter((e) => e[1] > 0.01)); },
     place: (i, j) => { const p = World.placeAtCell(i, j); return p && { type: p.type, x: p.x, z: p.z, floor: p.floor }; },
+    board: () => Boat.board(), leave: () => Boat.leave(), boatObj: Boat, tools: () => Tools, sea: Sea, journalObj: () => Journal,
+    surfaceNow: () => { const h = Sea.height(Player.pos[0], Player.pos[2], Game.t); Player.surface(h); },
     env: Env, player: Player, world: World, render: Render, flora: () => Flora, fauna: () => Fauna, beasts: () => Beasts, MB, mulberry32,
   };
 }
