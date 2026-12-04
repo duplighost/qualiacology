@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkCatalog, expected } from "./expected.mjs";
-import { loadArcadeCatalog } from "./arcade-catalog.mjs";
+import { loadArcadeCatalog, routeForGame } from "./arcade-catalog.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const rootArgument = process.argv.find((argument) => argument.startsWith("--root="))?.slice(7);
@@ -141,7 +141,8 @@ assert(versionIds.size === arcade.metadata.counts.versions, "Arcade build count 
 const arcadeText = JSON.stringify(arcade);
 assert(!/libfile_|file_000000|\/workspace\/|[A-Z]:\\\\/.test(arcadeText), "Private file reference in public arcade data");
 for (const game of data.games) {
-  assert(!arcade.games.some(entry => entry.versions.some(version => version.url === `${data.site.origin}/${game.slug}/`)), `Main-site game repeated in arcade: ${game.title}`);
+  const launch = new URL(routeForGame(game), data.site.origin).href;
+  assert(!arcade.games.some(entry => entry.versions.some(version => version.url === launch)), `Main-site game repeated in arcade: ${game.title}`);
 }
 const publicHubText = [home, read(join("psychopharmacology", "index.html")), sitemap].join("\n").toLowerCase();
 assert(!publicHubText.includes("this helped someone"), "Retired book title remains in public hub");
@@ -164,8 +165,8 @@ assert(jsonLd(gamesPage).mainEntity.numberOfItems === data.games.length, "Game J
 assert(jsonLd(musicPage).mainEntity.numberOfItems === data.albums.length, "Album JSON-LD count mismatch");
 
 for (const game of data.games) {
-  const route = `/${game.slug}/`;
-  assert(exactPathExists(`${game.slug}/index.html`), `Missing exact game route: ${route}`);
+  const route = routeForGame(game);
+  assert(exactPathExists(`${route.slice(1)}index.html`), `Missing exact game route: ${route}`);
   assert(sitemap.includes(`<loc>${data.site.origin}${route}</loc>`), `Game missing from sitemap: ${route}`);
 }
 

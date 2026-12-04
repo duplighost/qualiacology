@@ -11,7 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkCatalog } from "./expected.mjs";
 import { arcadeMain } from "./arcade-page.mjs";
-import { loadArcadeCatalog } from "./arcade-catalog.mjs";
+import { loadArcadeCatalog, routeForGame } from "./arcade-catalog.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Publish target defaults to the site repo root (one level above build/), so
@@ -47,7 +47,6 @@ function versioned(urlPath) {
   assetVersions.set(urlPath, stamped);
   return stamped;
 }
-const routeForGame = (game) => `/${game.slug}/`;
 const routeForAlbum = (album) => `/music/${album.slug}/`;
 const external = 'target="_blank" rel="noopener noreferrer"';
 
@@ -86,7 +85,7 @@ function validateData() {
   }
 
   for (const game of games) {
-    assert(existsSync(join(outputRoot, game.slug, "index.html")), `Missing game route: ${routeForGame(game)}`);
+    assert(existsSync(join(outputRoot, routeForGame(game).slice(1), "index.html")), `Missing game route: ${routeForGame(game)}`);
     if (game.featured) {
       // The homepage shows its games as wide banners, so a featured game needs one.
       assert(game.banner && game.bannerAlt, `Featured game needs "banner" and "bannerAlt": ${game.slug}`);

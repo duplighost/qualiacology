@@ -15647,23 +15647,18 @@
             "Hold and release the right mouse button or E to lash. Click one of three skills at each level. Escape or P pauses and shows the weapon.",
             "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
           ],
-          "bytes": 32860206,
+          "bytes": 32860571,
           "runtimeFileCount": 38,
           "sizeBasis": "runtime-folder",
           "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
           "originalEntrySha256": "ca77e54ea72570bf5524c4ef0479b76b48e6cd5bd51cc4859328779f0dd4439c",
-          "entrySha256": "c49125d2668f6086fb5fd7d193b1860a79ab7d644edc149aa1cd57f0a670a2ab",
+          "entrySha256": "07b41823826160e9aa3844df52ebb6735a45c934a7954c4a54ca721516cdeb70",
           "qaNote": "Checked the playable desktop build, four boss fights, arena interactions, and the paused three-skill choice.",
           "provenance": {
             "type": "edited-source-release",
             "filename": "GRAND_RUIN.html",
             "size_bytes": 39719257,
             "sha256": "ca77e54ea72570bf5524c4ef0479b76b48e6cd5bd51cc4859328779f0dd4439c"
-          },
-          "sourceScreenshotEvidence": {
-            "caption": "Scarlet faces the Sovereign in the Broken Orbit.",
-            "freshCapture": false,
-            "screenshotSha256": "8b5cfb2c7ab7ac8bb29ef692ad6726359824f0ed3d8fc4ad2bf3d9baa6ac4a3f"
           }
         }
       ],
@@ -15673,13 +15668,13 @@
         "Action",
         "Physics"
       ],
-      "imageUrl": "/assets/arcade/covers/grand-ruin-revel.webp",
-      "imageKind": "screenshot",
-      "imageCaption": "Scarlet faces the Sovereign in the Broken Orbit.",
-      "imageAlt": "Scarlet winds the thorned chain beside the Sovereign between two violet observatories, with a ringed planet beyond the arena.",
-      "imageWidth": 800,
-      "imageHeight": 450,
-      "imageSourceKind": "current-gameplay-screenshot"
+      "imageUrl": "/assets/games/grand-ruin-card-v20261204.jpg",
+      "imageKind": "art",
+      "imageCaption": "Scarlet breaks the Marquis’s standard.",
+      "imageAlt": "Scarlet swings a red iron weight on a gold chain through a gilded standard as a plumed knight recoils in a sunlit marble palace court.",
+      "imageWidth": 1280,
+      "imageHeight": 720,
+      "imageSourceKind": "illustrated-cover-art"
     },
     {
       "id": "grave-signal",

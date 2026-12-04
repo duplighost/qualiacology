@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 const content = new URL("../src/content/", import.meta.url);
 const read = name => JSON.parse(readFileSync(new URL(name, content), "utf8"));
 const blocked = new Set(["restricted", "unavailable", "broken", "failed", "needs-fix", "installed", "source-only"]);
+export const routeForGame = game => game.playPath ?? `/${game.slug}/`;
 const httpsUrl = value => typeof value === "string" && /^https:\/\//.test(value);
 
 // Keep recovery records in the build sources. Publish only the selected launch
@@ -10,7 +11,7 @@ const httpsUrl = value => typeof value === "string" && /^https:\/\//.test(value)
 export function loadArcadeCatalog(siteData = read("site-data.json")) {
   const source = read("arcade-data.json");
   const policy = read("arcade-curation.json");
-  const mainRoutes = new Set(siteData.games.map(game => new URL(`/${game.slug}/`, siteData.site.origin).href));
+  const mainRoutes = new Set(siteData.games.map(game => new URL(routeForGame(game), siteData.site.origin).href));
   const omitDescriptions = new Set(policy.omitDescriptions);
   const omitControls = new Set(policy.omitControls);
   const cleanControls = values => (values || []).filter(value => typeof value === "string" && value.trim() && !omitControls.has(value));
