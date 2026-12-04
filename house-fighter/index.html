@@ -19,6 +19,10 @@
   <meta name="twitter:description" content="Kind of like Street Fighter, but the fighters are houses. You’re 14 Maple. A Windows game." />
   <meta name="twitter:image" content="https://qualiacology.com/assets/og/house-fighter-og-v20261204.jpg" />
   <link rel="canonical" href="https://qualiacology.com/house-fighter/" />
+  <style>
+    .game-trailer { position: relative; overflow: hidden; margin: clamp(1.5rem, 3.2vw, 2.4rem) 0 0; border-radius: var(--radius); background: #000; }
+    .game-trailer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  </style>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#09090b" />
   <!-- site:head -->
@@ -98,6 +102,11 @@
         </div>
       </div>
     </div>
+    <section class="game-trailer" aria-label="Trailer">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="/house-fighter/trailer/trailer-poster-v20261204.webp">
+        <source src="/house-fighter/trailer/house-fighter-trailer-v20261204.mp4" type="video/mp4">
+      </video>
+    </section>
   </main>
   <!-- site:footer -->
   <footer class="site-footer" id="connect">
