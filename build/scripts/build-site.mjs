@@ -762,8 +762,9 @@ function dress({ file, current, game: slug }) {
   if (slug) {
     const game = games.find((item) => item.slug === slug);
     assert(game, `No game called ${slug} in site-data.json for ${file}`);
-    // The wide banner where the game has one, across the page; its card beside the words where it doesn't.
-    parts.shot = game.banner
+    // The wide banner where the game has one, across the page; its card beside the words where it doesn't,
+    // or where the banner was made from a 16:9 picture for the homepage only (pageShot: "card").
+    parts.shot = game.banner && game.pageShot !== "card"
       ? bannerPicture(game, { sizes: slotSizes.full, tallBelow: "47.99rem", eager: true })
       : catalogPicture(game, "games", { eager: true, sizes: slotSizes.beside });
   }
