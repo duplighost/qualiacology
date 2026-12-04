@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#111426">
 <title>GRAND RUIN — The Last Revel | Qualiacology</title>
 <link rel="stylesheet" href="./court.css">
-<meta name="description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore.">
+<meta name="description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Twelve weapon mutations stack across four realms and twenty-four waves and the endless encore.">
 <link rel="canonical" href="https://qualiacology.com/arcade-games/grand-ruin/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta property="og:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
-<meta property="og:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Twelve weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta property="og:url" content="https://qualiacology.com/arcade-games/grand-ruin/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/grand-ruin-og-v20261204.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Scarlet swings a red iron weight on a gold chain through a gilded standard as a plumed knight recoils in a sunlit marble palace court.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GRAND RUIN — The Last Revel | Qualiacology">
-<meta name="twitter:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Eleven weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-revel.jpg"></head>
+<meta name="twitter:description" content="Jump the volley, catch a shot on the chain weight, and release an aerial lash. Twelve weapon mutations stack across four realms and twenty-four waves and the endless encore."><meta name="twitter:image" content="https://qualiacology.com/assets/og/grand-ruin-og-v20261204.jpg"><meta name="twitter:image:alt" content="Scarlet swings a red iron weight on a gold chain through a gilded standard as a plumed knight recoils in a sunlit marble palace court."></head>
 <body>
 <main id="stage" aria-label="Grand Ruin, a three dimensional chain combat game">
  <canvas id="game" tabindex="0" aria-label="WASD moves. Mouse steers the weight. Space jumps. Shift dashes. Hold right click to wind; release to lash. Strike incoming shots to return them."></canvas>
@@ -43,7 +43,7 @@
   <button id="pause-button" aria-label="Pause and inspect weapon">Ⅱ</button>
  </div>
  <div class="xp-dock"><span id="level-label">LV. 1</span><div id="xp-track" role="progressbar" aria-label="Experience toward next weapon mutation" aria-valuemin="0" aria-valuenow="0" aria-valuemax="18"><i id="xp-fill"></i></div></div>
- <div id="boss-hud" class="hidden"><div><span id="boss-name"></span><span id="boss-seals" role="img"><i></i><i></i><i></i></span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
+ <div id="boss-hud" class="hidden"><div><span id="boss-name"></span><span class="boss-defense"><span id="boss-status"></span><span id="boss-seals" role="img"><i></i><i></i><i></i></span></span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
  <div id="notice" role="status"></div>
  <div id="level-toast" role="status"><small id="level-toast-overline"></small><strong id="level-toast-name"></strong></div>
  <div id="lash-indicator"><span id="lash-label">WINDING</span><div><i id="lash-fill"></i></div></div>
@@ -56,10 +56,17 @@
  <button id="touch-dash" aria-label="Dash">DASH</button>
  <button id="touch-recall" aria-label="Hold to wind the weapon and release to lash"><span>WIND</span><small>RELEASE</small></button>
 </div>
+<section id="fitting-offer" class="hidden" role="dialog" aria-modal="true" aria-labelledby="fitting-title">
+ <div class="fitting-case">
+  <header><span id="fitting-level"></span><h2 id="fitting-title">Choose a fitting.</h2></header>
+  <div id="fitting-cards"></div>
+ </div>
+</section>
 <section id="pause" class="modal hidden" aria-label="Paused">
  <div class="pause-layout">
   <div class="modal-inner pause-actions"><p class="eyebrow">THE COURT CAN WAIT</p><h2>A breath.</h2><button id="resume" class="primary">RETURN TO THE REVEL</button><button id="pause-settings" class="secondary">SETTINGS</button><button id="quit" class="quiet">BACK TO TITLE</button></div>
-  <div class="weapon-ledger"><p class="eyebrow">YOUR WEAPON</p><h3>Everything stays.</h3><p id="mutation-empty">Collect the fragments left by enemies. Each level adds a random weapon mutation.</p><div id="mutation-list"></div></div>
+  <div id="inspect-weight" tabindex="0" aria-label="Rotate the equipped chain weight with the mouse or arrow keys"></div>
+  <div class="weapon-ledger"><p class="eyebrow">YOUR WEAPON</p><h3>Fittings</h3><p id="mutation-empty">Collect fragments. At each level, choose one of three fittings.</p><div id="mutation-list"></div></div>
  </div>
 </section>
 <section id="result" class="modal hidden" aria-label="Run results"><div class="modal-inner"><p class="eyebrow" id="result-overline"></p><h2 id="result-title"></h2><p id="result-copy" class="result-copy"></p><div id="result-stats"></div><button id="retry" class="primary"></button><button id="result-menu" class="quiet">BACK TO TITLE</button></div></section>
@@ -69,7 +76,7 @@
   <div><span>01</span><h3>Make the swing.</h3><p>Move the mouse around Scarlet. The weight follows with physical momentum. Bring it close for tight strikes; sweep wide for reach. No attack button is needed.</p></div>
   <div><span>02</span><h3>Move through danger.</h3><p>WASD moves independently. Space jumps over low sweeps and shots. Shift dashes. Watch enemy bodies, muzzle flashes and the gaps in their volleys.</p></div>
   <div><span>03</span><h3>Return everything.</h3><p>Hold the right mouse button or E to wind. Jump and release for a descending lash. Catch a shot in midair to light a pearl on the chain. Land a wound aerial lash to spend it.</p></div>
-  <div><span>04</span><h3>Let it change.</h3><p>XP fragments fly to you. Every level grants a random mutation automatically. Blades, fire, lightning, ice, satellites, shards, gravity, echoes and split returns combine. Inspect your build in Pause.</p></div>
+  <div><span>04</span><h3>Let it change.</h3><p>XP fragments fly to you. Each level stops the fight. Choose one of three fittings and the fight resumes. Pick a fitting again to raise its rank. Inspect your build in Pause.</p></div>
  </div>
  <p class="subtle">Touch: left thumb moves, right thumb steers. WIND holds the weight; release lashes.<br>Controller: left stick moves, right stick steers, A jumps, B or RB dashes, LT winds and releases.</p>
  <button id="guide-close" class="primary">I HAVE THE WEIGHT</button></div>
@@ -104,8 +111,17 @@ CC0-1.0. Reused from the user's existing TENSION and BREAKWATER SKY asset packag
 - Floor Tiles 09: https://polyhaven.com/a/floor_tiles_09
 - Marble Cliff 06: https://polyhaven.com/a/marble_cliff_06
 - Qwantani Sunset Puresky: https://polyhaven.com/a/qwantani_sunset_puresky
+- The palace grove uses a reduced Island Tree 03 mesh and its bark and leaf maps from Alex's Verdigris collection. [Island Tree 03](https://polyhaven.com/a/island_tree_03)
+- The grove floor uses Forest Leaves 02 from Alex's OLLY OLLY material collection. [Forest Leaves 02](https://polyhaven.com/a/forest_leaves_02)
+- Surface soil under the grove comes from [Brown Mud Leaves 01](https://polyhaven.com/a/brown_mud_leaves_01). Individual curled leaves use textures cut from [Scattered Leaves 007](https://ambientcg.com/a/ScatteredLeaves007), CC0 by Lennart Demes, ambientCG.
 
 License: https://polyhaven.com/license
+
+The machinery uses a packed surface map adapted from two CC0 textures in Alex's OLLY OLLY collection. [Metal 046 B](https://ambientcg.com/a/Metal046B) and [Concrete 035](https://ambientcg.com/a/Concrete035) are by Lennart Demes, ambientCG.
+
+## Oxblood Hound
+
+The Oxblood Hound uses the wolf from Quaternius' *Ultimate Animated Animals* under CC0. The rig and animation come from that collection. The model and vertex-colored coat were adapted in Alex's THAW and STORMGLASS projects. GRAND RUIN adds the hunting livery, brindle finish and combat animation timing. [Quaternius](https://quaternius.com/packs/ultimateanimatedanimals.html)
 
 ## Fonts
 
@@ -129,7 +145,7 @@ Suno generated two recordings for GRAND RUIN in Max Mode. The first plays during
 
 ## Palace artwork
 
-The red eclipse medallion in `assets/revel-eclipse.webp` and the three court portraits in `assets/sovereign-glass.webp` were generated for this edition with OpenAI image generation. The glass, enamel finish, stonework, metal frames and lighting are assembled in the renderer. The source also preserves the OpenAI-generated `assets/celestial-medallion.webp` from the earlier Undertow edition.
+The red eclipse medallion in `assets/revel-eclipse.webp` and the three court portraits in `assets/sovereign-glass.webp` were generated for this edition with OpenAI image generation. OpenAI image generation also supplied the four pavements, distant realm panoramas, Thale cloud bands, a cloud bank, plum spray, impact fracture and bronze processional relief. Scarlet, the enemies and the interactive foreground are animated 3D geometry. The source also preserves the OpenAI-generated `assets/celestial-medallion.webp` from the earlier Undertow edition.
 
 
 The MIT License

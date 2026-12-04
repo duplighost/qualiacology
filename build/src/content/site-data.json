@@ -185,6 +185,21 @@
       "actionLabel": "Go outside"
     },
     {
+      "slug": "grand-ruin",
+      "title": "GRAND RUIN",
+      "descriptor": "Ball-and-chain arena combat",
+      "group": "action",
+      "featured": false,
+      "playPath": "/arcade-games/grand-ruin/",
+      "image": "/assets/games/grand-ruin-card-v20261204.jpg",
+      "alt": "Scarlet swings a red iron weight on a gold chain through a gilded standard as a plumed knight recoils in a sunlit marble palace court.",
+      "summary": "Scarlet has a ball and chain. Swing it through a crowd, send a shot back, or jump and bring the weight down. The ring travels through four realms. Each level pauses the fight. Pick one of three fittings to add to the weapon.",
+      "metaDescription": "Grand Ruin is a browser action game. Swing Scarlet’s ball and chain through twenty-four waves and four bosses, and change the weapon as you go.",
+      "controls": "WASD or arrows to move · mouse to swing · Space to jump · Shift to dash · hold right click or E to wind, release to lash · Esc to pause",
+      "actionLabel": "Play",
+      "duration": "Twenty-four waves, then an endless encore"
+    },
+    {
       "slug": "aurelia",
       "title": "AURELIA",
       "descriptor": "Over the sea, under it and above the clouds",

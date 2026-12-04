@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { routeForGame } from "./arcade-catalog.mjs";
 import { createStaticServer } from "./static-server.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,7 +17,7 @@ const routes = [
   "/games/",
   "/arcade/",
   "/music/",
-  ...data.games.map((game) => `/${game.slug}/`),
+  ...data.games.map(routeForGame),
   ...data.albums.map((album) => `/music/${album.slug}/`),
   "/fetch/ending/",
   "/spooky/",
