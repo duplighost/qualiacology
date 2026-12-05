@@ -15449,15 +15449,15 @@
         "gamepad"
       ],
       "controls": [
-        "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps and Shift dashes.",
-        "Hold and release the right mouse button or E to lash. Click one of three skills at each level. Escape or P pauses and shows the weapon.",
+        "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps. Tap Space again in the air to flip. Shift dashes.",
+        "Hold right mouse or E to wind. Release on the gold flash during a flip to slam the floor. Click one of three skills at each level. Escape or P pauses.",
         "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
       ],
       "kind": "game",
       "firstDate": "2026-11-28T11:09:07.415851+00:00",
-      "lastDate": "2026-12-04T23:19:04Z",
+      "lastDate": "2026-12-05T02:38:49Z",
       "featured": false,
-      "preferredId": "website-grand-ruin-broken-court-20261204",
+      "preferredId": "website-grand-ruin-duelist-slam-20261204",
       "versions": [
         {
           "id": "website-grand-ruin-20261130",
@@ -15659,6 +15659,32 @@
             "filename": "GRAND_RUIN.html",
             "size_bytes": 39719257,
             "sha256": "ca77e54ea72570bf5524c4ef0479b76b48e6cd5bd51cc4859328779f0dd4439c"
+          }
+        },
+        {
+          "id": "website-grand-ruin-duelist-slam-20261204",
+          "title": "GRAND RUIN — The Last Revel",
+          "label": "7.1.0",
+          "date": "2026-12-05T02:38:49Z",
+          "url": "https://qualiacology.com/arcade-games/grand-ruin/",
+          "status": "input-checked",
+          "controls": [
+            "Move with WASD or the arrow keys. Steer the weight with the mouse. Space jumps. Tap Space again in the air to flip. Shift dashes.",
+            "Hold right mouse or E to wind. Release on the gold flash during a flip to slam the floor. Click one of three skills at each level. Escape or P pauses.",
+            "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
+          ],
+          "bytes": 46646962,
+          "runtimeFileCount": 39,
+          "sizeBasis": "runtime-folder",
+          "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
+          "originalEntrySha256": "632f34ea5a0bdfba8c8909888e81c25e14c3d5ddb599313fbac3350ba619787a",
+          "entrySha256": "9a44854086a00e58b7561d9ffc7ae2763863a8c1ee309f48a52b3276fb703ade",
+          "qaNote": "Played the duelist’s front flip and timed slam with desktop controls. Checked elevated impacts, armor, all three banner stairways and saved skill choices.",
+          "provenance": {
+            "type": "edited-source-release",
+            "filename": "GRAND_RUIN.html",
+            "size_bytes": 61482139,
+            "sha256": "632f34ea5a0bdfba8c8909888e81c25e14c3d5ddb599313fbac3350ba619787a"
           }
         }
       ],
