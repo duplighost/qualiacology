@@ -237,6 +237,9 @@
 /bring-an-umbrella/trailer/*
   Cache-Control: public, max-age=31536000, immutable
 
+/deep-house/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fetch/ending/media/*
   Cache-Control: public, max-age=86400
 
