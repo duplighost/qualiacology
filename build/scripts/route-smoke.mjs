@@ -30,6 +30,10 @@ const routes = [
 // from the shelf — asserted 404 so a stray file or redirect cannot quietly
 // bring one back.
 const retiredRoutes = [
+  // IN EVERY DIRECTION and NO SHORE, folded into WHERE TREES MEET SEAS and taken off 2026-12-04 (live, _redirects
+  // sends their addresses there; here, with the folders gone, they must stay gone)
+  "/in-every-direction/",
+  "/no-shore/",
   "/waitup/",
   "/waitup/index.html",
   "/waitup.html",

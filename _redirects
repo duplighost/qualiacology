@@ -116,10 +116,19 @@
 /highwire  /strung/  302
 /wire  /strung/  302
 
-# --- IN EVERY DIRECTION ---
-/in-every-direction.html  /in-every-direction/  301!
-/forest  /in-every-direction/  302
-/leaves  /in-every-direction/  302
+# --- IN EVERY DIRECTION and NO SHORE: folded into WHERE TREES MEET SEAS and taken off the site on 4 Dec 2026 (Alex:
+# "we don't actually need either of the old games on the website anymore actually. this new game combines them and
+# adds more"). Their addresses and short links lead there. ---
+/in-every-direction  /where-trees-meet-seas/  301!
+/in-every-direction/*  /where-trees-meet-seas/  301!
+/in-every-direction.html  /where-trees-meet-seas/  301!
+/forest  /where-trees-meet-seas/  302
+/leaves  /where-trees-meet-seas/  302
+/no-shore  /where-trees-meet-seas/  301!
+/no-shore/*  /where-trees-meet-seas/  301!
+/no-shore.html  /where-trees-meet-seas/  301!
+/noshore  /where-trees-meet-seas/  302
+/dive  /where-trees-meet-seas/  302
 
 # --- SIDECHAIN (LAST CHORUS until 27 Oct 2026: its old address and its app's download still land) ---
 /sidechain.html  /sidechain/  301!
@@ -192,11 +201,9 @@
 /blackice  /the-wake/  302
 /reservoir  /the-wake/  302
 
-/noshore  /no-shore/  302
 /where-trees-meet-seas.html  /where-trees-meet-seas/  301!
 /seas  /where-trees-meet-seas/  302
 /wtms  /where-trees-meet-seas/  302
-/dive  /no-shore/  302
 
 # MURDERPOP
 /murderpop.html  /murderpop/  301!

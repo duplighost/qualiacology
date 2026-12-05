@@ -309,20 +309,6 @@
       "duration": "Eleven songs, about forty minutes"
     },
     {
-      "slug": "no-shore",
-      "title": "NO SHORE",
-      "descriptor": "Underwater, endlessly in every direction",
-      "group": "worlds",
-      "featured": false,
-      "image": "/assets/games/no-shore-card-v20261106.jpg",
-      "alt": "A sunlit coral reef in clear blue water: tiered table corals, branching corals and sea fans on white sand, a manta ray passing overhead.",
-      "summary": "An underwater exploration game that goes on endlessly in every direction. Get lost there forever and keep discovering new handcrafted places. Deep water gradually turns into different biomes, each with its own animals and plants. Keyboard and mouse.",
-      "metaDescription": "NO SHORE is an underwater exploration game in the browser that goes on endlessly in every direction. Get lost there forever and keep discovering new handcrafted places, as deep water gradually turns into different biomes with their own animals and plants. Keyboard and mouse.",
-      "controls": "Desktop only · mouse looks · WASD swims · Space up · C down · Shift kicks hard · T or right click torch · F full screen · M mutes · Esc pauses",
-      "actionLabel": "Dive in",
-      "duration": "As long as you like"
-    },
-    {
       "slug": "black-lacquer",
       "title": "BLACK LACQUER",
       "descriptor": "3D action game",
@@ -403,20 +389,6 @@
       "summary": "IN EVERY DIRECTION and NO SHORE, combined into one game. First person. An autumn forest on an island, with crunching leaves, piles of leaves and falling leaves, and so many special places that it’s impossible to find them all. Walk north and it slowly turns to winter, west into spring, south into summer. There are roads and a car, a radio, and a map. Toward the edges there are beaches where it meets the ocean. Walk into the water and dive, and you are under the sea: get lost there forever and keep discovering new handcrafted places. Every coast has its own sea. There is a boat at the jetties. Hunt and fish on the land; catch what lives in the sea with a net or a speargun. No HUD. Keyboard and mouse.",
       "metaDescription": "WHERE TREES MEET SEAS is IN EVERY DIRECTION and NO SHORE, combined into one game. A first-person walk and drive over an island of autumn forest, with crunching leaves, piles of leaves and falling leaves. Walk north and it turns to winter, west to spring, south to summer, with beaches toward the edges where it meets the ocean. Walk into the water and dive, and you are under the sea: get lost there forever and keep discovering new handcrafted places. Keyboard and mouse.",
       "controls": "Desktop only · mouse looks · WASD or arrows walk · Shift hurries · Space jumps · hold C crouches · C while running slides · E takes, keeps a fish, gets in · H calls the car · 1 fishing rod: hold click, let go to cast, pull the mouse back to hook, hold click to reel in · 2 rifle: hold right click to look, click fires · 3 heat goggles · 4 map: the mouse moves the ring, click marks a road, and the car drives you there · in the car: WASD drive · Space handbrake · Shift nitro · in the air, WASD flip it · V the view · L lamps · H horn · R back on the road · the mouse wheel tunes the radio · click the radio, the horn, the map · in the water, hold C to go under · under the water: WASD swims where you look · Space up · C down · Shift kicks hard · 1 light · 2 net · 3 speargun · click uses it · T the head torch · swim up to come up · the boat: E aboard and ashore · W and S throttle · A and D steer · Shift opens it up · V the view · C over the side · Esc pause · M mute · F full screen · drop your own music on the game for the car radio",
-      "actionLabel": "Walk in",
-      "duration": "As long as you like"
-    },
-    {
-      "slug": "in-every-direction",
-      "title": "IN EVERY DIRECTION",
-      "descriptor": "Walk or drive through all four seasons",
-      "group": "worlds",
-      "featured": false,
-      "image": "/assets/games/in-every-direction-card-seasons-v20261018.jpg",
-      "alt": "A still pond in an autumn wood, red maples and dark spruces round it and reflected in it, cattails along its near edge, two pale trunks close by on the right",
-      "summary": "First person. An autumn forest on an island, with crunching leaves, piles of leaves and falling leaves. A swing in a huge old tree, a cabin with smoke coming out of the chimney, a bench someone put where the view is, and so many more that it’s impossible to find them all. Walk north and it slowly turns to winter, west into spring, south into summer. It doesn’t go on land forever: there are beaches toward the edges, where it meets an endless ocean. There are roads and a car, jumps where you can flip the car in the air and land it, a radio that has some nice music and also lets you use your own, and a map: mark a spot on a road and the car drives you there as you just watch. The sun rises in the east and sets in the west, and at night the sky is filled with stars and different animals come out. You can hunt animals with a rifle and catch fish with a fishing rod. No HUD. Keyboard and mouse, or two thumbs on a phone.",
-      "metaDescription": "IN EVERY DIRECTION is a first-person walk and drive over an island of autumn forest. Crunching leaves, piles of leaves, falling leaves, and special places all through it, so many it’s impossible to find them all. Walk north and it turns to winter, west to spring, south to summer, with beaches toward the edges where it meets an endless ocean. Roads, a car with a radio, and jumps where you can flip it in the air and land it. The sun rises and sets, and at night the sky is filled with stars and different animals come out. You can hunt animals with a rifle and catch fish with a fishing rod. Keyboard and mouse, or two thumbs on a phone.",
-      "controls": "mouse looks · WASD or arrows walk · Shift hurries · hold C crouches · C while running slides · Space jumps · 1 fishing rod · 2 rifle · 3 heat goggles · 4 map · wheel switches · right click aims · E picks up · E at the car gets in and out · in the car: WASD or arrows drive · Space handbrake · Shift nitro · V changes the view · L lamps · H horn · R back on the road · wheel turns the radio · in the air, press a key again to flip or roll · the map: hold right click to raise it, left click marks a road and the car drives you there · Esc pause · M mute · F full screen · phone, upright or sideways: left thumb walks, all the way out hurries, tap it to crouch · right thumb looks, tap it to jump · the rod, rifle and goggles are on the right edge · hold the right thumb to cast or aim, let go to cast or fire",
       "actionLabel": "Walk in",
       "duration": "As long as you like"
     },
