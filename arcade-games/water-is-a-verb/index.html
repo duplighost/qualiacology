@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#06120f">
+  <title>WATER IS A VERB</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div id="backdrop-a" class="backdrop active"></div>
+  <div id="backdrop-b" class="backdrop"></div>
+  <canvas id="game" aria-label="WATER IS A VERB game canvas"></canvas>
+
+  <section id="hud" class="hud" hidden aria-label="Game status">
+    <div class="hud-cluster objective-hud">
+      <p class="hud-kicker" id="catchment-progress">Catchment 1 / 3</p>
+      <h2 id="chapter-name">RED CANOPY</h2>
+      <p id="chapter-subtitle">Leave a line the rain can follow.</p>
+    </div>
+    <div class="hud-cluster score-hud" aria-label="Score">
+      <span id="score-value">0</span>
+      <strong id="grade-value">C</strong>
+    </div>
+    <div class="hud-cluster flow-hud">
+      <div class="flow-label"><span>FLOW</span><span id="flow-text">55%</span></div>
+      <div class="flow-track" role="meter" aria-label="Flow" aria-valuemin="0" aria-valuemax="100"><i id="flow-fill"></i></div>
+      <p id="continuity-state" data-state="alive">Water 0.0m behind</p>
+    </div>
+    <p id="tutorial-message" class="tutorial-message" aria-live="polite"></p>
+  </section>
+
+  <div id="touch-controls" class="touch-controls" hidden aria-label="Touch controls">
+    <div id="touch-stick" class="touch-stick" aria-label="Movement control"><i id="touch-knob"></i></div>
+    <div class="touch-actions">
+      <button id="touch-jump" class="touch-action" aria-label="Jump">Jump</button>
+      <button id="touch-surge" class="touch-action surge" aria-label="Surge">Surge</button>
+    </div>
+  </div>
+
+  <section id="pause-screen" class="screen overlay-screen" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="overlay-panel pause-panel">
+      <p class="eyebrow">The river is holding its breath</p>
+      <h2 id="pause-title">PAUSED</h2>
+      <div class="pause-layout">
+        <div class="pause-actions">
+          <button id="resume-button" class="primary">Resume</button>
+          <button id="restart-button">Restart Chapter</button>
+          <button id="return-title-button">Return to Title</button>
+        </div>
+        <div class="settings-grid" aria-label="Settings">
+          <label>Quality<select id="quality-select"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low</option></select></label>
+          <label class="check-label"><input id="reduced-motion" type="checkbox"> Reduce nonessential motion</label>
+          <label>Master volume<input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.78"></label>
+        </div>
+      </div>
+      <p class="controls-copy">Move: WASD / arrows / left stick &nbsp;·&nbsp; Jump & drift: Space / A &nbsp;·&nbsp; Surge: Shift / B</p>
+    </div>
+  </section>
+
+  <section id="stage-complete-screen" class="screen overlay-screen" hidden aria-label="Chapter complete">
+    <div class="overlay-panel chapter-panel">
+      <p class="eyebrow">A new tributary exists</p>
+      <h2 id="stage-complete-title">RED CANOPY became water</h2>
+      <div class="chapter-results"><div><small>SCORE</small><strong id="stage-complete-score">0</strong></div><div><small>LINE</small><strong id="stage-complete-grade">C</strong></div></div>
+      <button id="next-stage-button" class="primary">Continue the River</button>
+    </div>
+  </section>
+
+  <section id="ending-screen" class="screen ending-screen" hidden aria-label="Confluence ending">
+    <p class="eyebrow">CONFLUENCE</p>
+    <h2>The world grew<br>where you went.</h2>
+    <p>Your six paths have become one watershed.</p>
+    <div class="title-actions"><button id="ending-endless-button" class="primary">Enter Endless River</button><button id="ending-title-button">Return to Title</button></div>
+  </section>
+
+
+  <section id="render-status-screen" class="screen overlay-screen render-status-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="render-status-title">
+    <div class="overlay-panel render-status-panel">
+      <p class="eyebrow">The image lost its footing</p>
+      <h2 id="render-status-title">RENDERING INTERRUPTED</h2>
+      <p id="render-status-copy">The rendering surface was interrupted. Your river is still here.</p>
+      <button id="retry-renderer-button" class="primary">Retry Rendering</button>
+    </div>
+  </section>
+
+  <main id="title-screen" class="screen title-screen">
+    <p class="eyebrow">A river made from the way you move</p>
+    <h1>WATER<br><span>IS A VERB</span></h1>
+    <p class="tagline">Run the river before it exists.</p>
+    <div class="title-actions">
+      <button id="start-button" class="primary">Start New River</button>
+      <button id="continue-button" disabled>Continue</button>
+      <button id="endless-button" disabled>Endless — locked</button>
+    </div>
+    <p class="microcopy">WASD / arrows · Space · Shift · gamepad · touch</p>
+  </main>
+  <div id="boot-status" role="status" aria-live="polite">Ready</div>
+  <script src="src/assets/manifest.js"></script>
+  <script src="src/core/types.js"></script>
+  <script src="src/core/performance.js"></script>
+  <script src="src/sim/noise.js"></script>
+  <script src="src/sim/terrain.js"></script>
+  <script src="src/sim/player.js"></script>
+  <script src="src/sim/trail.js"></script>
+  <script src="src/sim/score.js"></script>
+  <script src="src/sim/catchments.js"></script>
+  <script src="src/sim/stages.js"></script>
+  <script src="src/sim/hazards.js"></script>
+  <script src="src/persistence/save.js"></script>
+  <script src="src/sim/game.js"></script>
+  <script src="src/input/input.js"></script>
+  <script src="src/render/cameraRig.js"></script>
+  <script src="src/render/world.js"></script>
+  <script src="src/render/trailView.js"></script>
+  <script src="src/render/memoryView.js"></script>
+  <script src="src/render/growth.js"></script>
+  <script src="src/render/playerView.js"></script>
+  <script src="src/render/atmosphere.js"></script>
+  <script src="src/render/post.js"></script>
+  <script src="src/render/renderer.js"></script>
+  <script src="src/audio/soundscape.js"></script>
+  <script src="src/ui/ui.js"></script>
+  <script src="src/ui/touch.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

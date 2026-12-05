@@ -1,0 +1,835 @@
+{
+  "description": "Deterministic input-only campaign verification; separate from human playtesting.",
+  "sources": {
+    "simulation": "a549fcb41627005d5fbe973aba0136b71ee53bf2027c5d05eb5acc1c1fab831a",
+    "levels": "a62f0b7f9b0e79c66d233dc284601425a23e52f0472ae97e566acc39fbe7eac8"
+  },
+  "routes": [
+    {
+      "level": "the-lip",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 139,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 139,
+          "to": 140,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 140,
+          "to": 142,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 142,
+          "to": 222,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 222,
+          "to": 223,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 223,
+          "to": 391,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 391,
+          "to": 466,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    },
+    {
+      "level": "underhand",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 180,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 180,
+          "to": 181,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": true
+          }
+        },
+        {
+          "from": 181,
+          "to": 192,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 192,
+          "to": 540,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 540,
+          "to": 541,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 541,
+          "to": 660,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 660,
+          "to": 1563,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    },
+    {
+      "level": "give",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 168,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 168,
+          "to": 169,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": true
+          }
+        },
+        {
+          "from": 169,
+          "to": 174,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 174,
+          "to": 186,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 186,
+          "to": 187,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 187,
+          "to": 354,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 354,
+          "to": 355,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": true
+          }
+        },
+        {
+          "from": 355,
+          "to": 462,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 462,
+          "to": 463,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 463,
+          "to": 630,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 630,
+          "to": 684,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    },
+    {
+      "level": "counterweight",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 150,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 150,
+          "to": 151,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 151,
+          "to": 238,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 238,
+          "to": 364,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 364,
+          "to": 970,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 970,
+          "to": 971,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 971,
+          "to": 1076,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1076,
+          "to": 1077,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 1077,
+          "to": 1153,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1153,
+          "to": 1261,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1261,
+          "to": 1636,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1636,
+          "to": 1637,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 1637,
+          "to": 1727,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1727,
+          "to": 1754,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    },
+    {
+      "level": "finishing-room",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 199,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 199,
+          "to": 350,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 350,
+          "to": 351,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 351,
+          "to": 533,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 533,
+          "to": 660,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 660,
+          "to": 661,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 661,
+          "to": 848,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 848,
+          "to": 871,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 871,
+          "to": 872,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 872,
+          "to": 1219,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    },
+    {
+      "level": "unfinished",
+      "completed": true,
+      "runs": [
+        {
+          "from": 0,
+          "to": 150,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 150,
+          "to": 151,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": true
+          }
+        },
+        {
+          "from": 151,
+          "to": 156,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 156,
+          "to": 168,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 168,
+          "to": 169,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 169,
+          "to": 282,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 282,
+          "to": 283,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": true
+          }
+        },
+        {
+          "from": 283,
+          "to": 426,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 426,
+          "to": 427,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 427,
+          "to": 612,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 612,
+          "to": 613,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": true
+          }
+        },
+        {
+          "from": 613,
+          "to": 618,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 618,
+          "to": 630,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 630,
+          "to": 631,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 631,
+          "to": 726,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 726,
+          "to": 727,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": true
+          }
+        },
+        {
+          "from": 727,
+          "to": 732,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 732,
+          "to": 840,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 840,
+          "to": 841,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 841,
+          "to": 1050,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1050,
+          "to": 1051,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": true
+          }
+        },
+        {
+          "from": 1051,
+          "to": 1056,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1056,
+          "to": 1068,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1068,
+          "to": 1069,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 1069,
+          "to": 1170,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1170,
+          "to": 1171,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": true
+          }
+        },
+        {
+          "from": 1171,
+          "to": 1308,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1308,
+          "to": 1309,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": true,
+            "release": false
+          }
+        },
+        {
+          "from": 1309,
+          "to": 1476,
+          "input": {
+            "axis": 1,
+            "grip": false,
+            "flip": false,
+            "release": false
+          }
+        },
+        {
+          "from": 1476,
+          "to": 1551,
+          "input": {
+            "axis": 1,
+            "grip": true,
+            "flip": false,
+            "release": false
+          }
+        }
+      ]
+    }
+  ]
+}

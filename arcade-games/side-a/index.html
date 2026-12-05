@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121a28">
+  <meta name="description" content="Ride the record. A tactile, one-thumb vinyl action game with twelve original sides and music shaped by your movement.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./game.css">
+  <title>SIDE A — Ride the record</title>
+</head>
+<body>
+  <div class="desktop-word" aria-hidden="true"><span>SIDE</span><span>A.</span><small>EVERY RUN IS A DIFFERENT RECORD.</small></div>
+  <main id="game-shell" aria-label="SIDE A game">
+    <canvas id="game-canvas" aria-label="The spinning record playfield. Drag left or right to steer. Release to hop." tabindex="0"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="loading"><span class="loading-record"></span><strong>Warming up the pressing.</strong></div>
+    <div id="hud" hidden>
+      <div class="hud-left"><span class="eyebrow" id="hud-album"></span><strong id="hud-title"></strong><div class="progress-line"><span id="progress-fill"></span></div></div>
+      <div class="hud-actions"><button id="sound-button" class="icon-button" aria-label="Mute sound" title="Sound"></button><button id="pause-button" class="icon-button" aria-label="Pause game" title="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+    </div>
+    <div id="game-status" hidden><div id="integrity" aria-label="Three contacts remaining"></div><span id="status-word">FIND THE LINE</span><span id="score">0</span></div>
+    <div id="run-label" hidden></div>
+    <div id="hint" hidden><span class="hint-symbol" aria-hidden="true">↔</span><span id="hint-text"></span></div>
+    <div id="touch-indicator" aria-hidden="true"><span></span></div>
+    <div id="brake-label" hidden>SOFT BRAKE</div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <section id="menu" class="screen menu-screen" aria-label="Main menu">
+      <div class="menu-top"><span class="eyebrow">AN INTERACTIVE PRESSING</span><span class="edition">VOL. 01 / XII SIDES</span></div>
+      <div class="hero-title"><h1>SIDE A<span>.</span></h1><p>Ride the record.</p></div>
+      <div class="menu-bottom"><div class="next-track"><span class="eyebrow" id="next-album">WARM PRESS</span><span id="next-title">01 / FIRST CONTACT</span></div><button class="primary" id="play-button">Drop the needle <span class="play-triangle" aria-hidden="true"></span></button><p class="one-line">Follow the line. Lift to hop. Bring in the melody.</p><div class="menu-links"><button id="tracks-button" class="text-button">The records</button><button id="watch-button" class="text-button">Watch a run</button><button id="settings-button" class="text-button">Settings</button></div><div class="menu-footer"><span>ONE THUMB. FULL VOLUME.</span><span id="completion-count">0 / 12 CUT</span></div></div>
+    </section>
+    <section id="tracks-screen" class="screen panel-screen" hidden aria-label="Choose a record"><div class="panel-header"><div><span class="eyebrow">THE COLLECTION</span><h2>Twelve sides.<br>Your own sound.</h2></div><button class="icon-button" data-close="tracks" aria-label="Close records">×</button></div><div id="track-list"></div><button id="endless-button" class="endless-button"><span class="eyebrow">AFTERHOURS</span><strong>Keep the record turning.</strong><span>Endless play · new pressing every run</span></button></section>
+    <section id="settings-screen" class="screen panel-screen" hidden aria-label="Settings"><div class="panel-header"><div><span class="eyebrow">MAKE IT YOURS</span><h2>The setup.</h2></div><button class="icon-button" data-close="settings" aria-label="Close settings">×</button></div><div class="settings-list"><label class="setting"><span><strong>Sound</strong><small>The groove changes the arrangement.</small></span><input type="checkbox" id="setting-sound" role="switch"></label><label class="setting"><span><strong>Gentler pace</strong><small>More time. Same records. Same unlocks.</small></span><input type="checkbox" id="setting-assist" role="switch"></label><label class="setting"><span><strong>Calmer motion</strong><small>Keep the ride, soften the camera response.</small></span><input type="checkbox" id="setting-motion" role="switch"></label><label class="setting"><span><strong>Best-run ghost</strong><small>See your previous line beside this one.</small></span><input type="checkbox" id="setting-ghost" role="switch"></label><label class="setting quality"><span><strong>Picture quality</strong><small>Lower it for a lighter touch on your phone.</small></span><select id="setting-quality"><option value="auto">Balanced</option><option value="high">High</option><option value="low">Light</option></select></label></div><div class="how-to"><h3>A little technique.</h3><p>Touch anywhere on the record. Drag sideways to carve between grooves. Lift your finger to hop. Retouch anywhere to keep steering.</p><p>Follow the fine etched line to bring in the lead melody. Stay with it and the arrangement opens up. The broken sections mark a hop; lift as the break reaches the pickup.</p><p>Pull down gently to slow the record and bend its pitch. Let go to hop at full speed.</p><div class="hazard-key"><span><i class="key-ridge"></i>Low seams: hop</span><span><i class="key-block"></i>Tall stacks: steer</span><span><i class="key-gap"></i>Dark cuts: hop</span><span><i class="key-arch"></i>Bridges: stay low</span></div><p class="keyboard-help">Keyboard: A/D or ←/→ steer · Space hop · S/↓ brake · P pause</p><p class="install-help">On your phone, use your browser’s “Add to Home screen” for a full-screen shortcut. The game can work offline after it has loaded once.</p><div class="download-links"><a class="text-button" href="./SIDE-A.html" download>Download playable edition</a></div></div></section>
+    <section id="pause-screen" class="screen modal-screen" hidden aria-label="Game paused"><div class="modal-card"><span class="eyebrow">NEEDLE UP</span><h2>Take a breath.</h2><p id="pause-copy">Your place is right here.</p><button id="resume-button" class="primary">Keep playing <span class="play-triangle" aria-hidden="true"></span></button><button id="restart-button" class="secondary">Start this side again</button><button id="pause-settings" class="text-button">Settings</button><button id="home-button" class="text-button">Back to the records</button></div></section>
+    <section id="result-screen" class="screen modal-screen" hidden aria-label="Run result"><div class="modal-card result-card"><span class="eyebrow" id="result-eyebrow"></span><h2 id="result-title"></h2><p id="result-copy"></p><div class="result-score"><strong id="result-score"></strong><span>YOUR CUT</span></div><div id="medals" class="medals"></div><div id="line-result" class="line-result"></div><svg id="route-trace" viewBox="0 0 320 58" role="img" aria-label="A trace of the route you played"></svg><button id="next-button" class="primary"></button><button id="retry-button" class="secondary">Cut another take</button><div class="result-links"><button id="replay-button" class="text-button">Replay my cut</button><button id="result-home" class="text-button">The records</button></div><button id="fail-assist" class="text-button" hidden>Try a gentler pace</button></div></section>
+    <section id="ending-screen" class="screen modal-screen" hidden aria-label="Campaign complete"><div class="modal-card ending-card"><span class="eyebrow">ALL TWELVE SIDES. ONE YOURS.</span><h2>Nothing plays<br>quite like you.</h2><p>You reached the runout. Every change of line, every small leap, every imperfect catch became part of this pressing.</p><div class="ending-record" aria-hidden="true"><span>SIDE A<br><small>YOUR PRESSING</small></span></div><p>The collection is yours to play again.<br>The night can keep going.</p><button id="ending-endless" class="primary">Play Afterhours <span class="play-triangle" aria-hidden="true"></span></button><button id="ending-home" class="text-button">Back to the collection</button><small class="credits">SIDE A · ORIGINAL PRESSING<br>Play it your way.</small></div></section>
+    <div id="qa-clock-label" hidden></div>
+    <div id="diagnostics" hidden></div>
+    <div id="fatal-error" hidden><h2>The record needs a restart.</h2><p id="error-copy"></p><button onclick="location.reload()" class="primary">Reload the game</button></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>body{max-width:1000px;margin:45px auto;background:#14232b;color:#eee;font:15px/1.6 system-ui;padding:25px}pre{white-space:pre-wrap;word-wrap:break-word}a{color:#e9b77b}</style><a href="index.html">All credits</a><pre># First-person equipment art — sources and license
+
+The first-person weapon and arm models are **Creative Commons Attribution 4.0 International** art, integrated with original Cold Meridian animation and presentation code. These are art assets from their named creators, not assets extracted from Call of Duty.
+
+License: <a href="https://crea">https://crea</a>tivecommons.org/licenses/by/4.0/
+
+The supplied source identifies the model redistribution at https://github.com/cktang88/3d-fps/tree/main/public/assets/models/fp and https://github.com/cktang88/3d-fps/tree/main/public/assets/models/weapons. That repository&#x27;s attribution identifies the shipped first-person rigs and optics as CC BY 4.0 adaptations. No runtime source code from that repository was copied. The creator and source links below are preserved; listing metadata is not bundled in this source archive.
+
+| Art | Creator | Original source | Included file |
+|---|---|---|---|
+| M4A1 | Firewarden3D (Firewarden) | <a href="https://ske">https://ske</a>tchfab.com/3d-models/m4a1-40d8ef818c7549a896371cbb1f64fec6 | `src/assets/weapons/m4a1.glb` |
+| Fps arms | DJMaesen (bumstrum) | <a href="https://ske">https://ske</a>tchfab.com/3d-models/fps-arms-9452ce4cddde4110a4fd73e555a8e412 | Both weapon GLBs and `arms_basecolor.webp`, `arms_normal.webp` |
+| FPS AK-74m animations, arm rig and grip template | Cransh (ccransh) | <a href="https://ske">https://ske</a>tchfab.com/3d-models/fps-ak-74m-animations-94be8385c402474cacd39bc096c6ca14 | Rig adaptation in `m4a1.glb` |
+| FPS Arms remington (shotgun) | Cransh (ccransh), arms by DJMaesen, Remington 870 by tris09 | <a href="https://ske">https://ske</a>tchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881 | `src/assets/weapons/shotgun.glb` |
+| Generic Red Dot Scope / Rifle Attachment Lowpoly | valterjherson1 | <a href="https://ske">https://ske</a>tchfab.com/3d-models/generic-red-dot-scope-rifle-attachment-lowpoly-8bf2794c30d04fa0aed1e3df92cd8a9e | Micro optic in `src/assets/weapons/optics.glb` |
+| EoTech EXPS3-0 Holographic Weapon Sight Lowpoly | valterjherson1 | <a href="https://ske">https://ske</a>tchfab.com/3d-models/eotech-exps3-0-holographic-weapon-sight-lowpoly-45e4fcdfb1b34756ab9e866564a12f66 | Holographic optic in `src/assets/weapons/optics.glb` |
+| Advanced Combat Optical Gunsight / Game Ready | Argentavisss | <a href="https://ske">https://ske</a>tchfab.com/3d-models/advanced-combat-optical-gunsight-game-ready-4675fc83ccc54c018d4d03ee1709e8f5 | Unused but present in bundled `optics.glb` |
+| Nightforce ATACR 4-20x50 F1 Riflescope | ense7en | <a href="https://ske">https://ske</a>tchfab.com/3d-models/nightforce-atacr-4-20x50-f1-riflescope-2ae2ddbc7ee049e3afcc3117f4ce6aa5 | Unused but present in bundled `optics.glb` |
+
+## Adaptations
+
+The redistributed model assets were adapted by cktang88: arms posed and skinned to each weapon, geometry normalized/rescaled, ambient occlusion baked, textures encoded as WebP, mesh data compressed with Meshopt, and optic markings removed/housings smoothed. Cold Meridian adds scene integration, independent viewmodel projection, sight mounting and collimated reticles, material tuning, muzzle and casing effects, original recoil/sway/reload/equip motion, and two-bone support-arm solving. The weapon names in the game remain fictional identifiers for gameplay.
+
+The mesh assets remain under CC BY 4.0. Credit these creators, link the license, and preserve this notice when redistributing the assets. The GLBs and their texture dependencies are bundled into the standalone HTML, so the game does not request them from external servers at runtime.
+
+Survival 5 additionally refits the carbine firing thumb&#x27;s outer skin at runtime,
+preserving the grip-facing contact patch, joints, weights and other skin. The
+original encoded GLB is retained. Released cartridges use original procedural
+casing geometry and world-space flight with their origin matched to the
+first-person ejection port&#x27;s screen position.
+
+## Decoder
+
+`three/addons/libs/meshopt_decoder.module.js` contains the Meshoptimizer decoder by Arseny Kapoulkine, MIT license. The decoder is bundled for offline operation. Full license text is retained in `licenses/MESHOPTIMIZER-MIT.txt`.
+</pre>

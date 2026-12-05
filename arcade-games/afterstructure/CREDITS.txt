@@ -1,0 +1,33 @@
+AFTERSTRUCTURE — Credits and Asset Provenance
+
+Original game concept, world, systems, structure generation, movement integration,
+procedural city, UI, audiovisual direction, WebAudio score, rendering, campaign,
+playtest tooling, and production integration created for Alex.
+
+CHARACTER FOUNDATION
+The high-detail adult heroine is derived from an original MakeHuman / MPFB
+character foundation and associated CC0 core assets. The character was adapted,
+rigged, textured, and integrated for this project. See:
+  licenses/MakeHuman-core-assets-CC0.txt
+
+HAIR
+Ashley May Hair by Elvaerwyn, used under Creative Commons Attribution and modified
+for the heroine rig and runtime secondary motion. Full attribution and license:
+  licenses/heroine-hair-Elvaerwyn-CC-BY.txt
+
+LOCOMOTION SOURCE
+Universal Animation Library Standard by Quaternius, also crediting animator
+Gonzalo Furnier, released under CC0 1.0. The source motions were retargeted,
+sampled, and procedurally blended into the heroine rig. See:
+  licenses/quaternius-animation-CC0.txt
+
+RUNTIME
+Three.js, distributed under the MIT License. See:
+  licenses/Three-MIT.txt
+
+All districts, crawler machinery, distant convoy elements, mineral structures,
+citizens, enemies, materials, sky, dust, score, sound effects, UI, and gameplay
+systems are generated or authored specifically for AFTERSTRUCTURE.
+
+No commercial-game character, level, music, sound, animation, or model was copied
+or extracted for this project.

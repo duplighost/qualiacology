@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "metadata": {
     "title": "Alex’s Complete Arcade",
-    "asOf": "2026-11-30",
+    "asOf": "2026-12-05",
     "recentSince": "2026-11-08",
     "recentUntil": "2026-12-01T04:59:59Z",
     "dateBasis": "Dates reflect saved files, installed builds, source records, or live Site updates; original creation dates are not always known.",
     "counts": {
-      "families": 850,
-      "versions": 1825,
+      "families": 915,
+      "versions": 1895,
       "baselineSourceRecords": 1716,
       "baselineSourceFamilies": 766,
       "baselineBrowserFamiliesInventoried": 755,
@@ -19,24 +19,24 @@
       "excludedNonGameFamilies": 2,
       "newFamilies": 89,
       "exactDuplicateRecordsCollapsed": 0,
-      "withImages": 850,
+      "withImages": 915,
       "recentFamilies": 133,
       "kinds": {
-        "collection": 1,
-        "experience": 34,
-        "game": 797,
-        "native": 18
+        "game": 852,
+        "native": 26,
+        "experience": 35,
+        "collection": 2
       },
       "versionStatuses": {
-        "broken": 3,
-        "download": 13,
         "environment-limited": 380,
-        "input-checked": 14,
+        "link-checked": 1226,
+        "untested": 48,
         "launch-checked": 180,
-        "launch-unverified": 8,
-        "link-checked": 1169,
         "unavailable": 10,
-        "untested": 48
+        "broken": 3,
+        "launch-unverified": 8,
+        "input-checked": 19,
+        "download": 21
       }
     }
   },
@@ -53040,19 +53040,26 @@
     },
     {
       "id": "velvet-glitter-slime",
-      "title": "Velvet / Glitter Slime",
-      "description": "",
+      "title": "Velvet Garden",
+      "description": "The original Velvet / Glitter Slime, with a touch-first three-dimensional garden to stretch, fold, and wander through.",
       "genres": [
-        "Interactive art"
+        "Sandbox",
+        "Interactive toy"
       ],
-      "controlKinds": [],
-      "controls": [],
+      "controlKinds": [
+        "touch",
+        "mouse",
+        "keyboard"
+      ],
+      "controls": [
+        "Drag to pull the slime. Hold a patch briefly, then pull upward to peel it. Two fingers stretch separate patches. Tap the recall icon or press R to gather the pieces."
+      ],
       "kind": "experience",
-      "imageUrl": "/assets/arcade/covers/62e51724679cd83dc8241f97.svg",
+      "imageUrl": "/assets/arcade/covers/velvet-glitter-slime-dec2026.webp",
       "firstDate": "2026-11-14T11:30:13.066970Z",
-      "lastDate": "2026-11-14T11:30:13.066970Z",
+      "lastDate": "2026-12-03T05:03:35.802142+00:00",
       "featured": false,
-      "preferredId": "library-velvet-glitter-slime-ba978a1a",
+      "preferredId": "public-20261205-velvet-glitter-slime",
       "versions": [
         {
           "id": "library-velvet-glitter-slime-ba978a1a",
@@ -53067,6 +53074,19 @@
           "downloadUrl": null,
           "qaNote": "The test browser could not create the graphics context this game needs. This is a browser limitation; playability needs a check on a supported device. Checked on the recovered source before publication.",
           "checkedAt": "2026-11-22T07:20:37.149Z"
+        },
+        {
+          "id": "public-20261205-velvet-glitter-slime",
+          "title": "Velvet Garden",
+          "label": "Public release",
+          "date": "2026-12-03T05:03:35.802142+00:00",
+          "url": "https://qualiacology.com/arcade-games/velvet-glitter-slime/",
+          "status": "link-checked",
+          "controls": [
+            "Drag to pull the slime. Hold a patch briefly, then pull upward to peel it. Two fingers stretch separate patches. Tap the recall icon or press R to gather the pieces."
+          ],
+          "bytes": 8960361,
+          "originalRuntimeDocuments": true
         }
       ],
       "searchTerms": [
@@ -53074,7 +53094,7 @@
         "Velvet / Glitter Slime",
         "Interactive art"
       ],
-      "imageKind": "title",
+      "imageKind": "screenshot",
       "imageCaption": "Title artwork · gameplay screenshot not yet captured",
       "imageAlt": "Velvet / Glitter Slime — title artwork",
       "imageWidth": 800,
@@ -55303,6 +55323,2644 @@
       "imageWidth": 800,
       "imageHeight": 450,
       "imageSourceKind": "reviewed-current-capture"
+    },
+    {
+      "id": "false-sun",
+      "title": "FALSE SUN",
+      "description": "Move a captive sun to reshape shadows, open routes and fight through a connected world.",
+      "genres": [
+        "Action",
+        "Metroidvania"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD / arrows move",
+        "Mouse aims the sun",
+        "Hold left mouse to burn",
+        "Space cuts / dashes",
+        "E or right click pins / recalls the sun",
+        "M opens map",
+        "Gamepad and touch controls available"
+      ],
+      "kind": "game",
+      "firstDate": "2026-08-07T04:53:34.880546Z",
+      "lastDate": "2026-08-07T04:53:34.880546Z",
+      "preferredId": "public-20261205-false-sun",
+      "imageUrl": "/assets/arcade/covers/false-sun-dec2026.webp",
+      "imageKind": "art",
+      "versions": [
+        {
+          "id": "public-20261205-false-sun",
+          "title": "FALSE SUN",
+          "label": "Public release",
+          "date": "2026-08-07T04:53:34.880546Z",
+          "url": "https://qualiacology.com/arcade-games/false-sun/",
+          "status": "link-checked",
+          "controls": [
+            "WASD / arrows move",
+            "Mouse aims the sun",
+            "Hold left mouse to burn",
+            "Space cuts / dashes",
+            "E or right click pins / recalls the sun",
+            "M opens map",
+            "Gamepad and touch controls available"
+          ],
+          "bytes": 329008,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "ichor-descent",
+      "title": "Ichor Descent",
+      "description": "A first-person roguelite through procedural dungeon rooms, with cursed upgrades, locked combat arenas, shops, enemy types, and a boss.",
+      "genres": [
+        "FPS",
+        "Roguelite",
+        "Dungeon crawler"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD moves; mouse aims and left click fires. Space dashes; E interacts, buys upgrades and uses portals.",
+        "M toggles sound. Escape releases the mouse and pauses."
+      ],
+      "kind": "game",
+      "firstDate": "2026-05-14T17:56:29.421Z",
+      "lastDate": "2026-05-14T17:56:29.421Z",
+      "preferredId": "public-20261205-ichor-descent",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-ichor-descent",
+          "title": "Ichor Descent",
+          "label": "Public release",
+          "date": "2026-05-14T17:56:29.421Z",
+          "url": "https://qualiacology.com/arcade-games/ichor-descent/",
+          "status": "link-checked",
+          "controls": [
+            "WASD moves; mouse aims and left click fires. Space dashes; E interacts, buys upgrades and uses portals.",
+            "M toggles sound. Escape releases the mouse and pauses."
+          ],
+          "bytes": 1356909,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "last-chamber",
+      "title": "Last Chamber",
+      "description": "A fictional, turn-based 3D duel with an AI dealer: track loaded chambers, use table items, and choose your next target.",
+      "genres": [
+        "Strategy",
+        "3D",
+        "Table game"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Click or tap the on-screen target and item buttons.",
+        "1 or S selects your character; 2 or D selects the dealer."
+      ],
+      "kind": "game",
+      "firstDate": "2026-07-11T21:11:42Z",
+      "lastDate": "2026-07-11T21:11:42Z",
+      "preferredId": "public-20261205-last-chamber",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-last-chamber",
+          "title": "Last Chamber",
+          "label": "Public release",
+          "date": "2026-07-11T21:11:42Z",
+          "url": "https://qualiacology.com/arcade-games/last-chamber/",
+          "status": "link-checked",
+          "controls": [
+            "Click or tap the on-screen target and item buttons.",
+            "1 or S selects your character; 2 or D selects the dealer."
+          ],
+          "bytes": 646588,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "look-away",
+      "title": "LOOK AWAY",
+      "description": "Explore a furnished house, collect photographs, and survive the presence moving through it.",
+      "genres": [
+        "First-person horror"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD move",
+        "Mouse look",
+        "F toggles lamp",
+        "E uses objects",
+        "Shift walks faster",
+        "Phone: left stick, drag to look, LAMP / USE buttons"
+      ],
+      "kind": "game",
+      "firstDate": "2026-08-22T20:33:08.502357Z",
+      "lastDate": "2026-08-22T20:33:08.502357Z",
+      "preferredId": "public-20261205-look-away",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-look-away",
+          "title": "LOOK AWAY",
+          "label": "Public release",
+          "date": "2026-08-22T20:33:08.502357Z",
+          "url": "https://qualiacology.com/arcade-games/look-away/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move",
+            "Mouse look",
+            "F toggles lamp",
+            "E uses objects",
+            "Shift walks faster",
+            "Phone: left stick, drag to look, LAMP / USE buttons"
+          ],
+          "bytes": 14257083,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "off-season",
+      "title": "OFF-SEASON",
+      "description": "A pixel-art folk-horror life sim: keep a shoreline town running through nine days of closing chores, conversations, and a gradually wronger winter ritual.",
+      "genres": [
+        "Folk horror",
+        "Life sim",
+        "Narrative"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD or arrow keys to move.",
+        "E, Space, or Enter to interact and confirm; Escape to cancel.",
+        "C or Tab opens the checklist; R opens the radio."
+      ],
+      "kind": "game",
+      "firstDate": "2026-07-04T15:31:58Z",
+      "lastDate": "2026-07-04T15:31:58Z",
+      "preferredId": "public-20261205-off-season",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-off-season",
+          "title": "OFF-SEASON",
+          "label": "Public release",
+          "date": "2026-07-04T15:31:58Z",
+          "url": "https://qualiacology.com/arcade-games/off-season/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrow keys to move.",
+            "E, Space, or Enter to interact and confirm; Escape to cancel.",
+            "C or Tab opens the checklist; R opens the radio."
+          ],
+          "bytes": 444229,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "parallax-choir",
+      "title": "PARALLAX CHOIR",
+      "description": "Record yourself, rewind, and fight beside three echoes through impossible doors. Six chapters combine first-person combat, portal traversal, and simultaneous seal puzzles.",
+      "genres": [
+        "Action",
+        "Puzzle",
+        "First-person"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD move; mouse look/fire; Space jump; Shift dash; Q record echo; X dismiss echoes; Esc pause.",
+        "Touch: left thumb moves; drag right side to look; aim assist and dedicated fire, jump, dash and echo buttons."
+      ],
+      "kind": "game",
+      "firstDate": "2026-10-30T11:59:59.751136+00:00",
+      "lastDate": "2026-10-30T11:59:59.751136+00:00",
+      "preferredId": "public-20261205-parallax-choir",
+      "imageUrl": "/assets/arcade/covers/parallax-choir-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-parallax-choir",
+          "title": "PARALLAX CHOIR",
+          "label": "Public release",
+          "date": "2026-10-30T11:59:59.751136+00:00",
+          "url": "https://qualiacology.com/arcade-games/parallax-choir/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move; mouse look/fire; Space jump; Shift dash; Q record echo; X dismiss echoes; Esc pause.",
+            "Touch: left thumb moves; drag right side to look; aim assist and dedicated fire, jump, dash and echo buttons."
+          ],
+          "bytes": 83427,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "pc-insatiable-underwater",
+      "title": "INSATIABLE — Underwater Crossing",
+      "description": "Swim through a painted underwater world, draw voices from the creatures you encounter, and decide when to spend them for movement or give them to a nursery. Recovered browser edition.",
+      "genres": [
+        "Adventure",
+        "Exploration"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD / arrow keys: swim",
+        "Hold E: draw a voice",
+        "Space: stroke, spend a voice, or give at a nursery",
+        "Esc: pause",
+        "Gamepad: left stick, hold X, A"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-21",
+      "lastDate": "2026-11-21",
+      "preferredId": "public-20261205-pc-insatiable-underwater",
+      "imageUrl": "/assets/arcade/covers/pc-insatiable-underwater-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-pc-insatiable-underwater",
+          "title": "INSATIABLE — Underwater Crossing",
+          "label": "Public release",
+          "date": "2026-11-21",
+          "url": "https://qualiacology.com/arcade-games/pc-insatiable-underwater/",
+          "status": "link-checked",
+          "controls": [
+            "WASD / arrow keys: swim",
+            "Hold E: draw a voice",
+            "Space: stroke, spend a voice, or give at a nursery",
+            "Esc: pause",
+            "Gamepad: left stick, hold X, A"
+          ],
+          "bytes": 2900728,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "porchlights",
+      "title": "PORCHLIGHTS",
+      "description": "Explore twelve haunted homes, cemetery routes, rooftops and catacombs with a shotgun, a returning Bellwheel, and a relentless Chaperone.",
+      "genres": [
+        "FPS",
+        "Action horror",
+        "Halloween"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD moves; mouse looks; Shift sprints, Space jumps/vaults, and C or Ctrl slides.",
+        "Left mouse fires the shotgun; R reloads. Hold right mouse and move to charge the Bellwheel, release to throw, and use it again to recall or pull.",
+        "E interacts; Tab opens the route card; Escape pauses. Touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-09-23T03:41:33.080Z",
+      "lastDate": "2026-09-23T03:41:33.080Z",
+      "preferredId": "public-20261205-porchlights",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-porchlights",
+          "title": "PORCHLIGHTS",
+          "label": "Public release",
+          "date": "2026-09-23T03:41:33.080Z",
+          "url": "https://qualiacology.com/arcade-games/porchlights/",
+          "status": "link-checked",
+          "controls": [
+            "WASD moves; mouse looks; Shift sprints, Space jumps/vaults, and C or Ctrl slides.",
+            "Left mouse fires the shotgun; R reloads. Hold right mouse and move to charge the Bellwheel, release to throw, and use it again to recall or pull.",
+            "E interacts; Tab opens the route card; Escape pauses. Touch controls are available."
+          ],
+          "bytes": 830881,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "return-policy",
+      "title": "RETURN POLICY",
+      "description": "Drag and throw a tethered moon around a museum that reacts to what you disturb.",
+      "genres": [
+        "Physics toy",
+        "Interactive story"
+      ],
+      "controlKinds": [
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Drag the moon; release to throw",
+        "Keep exploring the exhibit"
+      ],
+      "kind": "game",
+      "firstDate": "2026-08-30T01:10:23.400766Z",
+      "lastDate": "2026-08-30T01:10:23.400766Z",
+      "preferredId": "public-20261205-return-policy",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-return-policy",
+          "title": "RETURN POLICY",
+          "label": "Public release",
+          "date": "2026-08-30T01:10:23.400766Z",
+          "url": "https://qualiacology.com/arcade-games/return-policy/",
+          "status": "link-checked",
+          "controls": [
+            "Drag the moon; release to throw",
+            "Keep exploring the exhibit"
+          ],
+          "bytes": 65484,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "take-one",
+      "title": "TAKE ONE",
+      "description": "Spend Halloween night on the porch with a bowl of candy. Choose what to give each visitor, bend the take-one rule, and uncover the consequences across multiple endings.",
+      "genres": [
+        "Narrative",
+        "Choices",
+        "Halloween"
+      ],
+      "controlKinds": [
+        "mouse",
+        "touch",
+        "keyboard"
+      ],
+      "controls": [
+        "Click or tap the candy and visitor-choice buttons.",
+        "Space or Enter advances text. M toggles sound; N opens night notes and F opens fridge notes."
+      ],
+      "kind": "game",
+      "firstDate": "2026-09-13T07:49:55.133Z",
+      "lastDate": "2026-09-13T07:49:55.133Z",
+      "preferredId": "public-20261205-take-one",
+      "imageUrl": "/assets/arcade/covers/take-one-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-take-one",
+          "title": "TAKE ONE",
+          "label": "Public release",
+          "date": "2026-09-13T07:49:55.133Z",
+          "url": "https://qualiacology.com/arcade-games/take-one/",
+          "status": "link-checked",
+          "controls": [
+            "Click or tap the candy and visitor-choice buttons.",
+            "Space or Enter advances text. M toggles sound; N opens night notes and F opens fridge notes."
+          ],
+          "bytes": 377325,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-house-is-not-haunted",
+      "title": "The House Is Not Haunted",
+      "description": "Explore a dark, lived-in mansion and follow its upstairs hallway to a final encounter.",
+      "genres": [
+        "First-person exploration",
+        "Horror comedy"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD move",
+        "Mouse look after clicking canvas",
+        "Shift moves faster",
+        "Touch: left side moves; right side looks"
+      ],
+      "kind": "game",
+      "firstDate": "2026-06-01T06:18:50.968749Z",
+      "lastDate": "2026-06-01T06:18:50.968749Z",
+      "preferredId": "public-20261205-the-house-is-not-haunted",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-the-house-is-not-haunted",
+          "title": "The House Is Not Haunted",
+          "label": "Public release",
+          "date": "2026-06-01T06:18:50.968749Z",
+          "url": "https://qualiacology.com/arcade-games/the-house-is-not-haunted/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move",
+            "Mouse look after clicking canvas",
+            "Shift moves faster",
+            "Touch: left side moves; right side looks"
+          ],
+          "bytes": 2052373,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-passenger-who-noticed-back",
+      "title": "The Passenger Who Noticed Back — Tactile Edition",
+      "description": "Move, dash and shoot through an expanding series of rooms with a returning moon companion.",
+      "genres": [
+        "Top-down action",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD / arrows move",
+        "Hold mouse to aim/fire",
+        "Shift dashes",
+        "E or right-click pulses",
+        "Tab opens codex",
+        "U toggles sound",
+        "Touch: left thumb anywhere moves; flick dashes; right thumb aims/fires; quick tap pulses"
+      ],
+      "kind": "game",
+      "firstDate": "2026-05-25T11:20:02.012820Z",
+      "lastDate": "2026-05-25T11:20:02.012820Z",
+      "preferredId": "public-20261205-the-passenger-who-noticed-back",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-the-passenger-who-noticed-back",
+          "title": "The Passenger Who Noticed Back — Tactile Edition",
+          "label": "Public release",
+          "date": "2026-05-25T11:20:02.012820Z",
+          "url": "https://qualiacology.com/arcade-games/the-passenger-who-noticed-back/",
+          "status": "link-checked",
+          "controls": [
+            "WASD / arrows move",
+            "Hold mouse to aim/fire",
+            "Shift dashes",
+            "E or right-click pulses",
+            "Tab opens codex",
+            "U toggles sound",
+            "Touch: left thumb anywhere moves; flick dashes; right thumb aims/fires; quick tap pulses"
+          ],
+          "bytes": 107059,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "we-took-the-kitchen",
+      "title": "WE TOOK THE KITCHEN",
+      "description": "An evacuation order said to take only what matters. You brought the room. Tow a furnished house along seven coastal roads, split rooms onto different routes, catch them again, and arrange what arrives into a new street.",
+      "genres": [
+        "Driving",
+        "Physics",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD / arrows: drive and steer",
+        "Space / Shift: drift; release a charged slide for a surge",
+        "E: catch a room or open the selected coupling",
+        "Q: select a coupling",
+        "R: recover the attached house",
+        "Escape / P: pause",
+        "Touch: steering pad, GO, BRAKE, DRIFT and coupling prompt",
+        "Gamepad: triggers drive, left stick steer, A drift, X couple, LB select, Y recover, Start pause"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T08:27:20.422757+00:00",
+      "lastDate": "2026-11-22T08:27:20.422757+00:00",
+      "preferredId": "public-20261205-we-took-the-kitchen",
+      "imageUrl": "/assets/arcade/covers/we-took-the-kitchen-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-we-took-the-kitchen",
+          "title": "WE TOOK THE KITCHEN",
+          "label": "Public release",
+          "date": "2026-11-22T08:27:20.422757+00:00",
+          "url": "https://qualiacology.com/arcade-games/we-took-the-kitchen/",
+          "status": "link-checked",
+          "controls": [
+            "WASD / arrows: drive and steer",
+            "Space / Shift: drift; release a charged slide for a surge",
+            "E: catch a room or open the selected coupling",
+            "Q: select a coupling",
+            "R: recover the attached house",
+            "Escape / P: pause",
+            "Touch: steering pad, GO, BRAKE, DRIFT and coupling prompt",
+            "Gamepad: triggers drive, left stick steer, A drift, X couple, LB select, Y recover, Start pause"
+          ],
+          "bytes": 765653,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "touching-distance",
+      "title": "TOUCHING DISTANCE",
+      "description": "Approach to restart time, return incoming attacks, and clear a path to people caught in a frozen moment.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD/arrows move; mouse aim; click/J impact (tap to return an incoming attack, hold for ordinary strikes); Shift/right click/K dash; Space jump; Esc pause. Controller: left stick move, right stick aim, X impact, B dash, A jump, Start pause. Source includes onscreen jump, dash and strike buttons."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T07:33:04.041355+00:00",
+      "lastDate": "2026-12-02T07:33:04.041355+00:00",
+      "preferredId": "public-20261205-touching-distance",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-touching-distance",
+          "title": "TOUCHING DISTANCE",
+          "label": "Public release",
+          "date": "2026-12-02T07:33:04.041355+00:00",
+          "url": "https://qualiacology.com/arcade-games/touching-distance/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move; mouse aim; click/J impact (tap to return an incoming attack, hold for ordinary strikes); Shift/right click/K dash; Space jump; Esc pause. Controller: left stick move, right stick aim, X impact, B dash, A jump, Start pause. Source includes onscreen jump, dash and strike buttons."
+          ],
+          "bytes": 11893572,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "in-good-form",
+      "title": "IN GOOD FORM",
+      "description": "Leave your previous posture behind as a support and find a route through fifteen crossings.",
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD moves; Space jumps; Shift crouches and slides.",
+        "E leaves a support form; Q reclaims it; R restores the checkpoint.",
+        "Drag or the right stick orbits the camera; gamepad controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:57:55.210996+00:00",
+      "lastDate": "2026-12-01T05:57:55.210996+00:00",
+      "preferredId": "public-20261205-in-good-form",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-in-good-form",
+          "title": "IN GOOD FORM",
+          "label": "Public release",
+          "date": "2026-12-01T05:57:55.210996+00:00",
+          "url": "https://qualiacology.com/arcade-games/in-good-form/",
+          "status": "link-checked",
+          "controls": [
+            "WASD moves; Space jumps; Shift crouches and slides.",
+            "E leaves a support form; Q reclaims it; R restores the checkpoint.",
+            "Drag or the right stick orbits the camera; gamepad controls are included."
+          ],
+          "bytes": 11140139,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "butterbound",
+      "title": "BUTTERBOUND — A Delicious Little Odyssey",
+      "description": "Double-jump and dash through pastry terraces, strawberry gardens and chocolate heights across three courses.",
+      "genres": [
+        "3D Platformer",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD move; Space double jump; Shift dash; R retry; Q/E rotate camera; drag mouse or right stick to look; Esc pause. Controller: left stick move, A jump, X dash. Onscreen touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T12:58:26.142843+00:00",
+      "lastDate": "2026-12-02T12:58:26.142843+00:00",
+      "preferredId": "public-20261205-butterbound",
+      "imageUrl": "/assets/arcade/covers/butterbound-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-butterbound",
+          "title": "BUTTERBOUND — A Delicious Little Odyssey",
+          "label": "Public release",
+          "date": "2026-12-02T12:58:26.142843+00:00",
+          "url": "https://qualiacology.com/arcade-games/butterbound/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move; Space double jump; Shift dash; R retry; Q/E rotate camera; drag mouse or right stick to look; Esc pause. Controller: left stick move, A jump, X dash. Onscreen touch controls are available."
+          ],
+          "bytes": 3226790,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "counterthread",
+      "title": "COUNTERTHREAD",
+      "description": "Climb through ten chapters across the working foundations of an inhabited city.",
+      "genres": [
+        "Movement",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; on a helical flight W/S climbs and A/D trims winding. Space leaps with tangential momentum.",
+        "Shift drives and works coupling bands; Q/E changes route hints; R retries; Esc/P pauses; M mutes; H shows controls.",
+        "Right-drag adjusts the camera. Touch controls and standard gamepads are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:09:47.974513+00:00",
+      "lastDate": "2026-12-01T05:09:47.974513+00:00",
+      "preferredId": "public-20261205-counterthread",
+      "imageUrl": "/assets/arcade/covers/counterthread-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-counterthread",
+          "title": "COUNTERTHREAD",
+          "label": "Public release",
+          "date": "2026-12-01T05:09:47.974513+00:00",
+          "url": "https://qualiacology.com/arcade-games/counterthread/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows move; on a helical flight W/S climbs and A/D trims winding. Space leaps with tangential momentum.",
+            "Shift drives and works coupling bands; Q/E changes route hints; R retries; Esc/P pauses; M mutes; H shows controls.",
+            "Right-drag adjusts the camera. Touch controls and standard gamepads are included."
+          ],
+          "bytes": 1426376,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "hard-exit",
+      "title": "HARD EXIT",
+      "description": "Escape from the waterfront to the summit through six first-person action chapters with firearms, knife combat and movement abilities.",
+      "genres": [
+        "Action",
+        "FPS"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD or arrows move; mouse fires and aims.",
+        "Shift sprints or air-dashes; Space jumps; C slides; R reloads.",
+        "F/V uses the knife; E takes exits; Tab opens upgrades; Escape pauses."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:40:08.564725+00:00",
+      "lastDate": "2026-12-01T05:40:08.564725+00:00",
+      "preferredId": "public-20261205-hard-exit",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-hard-exit",
+          "title": "HARD EXIT",
+          "label": "Public release",
+          "date": "2026-12-01T05:40:08.564725+00:00",
+          "url": "https://qualiacology.com/arcade-games/hard-exit/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows move; mouse fires and aims.",
+            "Shift sprints or air-dashes; Space jumps; C slides; R reloads.",
+            "F/V uses the knife; E takes exits; Tab opens upgrades; Escape pauses."
+          ],
+          "bytes": 98720126,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "fistful",
+      "title": "FISTFUL — Hold On",
+      "description": "Take an independent hand through seven places, slapping, curling, gripping and flicking the machines in its way.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; mouse aims.",
+        "J or left click slaps; hold Shift curls; E or right click grips and releases to flick.",
+        "Space springs; gamepad and touch controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:39:08.786679+00:00",
+      "lastDate": "2026-12-01T05:39:08.786679+00:00",
+      "preferredId": "public-20261205-fistful",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-fistful",
+          "title": "FISTFUL — Hold On",
+          "label": "Public release",
+          "date": "2026-12-01T05:39:08.786679+00:00",
+          "url": "https://qualiacology.com/arcade-games/fistful/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows move; mouse aims.",
+            "J or left click slaps; hold Shift curls; E or right click grips and releases to flick.",
+            "Space springs; gamepad and touch controls are included."
+          ],
+          "bytes": 2098959,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-air-between",
+      "title": "THE AIR BETWEEN",
+      "description": "Guide a flock through nine movements, opening its center or drawing it into a narrow trail to make room for the world.",
+      "genres": [
+        "Flight",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "W/S rise and fall; A/D turn.",
+        "Space opens the middle; Shift threads; X slows down.",
+        "Z/C or the wheel adjusts width; mouse, touch and gamepad controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:56:45.596420+00:00",
+      "lastDate": "2026-12-01T05:56:45.596420+00:00",
+      "preferredId": "public-20261205-the-air-between",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-the-air-between",
+          "title": "THE AIR BETWEEN",
+          "label": "Public release",
+          "date": "2026-12-01T05:56:45.596420+00:00",
+          "url": "https://qualiacology.com/arcade-games/the-air-between/",
+          "status": "link-checked",
+          "controls": [
+            "W/S rise and fall; A/D turn.",
+            "Space opens the middle; Shift threads; X slows down.",
+            "Z/C or the wheel adjusts width; mouse, touch and gamepad controls are included."
+          ],
+          "bytes": 2378038,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "perihelion-club",
+      "title": "The Perihelion Club",
+      "description": "Check in at an orbital hotel where the guests are gone and the staff are still on duty. Catch incoming light, then fire it back as you fight from the Sun Court to the Crown Observatory.",
+      "genres": [
+        "First-person action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD to move, mouse to look, Space to jump and left Shift to dash. Hold the right mouse button to catch light, left-click to fire and press E to operate lifts and mooring wheels."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T11:04:04Z",
+      "lastDate": "2026-12-02T11:04:04Z",
+      "preferredId": "public-20261205-perihelion-club",
+      "imageUrl": "/assets/arcade/covers/perihelion-club-dec2026.webp",
+      "imageKind": "art",
+      "versions": [
+        {
+          "id": "public-20261205-perihelion-club",
+          "title": "The Perihelion Club",
+          "label": "Public release",
+          "date": "2026-12-02T11:04:04Z",
+          "url": "https://qualiacology.com/arcade-games/perihelion-club/",
+          "status": "link-checked",
+          "controls": [
+            "WASD to move, mouse to look, Space to jump and left Shift to dash. Hold the right mouse button to catch light, left-click to fire and press E to operate lifts and mooring wheels."
+          ],
+          "bytes": 10173490,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "same-step",
+      "title": "SAME STEP",
+      "description": "Make opponents copy your attacks, arrange their paths to collide, and evade through ten theatrical encounters.",
+      "genres": [
+        "Action",
+        "Arena Combat"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD/arrows move; pointer aims; J/click strike; K/right-click sweep; Space evade; Esc pause; R restart after a fall; M mute. Controller: left stick move, right stick aim, X strike, Y sweep, A evade, Start pause. Touch: left pad and three action buttons."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T10:31:50.429687+00:00",
+      "lastDate": "2026-12-02T10:31:50.429687+00:00",
+      "preferredId": "public-20261205-same-step",
+      "imageUrl": "/assets/arcade/covers/same-step-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-same-step",
+          "title": "SAME STEP",
+          "label": "Public release",
+          "date": "2026-12-02T10:31:50.429687+00:00",
+          "url": "https://qualiacology.com/arcade-games/same-step/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move; pointer aims; J/click strike; K/right-click sweep; Space evade; Esc pause; R restart after a fall; M mute. Controller: left stick move, right stick aim, X strike, Y sweep, A evade, Start pause. Touch: left pad and three action buttons."
+          ],
+          "bytes": 2481144,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "backstitch",
+      "title": "BACKSTITCH — Cut the City Open",
+      "description": "Skate through five districts, leaving a live seam behind you. Release your path to turn it into a weapon.",
+      "genres": [
+        "Action",
+        "Arena"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Drag to skate; release to cut.",
+        "WASD or arrows move; Space cuts."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:07:59.435393+00:00",
+      "lastDate": "2026-12-01T12:07:59.435393+00:00",
+      "preferredId": "public-20261205-backstitch",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-backstitch",
+          "title": "BACKSTITCH — Cut the City Open",
+          "label": "Public release",
+          "date": "2026-12-01T12:07:59.435393+00:00",
+          "url": "https://qualiacology.com/arcade-games/backstitch/",
+          "status": "link-checked",
+          "controls": [
+            "Drag to skate; release to cut.",
+            "WASD or arrows move; Space cuts."
+          ],
+          "bytes": 36268,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "afterstructure",
+      "title": "AFTERSTRUCTURE",
+      "description": "Jump across the city and leave a solid crossing wherever you land. Your route becomes a new path for you and the people who live there.",
+      "genres": [
+        "3D platformer",
+        "Traversal"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "Move with WASD, use the mouse to look, press Space to jump or kick in midair and hold Shift to brake. Controller input is also supported."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T04:35:53Z",
+      "lastDate": "2026-12-01T04:35:53Z",
+      "preferredId": "public-20261205-afterstructure",
+      "imageUrl": "/assets/arcade/covers/afterstructure-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-afterstructure",
+          "title": "AFTERSTRUCTURE",
+          "label": "Public release",
+          "date": "2026-12-01T04:35:53Z",
+          "url": "https://qualiacology.com/arcade-games/afterstructure/",
+          "status": "link-checked",
+          "controls": [
+            "Move with WASD, use the mouse to look, press Space to jump or kick in midair and hold Shift to brake. Controller input is also supported."
+          ],
+          "bytes": 25309192,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "wakework",
+      "title": "WAKEWORK",
+      "description": "Steer a rescue launch, gather a crest of water, and use your wake to carry stranded boats to shelter.",
+      "genres": [
+        "Driving",
+        "Rescue",
+        "Physics"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD/arrows steer; hold Space/left mouse gather a crest and release to send it forward; Shift/right mouse boost; Ctrl brake; M map; Esc pause; F fullscreen. Controller: left stick steer, RT gather/release, LT boost, B brake. Onscreen touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T09:14:00.873389+00:00",
+      "lastDate": "2026-12-02T09:14:00.873389+00:00",
+      "preferredId": "public-20261205-wakework",
+      "imageUrl": "/assets/arcade/covers/wakework-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-wakework",
+          "title": "WAKEWORK",
+          "label": "Public release",
+          "date": "2026-12-02T09:14:00.873389+00:00",
+          "url": "https://qualiacology.com/arcade-games/wakework/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows steer; hold Space/left mouse gather a crest and release to send it forward; Shift/right mouse boost; Ctrl brake; M map; Esc pause; F fullscreen. Controller: left stick steer, RT gather/release, LT boost, B brake. Onscreen touch controls are available."
+          ],
+          "bytes": 4336422,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "heaven-is-a-verb",
+      "title": "HEAVEN IS A VERB",
+      "description": "Flow through sixteen climates, folding around hazards as the landscape responds to your movement.",
+      "genres": [
+        "Flight",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Steer with the pointer, touch, WASD or arrows.",
+        "Hold to fold."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:49:37.234479+00:00",
+      "lastDate": "2026-12-01T12:49:37.234479+00:00",
+      "preferredId": "public-20261205-heaven-is-a-verb",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-heaven-is-a-verb",
+          "title": "HEAVEN IS A VERB",
+          "label": "Public release",
+          "date": "2026-12-01T12:49:37.234479+00:00",
+          "url": "https://qualiacology.com/arcade-games/heaven-is-a-verb/",
+          "status": "link-checked",
+          "controls": [
+            "Steer with the pointer, touch, WASD or arrows.",
+            "Hold to fold."
+          ],
+          "bytes": 5790624,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "backdrive",
+      "title": "BACKDRIVE",
+      "description": "Climb inside six walking machines. Catch their joints, choose an angle and lock the moving architecture into a route.",
+      "genres": [
+        "Platformer",
+        "Puzzle"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; Space jumps.",
+        "Hold E or Shift to catch a joint; A/D backdrives and W/S rides along it.",
+        "Release E to lock the angle; right drag looks; R restores the checkpoint."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T05:54:28.159379+00:00",
+      "lastDate": "2026-12-01T05:54:28.159379+00:00",
+      "preferredId": "public-20261205-backdrive",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-backdrive",
+          "title": "BACKDRIVE",
+          "label": "Public release",
+          "date": "2026-12-01T05:54:28.159379+00:00",
+          "url": "https://qualiacology.com/arcade-games/backdrive/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows move; Space jumps.",
+            "Hold E or Shift to catch a joint; A/D backdrives and W/S rides along it.",
+            "Release E to lock the angle; right drag looks; R restores the checkpoint."
+          ],
+          "bytes": 5284042,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "hot-hand",
+      "title": "HOT HAND",
+      "description": "Carry heat through a caldera, turn it into bursts of motion, and return warmth to the nursery.",
+      "genres": [
+        "Adventure",
+        "3D Platformer"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD/arrows move; mouse look; Space jump; hold E/left mouse draw heat; Q/right mouse burst; Shift slide; R recover. Controller: left stick move, right stick look, A jump, LT draw, RT burst, B slide. Onscreen touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T16:34:39.199386+00:00",
+      "lastDate": "2026-12-02T16:34:39.199386+00:00",
+      "preferredId": "public-20261205-hot-hand",
+      "imageUrl": "/assets/arcade/covers/hot-hand-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-hot-hand",
+          "title": "HOT HAND",
+          "label": "Public release",
+          "date": "2026-12-02T16:34:39.199386+00:00",
+          "url": "https://qualiacology.com/arcade-games/hot-hand/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move; mouse look; Space jump; hold E/left mouse draw heat; Q/right mouse burst; Shift slide; R recover. Controller: left stick move, right stick look, A jump, LT draw, RT burst, B slide. Onscreen touch controls are available."
+          ],
+          "bytes": 886709,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "quench",
+      "title": "QUENCH",
+      "description": "Draw heat from living armor, shatter it, and spend the stolen heat on bursts of movement through a volcanic world.",
+      "genres": [
+        "Action",
+        "3D Platformer"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD/arrows move; mouse look; E/hold left mouse draw heat; Shift/right mouse burst; Space jump; Q pulse after chapter 3; Esc pause. Controller: left stick move, right stick look, RT draw, B/RB burst, A jump, X pulse. Onscreen touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T10:37:47.883402+00:00",
+      "lastDate": "2026-12-02T10:37:47.883402+00:00",
+      "preferredId": "public-20261205-quench",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-quench",
+          "title": "QUENCH",
+          "label": "Public release",
+          "date": "2026-12-02T10:37:47.883402+00:00",
+          "url": "https://qualiacology.com/arcade-games/quench/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move; mouse look; E/hold left mouse draw heat; Shift/right mouse burst; Space jump; Q pulse after chapter 3; Esc pause. Controller: left stick move, right stick look, RT draw, B/RB burst, A jump, X pulse. Onscreen touch controls are available."
+          ],
+          "bytes": 36455567,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "stature",
+      "title": "STATURE",
+      "description": "Exchange your physical size with opposing creatures and guide Jean and Annie across a living landscape.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "gamepad",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "WASD move; mouse/drag look; click/J strike; E/right click exchange size; Space jump; Shift/K dodge; F return an exchange after learning it; Esc/P pause. Controller: left stick move, right stick look, X strike, RT exchange, A jump, B dodge, Y return, Start pause. Onscreen touch controls are available."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T09:59:14.386914+00:00",
+      "lastDate": "2026-12-02T09:59:14.386914+00:00",
+      "preferredId": "public-20261205-stature",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-stature",
+          "title": "STATURE",
+          "label": "Public release",
+          "date": "2026-12-02T09:59:14.386914+00:00",
+          "url": "https://qualiacology.com/arcade-games/stature/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move; mouse/drag look; click/J strike; E/right click exchange size; Space jump; Shift/K dodge; F return an exchange after learning it; Esc/P pause. Controller: left stick move, right stick look, X strike, RT exchange, A jump, B dodge, Y return, Start pause. Onscreen touch controls are available."
+          ],
+          "bytes": 22516589,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "ravel-world-bends-first",
+      "title": "RAVEL — The World Bends First",
+      "description": "Drag a captured sun through sixteen worlds; use its momentum as your weapon.",
+      "genres": [
+        "Action",
+        "Arena"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "WASD move; hold to reel the sun.",
+        "Space dashes; E releases a surge."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:51:51.548088+00:00",
+      "lastDate": "2026-12-01T12:51:51.548088+00:00",
+      "preferredId": "public-20261205-ravel-world-bends-first",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-ravel-world-bends-first",
+          "title": "RAVEL — The World Bends First",
+          "label": "Public release",
+          "date": "2026-12-01T12:51:51.548088+00:00",
+          "url": "https://qualiacology.com/arcade-games/ravel-world-bends-first/",
+          "status": "link-checked",
+          "controls": [
+            "WASD move; hold to reel the sun.",
+            "Space dashes; E releases a surge."
+          ],
+          "bytes": 6387314,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "side-a",
+      "title": "SIDE A",
+      "description": "A one-thumb vinyl action game. Carve between grooves, hop damaged lacquer, and shape the music across twelve original record sides.",
+      "genres": [
+        "Rhythm",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "touch",
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "Drag sideways to carve, pull down to brake and lift to hop. On a keyboard, use A/D or the arrows to steer, S to brake and Space to hop."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-03T04:20:25.103458+00:00",
+      "lastDate": "2026-12-03T04:20:25.103458+00:00",
+      "preferredId": "public-20261205-side-a",
+      "imageUrl": "/assets/arcade/covers/side-a-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-side-a",
+          "title": "SIDE A",
+          "label": "Public release",
+          "date": "2026-12-03T04:20:25.103458+00:00",
+          "url": "https://qualiacology.com/arcade-games/side-a/",
+          "status": "link-checked",
+          "controls": [
+            "Drag sideways to carve, pull down to brake and lift to hop. On a keyboard, use A/D or the arrows to steer, S to brake and Space to hop."
+          ],
+          "bytes": 1486396,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "all-in-one-piece",
+      "title": "All in One Piece",
+      "description": "Peel a fruit in one strip, then ride a tiny seed down the exact course you cut. Its width, tears and stickers carry through from the table to the race.",
+      "genres": [
+        "Racing",
+        "Physics"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "Hold Space or the left mouse button to peel. W/S or the arrows guide the blade and Shift changes the width.",
+        "On the peel, A/D steer, Space hops and Shift brakes."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-02T08:57:19Z",
+      "lastDate": "2026-12-02T08:57:19Z",
+      "preferredId": "public-20261205-all-in-one-piece",
+      "imageUrl": "/assets/arcade/covers/all-in-one-piece-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-all-in-one-piece",
+          "title": "All in One Piece",
+          "label": "Public release",
+          "date": "2026-12-02T08:57:19Z",
+          "url": "https://qualiacology.com/arcade-games/all-in-one-piece/",
+          "status": "link-checked",
+          "controls": [
+            "Hold Space or the left mouse button to peel. W/S or the arrows guide the blade and Shift changes the width.",
+            "On the peel, A/D steer, Space hops and Shift brakes."
+          ],
+          "bytes": 2814028,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "siltwake-riverline",
+      "title": "SILTWAKE — Riverline",
+      "description": "Carve a continuous 3.6 km river run, charge vaults and spend pressure on surges toward the coast.",
+      "genres": [
+        "Racing",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "A/D or left/right arrows carve.",
+        "Hold and release Space to vault; Shift surges.",
+        "Touch controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:07:08.456541+00:00",
+      "lastDate": "2026-12-01T12:07:08.456541+00:00",
+      "preferredId": "public-20261205-siltwake-riverline",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-siltwake-riverline",
+          "title": "SILTWAKE — Riverline",
+          "label": "Public release",
+          "date": "2026-12-01T12:07:08.456541+00:00",
+          "url": "https://qualiacology.com/arcade-games/siltwake-riverline/",
+          "status": "link-checked",
+          "controls": [
+            "A/D or left/right arrows carve.",
+            "Hold and release Space to vault; Shift surges.",
+            "Touch controls are included."
+          ],
+          "bytes": 2342281,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "water-is-a-verb",
+      "title": "WATER IS A VERB",
+      "description": "Run a river before it exists: your path becomes delayed water that revives catchments, creates speed lines and later freezes into rails.",
+      "genres": [
+        "Adventure",
+        "Platformer"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; Space jumps and drifts; Shift surges.",
+        "Drag to move the camera; touch and standard gamepad controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:55:14.132473+00:00",
+      "lastDate": "2026-12-01T12:55:14.132473+00:00",
+      "preferredId": "public-20261205-water-is-a-verb",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-water-is-a-verb",
+          "title": "WATER IS A VERB",
+          "label": "Public release",
+          "date": "2026-12-01T12:55:14.132473+00:00",
+          "url": "https://qualiacology.com/arcade-games/water-is-a-verb/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows move; Space jumps and drifts; Shift surges.",
+            "Drag to move the camera; touch and standard gamepad controls are included."
+          ],
+          "bytes": 53121154,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "interleave",
+      "title": "INTERLEAVE",
+      "description": "Cross the seam between sixteen worlds, choosing which side can hurt you and using near misses to restore the border.",
+      "genres": [
+        "Arcade",
+        "Survival"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Mouse, touch, W/S or arrows steer vertically.",
+        "Click or Space crosses the seam; Escape pauses."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:28:00.231428+00:00",
+      "lastDate": "2026-12-01T12:28:00.231428+00:00",
+      "preferredId": "public-20261205-interleave",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-interleave",
+          "title": "INTERLEAVE",
+          "label": "Public release",
+          "date": "2026-12-01T12:28:00.231428+00:00",
+          "url": "https://qualiacology.com/arcade-games/interleave/",
+          "status": "link-checked",
+          "controls": [
+            "Mouse, touch, W/S or arrows steer vertically.",
+            "Click or Space crosses the seam; Escape pauses."
+          ],
+          "bytes": 7362786,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "soft-current",
+      "title": "Soft Current",
+      "description": "A touch-first, endlessly wandering slime playground. Stretch, squeeze, and slip through a quiet ceramic world.",
+      "genres": [
+        "Sandbox",
+        "Interactive toy"
+      ],
+      "controlKinds": [
+        "touch",
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "Drag or stretch with two fingers. WASD or arrows move, Space squishes and Escape opens settings."
+      ],
+      "kind": "experience",
+      "firstDate": "2026-12-03T01:47:42.434336+00:00",
+      "lastDate": "2026-12-03T01:47:42.434336+00:00",
+      "preferredId": "public-20261205-soft-current",
+      "imageUrl": "/assets/arcade/covers/soft-current-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-soft-current",
+          "title": "Soft Current",
+          "label": "Public release",
+          "date": "2026-12-03T01:47:42.434336+00:00",
+          "url": "https://qualiacology.com/arcade-games/soft-current/",
+          "status": "link-checked",
+          "controls": [
+            "Drag or stretch with two fingers. WASD or arrows move, Space squishes and Escape opens settings."
+          ],
+          "bytes": 127253,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-shape-of-wind",
+      "title": "THE SHAPE OF WIND",
+      "description": "An interactive living painting across sixteen places. Fly a ribbon through its own trail to leave luminous loops and open the next world.",
+      "genres": [
+        "Flight",
+        "Exploration"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "touch"
+      ],
+      "controls": [
+        "Drag to fly, or use WASD/arrows.",
+        "Space surges; three loops open the next world."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:04:36.029604+00:00",
+      "lastDate": "2026-12-01T12:04:36.029604+00:00",
+      "preferredId": "public-20261205-the-shape-of-wind",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-the-shape-of-wind",
+          "title": "THE SHAPE OF WIND",
+          "label": "Public release",
+          "date": "2026-12-01T12:04:36.029604+00:00",
+          "url": "https://qualiacology.com/arcade-games/the-shape-of-wind/",
+          "status": "link-checked",
+          "controls": [
+            "Drag to fly, or use WASD/arrows.",
+            "Space surges; three loops open the next world."
+          ],
+          "bytes": 8124130,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "she-pulls-the-horizon",
+      "title": "SHE PULLS THE HORIZON",
+      "description": "Drive a heavy weight through six arena weather systems. Carve wakes into the floor, accelerate across them and dismantle boss attacks.",
+      "genres": [
+        "Action",
+        "Arena"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad",
+        "touch"
+      ],
+      "controls": [
+        "WASD moves; mouse steers the weight.",
+        "Hold right mouse to lift; Shift or Space dashes.",
+        "Gamepad and touch controls are included."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:47:32.721027+00:00",
+      "lastDate": "2026-12-01T12:47:32.721027+00:00",
+      "preferredId": "public-20261205-she-pulls-the-horizon",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-she-pulls-the-horizon",
+          "title": "SHE PULLS THE HORIZON",
+          "label": "Public release",
+          "date": "2026-12-01T12:47:32.721027+00:00",
+          "url": "https://qualiacology.com/arcade-games/she-pulls-the-horizon/",
+          "status": "link-checked",
+          "controls": [
+            "WASD moves; mouse steers the weight.",
+            "Hold right mouse to lift; Shift or Space dashes.",
+            "Gamepad and touch controls are included."
+          ],
+          "bytes": 9003091,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-land-is-a-muscle",
+      "title": "THE LAND IS A MUSCLE",
+      "description": "Send compression waves through a living landscape to open routes, awaken places and push through pressure.",
+      "genres": [
+        "Platformer",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or left/right arrows move; Space jumps.",
+        "Hold X or Shift, then release to send a compression wave.",
+        "S or Down dives from the air."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-01T12:16:29.289988+00:00",
+      "lastDate": "2026-12-01T12:16:29.289988+00:00",
+      "preferredId": "public-20261205-the-land-is-a-muscle",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-the-land-is-a-muscle",
+          "title": "THE LAND IS A MUSCLE",
+          "label": "Public release",
+          "date": "2026-12-01T12:16:29.289988+00:00",
+          "url": "https://qualiacology.com/arcade-games/the-land-is-a-muscle/",
+          "status": "link-checked",
+          "controls": [
+            "A/D or left/right arrows move; Space jumps.",
+            "Hold X or Shift, then release to send a compression wave.",
+            "S or Down dives from the air."
+          ],
+          "bytes": 5242504,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "motel-static",
+      "title": "Motel Static · Night Desk Pinball",
+      "description": "Work the night desk from a pinball table. Send the ball into six numbered rooms to check in motel guests, fill their register, and tune the bedside radio.",
+      "genres": [
+        "Pinball",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard"
+      ],
+      "controls": [
+        "Left and right arrows, A/D or the two Shift keys work the flippers. Space launches or nudges. P pauses, M mutes, and F toggles fullscreen."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-04T04:13:00Z",
+      "lastDate": "2026-12-04T04:13:00Z",
+      "preferredId": "public-20261205-motel-static",
+      "imageUrl": "/assets/arcade/covers/motel-static-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-motel-static",
+          "title": "Motel Static · Night Desk Pinball",
+          "label": "Public release",
+          "date": "2026-12-04T04:13:00Z",
+          "url": "https://qualiacology.com/arcade-games/motel-static/",
+          "status": "link-checked",
+          "controls": [
+            "Left and right arrows, A/D or the two Shift keys work the flippers. Space launches or nudges. P pauses, M mutes, and F toggles fullscreen."
+          ],
+          "bytes": 14556960,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "last-bite",
+      "title": "Last Bite",
+      "description": "Take Nina on a tasting run through the night market. Follow the ticket. Time each bite.",
+      "genres": [
+        "Arcade",
+        "Timing"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "Tap a dish, swipe, or use the left and right arrows or keys 1–3 to switch stalls. Tap Take a bite or press Space when the needle enters the striped zone."
+      ],
+      "kind": "game",
+      "firstDate": "2026-12-05T02:52:15.852769+00:00",
+      "lastDate": "2026-12-05T02:53:30.150762+00:00",
+      "preferredId": "public-20261205-last-bite",
+      "imageUrl": "/assets/arcade/covers/last-bite-dec2026.webp",
+      "imageKind": "art",
+      "versions": [
+        {
+          "id": "public-20261205-last-bite",
+          "title": "Last Bite",
+          "label": "Public release",
+          "date": "2026-12-05T02:53:30.150762+00:00",
+          "url": "https://qualiacology.com/arcade-games/last-bite/",
+          "status": "input-checked",
+          "controls": [
+            "Tap a dish, swipe, or use the left and right arrows or keys 1–3 to switch stalls. Tap Take a bite or press Space when the needle enters the striped zone."
+          ],
+          "bytes": 1760083,
+          "originalRuntimeDocuments": true,
+          "checkedAt": "2026-12-05",
+          "qaNote": "In Chrome, keyboard and on-screen controls switched stalls and scored two bites. Pause and Resume worked. The 75-second round ended at 40 points. A second run reset the timer and score and retained the personal best."
+        }
+      ]
+    },
+    {
+      "id": "keep-playing",
+      "title": "KEEP PLAYING",
+      "description": "Steer a live snooker table through a waking coastal town. Pocket reds before black with the table’s momentum, then settle the game in the square.",
+      "genres": [
+        "Physics",
+        "Sports"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD/arrows roll; Space brakes; R recovers; Esc/P pauses; M mutes. Touch movement and brake controls; standard gamepad supported."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T10:50:23.244611+00:00",
+      "lastDate": "2026-11-22T10:50:23.244611+00:00",
+      "preferredId": "public-20261205-keep-playing",
+      "imageUrl": "/assets/arcade/covers/keep-playing-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-keep-playing",
+          "title": "KEEP PLAYING",
+          "label": "Public release",
+          "date": "2026-11-22T10:50:23.244611+00:00",
+          "url": "https://qualiacology.com/arcade-games/keep-playing/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows roll; Space brakes; R recovers; Esc/P pauses; M mutes. Touch movement and brake controls; standard gamepad supported."
+          ],
+          "bytes": 6636747,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "backswing",
+      "title": "BACKSWING",
+      "description": "Load the springing steel of a structural test yard, hold its bends, and return through the shape you left.",
+      "genres": [
+        "Physics",
+        "Movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD/arrows move; hold Space to load, release to ride recoil; E keeps or opens a bend; drag to look; C faces the route; R returns to safe footing; Esc/P pauses. Touch and gamepad controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T15:09:08.093230+00:00",
+      "lastDate": "2026-11-22T15:09:08.093230+00:00",
+      "preferredId": "public-20261205-backswing",
+      "imageUrl": "/assets/arcade/covers/backswing-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-backswing",
+          "title": "BACKSWING",
+          "label": "Public release",
+          "date": "2026-11-22T15:09:08.093230+00:00",
+          "url": "https://qualiacology.com/arcade-games/backswing/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move; hold Space to load, release to ride recoil; E keeps or opens a bend; drag to look; C faces the route; R returns to safe footing; Esc/P pauses. Touch and gamepad controls."
+          ],
+          "bytes": 2411116,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "the-road-is-soft-today",
+      "title": "The Road Is Soft Today",
+      "description": "Press into a soft city street, ride its recoil across five districts, and carry the road’s remaining wave into other people’s afternoons.",
+      "genres": [
+        "Physics",
+        "Movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD/arrows move. Hold Space to press, release to spring; hold before landing to receive. R returns to the last terrace. Esc/P pauses; M toggles sound. Touch and gamepad controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T09:45:37.148096+00:00",
+      "lastDate": "2026-11-22T09:45:37.148096+00:00",
+      "preferredId": "public-20261205-the-road-is-soft-today",
+      "imageUrl": "/assets/arcade/covers/the-road-is-soft-today-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-the-road-is-soft-today",
+          "title": "The Road Is Soft Today",
+          "label": "Public release",
+          "date": "2026-11-22T09:45:37.148096+00:00",
+          "url": "https://qualiacology.com/arcade-games/the-road-is-soft-today/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move. Hold Space to press, release to spring; hold before landing to receive. R returns to the last terrace. Esc/P pauses; M toggles sound. Touch and gamepad controls."
+          ],
+          "bytes": 972101,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "wet-set",
+      "title": "WET SET",
+      "description": "Carve the concrete. Ride what you leave. A tactile 3D skating game with a persistent player-shaped surface.",
+      "genres": [
+        "Action",
+        "Physics",
+        "Platforming & movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD or arrows: steer. Hold Space or primary mouse button to press concrete; release to pop from a slope. Shift: brake. R: recover. P/Esc: pause. Touch steering and press controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T07:48:58.804243+00:00",
+      "lastDate": "2026-11-22T08:18:38.094003+00:00",
+      "preferredId": "public-20261205-wet-set",
+      "imageUrl": "/assets/arcade/covers/wet-set-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-wet-set",
+          "title": "WET SET",
+          "label": "Public release",
+          "date": "2026-11-22T08:18:38.094003+00:00",
+          "url": "https://qualiacology.com/arcade-games/wet-set/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows: steer. Hold Space or primary mouse button to press concrete; release to pop from a slope. Shift: brake. R: recover. P/Esc: pause. Touch steering and press controls."
+          ],
+          "bytes": 2714441,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "after-the-parade",
+      "title": "After the Parade",
+      "description": "A tactile 3D paper-head adventure through a sunlit port city.",
+      "genres": [
+        "Action",
+        "Physics",
+        "Platforming & movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD or arrows: steer, push, brake and reverse. Hold Space to open the shell; release to fold. R: checkpoint. P/Esc: pause. Touch steering pad and OPEN control."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T07:46:22.668319+00:00",
+      "lastDate": "2026-11-22T08:25:20.060371+00:00",
+      "preferredId": "public-20261205-after-the-parade",
+      "imageUrl": "/assets/arcade/covers/after-the-parade-dec2026.webp",
+      "imageKind": "art",
+      "versions": [
+        {
+          "id": "public-20261205-after-the-parade",
+          "title": "After the Parade",
+          "label": "Public release",
+          "date": "2026-11-22T08:25:20.060371+00:00",
+          "url": "https://qualiacology.com/arcade-games/after-the-parade/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows: steer, push, brake and reverse. Hold Space to open the shell; release to fold. R: checkpoint. P/Esc: pause. Touch steering pad and OPEN control."
+          ],
+          "bytes": 6597588,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "glass-meridian",
+      "title": "Glass Meridian",
+      "description": "A first-person night run through five districts: dash, slide, scatter-fire and parry your way from Sodium Pier to the Black Lens.",
+      "genres": [
+        "First-person action",
+        "Browser game"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD: move; mouse: look",
+        "Left mouse: scatter-fire; right mouse: parry",
+        "Shift: dash; Ctrl: slide; Space: jump",
+        "F: glass; Q: needle",
+        "Escape: pause; on-screen touch controls are included"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-18T04:31:05.7786433Z",
+      "lastDate": "2026-11-18T04:31:05.7786433Z",
+      "preferredId": "public-20261205-glass-meridian",
+      "imageUrl": "/assets/arcade/covers/glass-meridian-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-glass-meridian",
+          "title": "Glass Meridian",
+          "label": "Public release",
+          "date": "2026-11-18T04:31:05.7786433Z",
+          "url": "https://qualiacology.com/arcade-games/glass-meridian/",
+          "status": "link-checked",
+          "controls": [
+            "WASD: move; mouse: look",
+            "Left mouse: scatter-fire; right mouse: parry",
+            "Shift: dash; Ctrl: slide; Space: jump",
+            "F: glass; Q: needle",
+            "Escape: pause; on-screen touch controls are included"
+          ],
+          "bytes": 917484,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "paid-in-full",
+      "title": "PAID IN FULL",
+      "description": "First-person kinetic action through a coastal city, combining vaults, slides and dashes with gunfire, ricocheting gold ducats, parries and a heavy boot-kick.",
+      "genres": [
+        "First-person action",
+        "Browser game"
+      ],
+      "controlKinds": [
+        "keyboard"
+      ],
+      "controls": [
+        "WASD: move; mouse: look",
+        "Space: jump / air-vault / wall-vault; Ctrl: slide / slide-hop",
+        "C: airborne meteor-slam; Shift: dash",
+        "Left mouse: fire; right mouse: toss gold ducat",
+        "F: parry-fist / projectile boost; E: boot-kick",
+        "1 / 2 / 3, Q or mouse wheel: swap weapons; O: mint vitality"
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-19T13:49:16.3660529Z",
+      "lastDate": "2026-11-19T13:49:16.3660529Z",
+      "preferredId": "public-20261205-paid-in-full",
+      "imageUrl": "/assets/arcade/covers/paid-in-full-dec2026.webp",
+      "imageKind": "art",
+      "versions": [
+        {
+          "id": "public-20261205-paid-in-full",
+          "title": "PAID IN FULL",
+          "label": "Public release",
+          "date": "2026-11-19T13:49:16.3660529Z",
+          "url": "https://qualiacology.com/arcade-games/paid-in-full/",
+          "status": "link-checked",
+          "controls": [
+            "WASD: move; mouse: look",
+            "Space: jump / air-vault / wall-vault; Ctrl: slide / slide-hop",
+            "C: airborne meteor-slam; Shift: dash",
+            "Left mouse: fire; right mouse: toss gold ducat",
+            "F: parry-fist / projectile boost; E: boot-kick",
+            "1 / 2 / 3, Q or mouse wheel: swap weapons; O: mint vitality"
+          ],
+          "bytes": 42408097,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "one-long-lunch",
+      "title": "One Long Lunch",
+      "description": "Bring ten diners and five folding tables downhill to the waterfront. Bunch through turns, unfold into a hop, and find room for the whole table.",
+      "genres": [
+        "Physics",
+        "Movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or left/right steer; W/Up pushes; hold Space to bunch and creep, release after READY to hop; S/Down stops. R returns to the terrace. Esc/P pauses. Touch and gamepad controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T13:33:26.383644+00:00",
+      "lastDate": "2026-11-22T13:33:26.383644+00:00",
+      "preferredId": "public-20261205-one-long-lunch",
+      "imageUrl": "/assets/arcade/covers/one-long-lunch-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-one-long-lunch",
+          "title": "One Long Lunch",
+          "label": "Public release",
+          "date": "2026-11-22T13:33:26.383644+00:00",
+          "url": "https://qualiacology.com/arcade-games/one-long-lunch/",
+          "status": "link-checked",
+          "controls": [
+            "A/D or left/right steer; W/Up pushes; hold Space to bunch and creep, release after READY to hop; S/Down stops. R returns to the terrace. Esc/P pauses. Touch and gamepad controls."
+          ],
+          "bytes": 709059,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "wrongside",
+      "title": "WRONGSIDE",
+      "description": "Ride reversible ceramic curves through six chambers. Turn through a shell, catch another face, and use your momentum to open the architecture.",
+      "genres": [
+        "Action",
+        "Physics",
+        "Platforming & movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "A/D or arrows ride and steer; Space turns or arms a catch; X/W/Up peels away; Shift/S/Down grips. R returns to safe footing; full restart is in Pause. Esc/P pauses. Touch and gamepad controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T07:53:22.011288+00:00",
+      "lastDate": "2026-11-22T13:46:44.753350+00:00",
+      "preferredId": "public-20261205-wrongside",
+      "imageUrl": "/assets/arcade/covers/wrongside-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-wrongside",
+          "title": "WRONGSIDE",
+          "label": "Public release",
+          "date": "2026-11-22T13:46:44.753350+00:00",
+          "url": "https://qualiacology.com/arcade-games/wrongside/",
+          "status": "link-checked",
+          "controls": [
+            "A/D or arrows ride and steer; Space turns or arms a catch; X/W/Up peels away; Shift/S/Down grips. R returns to safe footing; full restart is in Pause. Esc/P pauses. Touch and gamepad controls."
+          ],
+          "bytes": 2519230,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "velocity-of-two",
+      "title": "VELOCITY OF TWO",
+      "description": "Hold a second position, carve through enemies with the line between your selves, then snap back and detonate the route. Five machine-world stages bring distinct bosses and upgrade choices.",
+      "genres": [
+        "Action",
+        "Arcade shooter"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD or arrows: move; mouse: aim; left mouse, J, Z or Enter: fire.",
+        "Space, right mouse, K or X: hold a second position / snap back; P or Esc: pause.",
+        "Touch: drag on the left to move and on the right to aim/fire; tap ECHO to resolve."
+      ],
+      "kind": "game",
+      "firstDate": "2026-10-31T04:53:55.770652+00:00",
+      "lastDate": "2026-10-31T04:53:55.770652+00:00",
+      "preferredId": "public-20261205-velocity-of-two",
+      "imageUrl": "/assets/arcade/covers/velocity-of-two-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-velocity-of-two",
+          "title": "VELOCITY OF TWO",
+          "label": "Public release",
+          "date": "2026-10-31T04:53:55.770652+00:00",
+          "url": "https://qualiacology.com/arcade-games/velocity-of-two/",
+          "status": "link-checked",
+          "controls": [
+            "WASD or arrows: move; mouse: aim; left mouse, J, Z or Enter: fire.",
+            "Space, right mouse, K or X: hold a second position / snap back; P or Esc: pause.",
+            "Touch: drag on the left to move and on the right to aim/fire; tap ECHO to resolve."
+          ],
+          "bytes": 152872,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "hard-close",
+      "title": "HARD CLOSE",
+      "description": "Catch swinging freight doors, build momentum, and launch through a closing depot. Jam the main drive and return through the machinery you changed.",
+      "genres": [
+        "Physics",
+        "Movement"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD/arrows move and pump; hold Space to catch an edge, release to launch; tap away from an edge to hop. Shift brakes or slides; R retries; Esc/P pauses. Touch and gamepad controls."
+      ],
+      "kind": "game",
+      "firstDate": "2026-11-22T13:05:44.340267+00:00",
+      "lastDate": "2026-11-22T13:05:44.340267+00:00",
+      "preferredId": "public-20261205-hard-close",
+      "imageUrl": "/assets/arcade/covers/hard-close-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-hard-close",
+          "title": "HARD CLOSE",
+          "label": "Public release",
+          "date": "2026-11-22T13:05:44.340267+00:00",
+          "url": "https://qualiacology.com/arcade-games/hard-close/",
+          "status": "link-checked",
+          "controls": [
+            "WASD/arrows move and pump; hold Space to catch an edge, release to launch; tap away from an edge to hop. Shift brakes or slides; R retries; Esc/P pauses. Touch and gamepad controls."
+          ],
+          "bytes": 2822331,
+          "originalRuntimeDocuments": true
+        }
+      ]
+    },
+    {
+      "id": "afterlight-resort",
+      "title": "AFTERLIGHT · The Resort That Forgot to Close",
+      "description": "Explore an impossible island resort, wake seven sleeping attractions with a bell, and wander through its hidden places. Jump, glide, discover keepsakes, and return to the hotel whenever you like.",
+      "genres": [
+        "Adventure",
+        "Exploration"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD / arrows move · mouse or drag look · Space jump twice / hold to glide · Shift run",
+        "E / click ring · M map · Esc pause",
+        "Touch: left thumb moves · right thumb looks · on-screen Jump and Ring"
+      ],
+      "kind": "game",
+      "firstDate": "2026-09-06T02:34:17.219545Z",
+      "lastDate": "2026-09-06T02:34:17.219545Z",
+      "preferredId": "public-20261205-afterlight-resort",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "title",
+      "versions": [
+        {
+          "id": "public-20261205-afterlight-resort",
+          "title": "AFTERLIGHT · The Resort That Forgot to Close",
+          "label": "Public release",
+          "date": "2026-09-06T02:34:17.219545Z",
+          "url": "https://alex-games-october-2026.qualiacology.chatgpt.site/files/expanded-oct27/archive-afterlight-the-resort-that-forgot-to-close-53f02ccea2/play.html",
+          "status": "link-checked",
+          "controls": [
+            "Use the instructions and controls shown in the game."
+          ],
+          "bytes": 113217
+        }
+      ]
+    },
+    {
+      "id": "afterlight-sky-shooter",
+      "title": "AFTERLIGHT — A Sky Worth Fighting For",
+      "description": "Fly through three living worlds, graze hostile shots to charge Overdrive, choose upgrades, and face three guardians.",
+      "genres": [
+        "Shooter",
+        "Arcade"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch"
+      ],
+      "controls": [
+        "WASD / arrows or mouse to fly · Shift focus · Space Nova · Esc pause",
+        "Touch: drag to fly · on-screen Focus and Nova controls"
+      ],
+      "kind": "game",
+      "firstDate": "2026-10-30T07:06:25.424478Z",
+      "lastDate": "2026-10-30T07:06:25.424478Z",
+      "preferredId": "public-20261205-afterlight-sky-shooter",
+      "imageUrl": "/assets/arcade/covers/afterlight-sky-shooter-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-afterlight-sky-shooter",
+          "title": "AFTERLIGHT — A Sky Worth Fighting For",
+          "label": "Public release",
+          "date": "2026-10-30T07:06:25.424478Z",
+          "url": "https://alex-games-october-2026.qualiacology.chatgpt.site/files/arcade-nov22/arcade-nov22-site-afterlight/index.html",
+          "status": "link-checked",
+          "controls": [
+            "See the game’s controls"
+          ],
+          "bytes": 4813129
+        }
+      ]
+    },
+    {
+      "id": "a-million-good-goodbyes",
+      "title": "A Million Good Goodbyes",
+      "description": "Eleven short games from the farewell anthology.",
+      "genres": [
+        "Anthology"
+      ],
+      "controlKinds": [],
+      "controls": [],
+      "kind": "collection",
+      "firstDate": "2026-10-02T01:09:52.368000Z",
+      "lastDate": "2026-10-02T01:09:52.368000Z",
+      "preferredId": "public-20261205-a-million-good-goodbyes",
+      "imageUrl": "/assets/arcade/covers/a-million-good-goodbyes-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-a-million-good-goodbyes",
+          "title": "A Million Good Goodbyes",
+          "label": "Public release",
+          "date": "2026-10-02T01:09:52.368000Z",
+          "url": "https://qualiacology.com/arcade-games/a-million-good-goodbyes/",
+          "status": "link-checked",
+          "controls": []
+        }
+      ],
+      "groupedIds": [
+        "goodbyes-the-room-that-missed-you",
+        "goodbyes-the-last-open-tab",
+        "goodbyes-between-stations",
+        "goodbyes-the-last-copy",
+        "goodbyes-room-tone",
+        "goodbyes-return-value",
+        "goodbyes-one-light-left-on",
+        "goodbyes-no-signal",
+        "goodbyes-deadwax",
+        "goodbyes-aftertouch",
+        "goodbyes-after-the-beep"
+      ]
+    },
+    {
+      "id": "afterimage-boss-fight",
+      "title": "AFTERIMAGE",
+      "description": "Dodge spiraling volleys from a shifting shard boss. Your ship fires automatically while you weave and dash through the gaps.",
+      "genres": [
+        "Bullet hell",
+        "Boss fight"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "touch",
+        "mouse"
+      ],
+      "controls": [
+        "Move with WASD or the arrow keys, or hold and drag. Press Space, click or tap to dash. Press R or tap to restart after a run."
+      ],
+      "kind": "game",
+      "firstDate": "2026-08-21T15:31:42.916998Z",
+      "lastDate": "2026-08-21T15:31:42.916998Z",
+      "preferredId": "public-20261205-afterimage",
+      "imageUrl": "/assets/arcade/covers/afterimage-dec2026.webp",
+      "imageKind": "screenshot",
+      "versions": [
+        {
+          "id": "public-20261205-afterimage",
+          "title": "AFTERIMAGE",
+          "label": "Public release",
+          "date": "2026-08-21T15:31:42.916998Z",
+          "url": "https://alex-games-october-2026.qualiacology.chatgpt.site/files/expanded-oct27/archive-afterimage-cad25edc48/play.html",
+          "status": "link-checked",
+          "controls": [
+            "Move with WASD or the arrow keys, or hold and drag. Press Space, click or tap to dash. Press R or tap to restart after a run."
+          ],
+          "bytes": 17018
+        }
+      ]
+    },
+    {
+      "id": "a-mouthful-of-silver",
+      "title": "A Mouthful of Silver",
+      "description": "Teach a young whale to hunt herring along the coast. Swim a bubble net around a school, call her to close the gap and watch her trace the route she learned.",
+      "genres": [
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "Move the mouse or use WASD to swim. Hold left click or Space to circle and release to lunge. Hold F while steering to draw a freehand net. E calls your partner."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-03",
+      "lastDate": "2026-12-03",
+      "preferredId": "public-20261205-a-mouthful-of-silver",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-a-mouthful-of-silver",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/A-Mouthful-of-Silver-Windows.zip",
+          "date": "2026-12-03",
+          "status": "download",
+          "title": "A Mouthful of Silver",
+          "label": "Public download",
+          "controls": [
+            "Move the mouse or use WASD to swim. Hold left click or Space to circle and release to lunge. Hold F while steering to draw a freehand net. E calls your partner."
+          ],
+          "bytes": 53415243
+        }
+      ]
+    },
+    {
+      "id": "cross-section",
+      "title": "CROSS SECTION",
+      "description": "Race Nell across a quarry city by sliding the architectural floor beneath her feet, then leap with its momentum while a rival moves the same floors.",
+      "genres": [
+        "Platformer",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; mouse looks; Space jumps with variable height.",
+        "Q/E drives the occupied floor left/right; hold both to brake.",
+        "C faces the next landing; hold R retries; Escape pauses. Standard gamepad controls are included."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-01T07:37:21.135707+00:00",
+      "lastDate": "2026-12-01T07:37:21.135707+00:00",
+      "preferredId": "public-20261205-cross-section",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-cross-section",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Cross-Section-Windows.zip",
+          "date": "2026-12-01T07:37:21.135707+00:00",
+          "status": "download",
+          "title": "CROSS SECTION",
+          "label": "Public download",
+          "controls": [
+            "WASD or arrows move; mouse looks; Space jumps with variable height.",
+            "Q/E drives the occupied floor left/right; hold both to brake.",
+            "C faces the next landing; hold R retries; Escape pauses. Standard gamepad controls are included."
+          ],
+          "bytes": 54230462
+        }
+      ]
+    },
+    {
+      "id": "hard-air",
+      "title": "HARD AIR",
+      "description": "A six-chapter action campaign built around pressure, precise physical contact and shutting down mechanical actors.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD moves; mouse looks; Space jumps; Shift evades.",
+        "Left mouse vents; right mouse seals or reopens a collar; Q cycles focus; E uses fixtures.",
+        "Escape pauses; F1 opens field notes; standard gamepad controls are included."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-02T12:33:20.249430+00:00",
+      "lastDate": "2026-12-02T12:33:20.249430+00:00",
+      "preferredId": "public-20261205-hard-air",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-hard-air",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Hard-Air-Windows.zip",
+          "date": "2026-12-02T12:33:20.249430+00:00",
+          "status": "download",
+          "title": "HARD AIR",
+          "label": "Public download",
+          "controls": [
+            "WASD moves; mouse looks; Space jumps; Shift evades.",
+            "Left mouse vents; right mouse seals or reopens a collar; Q cycles focus; E uses fixtures.",
+            "Escape pauses; F1 opens field notes; standard gamepad controls are included."
+          ],
+          "bytes": 71109792
+        }
+      ]
+    },
+    {
+      "id": "loosely-human",
+      "title": "LOOSELY HUMAN",
+      "description": "Cut loose enemy modules, catch them and redeploy them while freeing guardians across six chapters.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD moves; mouse looks; left mouse cuts a joint; right mouse counters or uses a held part.",
+        "Shift evades; Space jumps; tap E catches or swaps, hold E plants; Q locks a guardian.",
+        "Escape pauses; standard gamepad controls are included."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-02T11:07:31.702198+00:00",
+      "lastDate": "2026-12-02T11:07:31.702198+00:00",
+      "preferredId": "public-20261205-loosely-human",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-loosely-human",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Loosely-Human-Windows.zip",
+          "date": "2026-12-02T11:07:31.702198+00:00",
+          "status": "download",
+          "title": "LOOSELY HUMAN",
+          "label": "Public download",
+          "controls": [
+            "WASD moves; mouse looks; left mouse cuts a joint; right mouse counters or uses a held part.",
+            "Shift evades; Space jumps; tap E catches or swaps, hold E plants; Q locks a guardian.",
+            "Escape pauses; standard gamepad controls are included."
+          ],
+          "bytes": 68417324
+        }
+      ]
+    },
+    {
+      "id": "open-load",
+      "title": "OPEN LOAD",
+      "description": "Steer an open carrier through eighteen rooms, scooping loose pieces into matching receivers. Each delivery keeps its condition and angle for the final assembly.",
+      "genres": [
+        "Android",
+        "Physics puzzle"
+      ],
+      "controlKinds": [
+        "touch"
+      ],
+      "controls": [
+        "Drag to lead the carrier. Ease off to let cargo settle in the receiver. Tap pause to retry or recover loose pieces."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-03T04:56:52.432101+00:00",
+      "lastDate": "2026-12-03T04:56:52.432101+00:00",
+      "preferredId": "public-20261205-open-load",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-open-load",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Open-Load-Android.apk",
+          "date": "2026-12-03T04:56:52.432101+00:00",
+          "status": "download",
+          "title": "OPEN LOAD",
+          "label": "Public download",
+          "controls": [
+            "Drag to lead the carrier. Ease off to let cargo settle in the receiver. Tap pause to retry or recover loose pieces."
+          ],
+          "bytes": 146286738
+        }
+      ]
+    },
+    {
+      "id": "upwell",
+      "title": "UPWELL",
+      "description": "Move as a body of copper-colored liquid: gather and release weight to break cracked surfaces, spread through narrow passages and reconnect channels across six chapters.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse",
+        "gamepad"
+      ],
+      "controls": [
+        "WASD or arrows move; mouse aims.",
+        "Hold and release left mouse or Z to gather and surge; right mouse or X spreads and braces; Space hops.",
+        "Q/E or middle-mouse drag rotates the camera; R retries; Escape pauses.",
+        "Standard gamepad controls are included."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-02T13:39:31.005112+00:00",
+      "lastDate": "2026-12-02T13:39:31.005112+00:00",
+      "preferredId": "public-20261205-upwell",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-upwell",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Upwell-Windows.zip",
+          "date": "2026-12-02T13:39:31.005112+00:00",
+          "status": "download",
+          "title": "UPWELL",
+          "label": "Public download",
+          "controls": [
+            "WASD or arrows move; mouse aims.",
+            "Hold and release left mouse or Z to gather and surge; right mouse or X spreads and braces; Space hops.",
+            "Q/E or middle-mouse drag rotates the camera; R retries; Escape pauses.",
+            "Standard gamepad controls are included."
+          ],
+          "bytes": 49036660
+        }
+      ]
+    },
+    {
+      "id": "imperfect-action-shoes",
+      "title": "Imperfect Action, Shoes",
+      "description": "Make a photographic runner leave a shoe at the finish line. The resulting print becomes a physical body for the next heat, where its exact shape changes how it lands, grips and passes obstacles.",
+      "genres": [
+        "Physics",
+        "Experimental"
+      ],
+      "controlKinds": [
+        "keyboard"
+      ],
+      "controls": [
+        "Left/Right or A/D moves and leans; Space plants a shoe or supporting point, then release to vault.",
+        "Tab switches performers; Shift controls both.",
+        "Enter lifts a finish photograph or inherits a saved print; R returns to the original athlete; P opens the last photo."
+      ],
+      "kind": "native",
+      "firstDate": "2026-11-22T03:49:46.582854+00:00",
+      "lastDate": "2026-11-22T03:49:46.582854+00:00",
+      "preferredId": "public-20261205-imperfect-action-shoes",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-imperfect-action-shoes",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Imperfect-Action-Shoes-Windows.zip",
+          "date": "2026-11-22T03:49:46.582854+00:00",
+          "status": "download",
+          "title": "Imperfect Action, Shoes",
+          "label": "Public download",
+          "controls": [
+            "Left/Right or A/D moves and leans; Space plants a shoe or supporting point, then release to vault.",
+            "Tab switches performers; Shift controls both.",
+            "Enter lifts a finish photograph or inherits a saved print; R returns to the original athlete; P opens the last photo."
+          ],
+          "bytes": 43590669
+        }
+      ]
+    },
+    {
+      "id": "skip-long-way-home",
+      "title": "SKIP: Long Way Home",
+      "description": "Skip one stone from an orchard through the old mill and gorge to the sea. Time each contact, steer between sandbars and dive beneath branches on a two-kilometer river.",
+      "genres": [
+        "Arcade",
+        "River racing"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "Click or press Space as the stone touches water. Steer with the mouse or A/D, change speed with W/S, and hold right mouse or Left Ctrl to dive. Release to breach."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-04T04:13:42.379910+00:00",
+      "lastDate": "2026-12-04T04:13:42.379910+00:00",
+      "preferredId": "public-20261205-skip-long-way-home",
+      "imageKind": "title",
+      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "versions": [
+        {
+          "id": "public-20261205-skip-long-way-home",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/SKIP-Long-Way-Home-Windows.7z",
+          "date": "2026-12-04T04:13:42.379910+00:00",
+          "status": "download",
+          "title": "SKIP: Long Way Home",
+          "label": "Public download",
+          "controls": [
+            "Click or press Space as the stone touches water. Steer with the mouse or A/D, change speed with W/S, and hold right mouse or Left Ctrl to dive. Release to breach."
+          ],
+          "bytes": 498945222
+        }
+      ]
     }
   ]
 }

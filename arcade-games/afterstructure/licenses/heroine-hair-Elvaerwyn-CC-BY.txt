@@ -1,0 +1,25 @@
+Ashley May Hair (elvs_ashley_may_hair / elvs_ashley_mayhair1)
+Author: Elvaerwyn
+License: Creative Commons Attribution (CC-BY).
+
+Official MakeHuman asset-pack listing explicitly identifies this asset, author,
+and license:
+https://static.makehumancommunity.org/assets/assetpacks/hair02.html
+Original repository page: https://www.makehumancommunity.org/node/1861
+Official source archive:
+https://files2.makehumancommunity.org/asset_packs/hair02/hair02_ccby.zip
+
+The included original .mhclo also states "author Elvaerwyn" and "license CC_by".
+The official asset-pack FAQ links its CC-BY definition to CC BY 2.5 Sweden:
+https://static.makehumancommunity.org/assets/assetpacks/faq.html
+https://creativecommons.org/licenses/by/2.5/se/
+https://creativecommons.org/licenses/by/2.5/se/legalcode
+
+Original files in this source folder are preserved unchanged. This project
+creates a derivative through exact body-fit binding, shoulder-length tailoring,
+auburn albedo and strand normal maps, material adaptation, and secondary rig
+weights. The author does not endorse this project.
+
+Required displayed credit:
+Hair adapted from Ashley May Hair by Elvaerwyn (CC-BY), via MakeHuman Community.
+A-specific fit, cut, auburn materials and rigging modified for this project.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2024">
+  <title>INSATIABLE</title>
+  <link rel="icon" href="art/icon.png">
+  <link rel="stylesheet" href="game/style.css">
+</head>
+<body>
+<main id="sea" aria-label="Insatiable, a game for keyboard or controller">
+  <canvas id="water" width="1440" height="810" tabindex="-1" aria-label="Underwater journey"></canvas>
+  <div class="edge" aria-hidden="true"></div>
+  <div id="top">
+    <div id="location"><span id="chamber">I</span><i></i><span id="place">Flooded Nave</span></div>
+    <div class="top-right"><div id="belly" aria-label="Carried voices"></div><button id="pause-key" aria-label="Pause and open chart" title="Pause and open chart (Esc)"><span></span><span></span></button></div>
+  </div>
+  <section id="opening" aria-label="Title">
+    <div class="ornament"><span></span>✧<span></span></div>
+    <h1>Insatiable</h1>
+    <p>Something is singing at the far end of the trench.</p>
+  </section>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="guidance"><div id="direction"></div><div id="hint"></div></div>
+  <div id="chartline" aria-hidden="true"><div id="linefill"></div><i id="position"></i></div>
+  <section id="pause" class="modal hidden" role="dialog" aria-modal="true" tabindex="-1" aria-label="Pause menu">
+    <div class="sheet">
+      <div class="smallcap">Insatiable</div>
+      <h2>Soundings</h2>
+      <p id="logline"></p>
+      <canvas id="chart" width="760" height="126" aria-label="Chart showing your position and schools"></canvas>
+      <div class="legend"><span>◇ School</span><span>♢ Nursery</span><span>● Ray</span></div>
+      <div class="controls">
+        <div><kbd>W A S D</kbd><span>Swim</span></div>
+        <div><kbd>E</kbd><span>Hold to draw a voice</span></div>
+        <div><kbd>Space</kbd><span>Stroke · spend a voice</span></div>
+        <div><kbd>Space</kbd><span>Give at a nursery</span></div>
+      </div>
+      <p class="padnote">Arrow keys also swim. On a controller, use the left stick, hold X to draw, and press A to stroke or give.</p>
+      <div class="options"><label for="volume">Sound</label><input id="volume" type="range" min="0" max="100" value="75"><button id="motion" aria-pressed="false">Reduced motion</button></div>
+      <div class="actions"><button id="resume" class="primary">Return to the water</button><button id="restart">Start again</button></div>
+      <div id="restart-confirm" class="hidden"><span>Begin a fresh crossing?</span> <button id="yes-reset">Begin again</button> <button id="no-reset">Keep this swim</button></div>
+    </div>
+  </section>
+  <section id="ending" class="modal hidden" role="dialog" aria-modal="true" tabindex="-1" aria-label="End of crossing">
+    <div class="sheet end-sheet"><div class="smallcap">Insatiable</div><h2>Two came home.</h2>
+      <p id="end-line"></p><div id="end-voices"></div><p id="end-count"></p>
+      <div class="actions"><button id="linger" class="primary">Stay awhile</button><button id="again">Swim again</button></div>
+    </div>
+  </section>
+</main>
+<script src="game/simulation.js"></script>
+<script src="game/sound.js"></script>
+<script src="game/life.js"></script>
+<script src="game/stage.js"></script>
+<script src="game/main.js"></script>
+</body></html>

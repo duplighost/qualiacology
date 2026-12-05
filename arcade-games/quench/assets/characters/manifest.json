@@ -1,0 +1,93 @@
+{
+  "name": "QUENCH thermal runner",
+  "created": "2026-12-02",
+  "generator": "Creative Claw / Meshy 7.1",
+  "jobId": "062a72e7-f5fc-4878-a583-7c5a590fc284",
+  "assetId": "048dc6be-dab3-4498-98be-355514ec2205",
+  "creditsUsed": 152,
+  "generatedFromOriginalReference": true,
+  "sourceImage": {
+    "generator": "OpenAI image generation",
+    "importedAssetId": "d9d6ea80-7710-4685-9040-ff40abcdba23",
+    "url": "https://cdn.creativeclaw.co/u/d47a3b90/images/811bdd35-9b12-4a20-b509-111ea464d6f0.png",
+    "sourceFile": "docs/assets/quench-runner-reference.png",
+    "bytes": 2012397,
+    "sha256": "df8899310060bfbf4925fd662722c14cf02b83c7b461fa4ee8f9e4732065f59e",
+    "designBrief": "Original adult athletic female thermal runner; full-body neutral A-pose; charcoal/slate fitted technical suit with fabric seams and straps, weathered oxidized copper armor, sparse ivory ceramic, compact smoked-visor helmet, gloves and heavy boots. No loose hair, cape, guns, orbs, text, or props. Plain light studio background. This records the design brief, not a recovered verbatim prompt."
+  },
+  "runtimeFile": {
+    "path": "assets/characters/quench-runner.glb",
+    "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/f5f8ddeb-4069-4772-8551-cdf15c498dc1.glb",
+    "label": "Running GLB",
+    "bytes": 13937784,
+    "sha256": "eca1c570bed0e3b4bff50195c24e3b5119c8bdaa18281c7b0d04743375a6966f",
+    "triangles": 25994,
+    "joints": 66,
+    "heightMeters": 1.85,
+    "animations": [
+      {
+        "name": "Armature|running|baselayer",
+        "duration": 0.6333333253860474
+      }
+    ]
+  },
+  "settings": {
+    "model": "3d/meshy-7.1",
+    "should_texture": true,
+    "enable_pbr": true,
+    "topology": "triangle",
+    "target_polycount": 25000,
+    "should_remesh": true,
+    "symmetry_mode": "auto",
+    "pose_mode": "a-pose",
+    "enable_rigging": true,
+    "rigging_height_meters": 1.85,
+    "skeleton_template": "mixamo",
+    "include_fingers": true,
+    "enable_animation": true,
+    "animation_action_id": 16,
+    "texture_prompt": "Match the source character exactly: fitted charcoal and slate technical fabric with readable weave, tailored seams and dark flexible ribbed joints; weathered oxidized copper fitted armor, sparse ivory ceramic inserts, smoked reflective enclosed visor, intricate straps, functional gloves and reinforced boots. Preserve realistic anatomical proportions, compact helmet, distinct hands and limbs. Coherent materials on the back including a compact thermal backpack. No text, no logos, no added objects."
+  },
+  "otherReturnedFiles": [
+    {
+      "label": "Primary model GLB",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/ee87a2b1-840e-4312-90c0-c1b84681093e.glb"
+    },
+    {
+      "label": "Rigged character GLB",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/c06345d8-1588-4dd4-b153-97750fd0ae5e.glb"
+    },
+    {
+      "label": "Rigged character FBX",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/15e17fd1-3b9f-4d8f-8663-611308538559.fbx"
+    },
+    {
+      "label": "Walking GLB",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/09ee1b29-5d80-4554-aae9-d20eccd22138.glb"
+    },
+    {
+      "label": "Running FBX",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/c015880c-9de1-4dba-a1b7-e3f5fedcda54.fbx"
+    },
+    {
+      "label": "Unrigged model GLB",
+      "url": "https://cdn.creativeclaw.co/u/d47a3b90/3d-models/e6043e00-e178-4189-a271-69d402b364da.glb"
+    }
+  ],
+  "runtimeChanges": "The provided run is blended with an authored relaxed idle; draw/jump/burst are joint pose overlays. Hips X/Z root motion removed. Feet and height normalized; forward oriented -Z. Original embedded geometry and PBR texture files retained.",
+  "rights": "Created for this project through Creative Claw. Its Terms of Service, section 4, permit generated output to be used commercially subject to those terms and do not claim ownership of that output. They do not warrant uniqueness or non-infringement. No assertion of exclusive copyright or CC0 status is made for this generated character. The underlying Meshy account/partner plan was not inspected.",
+  "rightsSources": [
+    {
+      "url": "https://creativeclaw.co/terms/",
+      "retrieved": "2026-12-02",
+      "observedLastUpdated": "2026-11-23",
+      "section": "4. Your Content and Generated Output"
+    },
+    {
+      "url": "https://www.meshy.ai/terms-of-use",
+      "retrieved": "2026-12-02",
+      "observedLastUpdated": "2026-12-04",
+      "note": "This retrieved page displayed a future update date relative to the project date; do not use it to assert which Meshy contract governed this intermediary job."
+    }
+  ]
+}

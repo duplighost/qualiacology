@@ -35,4 +35,4 @@ The public archive stores restored runtime assets separately. Its bounded upload
 
 ## Discovery behavior
 
-Search, genre/control/type filters, title/size/recent-play sort order, view mode, and pagination operate locally after a single catalog fetch. A share URL identifies a game; old build/status parameters are ignored. Favorites and recent plays remain in the visitor's own browser and are pruned to retained games. The no-script directory keeps the selection navigable without JavaScript. Actual games load only after the visitor follows a launch link.
+Search, genre/control/type filters, recent-update, first-saved, title, size and recent-play sort orders, view mode, and pagination operate locally after a single catalog fetch. A share URL identifies a game; old build/status parameters are ignored. Favorites and recent plays remain in the visitor's own browser and are pruned to retained games. The no-script directory keeps the selection navigable without JavaScript. Actual games load only after the visitor follows a launch link.

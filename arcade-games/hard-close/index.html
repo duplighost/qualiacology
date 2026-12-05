@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#18343d"><meta name="description" content="Clocked out. Still inside. A kinetic door-swing parkour game through a closing sorting depot.">
+  <title>HARD CLOSE — Clocked out. Still inside.</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Hard Close game">
+    <canvas id="game" aria-label="Three dimensional sorting depot. Move with WASD. Hold Space near a white door edge to grip, then release to launch." tabindex="0"></canvas>
+    <div id="vignette" aria-hidden="true"></div><div id="speed-lines" aria-hidden="true"></div><div id="fall-flash" aria-hidden="true"></div>
+    <div id="boot"><div class="boot-mark">HC<span></span></div><span>OPENING THE DEPOT</span><div class="load-line"></div></div>
+    <section id="title-screen" class="screen hidden" aria-labelledby="game-title">
+      <div class="title-copy">
+        <div class="eyebrow"><span class="stamp-line"></span>AN AFTER-HOURS ESCAPE</div>
+        <h1 id="game-title">HARD<br><span>CLOSE</span><i aria-hidden="true">.</i></h1>
+        <p class="tagline">Clocked out.<br>Still inside.</p>
+        <p class="premise">Catch a door. Steal its momentum.<br>Leave a different way out.</p>
+        <div class="start-row"><button id="start" class="primary">MAKE YOUR EXIT</button><button id="resume-save" class="text-button hidden">RESUME SHIFT</button></div>
+        <div class="title-actions"><button id="practice" class="quiet-button">Free run</button><span>/</span><button id="title-controls" class="quiet-button">How to move</button><span>/</span><button id="watch-demo" class="quiet-button">Watch a run</button></div>
+        <div class="download-row" data-download><a class="download-link" href="./downloads/HARD-CLOSE.html" download="HARD-CLOSE.html">DOWNLOAD GAME <span aria-hidden="true">↓</span></a><a class="download-zip" href="./downloads/HARD-CLOSE.zip" download="HARD-CLOSE.zip">ZIP</a><span class="download-note">One file. Play offline.</span></div>
+      </div>
+      <button id="title-sound" class="hud-button title-sound-button">Sound on</button>
+      <div class="title-footer"><a id="course-link" href="?lab">TRY THE SHORT COURSE →</a><span>V0.6 · HEADPHONES RECOMMENDED</span></div>
+      <div class="title-side" aria-hidden="true">LAST SHIFT / FIRST LIGHT</div>
+    </section>
+    <div id="hud" class="hidden">
+      <div class="hud-left"><div class="eyebrow" id="phase-label">OUTBOUND</div><div id="goal">MAIN DRIVE</div><div class="section-line"><span id="section-name">TIME CLOCK</span><span id="section-count">01 / 06</span></div><div id="progress-track"><div id="progress-fill"></div></div></div>
+      <div class="hud-right"><button id="sound" class="hud-button" aria-label="Mute sound">SOUND ON</button><button id="pause-button" class="hud-button" aria-label="Pause game">PAUSE <small>ESC</small></button><div id="clock">00:00<span>SHIFT TIME</span></div></div>
+      <div class="speed-cluster"><div class="speed-number"><strong id="speed">0</strong><span>KM/H</span></div><div id="flow-track"><div id="flow-fill"></div></div><span id="flow-label">FIND YOUR LINE</span></div>
+      <div id="hint" role="status"></div><div id="event-toast" role="status"></div><div id="grip-prompt" class="hidden" aria-hidden="true">HOLD SPACE</div>
+      <div id="route-direction" aria-hidden="true">OUTBOUND</div>
+      <div id="touch-controls"><div class="touch-move-hint">LEFT THUMB · MOVE</div><button id="touch-brake" aria-label="Hold to brake">BRAKE</button><button id="touch-grip" aria-label="Hold to grip, release to launch">GRIP<span>HOLD / RELEASE</span></button></div>
+      <div id="joystick" aria-hidden="true"><div id="joystick-nub"></div></div>
+    </div>
+    <div id="demo-controls" class="hidden" aria-label="Demonstration controls"><span id="demo-label">DEMONSTRATION</span><button id="demo-speed" class="demo-button" aria-label="Change demonstration speed">1× SPEED</button><button id="demo-takeover" class="demo-button">TAKE OVER</button><button id="demo-exit" class="demo-button">EXIT</button></div>
+    <section id="pause-screen" class="screen overlay hidden" aria-labelledby="pause-title">
+      <div class="panel"><div class="eyebrow">TAKE A BREATH</div><h2 id="pause-title">SHIFT PAUSED</h2><p class="panel-intro">The building can wait.</p>
+        <div class="controls-grid"><div><kbd>W A S D</kbd><span>Move in the direction you see · steer in the air.<br>Arrow keys work too.</span></div><div><kbd>SPACE</kbd><span>Hold near an edge to grip.<br>Release to launch. Tap away from an edge to hop.</span></div><div><kbd>SHIFT</kbd><span>Brake · slide under shutters</span></div><div><kbd>R</kbd><span>Retry your last landing</span></div></div>
+        <p class="small-copy">Controller: left stick to move, south button or right trigger to grip, left trigger to brake. On touch: move with your left thumb, hold Grip with your right.</p>
+        <p class="small-copy route-tip">Coming back: rock a door through a full swing, release across the gap, then hold grip to catch the next edge. The lower service lane is always an option.</p>
+        <div class="option-row"><label for="volume">Sound level</label><input id="volume" type="range" min="0" max="100" value="65" aria-label="Sound level"></div>
+        <div class="option-row"><label for="visual-quality">Graphics</label><select id="visual-quality"><option value="auto">Automatic</option><option value="performance">Smoother motion</option><option value="quality">Sharper detail</option></select></div>
+        <label class="check-row"><input id="reduced-motion" type="checkbox"><span>Reduced camera motion</span></label>
+        <button id="fullscreen" class="quiet-button fullscreen-button">Enter fullscreen</button>
+        <div class="panel-buttons"><button id="resume" class="primary">BACK TO IT</button><button id="retry" class="secondary">Retry landing</button></div>
+        <div class="menu-footer"><button id="restart" class="quiet-button">Start a new shift</button><button id="pause-title-return" class="quiet-button">Back to title</button></div>
+        <div class="download-row" data-download><a class="download-link" href="./downloads/HARD-CLOSE.html" download="HARD-CLOSE.html">DOWNLOAD GAME <span aria-hidden="true">↓</span></a><a class="download-zip" href="./downloads/HARD-CLOSE.zip" download="HARD-CLOSE.zip">ZIP</a><span class="download-note">Open the HTML file to play.</span></div>
+      </div>
+    </section>
+    <section id="result-screen" class="screen overlay hidden" aria-labelledby="result-title">
+      <div class="panel result-panel"><div class="eyebrow">STAFF EXIT / OPEN</div><h2 id="result-title">OFF THE<br>CLOCK.</h2><p class="panel-intro">You know another way out now.</p>
+        <div class="result-time" id="finish-time">00:00.0</div><div id="personal-best">YOUR FIRST COMPLETE SHIFT</div>
+        <div class="result-stats"><div><strong id="finish-chain">0</strong><span>BEST CHAIN</span></div><div><strong id="finish-slams">0</strong><span>GATES JAMMED</span></div><div><strong id="finish-falls">0</strong><span>RECOVERIES</span></div></div>
+        <div class="panel-buttons"><button id="replay" class="primary">ONE MORE RUN</button><button id="result-practice" class="secondary">Free run</button></div><div class="menu-footer"><button id="explore-yard" class="quiet-button">Stay a moment</button><button id="result-title-return" class="quiet-button">Back to title</button></div>
+      </div>
+    </section>
+    <section id="error-screen" class="screen overlay hidden" role="alert"><div class="panel"><div class="eyebrow">THE DEPOT COULDN'T OPEN</div><h2>ONE TECHNICAL<br>HOLDUP.</h2><p id="error-message"></p><button id="reload" class="primary">TRY AGAIN</button><div class="download-row" data-download><a class="download-link" href="./downloads/HARD-CLOSE.html" download="HARD-CLOSE.html">DOWNLOAD GAME <span aria-hidden="true">↓</span></a><a class="download-zip" href="./downloads/HARD-CLOSE.zip" download="HARD-CLOSE.zip">ZIP</a></div></div></section>
+    <pre id="qa-readout" class="hidden" aria-label="Game diagnostics"></pre>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

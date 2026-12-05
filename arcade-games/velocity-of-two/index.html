@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#061225">
+  <meta name="description" content="VELOCITY OF TWO — a high-speed split-line action game.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <title>VELOCITY OF TWO</title>
+</head>
+<body>
+  <main id="app" data-game-mode="title" data-stage="0">
+    <canvas id="game-canvas" tabindex="0" aria-label="VELOCITY OF TWO game field"></canvas>
+
+    <div id="screen-shade" aria-hidden="true"></div>
+    <div id="damage-vignette" aria-hidden="true"></div>
+    <div id="speed-lines" aria-hidden="true"></div>
+
+    <section id="hud" class="hud is-hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="stage-lockup">
+          <span id="stage-number" class="eyebrow">ROUTE 01</span>
+          <strong id="stage-name">GLASS CAUSEWAY</strong>
+        </div>
+        <div class="score-lockup">
+          <span class="eyebrow">SCORE</span>
+          <strong id="score-value">000000</strong>
+        </div>
+      </div>
+
+      <div class="hud-left">
+        <span class="eyebrow">HULL</span>
+        <div id="health-pips" class="health-pips" aria-label="Hull integrity"></div>
+      </div>
+
+      <div class="hud-right">
+        <span class="eyebrow">FLOW</span>
+        <strong id="combo-value" class="combo-value">×1.00</strong>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="meter-block echo-meter-block">
+          <div class="meter-copy">
+            <span>ECHO</span>
+            <span id="echo-status">READY</span>
+          </div>
+          <div class="meter-track"><div id="echo-energy-fill" class="meter-fill"></div></div>
+        </div>
+        <div class="meter-block route-meter-block">
+          <div class="meter-copy">
+            <span id="route-label">ROUTE</span>
+            <span id="route-progress-label">0%</span>
+          </div>
+          <div class="meter-track"><div id="route-progress-fill" class="meter-fill route-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="boss-hud" class="boss-hud is-hidden">
+        <span id="boss-name">THE AUDITOR</span>
+        <div class="boss-track"><div id="boss-health-fill"></div></div>
+        <span id="boss-phase">PHASE I</span>
+      </div>
+
+      <div id="control-hint" class="control-hint">
+        <span class="desktop-only">WASD MOVE · MOUSE AIM · HOLD CLICK FIRE · SPACE ECHO</span>
+        <span class="touch-only">LEFT SIDE MOVE · RIGHT SIDE AIM/FIRE · ECHO TO SPLIT</span>
+      </div>
+    </section>
+
+    <section id="title-screen" class="overlay title-screen">
+      <div class="title-orbit orbit-a" aria-hidden="true"></div>
+      <div class="title-orbit orbit-b" aria-hidden="true"></div>
+      <div class="title-copy">
+        <p class="kicker">A SPLIT-LINE ACTION GAME</p>
+        <h1><span>VELOCITY</span><small>OF</small><span>TWO</span></h1>
+        <p class="title-thesis">Leave yourself behind. Turn the distance into a weapon.</p>
+        <button id="start-button" class="primary-button" type="button">
+          <span>ENTER THE CAUSEWAY</span><b aria-hidden="true">→</b>
+        </button>
+        <div class="title-controls desktop-only">
+          <span><kbd>WASD</kbd> move</span>
+          <span><kbd>MOUSE</kbd> aim</span>
+          <span><kbd>CLICK</kbd> fire</span>
+          <span><kbd>SPACE</kbd> echo</span>
+        </div>
+        <p class="title-controls touch-only">Two thumbs. One route. Tap ECHO to split and return.</p>
+      </div>
+      <div class="version-mark">V.02 / NO NETWORK / NO MERCY</div>
+    </section>
+
+    <section id="stage-card" class="stage-card is-hidden" aria-live="assertive">
+      <span id="stage-card-index">ROUTE 01 / 05</span>
+      <h2 id="stage-card-title">GLASS CAUSEWAY</h2>
+      <p id="stage-card-subtitle">THE FIRST PATH IS NEVER THE ONLY ONE</p>
+    </section>
+
+    <section id="upgrade-screen" class="overlay modal-overlay is-hidden" aria-labelledby="upgrade-title">
+      <div class="modal-panel upgrade-panel">
+        <p class="kicker">ROUTE BROKEN / VECTOR IMPROVED</p>
+        <h2 id="upgrade-title">CHOOSE WHAT RETURNS WITH YOU</h2>
+        <div id="upgrade-cards" class="upgrade-cards"></div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="overlay modal-overlay is-hidden" aria-labelledby="pause-title">
+      <div class="modal-panel pause-panel">
+        <p class="kicker">MOTION HELD</p>
+        <h2 id="pause-title">PAUSED</h2>
+        <button id="resume-button" class="primary-button compact" type="button">RESUME</button>
+        <details class="settings-panel">
+          <summary>SETTINGS</summary>
+          <label>
+            <span>MUSIC</span>
+            <input id="music-volume" type="range" min="0" max="1" step="0.01">
+          </label>
+          <label>
+            <span>EFFECTS</span>
+            <input id="effects-volume" type="range" min="0" max="1" step="0.01">
+          </label>
+          <label class="toggle-row">
+            <span>REDUCED SHAKE</span>
+            <input id="reduced-shake" type="checkbox">
+          </label>
+          <label class="toggle-row">
+            <span>REDUCED FLASH</span>
+            <input id="reduced-flash" type="checkbox">
+          </label>
+          <label>
+            <span>VISUAL QUALITY</span>
+            <select id="quality-select">
+              <option value="auto">AUTO</option>
+              <option value="high">HIGH</option>
+              <option value="low">LOW</option>
+            </select>
+          </label>
+        </details>
+      </div>
+    </section>
+
+    <section id="dead-screen" class="overlay modal-overlay is-hidden" aria-labelledby="dead-title">
+      <div class="modal-panel death-panel">
+        <p class="kicker">VECTOR COLLAPSED</p>
+        <h2 id="dead-title">YOU RAN OUT OF SELVES</h2>
+        <p>The route remembers the upgrades. It does not remember the impact.</p>
+        <button id="restart-button" class="primary-button compact" type="button">RESTART ROUTE</button>
+      </div>
+    </section>
+
+    <section id="ending-screen" class="overlay ending-screen is-hidden" aria-labelledby="ending-title">
+      <div class="ending-copy">
+        <p class="kicker">THE MEASURE IS SILENT</p>
+        <h2 id="ending-title">ONE POSITION REMAINS.</h2>
+        <p>Leave it.</p>
+        <div class="ending-prompt"><span>PRESS</span><b>ECHO</b></div>
+      </div>
+    </section>
+
+    <section id="complete-screen" class="overlay complete-screen is-hidden" aria-labelledby="complete-title">
+      <div class="complete-copy">
+        <p class="kicker">ROUTE CLOSED / POSSIBILITY OPEN</p>
+        <h2 id="complete-title">VELOCITY OF TWO — COMPLETE</h2>
+        <div class="results-grid">
+          <div><span>SCORE</span><strong id="result-score">0</strong></div>
+          <div><span>CUTS</span><strong id="result-cuts">0</strong></div>
+          <div><span>NEAR MISSES</span><strong id="result-near-misses">0</strong></div>
+          <div><span>SECRETS</span><strong id="result-secrets">0</strong></div>
+          <div><span>TIME</span><strong id="result-time">0:00</strong></div>
+          <div><span>GRADE</span><strong id="result-grade">C</strong></div>
+        </div>
+        <button id="replay-button" class="primary-button" type="button"><span>RUN IT DIFFERENTLY</span><b>↻</b></button>
+      </div>
+    </section>
+
+    <div id="announcement" class="announcement is-hidden" role="status"></div>
+
+    <div id="mobile-controls" class="mobile-controls is-hidden" aria-hidden="true">
+      <div id="move-control" class="touch-zone move-zone"><span></span></div>
+      <div id="aim-control" class="touch-zone aim-zone"><span></span></div>
+      <div id="echo-control" class="echo-control"><span>ECHO</span></div>
+      <div id="pause-control" class="pause-control"><span>Ⅱ</span></div>
+    </div>
+
+    <noscript>VELOCITY OF TWO requires JavaScript.</noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

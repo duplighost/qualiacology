@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#162a32">
+  <meta name="description" content="Make the ground move. Leave yourself a way home. A game of weight, recoil, and the return you prepare.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23162a32'/%3E%3Cpath d='M17 15h17c15 0 17 16 6 20 12 4 9 17-3 17H17zm10 8v10h7c7 0 7-10 0-10zm0 18v4h9c4 0 4-4 0-4z' fill='%23ef8358'/%3E%3C/svg%3E">
+  <title>BACKSWING</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="is-loading">
+  <canvas id="game" aria-label="BACKSWING three-dimensional structural test yard"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="loading" role="status"><div class="loading-mark">B<span>/</span>S</div><p id="loading-message">SETTING THE SPANS</p><div class="loading-bar"><i></i></div></div>
+  <main id="title-screen" class="screen hidden" aria-label="Main menu">
+    <div class="title-content">
+      <p class="eyebrow"><span class="rule-mark" aria-hidden="true"></span>A GAME OF WEIGHT &amp; RECOIL</p>
+      <h1>BACK<span>SWING</span></h1>
+      <p class="title-copy">Make the ground move.<br><span>Leave yourself a way home.</span></p>
+      <div class="start-actions"><button id="start-button" class="primary">Enter the yard</button><button id="new-run-button" class="text-button hidden">Start a fresh run</button></div>
+      <p id="save-note" class="small-note">Climb at your own pace. Race your way home.</p>
+      <div class="title-links"><button id="title-settings" class="text-button">Settings &amp; controls</button><a class="text-button download-link" href="./download/BACKSWING.html" download="BACKSWING.html">Download &amp; keep</a></div>
+      <p class="download-note download-link">One file. Open it in your browser. Play offline.</p>
+    </div>
+    <div class="title-bottom"><span class="edition" id="edition-label">MUNICIPAL LOAD TESTING / YARD 12</span><span class="edition edition-right">THE WAY BACK IS YOURS TO MAKE</span></div>
+  </main>
+  <section id="hud" class="hidden" aria-label="Game status">
+    <div class="objective-block"><div class="objective-kicker"><span id="journey-label">OUTWARD</span><span id="chapter-number">01 / 03</span></div><h2 id="objective">Find the give in the ground.</h2><p id="chapter-name">THE LOW YARD</p><div id="chapter-track" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="top-controls"><div class="clock"><span id="timer">PREP</span><span id="clock-caption">UNTIMED CLIMB</span></div><button id="sound-button" title="Toggle sound" aria-label="Mute sound">SOUND ON</button><button id="pause-button" aria-label="Pause game"><span></span><span></span></button></div>
+    <div id="route-meter" aria-hidden="true"><div id="route-fill"></div><i id="route-pin"></i></div>
+    <div class="bottom-status"><span id="span-state">SOLID GROUND</span><span id="speed" class="hidden">0.0 M/S</span></div>
+    <div id="load-feedback" aria-hidden="true"><div class="bend-heading"><span id="load-label">BEND</span><span id="bend-value"></span></div><div class="bend-track"><i id="load-fill"></i><b></b><b></b><b></b></div><small id="bend-instruction">HOLD SPACE</small></div>
+    <div id="action-hint" class="action-hint"></div>
+    <div id="split-note" class="split-note" role="status"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="touch-controls"><div id="move-zone" aria-label="Movement touch area"></div><div id="look-zone" aria-label="Camera touch area"></div><div id="joystick" aria-hidden="true"><div id="joystick-knob"></div></div><span id="move-label">MOVE</span><button id="load-button" aria-label="Hold to load, release to jump">LOAD<span>RELEASE TO LEAP</span></button><button id="latch-button" aria-label="Toggle surface latch">HOLD</button><button id="camera-button" aria-label="Face the route">LOOK</button></div>
+  </section>
+  <section id="pause-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+    <div class="modal-panel">
+      <p class="eyebrow" id="pause-kicker">TAKE YOUR WEIGHT OFF</p><h2 id="pause-heading">A moment.</h2><p id="pause-description" class="modal-copy">The yard will hold.</p>
+      <div class="pause-actions"><button id="resume-button" class="primary">Keep moving</button><button id="recover-button" class="secondary">Back to safe footing</button></div>
+      <details id="settings-details"><summary>Settings &amp; controls</summary>
+        <div class="settings-grid">
+          <label>Music <input id="music-volume" type="range" min="0" max="100" value="48"></label>
+          <label>Sound effects <input id="effects-volume" type="range" min="0" max="100" value="80"></label>
+          <label>Detail <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Low</option></select></label>
+          <label>Look sensitivity <input id="look-sensitivity" type="range" min="40" max="180" value="100"></label>
+          <label class="checkbox-label"><input id="reduced-motion" type="checkbox"> Reduced camera motion</label>
+          <label class="checkbox-label"><input id="invert-look" type="checkbox"> Invert vertical look</label>
+          <label class="checkbox-label"><input id="show-speed" type="checkbox"> Show speed</label>
+          <label class="checkbox-label"><input id="show-hints" type="checkbox" checked> Contextual hints</label>
+        </div>
+        <div class="controls-grid"><p><strong>Move</strong><span>WASD / arrows / left stick</span></p><p><strong>Look</strong><span>Drag / right stick</span></p><p><strong>Load &amp; leap</strong><span>Hold Space / A, then release</span></p><p><strong>Keep a bend</strong><span>E / X closes or opens its latch</span></p><p><strong>Face the route</strong><span>C / Y</span></p><p><strong>Safe footing</strong><span>R / B · your bends stay held</span></p></div>
+        <p class="control-explanation">The farther you move toward a span’s free end, the more it gives. Hold to put your weight into it; release while your feet are still on it. Keep a deep bend with the latch, and it will be waiting when you come home.</p>
+        <p class="control-explanation timing-note">Your best time measures the return from the high walk. Preparation is yours to take slowly.</p>
+      </details>
+      <div class="pause-footer"><button id="restart-button" class="text-button">Start the run again</button><button id="menu-button" class="text-button">Save &amp; return to menu</button><button id="fullscreen-button" class="text-button">Fullscreen</button><a class="text-button download-link" href="./download/BACKSWING.html" download="BACKSWING.html">Download game</a></div>
+      <p id="storage-warning" class="small-note hidden">This browser could not save your run. You can keep playing.</p>
+    </div>
+  </section>
+  <section id="finish-screen" class="screen modal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="finish-heading">
+    <div class="modal-panel finish-panel"><p class="eyebrow">BACK ON YOUR OWN TWO FEET</p><h2 id="finish-heading">You made<br>it back.</h2><p id="finish-copy" class="modal-copy">Same yard. A different shape.</p><div id="result-stats" class="result-stats"></div><p id="journey-detail" class="small-note"></p><p id="best-result" class="best-result"></p><div class="finish-actions"><button id="replay-button" class="primary">Find another way</button><button id="inspect-button" class="secondary">Stay a little longer</button></div><div class="finish-footer"><button id="finish-menu-button" class="text-button">Main menu</button><a class="text-button download-link" href="./download/BACKSWING.html" download="BACKSWING.html">Keep an offline copy</a></div></div>
+  </section>
+  <section id="error-screen" class="screen modal-screen hidden" role="alert"><div class="modal-panel"><p class="eyebrow">THE YARD IS ON HOLD</p><h2 id="error-heading">Something stopped.</h2><p id="error-message" class="modal-copy"></p><button id="reload-button" class="primary">Reload the game</button></div></section>
+  <div id="impact-flash" aria-hidden="true"></div>
+  <script type="module" src="./game/main.js"></script>
+</body>
+</html>

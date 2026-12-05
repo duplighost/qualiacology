@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193350">
+  <meta name="description" content="Carve the concrete. Ride what you leave. A tactile 3D game where your movement makes the landscape, and the landscape remembers.">
+  <meta property="og:title" content="WET SET">
+  <meta property="og:description" content="Leave something worth riding.">
+  <meta property="og:url" content="https://wet-set.qualiacology.chatgpt.site">
+  <title>WET SET — Leave something worth riding.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='14' fill='%231c4fa5'/%3E%3Cpath d='M12 18l10 44h12l6-23 6 23h12l10-44H55l-5 24-6-24h-9l-6 24-5-24z' fill='%23f4d3ab'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#233b51}#game{display:block;width:100%;height:100%;touch-action:none}#boot{position:fixed;left:28px;bottom:28px;color:#fff3df;font:600 15px system-ui;letter-spacing:.15em;z-index:99}#boot-error{max-width:580px;position:fixed;inset:20% 8%;padding:30px;background:#15273b;color:#fff3df;font:18px/1.5 system-ui;z-index:100;display:none}#qa-readout{position:fixed;left:8px;bottom:8px;max-width:70vw;white-space:pre-wrap;pointer-events:none;background:#102337e6;color:#fff;font:12px/1.35 monospace;padding:8px;z-index:30;display:none}</style>
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="WET SET playable 3D concrete courtyard"></canvas>
+  <div id="ui"></div>
+  <div id="touch-controls" aria-label="Touch controls">
+    <div id="stick" role="group" aria-label="Steer"><span id="stick-knob"></span></div>
+    <button id="press" aria-label="Hold to press concrete; release to jump">PRESS<span>release to pop</span></button>
+    <button id="brake" aria-label="Brake">BRAKE</button>
+    <button id="recover-touch" aria-label="Recover to safe approach">RESET POSITION</button>
+  </div>
+  <div id="boot">PREPARING THE POUR</div>
+  <section id="boot-error" role="alert"></section>
+  <pre id="qa-readout" aria-live="off"></pre>
+  <noscript><p style="color:white;padding:30px">WET SET needs JavaScript and a browser with WebGL 2.</p></noscript>
+  <script type="module">import('./main.js').catch(error=>{document.getElementById('boot').style.display='none';const e=document.getElementById('boot-error');e.style.display='block';e.textContent='The courtyard could not open. Please reload in a browser with WebGL 2 enabled. '+error.message;console.error(error);});</script>
+</body>
+</html>

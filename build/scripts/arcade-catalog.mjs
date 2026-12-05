@@ -24,6 +24,12 @@ export function loadArcadeCatalog(siteData = read("site-data.json")) {
     return mainRoutes.has(url.href);
   };
   const games = [];
+  const rankDates = field => {
+    const dates = [...new Set(source.games.map(game => Date.parse(game[field])).filter(Number.isFinite))].sort((a, b) => a - b);
+    return new Map(dates.map((date, index) => [date, index + 1]));
+  };
+  const firstSaved = rankDates("firstDate");
+  const lastSaved = rankDates("lastDate");
   for (const original of source.games) {
     if (Object.hasOwn(policy.excluded, original.id)) continue;
     if (policy.excludeMainSiteGames && original.versions.some(version => isMainRoute(version.url))) continue;
@@ -43,7 +49,10 @@ export function loadArcadeCatalog(siteData = read("site-data.json")) {
     };
     games.push({
       id: game.id,
+      ...(game.groupedIds?.length ? {groupedIds: game.groupedIds} : {}),
       title,
+      firstSavedOrder: firstSaved.get(Date.parse(game.firstDate)) || 0,
+      lastSavedOrder: lastSaved.get(Date.parse(game.lastDate)) || 0,
       description: omitDescriptions.has(game.description) ? "" : game.description || "",
       genres: game.genres || [],
       controlKinds: game.controlKinds || [],
