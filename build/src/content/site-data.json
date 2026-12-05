@@ -393,6 +393,20 @@
       "actionLabel": "Take it"
     },
     {
+      "slug": "where-trees-meet-seas",
+      "title": "WHERE TREES MEET SEAS",
+      "descriptor": "An island of forest, and the sea all round it",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/where-trees-meet-seas-card-v20261204.jpg",
+      "alt": "From above: red, orange and gold autumn trees down to a white beach, a car parked on a dirt track among them, clear turquoise water over sand and boulders with kelp, falling away to deep blue sea where a school of fish turns",
+      "summary": "IN EVERY DIRECTION and NO SHORE, combined into one game. First person. An autumn forest on an island, with crunching leaves, piles of leaves and falling leaves, and so many special places that it’s impossible to find them all. Walk north and it slowly turns to winter, west into spring, south into summer. There are roads and a car, a radio, and a map. Toward the edges there are beaches where it meets the ocean. Walk into the water and dive, and you are under the sea: get lost there forever and keep discovering new handcrafted places. Every coast has its own sea. There is a boat at the jetties. Hunt and fish on the land; catch what lives in the sea with a net or a speargun. No HUD. Keyboard and mouse.",
+      "metaDescription": "WHERE TREES MEET SEAS is IN EVERY DIRECTION and NO SHORE, combined into one game. A first-person walk and drive over an island of autumn forest, with crunching leaves, piles of leaves and falling leaves. Walk north and it turns to winter, west to spring, south to summer, with beaches toward the edges where it meets the ocean. Walk into the water and dive, and you are under the sea: get lost there forever and keep discovering new handcrafted places. Keyboard and mouse.",
+      "controls": "Desktop only · mouse looks · WASD or arrows walk · Shift hurries · hold C crouches · Space jumps · 1 fishing rod · 2 rifle · 3 heat goggles · 4 map · E at the car or the boat gets in and out · in the water, hold C to dive · under the water: WASD swims · Space up · C down · Shift kicks hard · 1 light · 2 net · 3 speargun · T or right click the light · swim up into the surface to come up · in the boat: W and S throttle · A and D steer · Shift opens it up · V changes the view · C over the side · in the car: WASD drive · Space handbrake · Shift nitro · V changes the view · Esc pause · M mute · F full screen",
+      "actionLabel": "Walk in",
+      "duration": "As long as you like"
+    },
+    {
       "slug": "in-every-direction",
       "title": "IN EVERY DIRECTION",
       "descriptor": "Walk or drive through all four seasons",
