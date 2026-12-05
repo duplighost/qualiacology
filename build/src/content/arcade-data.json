@@ -15673,18 +15673,18 @@
             "Hold right mouse or E to wind. Release on the gold flash during a flip to slam the floor. Click one of three skills at each level. Escape or P pauses.",
             "On a phone, drag left to move and right to steer the weight. Tap JUMP or DASH. Hold and release WIND. On a controller, use both sticks, A to jump, B or RB to dash, and the left trigger to wind and release."
           ],
-          "bytes": 46646962,
+          "bytes": 46647714,
           "runtimeFileCount": 39,
           "sizeBasis": "runtime-folder",
           "sizeNote": "Uncompressed playable files, including bundled assets. Separate downloads and source archives are excluded.",
-          "originalEntrySha256": "632f34ea5a0bdfba8c8909888e81c25e14c3d5ddb599313fbac3350ba619787a",
+          "originalEntrySha256": "9962e0b98f17a669f16b17a73ea8510eb4dfc55634dd8db10a410f752a6250cd",
           "entrySha256": "9a44854086a00e58b7561d9ffc7ae2763863a8c1ee309f48a52b3276fb703ade",
           "qaNote": "Played the duelist’s front flip and timed slam with desktop controls. Checked elevated impacts, armor, all three banner stairways and saved skill choices.",
           "provenance": {
             "type": "edited-source-release",
             "filename": "GRAND_RUIN.html",
-            "size_bytes": 61482139,
-            "sha256": "632f34ea5a0bdfba8c8909888e81c25e14c3d5ddb599313fbac3350ba619787a"
+            "size_bytes": 61482891,
+            "sha256": "9962e0b98f17a669f16b17a73ea8510eb4dfc55634dd8db10a410f752a6250cd"
           }
         }
       ],
