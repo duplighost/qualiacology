@@ -109,6 +109,21 @@
       "actionLabel": "Download"
     },
     {
+      "slug": "the-red-ones",
+      "title": "THE RED ONES",
+      "descriptor": "A first-person shooter made of candy",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/the-red-ones-card-v20261206.jpg",
+      "alt": "A red gummy bear as tall as you, side-on and close, among giant lollipops and sugar-coated gumdrops on a field of sugar, with your rifle, black licorice with a mint stripe, in a red gummy paw at the bottom right",
+      "summary": "You are a red gummy bear. Everything here is candy, and something keeps taking bites out of it. The other red ones come for you: gummy bears, cherry drops, chocolate cherries. They come apart like candy when you shoot them, and the red pieces are the only thing that heals you, so you eat them. There’s a rifle, a gumball gun if you find it, a chocolate bridge, and a big one at the end. A Windows game.",
+      "metaDescription": "THE RED ONES is a Windows game by Alexander Duncan Guitar: a first-person shooter where everything is made of candy. You’re a red gummy bear, and the other red ones come apart like candy when you shoot them.",
+      "controls": "Windows download · WASD and the mouse · left button shoots, right button aims · Space jump, Shift run, Ctrl crouch and slide · R reload, 1 and 2 guns · Esc pause, and the mouse speed",
+      "actionLabel": "Download",
+      "duration": "Fifteen minutes or so"
+    },
+    {
       "slug": "sugar-pull",
       "title": "SUGAR PULL",
       "descriptor": "A sugar rabbit, back up the cake before morning",
