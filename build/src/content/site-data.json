@@ -109,6 +109,21 @@
       "actionLabel": "Download"
     },
     {
+      "slug": "flying-fish",
+      "title": "FLYING FISH",
+      "descriptor": "A flying fish, from dawn to night",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/flying-fish-card-v20261205.jpg",
+      "alt": "Flying fish gliding low over clear turquoise water with their wings out, a long line of them leading away over a coral reef that shows through the water, toward a sea stack and a rock arch on the horizon, with a small island of trees and a ship beyond the arch",
+      "summary": "You are a flying fish, and the school left without you. Hold the mouse button to dive, let go to come up through the top and fly. Lost fish come with you. There are rocks with the space in the middle to jump through, a pirate ship with treasure under it, coral reefs, a storm, and big fish that hunt the school while you’re in the water. At the end you can just fly. A Windows game.",
+      "metaDescription": "FLYING FISH is a Windows game by Alexander Duncan Guitar: you are a flying fish, and the school left without you. Hold the mouse button to dive, let go to fly, across eleven kilometres of sea from dawn to night.",
+      "controls": "Windows download · hold the left mouse button or Space to dive, let go to come up and fly · a quick tap at the surface kicks · the mouse or A/D steers · at the end, hold the right mouse button to go up · Esc pause, and the mouse speed",
+      "actionLabel": "Download",
+      "duration": "Ten minutes or so"
+    },
+    {
       "slug": "murderpop-greatest-hits",
       "title": "MURDERPOP: GREATEST HITS",
       "descriptor": "Hoverboard rides and rhythm boss fights",
