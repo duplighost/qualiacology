@@ -7,8 +7,8 @@
     "recentUntil": "2026-12-01T04:59:59Z",
     "dateBasis": "Dates reflect saved files, installed builds, source records, or live Site updates; original creation dates are not always known.",
     "counts": {
-      "families": 915,
-      "versions": 1895,
+      "families": 919,
+      "versions": 1899,
       "baselineSourceRecords": 1716,
       "baselineSourceFamilies": 766,
       "baselineBrowserFamiliesInventoried": 755,
@@ -19,11 +19,11 @@
       "excludedNonGameFamilies": 2,
       "newFamilies": 89,
       "exactDuplicateRecordsCollapsed": 0,
-      "withImages": 915,
+      "withImages": 919,
       "recentFamilies": 133,
       "kinds": {
         "game": 852,
-        "native": 26,
+        "native": 30,
         "experience": 35,
         "collection": 2
       },
@@ -36,7 +36,7 @@
         "broken": 3,
         "launch-unverified": 8,
         "input-checked": 19,
-        "download": 21
+        "download": 25
       }
     }
   },
@@ -55396,7 +55396,7 @@
       "firstDate": "2026-05-14T17:56:29.421Z",
       "lastDate": "2026-05-14T17:56:29.421Z",
       "preferredId": "public-20261205-ichor-descent",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/ichor-descent-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55413,7 +55413,8 @@
           "bytes": 1356909,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "Ichor Descent — title artwork"
     },
     {
       "id": "last-chamber",
@@ -55437,7 +55438,7 @@
       "firstDate": "2026-07-11T21:11:42Z",
       "lastDate": "2026-07-11T21:11:42Z",
       "preferredId": "public-20261205-last-chamber",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/last-chamber-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55454,7 +55455,8 @@
           "bytes": 646588,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "Last Chamber — title artwork"
     },
     {
       "id": "look-away",
@@ -55480,7 +55482,7 @@
       "firstDate": "2026-08-22T20:33:08.502357Z",
       "lastDate": "2026-08-22T20:33:08.502357Z",
       "preferredId": "public-20261205-look-away",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/look-away-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55501,7 +55503,8 @@
           "bytes": 14257083,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "LOOK AWAY — title artwork"
     },
     {
       "id": "off-season",
@@ -55525,7 +55528,7 @@
       "firstDate": "2026-07-04T15:31:58Z",
       "lastDate": "2026-07-04T15:31:58Z",
       "preferredId": "public-20261205-off-season",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/off-season-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55543,7 +55546,8 @@
           "bytes": 444229,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "OFF-SEASON — title artwork"
     },
     {
       "id": "parallax-choir",
@@ -55653,7 +55657,7 @@
       "firstDate": "2026-09-23T03:41:33.080Z",
       "lastDate": "2026-09-23T03:41:33.080Z",
       "preferredId": "public-20261205-porchlights",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/porchlights-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55671,7 +55675,8 @@
           "bytes": 830881,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "PORCHLIGHTS — title artwork"
     },
     {
       "id": "return-policy",
@@ -55693,7 +55698,7 @@
       "firstDate": "2026-08-30T01:10:23.400766Z",
       "lastDate": "2026-08-30T01:10:23.400766Z",
       "preferredId": "public-20261205-return-policy",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/return-policy-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55710,7 +55715,8 @@
           "bytes": 65484,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "RETURN POLICY — title artwork"
     },
     {
       "id": "take-one",
@@ -55776,7 +55782,7 @@
       "firstDate": "2026-06-01T06:18:50.968749Z",
       "lastDate": "2026-06-01T06:18:50.968749Z",
       "preferredId": "public-20261205-the-house-is-not-haunted",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/the-house-is-not-haunted-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55795,7 +55801,8 @@
           "bytes": 2052373,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "The House Is Not Haunted — title artwork"
     },
     {
       "id": "the-passenger-who-noticed-back",
@@ -55823,7 +55830,7 @@
       "firstDate": "2026-05-25T11:20:02.012820Z",
       "lastDate": "2026-05-25T11:20:02.012820Z",
       "preferredId": "public-20261205-the-passenger-who-noticed-back",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/the-passenger-who-noticed-back-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55845,7 +55852,8 @@
           "bytes": 107059,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "The Passenger Who Noticed Back — Tactile Edition — title artwork"
     },
     {
       "id": "we-took-the-kitchen",
@@ -55921,7 +55929,7 @@
       "firstDate": "2026-12-02T07:33:04.041355+00:00",
       "lastDate": "2026-12-02T07:33:04.041355+00:00",
       "preferredId": "public-20261205-touching-distance",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/touching-distance-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55937,7 +55945,8 @@
           "bytes": 11893572,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "TOUCHING DISTANCE title artwork"
     },
     {
       "id": "in-good-form",
@@ -55961,7 +55970,7 @@
       "firstDate": "2026-12-01T05:57:55.210996+00:00",
       "lastDate": "2026-12-01T05:57:55.210996+00:00",
       "preferredId": "public-20261205-in-good-form",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/in-good-form-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -55979,7 +55988,8 @@
           "bytes": 11140139,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "IN GOOD FORM title artwork"
     },
     {
       "id": "butterbound",
@@ -56084,7 +56094,7 @@
       "firstDate": "2026-12-01T05:40:08.564725+00:00",
       "lastDate": "2026-12-01T05:40:08.564725+00:00",
       "preferredId": "public-20261205-hard-exit",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/hard-exit-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56102,7 +56112,8 @@
           "bytes": 98720126,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "HARD EXIT title artwork"
     },
     {
       "id": "fistful",
@@ -56127,7 +56138,7 @@
       "firstDate": "2026-12-01T05:39:08.786679+00:00",
       "lastDate": "2026-12-01T05:39:08.786679+00:00",
       "preferredId": "public-20261205-fistful",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/fistful-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56145,7 +56156,8 @@
           "bytes": 2098959,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "FISTFUL — Hold On title artwork"
     },
     {
       "id": "the-air-between",
@@ -56170,7 +56182,7 @@
       "firstDate": "2026-12-01T05:56:45.596420+00:00",
       "lastDate": "2026-12-01T05:56:45.596420+00:00",
       "preferredId": "public-20261205-the-air-between",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/the-air-between-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56188,7 +56200,8 @@
           "bytes": 2378038,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "THE AIR BETWEEN title artwork"
     },
     {
       "id": "perihelion-club",
@@ -56287,7 +56300,7 @@
       "firstDate": "2026-12-01T12:07:59.435393+00:00",
       "lastDate": "2026-12-01T12:07:59.435393+00:00",
       "preferredId": "public-20261205-backstitch",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/backstitch-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56304,7 +56317,8 @@
           "bytes": 36268,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "BACKSTITCH — Cut the City Open title artwork"
     },
     {
       "id": "afterstructure",
@@ -56405,7 +56419,7 @@
       "firstDate": "2026-12-01T12:49:37.234479+00:00",
       "lastDate": "2026-12-01T12:49:37.234479+00:00",
       "preferredId": "public-20261205-heaven-is-a-verb",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/heaven-is-a-verb-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56422,7 +56436,8 @@
           "bytes": 5790624,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "HEAVEN IS A VERB title artwork"
     },
     {
       "id": "backdrive",
@@ -56447,7 +56462,7 @@
       "firstDate": "2026-12-01T05:54:28.159379+00:00",
       "lastDate": "2026-12-01T05:54:28.159379+00:00",
       "preferredId": "public-20261205-backdrive",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/backdrive-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56465,7 +56480,8 @@
           "bytes": 5284042,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "BACKDRIVE title artwork"
     },
     {
       "id": "hot-hand",
@@ -56527,7 +56543,7 @@
       "firstDate": "2026-12-02T10:37:47.883402+00:00",
       "lastDate": "2026-12-02T10:37:47.883402+00:00",
       "preferredId": "public-20261205-quench",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/quench-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56543,7 +56559,8 @@
           "bytes": 36455567,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "QUENCH title artwork"
     },
     {
       "id": "stature",
@@ -56566,7 +56583,7 @@
       "firstDate": "2026-12-02T09:59:14.386914+00:00",
       "lastDate": "2026-12-02T09:59:14.386914+00:00",
       "preferredId": "public-20261205-stature",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/stature-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56582,7 +56599,8 @@
           "bytes": 22516589,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "STATURE title artwork"
     },
     {
       "id": "ravel-world-bends-first",
@@ -56605,7 +56623,7 @@
       "firstDate": "2026-12-01T12:51:51.548088+00:00",
       "lastDate": "2026-12-01T12:51:51.548088+00:00",
       "preferredId": "public-20261205-ravel-world-bends-first",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/ravel-world-bends-first-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56622,7 +56640,8 @@
           "bytes": 6387314,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "RAVEL — The World Bends First title artwork"
     },
     {
       "id": "side-a",
@@ -56722,7 +56741,7 @@
       "firstDate": "2026-12-01T12:07:08.456541+00:00",
       "lastDate": "2026-12-01T12:07:08.456541+00:00",
       "preferredId": "public-20261205-siltwake-riverline",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/siltwake-riverline-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56740,7 +56759,8 @@
           "bytes": 2342281,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "SILTWAKE — Riverline title artwork"
     },
     {
       "id": "water-is-a-verb",
@@ -56764,7 +56784,7 @@
       "firstDate": "2026-12-01T12:55:14.132473+00:00",
       "lastDate": "2026-12-01T12:55:14.132473+00:00",
       "preferredId": "public-20261205-water-is-a-verb",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/water-is-a-verb-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56781,7 +56801,8 @@
           "bytes": 53121154,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "WATER IS A VERB title artwork"
     },
     {
       "id": "interleave",
@@ -56804,7 +56825,7 @@
       "firstDate": "2026-12-01T12:28:00.231428+00:00",
       "lastDate": "2026-12-01T12:28:00.231428+00:00",
       "preferredId": "public-20261205-interleave",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/interleave-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56821,7 +56842,8 @@
           "bytes": 7362786,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "INTERLEAVE title artwork"
     },
     {
       "id": "soft-current",
@@ -56882,7 +56904,7 @@
       "firstDate": "2026-12-01T12:04:36.029604+00:00",
       "lastDate": "2026-12-01T12:04:36.029604+00:00",
       "preferredId": "public-20261205-the-shape-of-wind",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/the-shape-of-wind-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56899,7 +56921,8 @@
           "bytes": 8124130,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "THE SHAPE OF WIND title artwork"
     },
     {
       "id": "she-pulls-the-horizon",
@@ -56924,7 +56947,7 @@
       "firstDate": "2026-12-01T12:47:32.721027+00:00",
       "lastDate": "2026-12-01T12:47:32.721027+00:00",
       "preferredId": "public-20261205-she-pulls-the-horizon",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/she-pulls-the-horizon-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56942,7 +56965,8 @@
           "bytes": 9003091,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "SHE PULLS THE HORIZON title artwork"
     },
     {
       "id": "the-land-is-a-muscle",
@@ -56966,7 +56990,7 @@
       "firstDate": "2026-12-01T12:16:29.289988+00:00",
       "lastDate": "2026-12-01T12:16:29.289988+00:00",
       "preferredId": "public-20261205-the-land-is-a-muscle",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/the-land-is-a-muscle-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -56984,7 +57008,8 @@
           "bytes": 5242504,
           "originalRuntimeDocuments": true
         }
-      ]
+      ],
+      "imageAlt": "THE LAND IS A MUSCLE title artwork"
     },
     {
       "id": "motel-static",
@@ -57520,7 +57545,7 @@
       "firstDate": "2026-09-06T02:34:17.219545Z",
       "lastDate": "2026-09-06T02:34:17.219545Z",
       "preferredId": "public-20261205-afterlight-resort",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/afterlight-resort-dec2026.svg",
       "imageKind": "title",
       "versions": [
         {
@@ -57535,7 +57560,8 @@
           ],
           "bytes": 113217
         }
-      ]
+      ],
+      "imageAlt": "AFTERLIGHT · The Resort That Forgot to Close — title artwork"
     },
     {
       "id": "afterlight-sky-shooter",
@@ -57669,8 +57695,8 @@
       "firstDate": "2026-12-03",
       "lastDate": "2026-12-03",
       "preferredId": "public-20261205-a-mouthful-of-silver",
-      "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/a-mouthful-of-silver-dec2026.webp",
       "versions": [
         {
           "id": "public-20261205-a-mouthful-of-silver",
@@ -57684,7 +57710,8 @@
           ],
           "bytes": 53415243
         }
-      ]
+      ],
+      "imageAlt": "Two whales hunting herring along the coast."
     },
     {
       "id": "cross-section",
@@ -57709,7 +57736,7 @@
       "lastDate": "2026-12-01T07:37:21.135707+00:00",
       "preferredId": "public-20261205-cross-section",
       "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/cross-section-dec2026.svg",
       "versions": [
         {
           "id": "public-20261205-cross-section",
@@ -57725,7 +57752,8 @@
           ],
           "bytes": 54230462
         }
-      ]
+      ],
+      "imageAlt": "CROSS SECTION title artwork"
     },
     {
       "id": "hard-air",
@@ -57750,7 +57778,7 @@
       "lastDate": "2026-12-02T12:33:20.249430+00:00",
       "preferredId": "public-20261205-hard-air",
       "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/hard-air-dec2026.svg",
       "versions": [
         {
           "id": "public-20261205-hard-air",
@@ -57766,7 +57794,8 @@
           ],
           "bytes": 71109792
         }
-      ]
+      ],
+      "imageAlt": "HARD AIR title artwork"
     },
     {
       "id": "loosely-human",
@@ -57791,7 +57820,7 @@
       "lastDate": "2026-12-02T11:07:31.702198+00:00",
       "preferredId": "public-20261205-loosely-human",
       "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/loosely-human-dec2026.svg",
       "versions": [
         {
           "id": "public-20261205-loosely-human",
@@ -57807,7 +57836,8 @@
           ],
           "bytes": 68417324
         }
-      ]
+      ],
+      "imageAlt": "LOOSELY HUMAN title artwork"
     },
     {
       "id": "open-load",
@@ -57827,8 +57857,8 @@
       "firstDate": "2026-12-03T04:56:52.432101+00:00",
       "lastDate": "2026-12-03T04:56:52.432101+00:00",
       "preferredId": "public-20261205-open-load",
-      "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/open-load-dec2026.webp",
       "versions": [
         {
           "id": "public-20261205-open-load",
@@ -57842,7 +57872,8 @@
           ],
           "bytes": 146286738
         }
-      ]
+      ],
+      "imageAlt": "Three native portrait captures show the carrier, shaped cargo and final assembly."
     },
     {
       "id": "upwell",
@@ -57868,7 +57899,7 @@
       "lastDate": "2026-12-02T13:39:31.005112+00:00",
       "preferredId": "public-20261205-upwell",
       "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/upwell-dec2026.svg",
       "versions": [
         {
           "id": "public-20261205-upwell",
@@ -57885,7 +57916,8 @@
           ],
           "bytes": 49036660
         }
-      ]
+      ],
+      "imageAlt": "UPWELL title artwork"
     },
     {
       "id": "imperfect-action-shoes",
@@ -57908,7 +57940,7 @@
       "lastDate": "2026-11-22T03:49:46.582854+00:00",
       "preferredId": "public-20261205-imperfect-action-shoes",
       "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageUrl": "/assets/arcade/covers/imperfect-action-shoes-dec2026.svg",
       "versions": [
         {
           "id": "public-20261205-imperfect-action-shoes",
@@ -57924,7 +57956,8 @@
           ],
           "bytes": 43590669
         }
-      ]
+      ],
+      "imageAlt": "Imperfect Action, Shoes — title artwork"
     },
     {
       "id": "skip-long-way-home",
@@ -57945,8 +57978,8 @@
       "firstDate": "2026-12-04T04:13:42.379910+00:00",
       "lastDate": "2026-12-04T04:13:42.379910+00:00",
       "preferredId": "public-20261205-skip-long-way-home",
-      "imageKind": "title",
-      "imageUrl": "/assets/arcade/cover-unavailable.svg",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/skip-long-way-home-dec2026.webp",
       "versions": [
         {
           "id": "public-20261205-skip-long-way-home",
@@ -57960,7 +57993,156 @@
           ],
           "bytes": 498945222
         }
-      ]
+      ],
+      "imageAlt": "The stone skims an orchard river toward the sun."
+    },
+    {
+      "id": "hot-work-rescue",
+      "title": "HOT WORK",
+      "description": "Push a burning trolley out of the way, cut the fuel and release the crane brakes. Your pressure lance clears a path through the shipyard so five dockworkers can reach the last ferry.",
+      "genres": [
+        "Action",
+        "Rescue"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD moves, mouse aims. Hold left mouse for the water jet, right mouse or Q for a pressure blast, E to slide and Space to jump."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-04T03:54:50.055904+00:00",
+      "lastDate": "2026-12-04T03:54:50.055904+00:00",
+      "preferredId": "public-20261205-hot-work-rescue",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/hot-work-rescue-dec2026.webp",
+      "versions": [
+        {
+          "id": "public-20261205-hot-work-rescue",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Hot-Work-Windows-Player.zip",
+          "date": "2026-12-04T03:54:50.055904+00:00",
+          "status": "download",
+          "title": "HOT WORK",
+          "label": "Public download",
+          "controls": [
+            "WASD moves, mouse aims. Hold left mouse for the water jet, right mouse or Q for a pressure blast, E to slide and Space to jump."
+          ],
+          "bytes": 401929777
+        }
+      ],
+      "imageAlt": "A rescue worker crosses the burning shipyard beneath the gantry cranes."
+    },
+    {
+      "id": "aftertouch-unreal",
+      "title": "AFTERTOUCH",
+      "description": "Catch incoming fire and loose crates, then throw them back at the machinery holding an alpine tram. Release three brakes and board the occupied carriage.",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD moves, mouse aims. Hold right mouse to catch and release to throw. Space double-jumps, Shift dashes, and Q recalls your weight."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-04T03:20:38.513331+00:00",
+      "lastDate": "2026-12-04T03:20:38.513331+00:00",
+      "preferredId": "public-20261205-aftertouch-unreal",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/aftertouch-unreal-dec2026.webp",
+      "versions": [
+        {
+          "id": "public-20261205-aftertouch-unreal",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Aftertouch-Windows-Player.zip",
+          "date": "2026-12-04T03:20:38.513331+00:00",
+          "status": "download",
+          "title": "AFTERTOUCH",
+          "label": "Public download",
+          "controls": [
+            "WASD moves, mouse aims. Hold right mouse to catch and release to throw. Space double-jumps, Shift dashes, and Q recalls your weight."
+          ],
+          "bytes": 604529605
+        }
+      ],
+      "imageAlt": "The runner faces the covered entrance to an alpine tram station."
+    },
+    {
+      "id": "open-hand",
+      "title": "OPEN HAND",
+      "description": "Catch incoming fire in kinetic gauntlets and send it back through an occupied city block. Fight through the street and arcade to stop the Demolisher.",
+      "genres": [
+        "Action",
+        "First-person combat"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD moves, mouse aims. Hold left mouse to gather and release to return a volley. Right mouse strikes, Space double-jumps, and Shift dashes."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-04T04:14:05.194362+00:00",
+      "lastDate": "2026-12-04T04:14:05.194362+00:00",
+      "preferredId": "public-20261205-open-hand",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/open-hand-dec2026.webp",
+      "versions": [
+        {
+          "id": "public-20261205-open-hand",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Open-Hand-Windows-Player.zip",
+          "date": "2026-12-04T04:14:05.194362+00:00",
+          "status": "download",
+          "title": "OPEN HAND",
+          "label": "Public download",
+          "controls": [
+            "WASD moves, mouse aims. Hold left mouse to gather and release to return a volley. Right mouse strikes, Space double-jumps, and Shift dashes."
+          ],
+          "bytes": 1178972703
+        }
+      ],
+      "imageAlt": "Kinetic gauntlets point through a covered city arcade."
+    },
+    {
+      "id": "full-tilt",
+      "title": "FULL TILT",
+      "description": "Run uphill through Valdora as Nia, catching and hurling loads to clear the market and service crossing. At the upper station, take the weight of Ada’s damaged tram.",
+      "genres": [
+        "Action",
+        "Physics"
+      ],
+      "controlKinds": [
+        "keyboard",
+        "mouse"
+      ],
+      "controls": [
+        "WASD moves, mouse aims. Hold left mouse to catch and release to hurl. Right mouse palm-strikes, Shift dashes, Space double-jumps, and E helps nearby workers."
+      ],
+      "kind": "native",
+      "firstDate": "2026-12-04T01:08:58.923575+00:00",
+      "lastDate": "2026-12-04T01:08:58.923575+00:00",
+      "preferredId": "public-20261205-full-tilt",
+      "imageKind": "screenshot",
+      "imageUrl": "/assets/arcade/covers/full-tilt-dec2026.webp",
+      "versions": [
+        {
+          "id": "public-20261205-full-tilt",
+          "url": "https://github.com/duplighost/qualiacology/releases/download/arcade-2026-12-05/Full-Tilt-Windows-Player.zip",
+          "date": "2026-12-04T01:08:58.923575+00:00",
+          "status": "download",
+          "title": "FULL TILT",
+          "label": "Public download",
+          "controls": [
+            "WASD moves, mouse aims. Hold left mouse to catch and release to hurl. Right mouse palm-strikes, Shift dashes, Space double-jumps, and E helps nearby workers."
+          ],
+          "bytes": 595819771
+        }
+      ],
+      "imageAlt": "FULL TILT’s native title menu overlooks the lower market in Valdora."
     }
   ]
 }
