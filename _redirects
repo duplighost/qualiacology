@@ -170,6 +170,11 @@
 /the-red-ones/download  https://github.com/duplighost/qualiacology/releases/download/the-red-ones-v1.0.0/THE-RED-ONES-windows.zip  302
 /flying-fish/download  https://github.com/duplighost/qualiacology/releases/download/flying-fish-v1.0.0/FLYING-FISH-windows.zip  302
 
+# --- BRITTLE CROWN (a Windows download: its zip is on this repo's GitHub release.
+# A new build is a new release and a new tag here) ---
+/brittlecrown  /brittle-crown/  302
+/brittle-crown/download  https://github.com/duplighost/qualiacology/releases/download/brittle-crown-v1.0.0/BRITTLE-CROWN-windows.zip  302
+
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
 /murderpop-greatest-hits/download  https://github.com/duplighost/qualiacology/releases/download/murderpop-greatest-hits-v1.0.0/MURDERPOP-GREATEST-HITS-windows.zip  302

@@ -109,6 +109,21 @@
       "actionLabel": "Download"
     },
     {
+      "slug": "brittle-crown",
+      "title": "BRITTLE CROWN",
+      "descriptor": "A sword game made of candy",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/brittle-crown-card-v20261206.jpg",
+      "alt": "A gingerbread knight with a candy-glass sword squared up to a giant gingerbread King in a red robe and white ermine, teeth bared under a crown of sugar glass, swinging a candy-cane scepter with a red gumball on the end, on top of a white cake between tall pink candy spires, a chocolate throne behind him and a blue sky",
+      "summary": "You are a gingerbread knight, just out of the oven. The King has been eating his kingdom: there are bites out of the hills, the houses, the bridge. Left click cuts, and whatever you cut comes apart where the blade went: cookies, guards, rolls of wafer, the licorice ropes that hold his drawbridge up. Right click is the shield. The ropes run off across the land to the Miller and the Jawbreaker. Cut both, and climb the cake. A Windows game.",
+      "metaDescription": "BRITTLE CROWN is a Windows game by Alexander Duncan Guitar: a gingerbread knight in a kingdom of cake and candy, where whatever you cut comes apart where the blade went.",
+      "controls": "Windows download · WASD and the mouse · left button cuts, hold it for a heavy cut · right button is the shield; raise it as a blow lands to turn it aside · Shift rolls, hold it to run · Space jump · Q keeps your eyes on one · R eats a bonbon · E rests at an oven · Esc menu, the mouse speed and the text size",
+      "actionLabel": "Download",
+      "duration": "About an hour"
+    },
+    {
       "slug": "the-red-ones",
       "title": "THE RED ONES",
       "descriptor": "A first-person shooter made of candy",
