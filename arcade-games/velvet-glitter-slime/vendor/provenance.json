@@ -1,0 +1,170 @@
+{
+  "package": "three",
+  "version": "0.170.0",
+  "revision": "170",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/three/-/three-0.170.0.tgz",
+  "archive_sha256": "4a608a355dcaba72e0e5383cdc814303f5b6060b43c238cdf6932dceb699238d",
+  "archive_sha512": "1502be2c4a587347c10fe27c83aa12132c8dce3a7e43b2acd42e7af1659aa0c44b5be4e434d5a67a759e1a0263575d3919dfa9ff6aa5d5972362f3623d9061b9",
+  "core_source": "build/three.module.min.js",
+  "entry_addons": [
+    "objects/MarchingCubes.js",
+    "geometries/RoundedBoxGeometry.js",
+    "lights/RectAreaLightUniformsLib.js",
+    "environments/RoomEnvironment.js",
+    "controls/OrbitControls.js",
+    "postprocessing/EffectComposer.js",
+    "postprocessing/RenderPass.js",
+    "postprocessing/UnrealBloomPass.js",
+    "postprocessing/OutputPass.js",
+    "objects/Reflector.js",
+    "loaders/RGBELoader.js"
+  ],
+  "recursive_dependencies": {
+    "objects/MarchingCubes.js": [
+      "three"
+    ],
+    "geometries/RoundedBoxGeometry.js": [
+      "three"
+    ],
+    "lights/RectAreaLightTexturesLib.js": [
+      "three"
+    ],
+    "lights/RectAreaLightUniformsLib.js": [
+      "three",
+      "./RectAreaLightTexturesLib.js"
+    ],
+    "environments/RoomEnvironment.js": [
+      "three"
+    ],
+    "controls/OrbitControls.js": [
+      "three"
+    ],
+    "shaders/CopyShader.js": [],
+    "postprocessing/Pass.js": [
+      "three"
+    ],
+    "postprocessing/ShaderPass.js": [
+      "three",
+      "./Pass.js"
+    ],
+    "postprocessing/MaskPass.js": [
+      "./Pass.js"
+    ],
+    "postprocessing/EffectComposer.js": [
+      "three",
+      "../shaders/CopyShader.js",
+      "./ShaderPass.js",
+      "./MaskPass.js",
+      "./MaskPass.js"
+    ],
+    "postprocessing/RenderPass.js": [
+      "three",
+      "./Pass.js"
+    ],
+    "shaders/LuminosityHighPassShader.js": [
+      "three"
+    ],
+    "postprocessing/UnrealBloomPass.js": [
+      "three",
+      "./Pass.js",
+      "../shaders/CopyShader.js",
+      "../shaders/LuminosityHighPassShader.js"
+    ],
+    "shaders/OutputShader.js": [],
+    "postprocessing/OutputPass.js": [
+      "three",
+      "./Pass.js",
+      "../shaders/OutputShader.js"
+    ],
+    "objects/Reflector.js": [
+      "three"
+    ],
+    "loaders/RGBELoader.js": [
+      "three"
+    ]
+  },
+  "files": {
+    "THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    "addons/controls/OrbitControls.js": {
+      "bytes": 32134,
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+    },
+    "addons/environments/RoomEnvironment.js": {
+      "bytes": 3606,
+      "sha256": "85869bdd22f7cf0b22e68dcefe6cb710480af0f5c901a76f7a7764fd07fc8014"
+    },
+    "addons/geometries/RoundedBoxGeometry.js": {
+      "bytes": 4625,
+      "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb"
+    },
+    "addons/lights/RectAreaLightTexturesLib.js": {
+      "bytes": 314097,
+      "sha256": "438c9aa76f101f1f515e09ce674fb062a3ea04d33fc2d0320b0b9755fd17f5d2"
+    },
+    "addons/lights/RectAreaLightUniformsLib.js": {
+      "bytes": 516,
+      "sha256": "b35b74887bd558a05cd39be33e278a37852187591161f10ad5d96c9c2893343c"
+    },
+    "addons/objects/MarchingCubes.js": {
+      "bytes": 38025,
+      "sha256": "b1c67207e4d2ab22c6550e57a8b9104896df2598e9bc513ffc4dc50238975e7b"
+    },
+    "addons/objects/Reflector.js": {
+      "bytes": 7043,
+      "sha256": "012ecf98f5fc9bd262871e33d79392a25c04c2573ed68852eb3b8d2d39f9808b"
+    },
+    "addons/postprocessing/EffectComposer.js": {
+      "bytes": 4651,
+      "sha256": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+    },
+    "addons/postprocessing/MaskPass.js": {
+      "bytes": 2231,
+      "sha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+    },
+    "addons/postprocessing/OutputPass.js": {
+      "bytes": 2524,
+      "sha256": "32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7"
+    },
+    "addons/postprocessing/Pass.js": {
+      "bytes": 1706,
+      "sha256": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+    },
+    "addons/postprocessing/RenderPass.js": {
+      "bytes": 1941,
+      "sha256": "6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8"
+    },
+    "addons/postprocessing/ShaderPass.js": {
+      "bytes": 1576,
+      "sha256": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+    },
+    "addons/postprocessing/UnrealBloomPass.js": {
+      "bytes": 12410,
+      "sha256": "3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9"
+    },
+    "addons/shaders/CopyShader.js": {
+      "bytes": 571,
+      "sha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+    },
+    "addons/shaders/LuminosityHighPassShader.js": {
+      "bytes": 1147,
+      "sha256": "9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb"
+    },
+    "addons/shaders/OutputShader.js": {
+      "bytes": 1490,
+      "sha256": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0"
+    },
+    "three.module.js": {
+      "bytes": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    },
+    "addons/loaders/RGBELoader.js": {
+      "bytes": 11377,
+      "sha256": "f0e87d0008d9484d31358b32befd1bf80e4301f77573cc9a7cf7d871cc3f64b4",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/loaders/RGBELoader.js"
+    }
+  }
+}

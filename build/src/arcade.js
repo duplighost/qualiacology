@@ -19,11 +19,11 @@
   const state = {
     q: params.get('q') || '', shelf: params.get('shelf') || 'all', genre: params.get('genre') || '',
     kind: params.get('kind') || '', control: params.get('control') || '',
-    sort: params.get('sort') || (params.get('shelf') === 'recent' ? 'recent' : 'az'), page: Math.max(1, Math.trunc(Number(params.get('page'))) || 1),
+    sort: params.get('sort') || (params.get('shelf') === 'recent' ? 'recent' : 'newest'), page: Math.max(1, Math.trunc(Number(params.get('page'))) || 1),
     layout: readStore('qualiacology.arcade.layout', 'grid') === 'list' ? 'list' : 'grid',
   };
   let games = [], filtered = [], activeGame, trigger;
-  const KIND = {game:'Browser game', experience:'Interactive experience', collection:'Collection', native:'Desktop game'};
+  const KIND = {game:'Browser game', experience:'Interactive experience', collection:'Collection', native:'Downloadable game'};
   const preferred = game => game.versions.find(v => v.id === game.preferredId) || game.versions[0];
   // Missing, zero or invalid sizes are not comparable with recorded byte counts.
   const buildBytes = v => Number.isSafeInteger(v?.bytes) && v.bytes > 0 ? v.bytes : null;
@@ -48,7 +48,7 @@
   function action(game, version) {
     const url = launchUrl(version);
     if (!url) return '';
-    const label = game.kind === 'native' ? (/\.(zip|exe)(?:\?|$)/i.test(url) || !version.url ? 'Download' : 'Get game') : game.kind === 'collection' ? 'Open collection' : game.kind === 'experience' ? 'Open' : 'Play';
+    const label = game.kind === 'native' ? (/\.(zip|exe|7z|apk)(?:\?|$)/i.test(url) || !version.url ? 'Download' : 'Get game') : game.kind === 'collection' ? 'Open collection' : game.kind === 'experience' ? 'Open' : 'Play';
     return `<a class="button button-primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-play="${esc(game.id)}">${label}<span class="sr-only"> ${esc(game.title)} — opens in a new tab</span></a>`;
   }
   function card(game) {
@@ -82,7 +82,7 @@
     const url = new URL(location.href);
     url.search = '';
     Object.entries(state).forEach(([key,value]) => {
-      if (key === 'layout' || !value || (key === 'shelf' && value === 'all') || (key === 'sort' && value === (state.shelf === 'recent' ? 'recent' : 'az')) || (key === 'page' && value === 1)) return;
+      if (key === 'layout' || !value || (key === 'shelf' && value === 'all') || (key === 'sort' && value === (state.shelf === 'recent' ? 'recent' : 'newest')) || (key === 'page' && value === 1)) return;
       url.searchParams.set(key,String(value));
     });
     if (gameId || dialog.open && activeGame) url.searchParams.set('game',gameId || activeGame.id);
@@ -113,7 +113,22 @@
       if (aBytes !== null && aBytes !== bBytes) return state.sort === 'size-asc' ? aBytes-bBytes : bBytes-aBytes;
       return byTitle(a,b) || a.id.localeCompare(b.id);
     };
-    filtered.sort((a,b) => state.sort === 'size-asc' || state.sort === 'size-desc' ? bySize(a,b) : state.sort === 'recent' ? (recency.get(a.id) ?? Infinity)-(recency.get(b.id) ?? Infinity) || byTitle(a,b) : state.sort === 'za' ? byTitle(b,a) : byTitle(a,b));
+    const bySavedOrder = (field, direction) => (a,b) => {
+      const left = a[field], right = b[field];
+      if (!left || !right) return Number(Boolean(right)) - Number(Boolean(left)) || byTitle(a,b);
+      return direction * (left - right) || byTitle(a,b);
+    };
+    const sorters = {
+      newest: bySavedOrder('lastSavedOrder', -1),
+      'new-games': bySavedOrder('firstSavedOrder', -1),
+      oldest: bySavedOrder('firstSavedOrder', 1),
+      az: byTitle,
+      za: (a,b) => byTitle(b,a),
+      recent: (a,b) => (recency.get(a.id) ?? Infinity) - (recency.get(b.id) ?? Infinity) || byTitle(a,b),
+      'size-asc': bySize,
+      'size-desc': bySize,
+    };
+    filtered.sort(sorters[state.sort] || sorters.newest);
     const pages = Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
     state.page = Math.min(pages,Math.max(1,state.page));
     const start = (state.page-1)*PAGE_SIZE;
@@ -152,7 +167,7 @@
     $$('[data-filter-key]').forEach(control => { control.value = state[control.dataset.filterKey]; });
     updateShelves();
   }
-  function reset() { Object.assign(state,{q:'',shelf:'all',genre:'',kind:'',control:'',sort:'az',page:1}); restoreControls(); render(); }
+  function reset() { Object.assign(state,{q:'',shelf:'all',genre:'',kind:'',control:'',sort:'newest',page:1}); restoreControls(); render(); }
   root.addEventListener('click', async event => {
     const button = event.target.closest('button,a');
     if (!button) return;
@@ -198,7 +213,15 @@
       const catalog=await response.json();
       games=catalog.games.filter(game=>launchUrl(preferred(game))).map(game=>({...game,filterGenres:genreGroups(game),search:normalize([game.title,game.description,...game.genres,...game.controls,...game.controlKinds].join(' '))}));
       const retainedIds=new Set(games.map(game=>game.id));
-      for(const id of favorites)if(!retainedIds.has(id))favorites.delete(id);
+      // Old shared links and local shelves still work after a collection is grouped.
+      const collectionForMember = new Map(games.flatMap(game =>
+        (game.groupedIds || []).map(id => [id, game.id])));
+      for (const id of [...favorites]) {
+        if (retainedIds.has(id)) continue;
+        favorites.delete(id);
+        if (collectionForMember.has(id)) favorites.add(collectionForMember.get(id));
+      }
+      recent = recent.map(item => ({...item, id: collectionForMember.get(item.id) || item.id}));
       const seenRecent=new Set();
       recent=recent.filter(item=>{
         if(!retainedIds.has(item.id) || seenRecent.has(item.id))return false;
@@ -213,7 +236,7 @@
       };
       options('filterGenres','[data-filter-key="genre"]');options('controlKinds','[data-filter-key="control"]');
       if(!['all','favorites','recent'].includes(state.shelf))state.shelf='all';
-      for(const key of ['genre','kind','control','sort']) { const select=$(`[data-filter-key="${key}"]`); if(![...select.options].some(option=>option.value===state[key]))state[key]=key==='sort'?'az':''; }
+      for(const key of ['genre','kind','control','sort']) { const select=$(`[data-filter-key="${key}"]`); if(![...select.options].some(option=>option.value===state[key]))state[key]=key==='sort'?'newest':''; }
       const narrowLayout = matchMedia('(max-width: 720px)');
       if (narrowLayout.matches) $('.arcade-refine').open=false;
       narrowLayout.addEventListener('change', event => {
@@ -221,7 +244,7 @@
       });
       restoreControls(); render();
       $('[data-loading]').hidden=true;
-      const initialId=params.get('game');if(initialId)openGame(initialId);
+      const initialId=params.get('game');if(initialId)openGame(collectionForMember.get(initialId) || initialId);
     } catch(error) {
       $('[data-loading]').textContent='The arcade could not load. Reload this page or use the game directory below.';
       $('[data-fallback]').hidden=false;

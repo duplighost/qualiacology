@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10191e"><meta name="description" content="Draw heat. Break brittle armor. Turn what you take into motion. A complete 3D thermal action journey."><title>QUENCH</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="game" aria-label="QUENCH game canvas"></div>
+<div id="loading"><span>QUENCH</span><p>Waking the caldera…</p></div>
+<div id="vignette"></div><div id="hitflash"></div>
+<main id="menu" class="screen">
+ <div class="menu-copy"><p class="eyebrow">A THERMAL ACTION JOURNEY</p><h1>QUENCH</h1><p class="tagline">Take the heat.<br>Make the break.</p><p class="description">Draw heat from living armor. Break through it.<br>Use what you take to cross a world coming apart.</p>
+ <div class="menu-actions"><button id="begin" class="primary">Begin the journey</button><button id="continue" class="secondary" hidden>Continue</button></div>
+ <div class="menu-controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>E</kbd> Draw heat</span><span><kbd>SHIFT</kbd> Burst</span><span><kbd>SPACE</kbd> Jump</span></div>
+ <p class="small-note">Mouse and keyboard · Controller · Touch<br>Headphones bring the caldera closer.</p></div>
+ <button id="menu-settings" class="quiet corner-button">Settings</button><p class="menu-bottom">A body in motion changes everything.</p>
+</main>
+<section id="hud" hidden aria-live="off">
+ <div class="chapter-label"><span id="chapter-num">01 / 06</span><h2 id="chapter-name">BLACK RAIN</h2><p id="objective">Draw heat from the hunters.</p></div>
+ <div class="vitals"><div class="vital-row"><span>VITALITY</span><span id="health-text">100</span></div><div class="bar health"><i id="health-fill"></i></div><div class="vital-row"><span>HEAT RESERVE</span><span id="heat-text">40</span></div><div class="bar heat"><i id="heat-fill"></i></div><p id="reserve-hint">Draw to store heat · Burst to spend it</p></div>
+ <div class="score-panel"><span id="score">000000</span><small id="combo">FIND YOUR RHYTHM</small></div>
+ <div id="target"><div class="target-brackets"><i></i><i></i><i></i><i></i></div><span id="target-state">DRAW</span><div class="target-meter"><i id="target-fill"></i></div></div>
+ <div id="compass"><div id="compass-diamond"></div><span id="compass-label">THE NEXT BREAK</span><small id="compass-distance"></small></div>
+ <div id="boss-hud" hidden><span id="boss-part">OUTER MANTLE</span><div><i id="boss-fill"></i></div><small>THE UPWELLING</small></div>
+ <div id="toast" role="status"></div><div id="subtitle"></div>
+ <div id="control-strip"><span><kbd>E / HOLD CLICK</kbd> Draw heat</span><span><kbd>SHIFT / RIGHT CLICK</kbd> Burst</span><span><kbd>SPACE</kbd> Jump</span><span id="pulse-help" hidden><kbd>Q</kbd> Deep breath</span><span><kbd>ESC</kbd> Pause</span></div>
+ <button id="pause-button" aria-label="Pause game">Ⅱ</button>
+ <div id="touch-controls"><div id="stick-zone"><div id="stick"><i></i></div></div><div id="touch-actions"><button data-action="draw">DRAW</button><button data-action="burst">BURST</button><button data-action="jump">JUMP</button><button data-action="pulse" id="touch-pulse">PULSE</button></div></div>
+</section>
+<section id="pause" class="screen panel-screen" hidden><div class="panel"><p class="eyebrow">TAKE A BREATH</p><h2>Paused</h2><p id="pause-chapter"></p><button id="resume" class="primary">Keep moving</button><button id="restart" class="secondary">Restart this chapter</button><div class="settings">
+ <label>Master volume<input id="master-volume" type="range" min="0" max="100" value="78"></label><label>Music<input id="music-volume" type="range" min="0" max="100" value="48"></label><label>Effects<input id="sfx-volume" type="range" min="0" max="100" value="85"></label>
+ <label>Image quality<select id="quality"><option value="high">High</option><option value="balanced" selected>Balanced</option><option value="performance">Performance</option></select></label><label class="check">Camera impact<input type="checkbox" id="shake" checked></label><label class="check">Show controls<input type="checkbox" id="show-controls" checked></label>
+ <label>Unlocked chapter<select id="chapter-select"></select></label><button id="chapter-go" class="secondary compact">Enter selected chapter</button></div>
+ <p class="help-copy">Move: WASD / arrows · Draw: E / hold left mouse · Burst: Shift / right mouse · Jump: Space · Pulse: Q (unlocks after chapter 3). Mouse looks around. If pointer lock is unavailable, use middle-drag or Alt-drag. Controller: left stick move, right stick look, RT draw, B/RB burst, A jump, X pulse.</p><button id="back-menu" class="quiet">Return to title</button></div></section>
+<section id="ending" class="screen panel-screen" hidden><div class="ending-copy"><p class="eyebrow">CIRCULATION RESTORED</p><h2>Nothing stays<br>cold forever.</h2><p>You gave the heat somewhere to go.<br>The valley is moving again.</p><div class="results"><div><small>FINAL RANK</small><strong id="end-rank">A</strong></div><div><small>SCORE</small><strong id="end-score"></strong></div><div><small>TIME</small><strong id="end-time"></strong></div><div><small>LONGEST CHAIN</small><strong id="end-chain"></strong></div></div><button id="free-run" class="primary">Stay in the valley</button><button id="replay" class="secondary">Begin again</button><p class="credits">QUENCH<br>Created for Alex · Original world, movement, score and sound<br>Three.js · Mineral photographs: Poly Haven and ambientCG<br>Original runner image: OpenAI · Character mesh, rig and run: Meshy via Creative Claw</p></div></section>
+<div id="fatal" hidden><h2>The caldera could not start.</h2><p id="fatal-message"></p><button onclick="location.reload()">Try again</button></div>
+<script src="app.js"></script><!--
+QUENCH — bundled software notices
+
+Three.js 0.180.0
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Other asset provenance is recorded in docs/ASSETS.md and public/assets manifests.
+
+-->
+</body></html>

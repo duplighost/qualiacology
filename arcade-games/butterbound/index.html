@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#44251c"><meta name="description" content="A delicious 3D platforming odyssey. Bounce through flaky pastry, skate over citrus glaze, and chase the last bite through midnight chocolate.">
+ <title>BUTTERBOUND — A Delicious Little Odyssey</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='12' width='54' height='42' rx='18' fill='%23e8a347'/%3E%3Cpath d='M20 16l-4 17M34 14l-4 19M48 18l-4 16' stroke='%23fff0bb' stroke-width='5'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+ <main id="game" aria-label="Butterbound 3D platformer"><canvas id="view" aria-label="3D pastry world" tabindex="0"></canvas></main>
+ <div id="loading"><span class="small-brand">BUTTERBOUND</span><div class="loading-loaf"></div><p id="loading-text">Warming the oven…</p></div>
+ <div id="vignette"></div><div id="fall-wash"></div><div id="speed-lines"></div>
+ <section id="welcome" class="screen" aria-label="Main menu">
+  <div class="welcome-copy">
+   <div class="eyebrow"><span class="crumb-mark">✦</span> A DELICIOUS LITTLE ODYSSEY</div>
+   <h1>BUTTER<br><span>BOUND</span><i>.</i></h1>
+   <p class="tagline">The world is delicious.<br>Try not to fall into it.</p>
+   <p class="intro">Leap through warm pastry, sail over whipped cream,<br class="wide-only"> and take the long way to the last bite.</p>
+   <div class="menu-actions"><button id="play" class="primary">Take a bite <span>PLAY</span></button><button id="continue" class="secondary" hidden>Continue your adventure</button></div>
+   <div class="menu-secondary"><button id="tour" class="text-button">See it in motion</button><span>·</span><button id="menu-settings" class="text-button">Settings</button></div>
+   <div class="menu-controls"><span><kbd>W A S D</kbd> move</span><span><kbd>SPACE</kbd> double jump</span><span><kbd>SHIFT</kbd> dash</span></div>
+   <p class="touch-intro">Touch controls and controllers welcome.</p>
+  </div>
+  <div class="menu-caption"><span>THREE COURSES. ONE GREAT ESCAPE.</span><strong>Made for taking the scenic route.</strong></div>
+ </section>
+ <div id="hud" hidden>
+  <div class="hud-top"><div class="course-label"><span class="small-brand">BUTTERBOUND</span><div id="course-name">THE GOLDEN RISE</div></div><div class="hud-tools"><div class="crumb-counter"><span class="crumb-icon">◆</span><strong id="crumb-count">0</strong><span id="crumb-total">/ 0</span></div><button id="sound" class="icon-button" aria-label="Mute audio" title="Mute audio">♫</button><button id="pause" class="icon-button" aria-label="Pause game" title="Pause game">Ⅱ</button></div></div>
+  <div id="course-reveal" class="course-reveal"><small id="course-number">FIRST COURSE</small><h2 id="course-reveal-title">The Golden Rise</h2><p id="course-subtitle">Warm crust. Wild heights.</p></div>
+  <div id="toast" role="status"></div>
+  <div id="tour-banner" hidden><span>THE SCENIC ROUTE</span><button id="take-over">Your turn</button></div>
+  <div class="hud-bottom"><div class="progress"><span id="progress-text">Follow the pastry terraces</span><div class="progress-track"><i id="progress-fill"></i><b></b><b></b></div></div><div class="dash-indicator"><span id="dash-label">DASH READY</span><div><i id="dash-fill"></i></div></div></div>
+  <div id="hint" class="hint"><kbd>SPACE</kbd> Jump again in the air. <kbd>SHIFT</kbd> Dash across a gap.</div>
+  <div id="touch-controls"><div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div><div class="touch-actions"><button id="touch-dash" aria-label="Dash">DASH</button><button id="touch-jump" aria-label="Jump and double jump">JUMP</button></div></div>
+ </div>
+ <section id="pause-screen" class="screen modal-screen" aria-label="Pause menu" hidden><div class="menu-card"><span class="eyebrow">TAKE YOUR TIME</span><h2 id="pause-heading">A little breather.</h2><button id="resume" class="primary">Back for seconds</button><button id="retry" class="secondary">Return to checkpoint</button><div class="setting-row"><label for="quality">Picture quality</label><select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Performance</option></select></div><div class="setting-row"><label for="music">Music & sound</label><input id="music" type="checkbox" checked></div><div class="setting-row"><label for="motion">Camera effects</label><input id="motion" type="checkbox" checked></div><p class="control-guide">Move <kbd>WASD</kbd> · Jump <kbd>Space</kbd><br>Dash <kbd>Shift</kbd> · Retry <kbd>R</kbd><br>Look: drag mouse / right stick<br>Camera <kbd>Q</kbd> <kbd>E</kbd> · Pause <kbd>Esc</kbd><br>Controller: left stick · <kbd>A</kbd> jump · <kbd>X</kbd> dash</p><button id="fullscreen" class="text-button">Enter fullscreen</button><button id="back-menu" class="text-button">Back to main menu</button></div></section>
+ <section id="finish-screen" class="screen modal-screen" hidden aria-label="Adventure complete"><div class="menu-card finish-card"><span class="eyebrow">THREE COURSES LATER</span><div class="finish-seal">✦</div><h2>You took<br>the last bite.</h2><p class="finish-copy">Quite the appetite for adventure.</p><div class="finish-stats"><div><strong id="finish-time">0:00</strong><span>YOUR TIME</span></div><div><strong id="finish-crumbs">0</strong><span>CRUMBS FOUND</span></div><div><strong id="finish-falls">0</strong><span>QUICK RETRIES</span></div></div><p id="best-time"></p><button id="replay" class="primary">One more mouthful</button><button id="finish-view" class="text-button">Enjoy the view</button></div></section>
+ <div id="error" hidden><h2>The oven needs a moment.</h2><p id="error-detail"></p><button onclick="location.reload()">Try again</button></div>
+ <script src="./game.js" defer></script>
+</body>
+</html>

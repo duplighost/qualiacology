@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14232a">
+  <title>BACKSWING — simulation route review</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#122029;color:#e9e8dd;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;overflow:hidden}button,select,input{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}
+    header{height:67px;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:10px 20px;background:#14232a;border-bottom:1px solid #41515a;position:relative;z-index:2}
+    h1{font-size:14px;letter-spacing:.09em;margin:0 0 5px;font-weight:700;text-transform:uppercase}header p{font-size:12px;color:#b5c4c8;margin:0}header a{color:#e5e4d9;font-size:12px;text-underline-offset:4px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100dvh - 67px)}
+    .scene{position:relative;min-width:0;min-height:0;background:#9baeb5}canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+    .scene-stamp{position:absolute;left:16px;bottom:16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;background:#10232bcf;border:1px solid #ffffff30;pointer-events:none}
+    aside{padding:18px;overflow:auto;background:#17282f;border-left:1px solid #41515a;scrollbar-width:thin}
+    .label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b6c4c5;display:block;margin-bottom:7px}
+    select{width:100%;padding:10px;background:#21373f;color:#eeeede;border:1px solid #607079;border-radius:3px}
+    .buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+    button{border:1px solid #5f7178;background:#263d46;color:#f2f0e5;padding:10px 9px;border-radius:3px;cursor:pointer;font-size:12px;text-align:left;min-height:39px;line-height:1.25}
+    button:hover{background:#35505a}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #f09b78;outline-offset:3px}
+    button.primary{background:#d66a47;border-color:#d66a47;color:#151e21;font-weight:750}button.primary:hover{background:#e0805d}button:disabled{opacity:.38;cursor:wait}
+    #status{font-size:12px;line-height:1.5;min-height:39px;margin:9px 0;color:#f1cfb8}
+    .rule{border:0;border-top:1px solid #40545c;margin:16px 0}
+    .state-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px;margin:12px 0}.state-grid dt{font-size:9px;color:#a9bfc4;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}.state-grid dd{margin:0;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .small{font-size:11px;line-height:1.55;color:#b8c8cb}.camera-buttons{display:flex;gap:6px;margin:9px 0}.camera-buttons button{flex:1;text-align:center;padding:8px 4px;min-height:33px}
+    .audio-label{font-size:12px;display:flex;gap:8px;align-items:center;margin-top:10px}.audio-label input{accent-color:#e07c57}
+    details{margin-top:14px}summary{font-size:11px;cursor:pointer;color:#b8c8cb;padding:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.45 ui-monospace,SFMono-Regular,monospace;color:#c5d7dc;background:#0f1d24;padding:10px;max-height:270px;overflow:auto;border-radius:3px}
+    #recent-events{padding:0;list-style:none;margin:7px 0;font:10px/1.55 ui-monospace,monospace;color:#c2d4d9}#recent-events li{padding:2px 0;border-bottom:1px solid #ffffff09}
+    #scene-only{font-size:10px;min-height:29px;padding:5px 8px;text-align:center;white-space:nowrap}body.scene-only .workspace{grid-template-columns:1fr}body.scene-only aside{display:none}
+    @media(max-width:760px){body{overflow:auto}header{height:auto;min-height:67px;padding:10px 12px;gap:10px}h1{font-size:12px}header p{font-size:10px}header a{display:none}.workspace{height:auto;display:flex;flex-direction:column}.scene{height:60dvh;min-height:340px}aside{border-left:0;border-top:1px solid #41515a;padding:14px;overflow:visible}.buttons{grid-template-columns:repeat(2,1fr)}body.scene-only .scene{height:calc(100dvh - 67px)}.scene-stamp{font-size:8px;left:10px;bottom:10px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>BACKSWING · Simulation route review</h1><p>Not a live-input playtest. Checkpoints are reached through fixed-step controller inputs.</p></div>
+    <div style="display:flex;align-items:center;gap:16px"><a href="./index.html">Open playable game</a><button id="scene-only">Scene only</button></div>
+  </header>
+  <main class="workspace">
+    <section class="scene" aria-label="Reachable game scene"><canvas id="review-canvas" tabindex="0" aria-label="BACKSWING simulation checkpoint"></canvas><span class="scene-stamp" id="scene-stamp">Starting from the real spawn</span></section>
+    <aside aria-label="Simulation review controls">
+      <label class="label" for="route-mode">Route</label>
+      <select id="route-mode"><option value="kept">Keep span 08 · outside route · gallery</option><option value="ordinary">Ordinary outward and return</option></select>
+      <div class="buttons">
+        <button id="advance-second" class="primary">Advance 1 second</button>
+        <button id="reset-route">Replay from spawn</button>
+        <button data-stage="loaded">Loaded span 01</button>
+        <button data-stage="flight">First spring flight</button>
+        <button data-stage="first-three">First 3 spans</button>
+        <button data-stage="held">Captured bend 08</button>
+        <button data-stage="summit">Summit / turnaround</button>
+        <button data-stage="gallery">Gallery landing</button>
+        <button data-stage="home" style="grid-column:1/-1">Complete homeward route</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading the same renderer and authored yard.</p>
+      <dl class="state-grid">
+        <div><dt>Active simulation time</dt><dd id="state-time">0.00 s</dd></div><div><dt>Journey</dt><dd id="state-journey">Outward</dd></div>
+        <div><dt>Actual contact</dt><dd id="state-contact">apron</dd></div><div><dt>Checkpoint</dt><dd id="state-checkpoint">apron</dd></div>
+        <div><dt>Span 08</dt><dd id="state-held">Open · q 0.000</dd></div><div><dt>Launches / landings</dt><dd id="state-transfers">0 / 0</dd></div>
+        <div><dt>Recoveries</dt><dd id="state-falls">0</dd></div><div><dt>Controller stage</dt><dd id="state-stage">Starting</dd></div>
+      </dl>
+      <hr class="rule">
+      <span class="label">Look at this state</span>
+      <div class="camera-buttons"><button id="look-left" aria-label="Look left">←</button><button id="look-up" aria-label="Look up">↑</button><button id="look-down" aria-label="Look down">↓</button><button id="look-right" aria-label="Look right">→</button><button id="look-route">Route</button></div>
+      <p class="small">Drag the scene to look. The player and structure stay at the reached checkpoint while the camera settles.</p>
+      <label class="audio-label"><input type="checkbox" id="review-audio"> Audition current state</label>
+      <p class="small">The game’s audio rig follows the displayed state. Accelerated stepping does not test live sound timing or gamefeel.</p>
+      <hr class="rule">
+      <span class="label">Recent actual events</span><ol id="recent-events"></ol>
+      <details><summary>State and evidence for inspection</summary><pre id="review-evidence" data-testid="review-evidence">{}</pre></details>
+      <p class="small">Every route starts at the authored spawn. This page assigns no player positions or beam states. Earlier checkpoints replay the route from the beginning. It uses a separate simulation and does not alter the playable game’s saved run.</p>
+    </aside>
+  </main>
+  <script type="module" src="./game/review.js"></script>
+</body>
+</html>

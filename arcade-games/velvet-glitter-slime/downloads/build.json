@@ -1,0 +1,40 @@
+{
+  "file": "C:\\Users\\alexd\\OneDrive\\Documents\\ChatGPT\\VelvetGarden_Site\\.sites-checkout\\dist\\downloads\\velvet-garden.html",
+  "bytes": 4836957,
+  "sourceFingerprint": "a4d5099fc297b6f34abf3a8d11fc713755db29c56eec87757af2d1195c2706c1",
+  "modules": [
+    "vendor/three.module.js",
+    "vendor/addons/lights/RectAreaLightTexturesLib.js",
+    "vendor/addons/lights/RectAreaLightUniformsLib.js",
+    "vendor/addons/loaders/RGBELoader.js",
+    "assets.js",
+    "lighting.js",
+    "install.js",
+    "slime-physics.js",
+    "materials.js",
+    "formations.js",
+    "obstacle-geometry.js",
+    "garden.js",
+    "pool-balls.js",
+    "vendor/addons/objects/MarchingCubes.js",
+    "slime-material.js",
+    "slime-surface.js",
+    "slime-fx.js",
+    "interaction.js",
+    "main.js"
+  ],
+  "assets": [
+    "./assets/environment/studio-small-08-1k.hdr",
+    "./assets/materials/felt-color.webp",
+    "./assets/materials/felt-normal.webp",
+    "./assets/materials/felt-roughness.webp",
+    "./assets/materials/walnut-color.webp",
+    "./assets/materials/walnut-normal.webp",
+    "./assets/materials/walnut-roughness.webp"
+  ],
+  "inlineScripts": 2,
+  "externalScripts": 0,
+  "externalStylesheets": 0,
+  "externalManifest": 0,
+  "limitations": "Classic JS and static asset closure verified; WebGL GPU appearance and OS file-opening behavior require a real device."
+}

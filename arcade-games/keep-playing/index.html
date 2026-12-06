@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173f36">
+  <meta name="description" content="A snooker table on wheels. A town waking up. Play every shot with your momentum in KEEP PLAYING.">
+  <meta property="og:title" content="KEEP PLAYING">
+  <meta property="og:description" content="The club closed. The game didn’t. A complete game of momentum, streets and unfinished frames.">
+  <title>KEEP PLAYING</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Keep Playing game">
+    <canvas id="scene" aria-label="Steer a snooker table through the town. Use WASD or arrow keys to roll, and Space to brake." tabindex="0"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="title-screen" class="screen">
+      <div class="title-content">
+        <div class="edition"><span class="edition-rule"></span> A GAME OF MOMENTUM</div>
+        <h1>KEEP<br><em>PLAYING.</em></h1>
+        <p class="premise">The club closed.<br>The game didn’t.</p>
+        <p class="intro-instructions">Take the table through the waking streets.<br>Every turn changes the shot.</p>
+        <div class="title-actions">
+          <button id="start-button" class="button primary" disabled><span id="start-label">Setting the table…</span><span class="button-ball" aria-hidden="true">8</span></button>
+          <button id="continue-button" class="text-button" hidden>Continue your game</button>
+        </div>
+        <p id="loading-detail" class="loading-detail" role="status">Loading the town and its physics.</p>
+        <div class="control-summary"><span><kbd>W A S D</kbd> roll</span><span><kbd>SPACE</kbd> brake</span><span class="touch-summary">Touch & controller ready</span></div>
+      </div>
+      <div class="title-caption"><span class="caption-rule"></span> THE LAST NIGHT AT THE CLUB</div>
+    </div>
+
+    <div id="hud" hidden>
+      <section class="objective" aria-label="Current objective">
+        <div class="eyebrow" id="chapter-eyebrow">THE LAST NIGHT</div>
+        <div class="objective-row"><h2 id="chapter-name">The back court</h2><span id="chapter-count">1 / 4</span></div>
+        <div id="objective-text">Take the last frame outside.</div>
+        <div class="destination"><span id="bearing" aria-hidden="true"><i></i></span><span id="destination-text">The back court · 38 m</span></div>
+      </section>
+      <div class="top-actions">
+        <button id="sound-button" class="icon-button" title="Mute sound (M)" aria-label="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="sound-wave" d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg></button>
+        <button id="pause-button" class="icon-button" title="Pause (Esc)" aria-label="Pause game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+      <section class="match" aria-label="Live frame">
+        <div class="match-top"><span id="frame-label">THE LIVE FRAME</span><span id="score">0</span></div>
+        <div class="rack-row"><div id="rack-balls" aria-label="Balls remaining"></div><span id="rack-caption">Red first. Black last.</span></div>
+        <div id="combo" class="combo"></div>
+      </section>
+      <div id="hint" class="hint" role="status"><span class="hint-key">WASD</span><span id="hint-text">Roll the table. The balls follow your momentum.</span></div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="shot-pop" class="shot-pop" aria-hidden="true"></div>
+      <div id="chapter-banner" class="chapter-banner" aria-live="polite"><span></span><strong></strong><p></p></div>
+      <canvas id="route-map" width="150" height="224" aria-label="Route through the four streets"></canvas>
+      <div id="touch-controls" aria-label="Touch controls">
+        <div id="touch-guide">DRAG TO ROLL</div>
+        <button id="brake-button" aria-label="Hold to brake"><span class="brake-icon" aria-hidden="true"></span><span>BRAKE</span></button>
+      </div>
+      <div id="stick" aria-hidden="true"><div id="stick-knob"></div></div>
+    </div>
+
+    <section id="pause-screen" class="screen modal-screen" hidden aria-label="Paused game">
+      <div class="pause-card">
+        <div class="eyebrow">TAKE YOUR TIME</div><h2>Frame paused.</h2>
+        <p class="pause-intro">The table will be right here.</p>
+        <button id="resume-button" class="button primary">Keep playing</button>
+        <div class="settings">
+          <label for="music-volume"><span>Music</span><input id="music-volume" type="range" min="0" max="100" value="52"></label>
+          <label for="effects-volume"><span>Table & street</span><input id="effects-volume" type="range" min="0" max="100" value="80"></label>
+          <label for="quality"><span>Graphics</span><select id="quality"><option value="high">Rich</option><option value="balanced" selected>Balanced</option><option value="low">Light</option></select></label>
+          <label for="motion"><span>Gentle camera</span><input id="motion" type="checkbox"></label>
+        </div>
+        <div class="pause-actions"><button id="recover-button" class="text-button">Recover table</button><button id="restart-button" class="text-button">Restart run</button><button id="diagnostics-button" class="text-button">Performance</button></div>
+        <div class="controls-note"><b>WASD / arrows</b> roll &nbsp; <b>Space</b> brake<br><b>R</b> recover &nbsp; <b>M</b> sound &nbsp; <b>Esc</b> pause<br>Controller: left stick + A / trigger. Touch: drag left + brake right.</div>
+      </div>
+    </section>
+
+    <section id="finish-card" hidden aria-live="polite">
+      <div class="eyebrow">STILL IN PLAY</div><h2>Same game.<br><em>Bigger room.</em></h2>
+      <p id="finish-stats"></p>
+      <div class="finish-actions"><button id="again-button" class="button primary">One more run</button><button id="freeplay-button" class="text-button">Stay a while</button></div>
+    </section>
+    <pre id="diagnostics" hidden aria-label="Performance diagnostics"></pre>
+    <section id="error-screen" class="screen modal-screen" hidden role="alert"><div class="pause-card"><div class="eyebrow">A MOMENT, PLEASE</div><h2 id="error-title">The table needs a hand.</h2><p id="error-detail"></p><button id="reload-button" class="button primary">Reload game</button></div></section>
+    <noscript>This game needs JavaScript and WebGL2. Enable JavaScript to play.</noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

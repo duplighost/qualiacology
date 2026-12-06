@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#c95132" />
+  <meta name="description" content="Press into the street. Release into the sky. A physical movement game in a city that carries your footsteps onward." />
+  <title>The Road Is Soft Today</title>
+  <link rel="icon" type="image/svg+xml" href="/arcade-games/the-road-is-soft-today/icon.svg" />
+  <script type="module" crossorigin src="/arcade-games/the-road-is-soft-today/assets/index-DKFjVh7b.js"></script>
+  <link rel="stylesheet" crossorigin href="/arcade-games/the-road-is-soft-today/assets/index-C9vfqWs_.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="The Road Is Soft Today, a three-dimensional movement game" tabindex="0"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+    <section id="title-screen" class="title-screen" aria-labelledby="game-title">
+      <div class="title-content">
+        <p class="eyebrow"><span class="small-rule"></span> AN AFTERNOON IN MOTION</p>
+        <h1 id="game-title">THE ROAD<br>IS SOFT<br><span>TODAY.</span></h1>
+        <p class="premise">The street carries every step.<br>See what you can set in motion.</p>
+        <div class="title-actions">
+          <button id="start-button" class="primary" disabled>Opening the street…</button>
+          <button id="continue-button" class="text-button" hidden>Continue your afternoon</button>
+        </div>
+        <div class="first-controls"><span><kbd>W A S D</kbd> move</span><span><kbd>SPACE</kbd> hold, then release</span></div>
+        <p class="touch-intro">Left thumb to move. Right thumb to press and release.</p>
+      </div>
+      <footer class="title-footer"><span>A game about momentum.</span><button id="title-settings" class="text-button">Sound & controls</button></footer>
+    </section>
+
+    <div id="hud" class="hud" hidden>
+      <div class="district-label"><p id="district-count" class="eyebrow">THE AFTERNOON</p><h2 id="district-title">The Loose End</h2><p id="objective">Find your way to the next terrace.</p></div>
+      <div class="journey-track" aria-label="Journey progress"><div id="journey-fill"></div></div>
+      <nav class="hud-actions" aria-label="Game controls"><button id="mute-button" title="Toggle sound (M)">Sound on</button><button id="pause-button" title="Pause (Escape)">Pause</button></nav>
+      <div id="pressure-ui" class="pressure-ui"><div class="pressure-line"><span id="pressure-fill"></span></div><span id="pressure-label">PRESS / RELEASE</span></div>
+      <div id="hint" class="hint" role="status"><span id="hint-text">Hold Space to press into the street. Release to spring.</span></div>
+      <div id="event-note" class="event-note" aria-live="polite"></div>
+      <div id="checkpoint-note" class="checkpoint-note"><span>AFTERNOON SAVED</span><strong id="checkpoint-name"></strong></div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls" hidden>
+      <div id="move-zone" class="move-zone" aria-label="Touch movement area"><div id="stick-base" class="stick-base"><span id="stick-knob"></span></div><span class="touch-label">MOVE</span></div>
+      <button id="press-zone" class="press-zone" aria-label="Hold to load and receive; release to spring"><span>PRESS</span><small>release to spring</small></button>
+    </div>
+
+    <section id="pause-screen" class="pause-screen" aria-labelledby="pause-title" hidden>
+      <div class="pause-panel">
+        <p class="eyebrow">THE ROAD IS SOFT TODAY</p><h2 id="pause-title">A moment.</h2>
+        <button id="resume-button" class="primary">Keep moving</button>
+        <div class="pause-links"><button id="checkpoint-button" class="text-button">Return to the last terrace</button><button id="restart-button" class="text-button">Begin a new afternoon</button></div>
+        <div class="settings">
+          <label for="master-volume">Sound <input id="master-volume" type="range" min="0" max="100" value="70"><output id="master-value">70%</output></label>
+          <label for="music-volume">Music <input id="music-volume" type="range" min="0" max="100" value="65"><output id="music-value">65%</output></label>
+          <label for="quality">Picture <select id="quality"><option value="high">Full afternoon</option><option value="low">Lighter rendering</option></select></label>
+          <label class="check-label"><input type="checkbox" id="steady-camera"> Steadier camera</label>
+        </div>
+        <details open class="controls-details"><summary>How to move</summary><dl><dt>Move</dt><dd>WASD · arrows · left stick</dd><dt>Press & spring</dt><dd>Hold Space / A. Release to launch.</dd><dt>Land softly</dt><dd>Hold before your feet touch down.</dd><dt>Try again</dt><dd>R returns to the last safe terrace.</dd><dt>Pause / sound</dt><dd>Escape / M</dd></dl><p class="controller-note">A gamepad works too. On a phone, use both thumbs.</p></details>
+        <button id="readings-toggle" class="text-button readings-toggle">Show performance readings</button>
+      </div>
+    </section>
+
+    <section id="finish-panel" class="finish-panel" aria-labelledby="finish-title" hidden>
+      <p class="eyebrow">THE AFTERNOON CONTINUES</p><h2 id="finish-title">You made it<br>through.</h2>
+      <p id="finish-story">The street is still moving.</p>
+      <dl class="finish-stats"><div><dt>Your time</dt><dd id="finish-time">—</dd></div><div><dt>Soft landings</dt><dd id="finish-soft">—</dd></div><div><dt>Fastest run</dt><dd id="finish-speed">—</dd></div></dl>
+      <div class="finish-actions"><button id="stay-button" class="primary">Stay a little</button><button id="replay-button" class="text-button">Another afternoon</button></div>
+    </section>
+
+    <div id="fall-wash" class="fall-wash" aria-hidden="true"></div>
+    <output id="diagnostics" class="diagnostics" hidden aria-label="Live performance and simulation readings"></output>
+    <section id="error-screen" class="error-screen" hidden><div><p class="eyebrow">THE ROAD IS SOFT TODAY</p><h2>The street couldn't open.</h2><p id="error-message">Please reload to try again.</p><button onclick="location.reload()" class="primary">Reload the street</button><details><summary>Technical details</summary><pre id="error-details"></pre></details></div></section>
+    <div id="loading-line" class="loading-line" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

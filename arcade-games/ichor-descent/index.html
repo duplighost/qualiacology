@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ichor Descent — Roguelite FPS</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div id="health"></div>
+      <div id="stats"></div>
+      <div id="run-info"></div>
+    </div>
+    <div id="crosshair"><span></span></div>
+    <div id="minimap"></div>
+    <div id="toast"></div>
+    <div id="interact"></div>
+    <div id="bossbar" class="hidden"><div id="bossbar-fill"></div><span id="bossbar-label"></span></div>
+    <div id="damage-vignette"></div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <h1>Ichor Descent</h1>
+      <p class="tagline">A nasty little procedural dungeon FPS with cursed upgrades, locked combat rooms, boss murder, crunchy recoil, and enough screen shake to make OSHA file a noise complaint.</p>
+      <button id="start-button">Begin Descent</button>
+      <div class="controls">
+        <b>Controls</b><br />
+        WASD move · Mouse aim · Left click fire · Space dash · E interact · M mute · Esc release mouse
+      </div>
+      <div class="note">Best played in Chrome/Edge/Firefox. Start from a local server, not by double-clicking the file.</div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

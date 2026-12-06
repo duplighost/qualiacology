@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'unsafe-inline' blob: data:; img-src blob: data:; font-src blob: data:; media-src blob: data:; worker-src blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RETURN POLICY</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 10px);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+:root:not([data-app-block-surface], [data-visualize-standalone]) > body {
+  padding: 12px;
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget > :not(.card, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The shared runtime owns data-tooltip; suppress AppBlock's pseudo-tooltip. */
+main [data-tooltip]::after {
+  content: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type="file"]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html>body{padding:0}</style>
+</head>
+<body>
+<div id="return-policy">
+  <div class="rp-heading">
+    <div>
+      <div class="text-small text-muted rp-eyebrow">Restricted collection · Object 00</div>
+      <h2>RETURN POLICY</h2>
+    </div>
+    <span id="rp-condition" class="viz-badge">stable</span>
+  </div>
+
+  <div class="card">
+    <canvas id="rp-canvas" role="img" aria-describedby="rp-description"></canvas>
+  </div>
+
+  <div class="rp-footer">
+    <span id="rp-instruction" aria-live="polite">Drag the moon. Let go.</span>
+    <span id="rp-register" class="text-small text-muted tabular-nums">0 resonances</span>
+  </div>
+  <p id="rp-description" class="sr-only">A one-thumb physics exhibit. Drag and release the moon to strike the gallery objects and discover what the room is hiding.</p>
+</div>
+
+<style>
+  #return-policy {
+    width: 100%;
+    color: var(--foreground);
+  }
+
+  #return-policy .rp-heading,
+  #return-policy .rp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #return-policy .rp-heading {
+    margin-bottom: 10px;
+  }
+
+  #return-policy .rp-heading h2 {
+    margin: 2px 0 0;
+  }
+
+  #return-policy .rp-eyebrow {
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  #return-policy .rp-footer {
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  #return-policy #rp-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  #return-policy #rp-canvas[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  @media (max-width: 420px) {
+    #return-policy #rp-canvas {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('return-policy');
+  if (!root || root.dataset.ready === 'true') return;
+  root.dataset.ready = 'true';
+
+  const canvas = document.getElementById('rp-canvas');
+  const ctx = canvas.getContext('2d');
+  const instruction = document.getElementById('rp-instruction');
+  const register = document.getElementById('rp-register');
+  const condition = document.getElementById('rp-condition');
+
+  let width = 720;
+  let height = 450;
+  let dpr = 1;
+  let lastTime = performance.now();
+  let elapsed = 0;
+  let audio = null;
+  let dragging = false;
+  let pointerId = null;
+  let dragStart = null;
+  let samples = [];
+  let impactCount = 0;
+  let uniqueHits = new Set();
+  let revealStart = 0;
+  let reveal = 0;
+  let finalBounce = 0;
+  let lastImpactAt = new Map();
+  let particles = [];
+  let trails = [];
+  let cracks = [];
+  let idleSince = performance.now();
+  let forcedFinal = false;
+
+  const ball = { x: width * 0.5, y: height * 0.66, vx: 0, vy: 0, r: 18 };
+  const anchor = { x: width * 0.5, y: height * 0.78 };
+
+  const css = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+  let colors = {};
+
+  function readTheme() {
+    colors = {
+      background: css('--background'),
+      foreground: css('--foreground'),
+      card: css('--card'),
+      cardForeground: css('--card-foreground'),
+      muted: css('--muted'),
+      mutedForeground: css('--muted-foreground'),
+      border: css('--border'),
+      primary: css('--viz-series-1'),
+      second: css('--viz-series-2'),
+      third: css('--viz-series-3'),
+      fourth: css('--viz-series-4'),
+      destructive: css('--destructive')
+    };
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const oldW = width;
+    const oldH = height;
+    width = Math.max(300, rect.width);
+    height = Math.max(225, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (oldW && oldH) {
+      ball.x *= width / oldW;
+      ball.y *= height / oldH;
+    }
+    ball.r = Math.max(13, Math.min(22, width * 0.026));
+    anchor.x = width * 0.5;
+    anchor.y = height * 0.78;
+    readTheme();
+  }
+
+  function roundedRectPath(target, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    target.beginPath();
+    target.moveTo(x + radius, y);
+    target.arcTo(x + w, y, x + w, y + h, radius);
+    target.arcTo(x + w, y + h, x, y + h, radius);
+    target.arcTo(x, y + h, x, y, radius);
+    target.arcTo(x, y, x + w, y, radius);
+    target.closePath();
+  }
+
+  function setAlpha(value, fn) {
+    ctx.save();
+    ctx.globalAlpha = value;
+    fn();
+    ctx.restore();
+  }
+
+  function ensureAudio() {
+    if (audio) {
+      if (audio.state === 'suspended') audio.resume();
+      return;
+    }
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtor) audio = new AudioCtor();
+  }
+
+  function tone(frequency, duration = 0.16, volume = 0.055, delay = 0) {
+    if (!audio) return;
+    const start = audio.currentTime + delay;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, start);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.985, start + duration);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+  }
+
+  function chord() {
+    tone(220, 0.5, 0.035, 0);
+    tone(277.18, 0.5, 0.032, 0.035);
+    tone(329.63, 0.58, 0.03, 0.07);
+    tone(440, 0.7, 0.022, 0.11);
+  }
+
+  function galleryGeometry() {
+    const ceiling = height * 0.105;
+    const floor = height * 0.84;
+    const dodge = Math.min(1, impactCount / 6);
+    const portraitDuck = uniqueHits.has('portrait') ? Math.sin(elapsed * 0.003) * height * 0.018 : 0;
+    const chandelierCrawl = uniqueHits.has('chandelier') ? Math.sin(elapsed * 0.0014) * width * 0.09 : 0;
+    const pedestalSidestep = uniqueHits.has('pedestal') ? Math.sin(elapsed * 0.0022) * width * 0.055 : 0;
+    return {
+      ceiling,
+      floor,
+      portrait: {
+        x: width * (0.075 + dodge * 0.012),
+        y: height * 0.23 + portraitDuck,
+        w: width * 0.215,
+        h: height * 0.285,
+        angle: uniqueHits.has('portrait') ? -0.045 - dodge * 0.035 : 0
+      },
+      chandelier: {
+        x: width * 0.51 + chandelierCrawl,
+        y: height * 0.235,
+        r: Math.max(22, width * 0.045)
+      },
+      pedestal: {
+        x: width * 0.77 + pedestalSidestep,
+        y: height * 0.585,
+        w: width * 0.13,
+        h: height * 0.255
+      }
+    };
+  }
+
+  function circleRectCollision(circle, rect, restitution = 0.86) {
+    const nearestX = Math.max(rect.x, Math.min(circle.x, rect.x + rect.w));
+    const nearestY = Math.max(rect.y, Math.min(circle.y, rect.y + rect.h));
+    const dx = circle.x - nearestX;
+    const dy = circle.y - nearestY;
+    const distanceSquared = dx * dx + dy * dy;
+    if (distanceSquared >= circle.r * circle.r) return false;
+
+    let nx = 0;
+    let ny = -1;
+    let distance = Math.sqrt(distanceSquared);
+    if (distance > 0.001) {
+      nx = dx / distance;
+      ny = dy / distance;
+    } else {
+      const left = Math.abs(circle.x - rect.x);
+      const right = Math.abs(rect.x + rect.w - circle.x);
+      const top = Math.abs(circle.y - rect.y);
+      const bottom = Math.abs(rect.y + rect.h - circle.y);
+      const minimum = Math.min(left, right, top, bottom);
+      if (minimum === left) { nx = -1; ny = 0; distance = -left; }
+      else if (minimum === right) { nx = 1; ny = 0; distance = -right; }
+      else if (minimum === bottom) { nx = 0; ny = 1; distance = -bottom; }
+    }
+
+    const overlap = circle.r - distance + 0.5;
+    circle.x += nx * overlap;
+    circle.y += ny * overlap;
+    const normalVelocity = circle.vx * nx + circle.vy * ny;
+    if (normalVelocity < 0) {
+      circle.vx -= (1 + restitution) * normalVelocity * nx;
+      circle.vy -= (1 + restitution) * normalVelocity * ny;
+    }
+    return true;
+  }
+
+  function circleCircleCollision(circle, target, restitution = 0.9) {
+    const dx = circle.x - target.x;
+    const dy = circle.y - target.y;
+    const minDistance = circle.r + target.r;
+    const distanceSquared = dx * dx + dy * dy;
+    if (distanceSquared >= minDistance * minDistance) return false;
+    const distance = Math.max(0.001, Math.sqrt(distanceSquared));
+    const nx = dx / distance;
+    const ny = dy / distance;
+    const overlap = minDistance - distance + 0.5;
+    circle.x += nx * overlap;
+    circle.y += ny * overlap;
+    const normalVelocity = circle.vx * nx + circle.vy * ny;
+    if (normalVelocity < 0) {
+      circle.vx -= (1 + restitution) * normalVelocity * nx;
+      circle.vy -= (1 + restitution) * normalVelocity * ny;
+    }
+    return true;
+  }
+
+  function spawnImpact(x, y, color, force = 1) {
+    const count = Math.round(11 + force * 2);
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (0.8 + Math.random() * 2.7) * force;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        size: 1.5 + Math.random() * 2.8,
+        color
+      });
+    }
+  }
+
+  function impact(name, frequency, x, y) {
+    const now = performance.now();
+    const speed = Math.hypot(ball.vx, ball.vy);
+    if (speed < 3.1 || now - (lastImpactAt.get(name) || 0) < 520) return;
+    lastImpactAt.set(name, now);
+    impactCount += 1;
+    const wasNew = !uniqueHits.has(name);
+    uniqueHits.add(name);
+    tone(frequency, 0.22, Math.min(0.075, 0.035 + speed * 0.002));
+    spawnImpact(x, y, name === 'portrait' ? colors.second : name === 'chandelier' ? colors.third : colors.fourth, Math.min(2, speed / 8));
+    cracks.push({ x, y, branches: 3 + Math.floor(Math.random() * 3), seed: Math.random() * 10 });
+    register.textContent = `${impactCount} resonance${impactCount === 1 ? '' : 's'}`;
+
+    if (impactCount === 1) instruction.textContent = 'Please return it gently.';
+    else if (impactCount === 2) instruction.textContent = 'That counted as gently.';
+    else if (impactCount === 3) instruction.textContent = 'The room has begun avoiding you.';
+    else if (uniqueHits.size >= 3 && impactCount < 5) instruction.textContent = 'SECURITY IS EXPERIENCING ARCHITECTURE.';
+
+    if (wasNew && uniqueHits.size === 3) {
+      condition.textContent = 'architectural';
+      chord();
+      setTimeout(() => {
+        if (!revealStart) instruction.textContent = 'Do not let the moon remember the ceiling.';
+      }, 700);
+    }
+
+    if (impactCount >= 5) {
+      condition.textContent = 'evasive';
+      instruction.textContent = 'Do not let the moon remember the ceiling.';
+    }
+    idleSince = now;
+  }
+
+  function triggerReveal() {
+    if (revealStart) return;
+    revealStart = performance.now();
+    dragging = false;
+    canvas.dataset.dragging = 'false';
+    pointerId = null;
+    ball.vx = 0;
+    ball.vy = 0;
+    condition.textContent = 'misfiled';
+    instruction.textContent = 'Please remain inside the exhibit.';
+    chord();
+    setTimeout(() => tone(110, 0.8, 0.03), 420);
+  }
+
+  function updatePhysics(step) {
+    if (revealStart) return;
+    const g = galleryGeometry();
+    if (!dragging) {
+      const dx = anchor.x - ball.x;
+      const dy = anchor.y - ball.y;
+      const distance = Math.hypot(dx, dy);
+      const slack = Math.min(width, height) * 0.105;
+      if (distance > slack) {
+        const stretch = distance - slack;
+        const spring = 0.0009 + Math.min(impactCount, 5) * 0.000035;
+        ball.vx += (dx / distance) * stretch * spring * step;
+        ball.vy += (dy / distance) * stretch * spring * step;
+      }
+      ball.vy += (0.025 + impactCount * 0.002) * step;
+      ball.vx *= Math.pow(0.997, step);
+      ball.vy *= Math.pow(0.997, step);
+      ball.x += ball.vx * step;
+      ball.y += ball.vy * step;
+    }
+
+    if (dragging) return;
+
+    const wallFold = impactCount >= 3 ? Math.sin(elapsed * 0.0018) * width * 0.025 : 0;
+    const leftWall = width * 0.025 + Math.max(0, wallFold);
+    const rightWall = width * 0.975 + Math.min(0, wallFold);
+
+    if (ball.x - ball.r < leftWall) {
+      ball.x = leftWall + ball.r;
+      ball.vx = Math.abs(ball.vx) * 0.9;
+      tone(145, 0.08, 0.018);
+    }
+    if (ball.x + ball.r > rightWall) {
+      ball.x = rightWall - ball.r;
+      ball.vx = -Math.abs(ball.vx) * 0.9;
+      tone(145, 0.08, 0.018);
+    }
+    if (ball.y + ball.r > g.floor) {
+      ball.y = g.floor - ball.r;
+      ball.vy = -Math.abs(ball.vy) * 0.82;
+      ball.vx *= 0.985;
+    }
+    if (ball.y - ball.r < g.ceiling) {
+      ball.y = g.ceiling + ball.r;
+      ball.vy = Math.abs(ball.vy) * 0.88;
+      spawnImpact(ball.x, g.ceiling, colors.primary, 1.1);
+      tone(176, 0.12, 0.03);
+      if ((impactCount >= 5 || uniqueHits.size >= 3) && Math.hypot(ball.vx, ball.vy) > 3) triggerReveal();
+    }
+
+    const portraitBox = {
+      x: g.portrait.x,
+      y: g.portrait.y,
+      w: g.portrait.w,
+      h: g.portrait.h
+    };
+    if (circleRectCollision(ball, portraitBox)) impact('portrait', 220, ball.x, ball.y);
+    if (circleCircleCollision(ball, g.chandelier)) impact('chandelier', 277.18, ball.x, ball.y);
+
+    const vase = {
+      x: g.pedestal.x + g.pedestal.w * 0.5,
+      y: g.pedestal.y - Math.max(14, width * 0.025),
+      r: Math.max(15, width * 0.028)
+    };
+    if (circleCircleCollision(ball, vase)) impact('pedestal', 329.63, ball.x, ball.y);
+    circleRectCollision(ball, g.pedestal, 0.82);
+
+    const speed = Math.hypot(ball.vx, ball.vy);
+    if (speed > 0.45) {
+      trails.push({ x: ball.x, y: ball.y, life: 1, size: ball.r * (0.3 + Math.min(0.7, speed / 22)) });
+    }
+
+    if (!forcedFinal && impactCount >= 5 && performance.now() - idleSince > 8000) {
+      forcedFinal = true;
+      ball.vy -= 10;
+      ball.vx += (width * 0.5 - ball.x) * 0.035;
+    }
+  }
+
+  function updateEffects(step) {
+    particles.forEach((particle) => {
+      particle.x += particle.vx * step;
+      particle.y += particle.vy * step;
+      particle.vx *= Math.pow(0.97, step);
+      particle.vy *= Math.pow(0.97, step);
+      particle.vy += 0.025 * step;
+      particle.life -= 0.025 * step;
+    });
+    particles = particles.filter((particle) => particle.life > 0);
+    trails.forEach((trail) => { trail.life -= 0.045 * step; });
+    trails = trails.filter((trail) => trail.life > 0);
+  }
+
+  function drawPerspectiveRoom(target, g) {
+    target.fillStyle = colors.card;
+    target.fillRect(0, 0, width, height);
+
+    target.save();
+    target.globalAlpha = 0.5;
+    target.fillStyle = colors.muted;
+    target.beginPath();
+    target.moveTo(0, 0);
+    target.lineTo(width * 0.5, height * 0.16);
+    target.lineTo(width, 0);
+    target.closePath();
+    target.fill();
+    target.restore();
+
+    const wallFold = impactCount >= 3 ? Math.sin(elapsed * 0.0018) * width * 0.025 : 0;
+    target.save();
+    target.globalAlpha = 0.72;
+    target.fillStyle = colors.background;
+    target.beginPath();
+    target.moveTo(0, 0);
+    target.lineTo(width * 0.13 + wallFold, g.floor);
+    target.lineTo(0, height);
+    target.closePath();
+    target.fill();
+    target.beginPath();
+    target.moveTo(width, 0);
+    target.lineTo(width * 0.87 + wallFold, g.floor);
+    target.lineTo(width, height);
+    target.closePath();
+    target.fill();
+    target.restore();
+
+    target.fillStyle = colors.muted;
+    target.fillRect(0, g.floor, width, height - g.floor);
+    target.save();
+    target.globalAlpha = 0.32;
+    target.strokeStyle = colors.border;
+    target.lineWidth = 1;
+    for (let x = -width; x < width * 2; x += width * 0.09) {
+      target.beginPath();
+      target.moveTo(width * 0.5, g.floor);
+      target.lineTo(x, height);
+      target.stroke();
+    }
+    for (let i = 1; i <= 5; i += 1) {
+      const y = g.floor + (height - g.floor) * Math.pow(i / 5, 1.55);
+      target.beginPath();
+      target.moveTo(0, y);
+      target.lineTo(width, y);
+      target.stroke();
+    }
+    target.restore();
+
+    target.strokeStyle = colors.border;
+    target.lineWidth = Math.max(1, width * 0.003);
+    target.beginPath();
+    target.moveTo(0, g.ceiling);
+    target.lineTo(width, g.ceiling);
+    target.stroke();
+  }
+
+  function drawPortrait(target, portrait) {
+    target.save();
+    target.translate(portrait.x + portrait.w / 2, portrait.y + portrait.h / 2);
+    target.rotate(portrait.angle);
+    const x = -portrait.w / 2;
+    const y = -portrait.h / 2;
+    target.fillStyle = colors.background;
+    target.fillRect(x, y, portrait.w, portrait.h);
+    target.strokeStyle = uniqueHits.has('portrait') ? colors.second : colors.border;
+    target.lineWidth = Math.max(3, width * 0.008);
+    target.strokeRect(x, y, portrait.w, portrait.h);
+    target.save();
+    target.beginPath();
+    target.rect(x + 6, y + 6, portrait.w - 12, portrait.h - 12);
+    target.clip();
+    target.globalAlpha = uniqueHits.has('portrait') ? 0.78 : 0.4;
+    target.strokeStyle = colors.second;
+    target.lineWidth = Math.max(2, width * 0.0035);
+    target.beginPath();
+    for (let i = 0; i < 4; i += 1) {
+      const yy = y + portrait.h * (0.34 + i * 0.1);
+      target.moveTo(x - 10, yy);
+      target.bezierCurveTo(x + portrait.w * 0.25, yy - portrait.h * 0.22, x + portrait.w * 0.55, yy + portrait.h * 0.21, x + portrait.w + 10, yy - portrait.h * 0.08);
+    }
+    target.stroke();
+    target.restore();
+    target.restore();
+  }
+
+  function drawChandelier(target, chandelier) {
+    target.save();
+    target.strokeStyle = colors.border;
+    target.lineWidth = 2;
+    target.beginPath();
+    target.moveTo(chandelier.x, 0);
+    target.lineTo(chandelier.x, chandelier.y - chandelier.r);
+    target.stroke();
+    target.translate(chandelier.x, chandelier.y);
+    target.rotate(Math.sin(elapsed * 0.004) * 0.06 * Math.min(impactCount, 4));
+    target.globalAlpha = uniqueHits.has('chandelier') ? 0.95 : 0.62;
+    target.strokeStyle = colors.third;
+    target.lineWidth = Math.max(2, width * 0.004);
+    target.beginPath();
+    target.arc(0, 0, chandelier.r * 0.45, 0, Math.PI * 2);
+    for (let i = 0; i < 5; i += 1) {
+      const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+      target.moveTo(Math.cos(angle) * chandelier.r * 0.35, Math.sin(angle) * chandelier.r * 0.35);
+      target.lineTo(Math.cos(angle) * chandelier.r, Math.sin(angle) * chandelier.r);
+      target.arc(Math.cos(angle) * chandelier.r, Math.sin(angle) * chandelier.r, Math.max(2.5, chandelier.r * 0.09), 0, Math.PI * 2);
+    }
+    target.stroke();
+    target.restore();
+  }
+
+  function drawPedestal(target, pedestal) {
+    const wobble = uniqueHits.has('pedestal') ? Math.sin(elapsed * 0.013) * 0.045 : 0;
+    target.fillStyle = colors.background;
+    target.strokeStyle = colors.border;
+    target.lineWidth = 2;
+    roundedRectPath(target, pedestal.x, pedestal.y, pedestal.w, pedestal.h, Math.max(3, width * 0.008));
+    target.fill();
+    target.stroke();
+
+    const vaseX = pedestal.x + pedestal.w * 0.5;
+    const vaseY = pedestal.y - Math.max(14, width * 0.025);
+    const vaseR = Math.max(15, width * 0.028);
+    target.save();
+    target.translate(vaseX, vaseY);
+    target.rotate(wobble);
+    target.globalAlpha = uniqueHits.has('pedestal') ? 0.9 : 0.55;
+    target.fillStyle = colors.fourth;
+    target.beginPath();
+    target.moveTo(-vaseR * 0.48, -vaseR * 0.76);
+    target.bezierCurveTo(-vaseR * 1.1, -vaseR * 0.05, -vaseR * 0.8, vaseR * 0.82, 0, vaseR);
+    target.bezierCurveTo(vaseR * 0.8, vaseR * 0.82, vaseR * 1.1, -vaseR * 0.05, vaseR * 0.48, -vaseR * 0.76);
+    target.closePath();
+    target.fill();
+    target.restore();
+  }
+
+  function drawCracks(target) {
+    target.save();
+    target.strokeStyle = colors.foreground;
+    target.lineWidth = 1;
+    target.globalAlpha = Math.min(0.5, 0.08 + impactCount * 0.055);
+    cracks.forEach((crack) => {
+      for (let branch = 0; branch < crack.branches; branch += 1) {
+        const angle = crack.seed + branch * (Math.PI * 2 / crack.branches);
+        const length = Math.min(width, height) * (0.018 + ((crack.seed + branch * 0.17) % 0.025));
+        target.beginPath();
+        target.moveTo(crack.x, crack.y);
+        target.lineTo(crack.x + Math.cos(angle) * length * 0.45, crack.y + Math.sin(angle) * length * 0.45);
+        target.lineTo(crack.x + Math.cos(angle + 0.2) * length, crack.y + Math.sin(angle + 0.2) * length);
+        target.stroke();
+      }
+    });
+    target.restore();
+  }
+
+  function drawTether(target) {
+    const distance = Math.hypot(ball.x - anchor.x, ball.y - anchor.y);
+    target.save();
+    target.strokeStyle = colors.destructive;
+    target.globalAlpha = 0.35 + Math.min(0.5, distance / Math.max(width, height));
+    target.lineWidth = Math.max(1.5, ball.r * 0.11);
+    target.beginPath();
+    target.moveTo(anchor.x, anchor.y);
+    const sag = Math.min(height * 0.11, distance * 0.17);
+    target.quadraticCurveTo((anchor.x + ball.x) / 2 + Math.sin(elapsed * 0.006) * 5, (anchor.y + ball.y) / 2 + sag, ball.x, ball.y);
+    target.stroke();
+    target.fillStyle = colors.destructive;
+    target.beginPath();
+    target.arc(anchor.x, anchor.y, Math.max(3, ball.r * 0.18), 0, Math.PI * 2);
+    target.fill();
+    target.restore();
+  }
+
+  function drawMoon(target, x = ball.x, y = ball.y, radius = ball.r, alpha = 1) {
+    target.save();
+    target.globalAlpha = alpha;
+    target.shadowColor = colors.primary;
+    target.shadowBlur = Math.max(8, radius * (0.7 + impactCount * 0.08));
+    target.fillStyle = colors.foreground;
+    target.beginPath();
+    target.arc(x, y, radius * (1 + Math.min(0.18, impactCount * 0.022)), 0, Math.PI * 2);
+    target.fill();
+    target.shadowBlur = 0;
+    target.globalAlpha = alpha * 0.22;
+    target.fillStyle = colors.background;
+    target.beginPath();
+    target.arc(x - radius * 0.29, y - radius * 0.1, radius * 0.17, 0, Math.PI * 2);
+    target.arc(x + radius * 0.21, y + radius * 0.25, radius * 0.11, 0, Math.PI * 2);
+    target.fill();
+    target.restore();
+  }
+
+  function drawEffects(target) {
+    trails.forEach((trail) => {
+      target.save();
+      target.globalAlpha = trail.life * 0.22;
+      target.fillStyle = colors.primary;
+      target.beginPath();
+      target.arc(trail.x, trail.y, trail.size * trail.life, 0, Math.PI * 2);
+      target.fill();
+      target.restore();
+    });
+    particles.forEach((particle) => {
+      target.save();
+      target.globalAlpha = Math.max(0, particle.life);
+      target.fillStyle = particle.color;
+      target.beginPath();
+      target.arc(particle.x, particle.y, particle.size * particle.life, 0, Math.PI * 2);
+      target.fill();
+      target.restore();
+    });
+  }
+
+  function drawHint(target) {
+    if (dragging || impactCount > 0 || performance.now() - idleSince < 2500) return;
+    const pulse = 0.5 + 0.5 * Math.sin(elapsed * 0.005);
+    target.save();
+    target.globalAlpha = 0.18 + pulse * 0.18;
+    target.strokeStyle = colors.primary;
+    target.lineWidth = 2;
+    target.beginPath();
+    target.arc(ball.x, ball.y, ball.r + 10 + pulse * 7, 0, Math.PI * 2);
+    target.stroke();
+    target.restore();
+  }
+
+  function drawGallery(target) {
+    const g = galleryGeometry();
+    drawPerspectiveRoom(target, g);
+    drawPortrait(target, g.portrait);
+    drawChandelier(target, g.chandelier);
+    drawPedestal(target, g.pedestal);
+    drawCracks(target);
+    drawEffects(target);
+    drawTether(target);
+    drawMoon(target);
+    drawHint(target);
+
+    if (impactCount >= 3) {
+      target.save();
+      target.globalAlpha = Math.min(0.17, (impactCount - 2) * 0.035);
+      target.strokeStyle = colors.primary;
+      target.lineWidth = Math.max(1, width * 0.003);
+      const margin = width * (0.012 + Math.sin(elapsed * 0.0015) * 0.004);
+      target.strokeRect(margin, margin, width - margin * 2, height - margin * 2);
+      target.restore();
+    }
+  }
+
+  function easeInOut(value) {
+    return value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+  }
+
+  function drawOuterMuseum() {
+    ctx.fillStyle = colors.background;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = colors.muted;
+    const pillarW = width * 0.1;
+    ctx.fillRect(width * 0.04, 0, pillarW, height);
+    ctx.fillRect(width * 0.86, 0, pillarW, height);
+    ctx.fillRect(0, height * 0.84, width, height * 0.16);
+    ctx.restore();
+
+    const eased = easeInOut(Math.min(1, reveal / 0.82));
+    const scale = 1 - eased * 0.58;
+    const miniW = width * scale;
+    const miniH = height * scale;
+    const miniX = (width - miniW) * 0.5;
+    const miniY = height * 0.07 + (height * 0.44 - miniH * 0.5) * eased;
+
+    ctx.save();
+    ctx.translate(miniX, miniY);
+    ctx.scale(scale, scale);
+    drawGallery(ctx);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, (eased - 0.15) / 0.85);
+    ctx.strokeStyle = colors.border;
+    ctx.lineWidth = Math.max(2, width * 0.006);
+    ctx.strokeRect(miniX - width * 0.015, miniY - height * 0.022, miniW + width * 0.03, miniH + height * 0.044);
+    ctx.globalAlpha *= 0.28;
+    ctx.strokeStyle = colors.foreground;
+    ctx.lineWidth = Math.max(1, width * 0.002);
+    ctx.beginPath();
+    ctx.moveTo(miniX + miniW * 0.12, miniY);
+    ctx.lineTo(miniX + miniW * 0.42, miniY + miniH);
+    ctx.stroke();
+    ctx.restore();
+
+    if (reveal > 0.56) {
+      const plaqueAlpha = Math.min(1, (reveal - 0.56) / 0.22);
+      ctx.save();
+      ctx.globalAlpha = plaqueAlpha;
+      const plaqueX = width * 0.19;
+      const plaqueY = height * 0.765;
+      const plaqueW = width * 0.62;
+      const plaqueH = height * 0.145;
+      ctx.fillStyle = colors.card;
+      roundedRectPath(ctx, plaqueX, plaqueY, plaqueW, plaqueH, Math.max(3, width * 0.006));
+      ctx.fill();
+      ctx.fillStyle = colors.cardForeground;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `500 ${Math.max(13, Math.min(20, width * 0.027))}px system-ui, sans-serif`;
+      ctx.fillText('UNTITLED (WITH RETURNING OBJECT)', width * 0.5, plaqueY + plaqueH * 0.35);
+      ctx.fillStyle = colors.mutedForeground;
+      ctx.font = `400 ${Math.max(11, Math.min(15, width * 0.019))}px system-ui, sans-serif`;
+      ctx.fillText('mixed media, recurring · please do not encourage it', width * 0.5, plaqueY + plaqueH * 0.69);
+      ctx.restore();
+    }
+
+    if (reveal > 0.84) {
+      const escape = Math.min(1, (reveal - 0.84) / 0.16);
+      const miniBallX = miniX + ball.x * scale;
+      const miniBallY = miniY + ball.y * scale;
+      const outsideX = width * 0.84;
+      const outsideY = height * 0.68;
+      const x = miniBallX + (outsideX - miniBallX) * escape;
+      const y = miniBallY + (outsideY - miniBallY) * escape - Math.sin(escape * Math.PI) * height * 0.12;
+      ctx.save();
+      ctx.globalAlpha = escape * 0.55;
+      ctx.strokeStyle = colors.destructive;
+      ctx.lineWidth = Math.max(1.5, width * 0.003);
+      ctx.beginPath();
+      ctx.moveTo(miniBallX, miniBallY);
+      ctx.quadraticCurveTo(width * 0.62, height * 0.42, x, y);
+      ctx.stroke();
+      ctx.restore();
+      drawMoon(ctx, x, y, ball.r * (0.45 + escape * 0.75), escape);
+    }
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (!revealStart) {
+      drawGallery(ctx);
+    } else {
+      drawOuterMuseum();
+    }
+  }
+
+  function frame(now) {
+    const delta = Math.min(34, now - lastTime);
+    const step = delta / 16.6667;
+    lastTime = now;
+    elapsed += delta;
+    if (revealStart) {
+      reveal = Math.min(1, (now - revealStart) / 3900);
+      if (reveal >= 0.74 && instruction.textContent !== 'The object has been returned to you.') {
+        instruction.textContent = 'The object has been returned to you.';
+        condition.textContent = 'recurring';
+      }
+      if (reveal === 1 && finalBounce === 0) {
+        finalBounce = now;
+        tone(440, 0.22, 0.035);
+      }
+    }
+    updatePhysics(step);
+    updateEffects(step);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function pointerPosition(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) * width / rect.width,
+      y: (event.clientY - rect.top) * height / rect.height,
+      t: performance.now()
+    };
+  }
+
+  function onPointerDown(event) {
+    ensureAudio();
+    if (revealStart) {
+      if (reveal >= 0.95) {
+        tone(523.25, 0.11, 0.028);
+        instruction.textContent = 'You encouraged it.';
+        condition.textContent = 'your fault';
+      }
+      return;
+    }
+    const point = pointerPosition(event);
+    const hitRadius = Math.max(44, ball.r * 2.4);
+    if (Math.hypot(point.x - ball.x, point.y - ball.y) > hitRadius) return;
+    dragging = true;
+    pointerId = event.pointerId;
+    dragStart = point;
+    samples = [point];
+    ball.vx = 0;
+    ball.vy = 0;
+    canvas.dataset.dragging = 'true';
+    canvas.setPointerCapture(event.pointerId);
+    idleSince = performance.now();
+  }
+
+  function onPointerMove(event) {
+    if (!dragging || event.pointerId !== pointerId) return;
+    const point = pointerPosition(event);
+    ball.x = Math.max(ball.r, Math.min(width - ball.r, point.x));
+    ball.y = Math.max(ball.r, Math.min(height - ball.r, point.y));
+    samples.push(point);
+    samples = samples.filter((sample) => point.t - sample.t < 110).slice(-7);
+    idleSince = performance.now();
+  }
+
+  function releasePointer(event) {
+    if (!dragging || event.pointerId !== pointerId) return;
+    const point = pointerPosition(event);
+    samples.push(point);
+    const oldest = samples[0] || dragStart || point;
+    const seconds = Math.max(0.035, (point.t - oldest.t) / 1000);
+    let vx = ((point.x - oldest.x) / seconds) / 60;
+    let vy = ((point.y - oldest.y) / seconds) / 60;
+    const totalDx = point.x - dragStart.x;
+    const totalDy = point.y - dragStart.y;
+    if (Math.hypot(vx, vy) < 2.2 && Math.hypot(totalDx, totalDy) > 16) {
+      vx = totalDx * 0.075;
+      vy = totalDy * 0.075;
+    }
+    const speed = Math.hypot(vx, vy);
+    const maximum = Math.max(15, Math.min(24, width * 0.032));
+    if (speed > maximum) {
+      vx = vx / speed * maximum;
+      vy = vy / speed * maximum;
+    }
+    ball.vx = vx;
+    ball.vy = vy;
+    dragging = false;
+    pointerId = null;
+    canvas.dataset.dragging = 'false';
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    tone(392, 0.09, 0.022);
+    idleSince = performance.now();
+  }
+
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
+  window.addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(canvas);
+  new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set(["top", "right", "bottom", "left"]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (target) =>
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest("[data-tooltip]")
+      : null;
+  const containsTarget = (trigger, target) =>
+    target?.nodeType != null && trigger.contains(target);
+  const getContent = (trigger) =>
+    trigger.getAttribute("data-tooltip")?.trim() ?? "";
+  const getPlacement = (trigger) => {
+    const placement = trigger.getAttribute("data-tooltip-placement");
+    return tooltipPlacements.has(placement) ? placement : "top";
+  };
+  const getTooltip = () => {
+    if (tooltip == null) {
+      tooltip = document.createElement("div");
+      tooltip.id = tooltipId;
+      tooltip.className = "tooltip";
+      tooltip.setAttribute("role", "tooltip");
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) => {
+    const ids = new Set(
+      (trigger.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute("aria-describedby");
+    } else {
+      trigger.setAttribute("aria-describedby", [...ids].join(" "));
+    }
+  };
+  const clearOpenTimeout = () => {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) => {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) => {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              "--tooltip-available-width",
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              "--tooltip-available-height",
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: "fixed",
+    })
+      .then(({ x, y }) => {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = "visible";
+      })
+      .catch(() => {
+        if (activeTrigger === trigger && request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) => {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = "hidden";
+    floating.style.transform = "translate(0, 0)";
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () => {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) => {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() < skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() => {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) => {
+    lastPointerWasTouch =
+      event.type === "pointerdown" && event.pointerType === "touch";
+  };
+  const handleTouchClick = (event) => {
+    const isTouch = event.pointerType === "touch" || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch && activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() => {
+      if (activeTrigger === trigger && !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) => {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) => {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(":focus-visible")) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) => {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () => {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    document.removeEventListener("pointerover", handlePointerOpen);
+    document.removeEventListener("pointerdown", handlePointer);
+    document.removeEventListener("pointercancel", handlePointer);
+    document.removeEventListener("click", handleTouchClick);
+    document.removeEventListener("pointerout", handleLeave);
+    document.removeEventListener("focusin", handleFocusIn);
+    document.removeEventListener("focusout", handleLeave);
+    document.removeEventListener("keydown", handleKeyDown);
+    document.removeEventListener("contextmenu", handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener("pointerover", handlePointerOpen);
+  document.addEventListener("pointerdown", handlePointer);
+  document.addEventListener("pointercancel", handlePointer);
+  document.addEventListener("click", handleTouchClick);
+  document.addEventListener("pointerout", handleLeave);
+  document.addEventListener("focusin", handleFocusIn);
+  document.addEventListener("focusout", handleLeave);
+  document.addEventListener("keydown", handleKeyDown);
+  document.addEventListener("contextmenu", handleContextMenu);
+  window.addEventListener("pagehide", destroy, { once: true });
+})();
+</script>
+<script id="codex-visualization-tabs">
+(() => {
+  const selector = '.nav[role="tablist"] [role="tab"]';
+  const disabled = ':disabled,[aria-disabled="true"]';
+  const selectTab = (selected) => {
+    const panelId = selected.getAttribute("aria-controls");
+    for (const tab of selected.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+      const active = tab === selected;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      const id = tab.getAttribute("aria-controls");
+      const panel = id && document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden && selected.id) {
+          panel.setAttribute("aria-labelledby", selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) => {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === "click") {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'),
+    ).filter((candidate) => !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role="tablist"]')) {
+    const selected =
+      list.querySelector('[role="tab"][aria-selected="true"]') ??
+      list.querySelector('[role="tab"].active') ??
+      list.querySelector('[role="tab"]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener("click", interact);
+  document.addEventListener("keydown", interact);
+  window.addEventListener("pagehide", () => {
+    document.removeEventListener("click", interact);
+    document.removeEventListener("keydown", interact);
+  }, { once: true });
+})();
+</script>
+<script>
+(() => {
+  const initialize = () => {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById("codex-visualization-lucide")
+    ?.addEventListener("load", initialize, { once: true });
+})();
+</script>
+
+</body>
+</html>

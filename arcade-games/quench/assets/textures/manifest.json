@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "file": "assets/textures/rock_pitted_mossy_diff.jpg",
+      "sha256": "d5829322c7562a2b95435d14b3cbba3caecab9ba0c2ebbb1499ed7f9b65e767e",
+      "license": "CC0-1.0",
+      "sourceAsset": "Poly Haven rock_pitted_mossy",
+      "sourcePage": "https://polyhaven.com/a/rock_pitted_mossy",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    },
+    {
+      "file": "assets/textures/rock_pitted_mossy_normal.jpg",
+      "sha256": "f277e863abc116fc6a987b29c10be8dcec660f31b98106e460b0eccb6f41bd88",
+      "license": "CC0-1.0",
+      "sourceAsset": "Poly Haven rock_pitted_mossy",
+      "sourcePage": "https://polyhaven.com/a/rock_pitted_mossy",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    },
+    {
+      "file": "assets/textures/rock_pitted_mossy_rough.jpg",
+      "sha256": "af1451f65158e0f10940b77efe26c7c057c216af99e42ce1c0d806966b18804f",
+      "license": "CC0-1.0",
+      "sourceAsset": "Poly Haven rock_pitted_mossy",
+      "sourcePage": "https://polyhaven.com/a/rock_pitted_mossy",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    },
+    {
+      "file": "assets/textures/ice_diff.jpg",
+      "sha256": "b09be4c02d89678ef76d07c0b4069cd93926909de03a6b9f25c5ca1fc7eda854",
+      "license": "CC0-1.0",
+      "sourceAsset": "ambientCG Ice003",
+      "sourcePage": "https://ambientcg.com/view?id=Ice003",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    },
+    {
+      "file": "assets/textures/ice_normal.jpg",
+      "sha256": "d3ccb102fd164e8e0c3e2f18549be3a1e84a51108cbbd449b38c149b7b86542c",
+      "license": "CC0-1.0",
+      "sourceAsset": "ambientCG Ice003",
+      "sourcePage": "https://ambientcg.com/view?id=Ice003",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    },
+    {
+      "file": "assets/textures/ice_rough.jpg",
+      "sha256": "14ddca9a5d73f242daab21c6d90b2af65411dbca08a77cc11f319dd73e3f83c2",
+      "license": "CC0-1.0",
+      "sourceAsset": "ambientCG Ice003",
+      "sourcePage": "https://ambientcg.com/view?id=Ice003",
+      "note": "Generic texture photograph copied from existing local licensed asset cache. No prior game models or authored geometry reused."
+    }
+  ],
+  "originalGeometry": "Enemy, boss, terrain, scenery, particles and procedural fallback runner geometry were authored in this project. The separately generated rigged hero is documented in public/assets/characters/manifest.json."
+}

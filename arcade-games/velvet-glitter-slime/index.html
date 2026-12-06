@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Velvet glitter slime in 36 handcrafted tabletop playgrounds. Nudge pool balls, squeeze through arches, and drape over stacked stone. Install or download to play.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Velvet Garden — glitter slime, endlessly</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=5">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<main id="stage" aria-label="Velvet Garden">
+<canvas id="world" tabindex="0" aria-label="Interactive glitter slime. Drag to move. Hold briefly, then pull to peel and lift. Use two fingers to stretch. Tap to poke. Release to let it settle."></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<button class="menu-button" id="menuButton" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg></button>
+<button class="recall-button" id="recallButton" type="button" aria-label="Recall all slime"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="recall-track" cx="24" cy="24" r="21"/><circle class="recall-amount" cx="24" cy="24" r="21" pathLength="100"/><path class="recall-core" d="M17 26c-1-5 2-9 6-9 5-1 9 3 9 7s-2 8-7 8-7-2-8-6Z"/><g class="recall-dots"><circle cx="13" cy="14" r="2"/><circle cx="35" cy="15" r="2.2"/><circle cx="13" cy="34" r="1.6"/></g></svg></button>
+<div id="loading" class="cover" role="status" aria-label="Loading garden"><div class="loading-drop" aria-hidden="true"></div></div>
+<div id="unsupported" class="cover" hidden><div class="support-card"><h2>The garden couldn’t open.</h2><p id="supportMessage">Open this link in Chrome on your phone, or a browser with 3D graphics enabled.</p><button class="primary" id="retryButton">Try again</button><button class="text-button" id="copyLinkButton">Copy game link</button><a class="text-button download-link" id="fallbackDownload" href="./downloads/velvet-garden.html" download="Velvet-Garden.html">Download game file</a></div></div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button class="icon-button" id="closeSettings" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="sheet-body">
+<div class="keep-game"><div class="install-actions"><button class="primary" id="installButton" type="button">Install on phone</button><a class="secondary download-link" id="downloadButton" href="./downloads/velvet-garden.html" download="Velvet-Garden.html">Download game</a></div><p id="installNote" class="install-note" aria-live="polite">Add a home-screen icon, or keep a copy of the game as one file.</p></div>
+<fieldset><legend>Color</legend><div class="palette-picker">
+<button data-palette="original" class="palette selected" aria-pressed="true" aria-label="Original violet and cobalt"><span class="swatch original" aria-hidden="true"></span>Original</button>
+<button data-palette="moon" class="palette" aria-pressed="false" aria-label="Blue"><span class="swatch moon" aria-hidden="true"></span>Blue</button>
+<button data-palette="pearl" class="palette" aria-pressed="false" aria-label="Pearl"><span class="swatch pearl" aria-hidden="true"></span>Pearl</button>
+</div></fieldset>
+<label class="setting-row" for="autoFold"><span>Fold when idle</span><input id="autoFold" type="checkbox" role="switch" checked></label>
+<label class="setting-row" for="stay"><span>Stay here</span><input id="stay" type="checkbox" role="switch"></label>
+<label class="setting-row" for="closeView"><span>Close view</span><input id="closeView" type="checkbox" role="switch" checked></label>
+<label class="setting-row" for="contrast"><span>Clearer edges</span><input id="contrast" type="checkbox" role="switch"></label>
+<label class="setting-row" for="sound"><span>Sound</span><input id="sound" type="checkbox" role="switch"></label>
+<label class="setting-row" for="haptics"><span>Haptics</span><input id="haptics" type="checkbox" role="switch"></label>
+<div class="setting-row quality-row"><label for="quality">Detail</label><select id="quality" aria-describedby="qualityNote"><option value="balanced">Balanced</option><option value="detail">More detail</option><option value="battery">Less power</option></select></div>
+<p id="qualityNote" class="quality-note">Balanced adapts to keep touch responsive.</p>
+<details class="touch-help"><summary>Touch</summary><p>Drag to move. Hold briefly, then pull to peel and lift. Two fingers stretch it. Tap to poke. Release to let it settle. Leave pieces behind to move lighter; tap the gathering icon to call them back.</p></details>
+<div class="sheet-actions"><button class="secondary" id="gatherButton">Gather slime</button><button class="secondary" id="freshButton">Fresh garden</button></div>
+<p class="save-note" id="saveNote">Saved on this device.</p>
+</div></dialog>
+</main>
+<script type="module" src="./main.js?v=5"></script>
+<script>window.setTimeout(function(){if(!document.body.dataset.ready&&!document.getElementById('loading').hidden){document.getElementById('loading').hidden=true;document.getElementById('unsupported').hidden=false;document.getElementById('supportMessage').textContent='The garden couldn’t finish loading. Check your connection, then reload the page.';}},22000);document.getElementById('retryButton').addEventListener('click',function(){location.reload();});document.getElementById('copyLinkButton').addEventListener('click',function(){var button=document.getElementById('copyLinkButton');if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){button.textContent='Link copied';}).catch(function(){button.textContent='Copy the address from your browser';});}else{button.textContent='Copy the address from your browser';}});</script>
+</body></html>

@@ -97,7 +97,17 @@ for (const page of generatedPages) {
   }
 }
 
+// Imported distributions include original launchers, license documents and credits.
+// Keep their HTML byte-for-byte apart from runtime asset path relocation.
+const arcadeSource = JSON.parse(readFileSync(join(projectRoot, "src", "content", "arcade-data.json"), "utf8"));
+const originalRuntimeFolders = new Set(arcadeSource.games
+  .filter(game => game.versions.some(version =>
+    version.originalRuntimeDocuments === true &&
+    version.url === new URL(`/arcade-games/${game.id}/`, data.site.origin).href))
+  .map(game => game.id));
 for (const page of collectHtmlFiles()) {
+  const [section, gameId] = page.split(sep);
+  if (section === "arcade-games" && originalRuntimeFolders.has(gameId)) continue;
   const html = read(page);
   const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/gi)]
     .map((match) => match[0])

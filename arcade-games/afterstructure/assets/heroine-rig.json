@@ -1,0 +1,1126 @@
+{
+  "bounds": {
+    "min": [
+      -0.5581197738647461,
+      -0.3314560353755951,
+      0.0009999987669289112
+    ],
+    "max": [
+      0.6139176487922668,
+      0.34659069776535034,
+      1.831812858581543
+    ]
+  },
+  "landmarks": {
+    "eye_l": [
+      0.030421966686844826,
+      -0.1156160980463028,
+      1.706880807876587
+    ],
+    "bust_l": [
+      0.1109621673822403,
+      -0.1799572855234146,
+      1.349609375
+    ],
+    "shoulder_l": [
+      0.1603337526321411,
+      -0.020272990688681602,
+      1.4709280729293823
+    ],
+    "elbow_l": [
+      0.34097763895988464,
+      -0.027546001598238945,
+      1.2720237970352173
+    ],
+    "wrist_l": [
+      0.4610835313796997,
+      -0.18476638197898865,
+      1.1429554224014282
+    ],
+    "hip_l": [
+      0.10103185474872589,
+      -0.01723799668252468,
+      1.0022246837615967
+    ],
+    "knee_l": [
+      0.14424969255924225,
+      -0.047064464539289474,
+      0.5353134274482727
+    ],
+    "ankle_l": [
+      0.17693524062633514,
+      -0.01566089317202568,
+      0.11361245810985565
+    ],
+    "toe_l": [
+      0.18282011151313782,
+      -0.13350267708301544,
+      0.05067622661590576
+    ],
+    "upperthigh_l": [
+      0.11183631420135498,
+      -0.024694614112377167,
+      0.8854968547821045
+    ],
+    "eye_r": [
+      -0.030421966686844826,
+      -0.1156160980463028,
+      1.706880807876587
+    ],
+    "bust_r": [
+      -0.1109621673822403,
+      -0.1799572855234146,
+      1.349609375
+    ],
+    "shoulder_r": [
+      -0.1603337526321411,
+      -0.020272990688681602,
+      1.4709280729293823
+    ],
+    "elbow_r": [
+      -0.34097763895988464,
+      -0.027546001598238945,
+      1.2720237970352173
+    ],
+    "wrist_r": [
+      -0.4610835313796997,
+      -0.18476638197898865,
+      1.1429554224014282
+    ],
+    "hip_r": [
+      -0.10103185474872589,
+      -0.01723799668252468,
+      1.0022246837615967
+    ],
+    "knee_r": [
+      -0.14424969255924225,
+      -0.047064464539289474,
+      0.5353134274482727
+    ],
+    "ankle_r": [
+      -0.17693524062633514,
+      -0.01566089317202568,
+      0.11361245810985565
+    ],
+    "toe_r": [
+      -0.18282011151313782,
+      -0.13350267708301544,
+      0.05067622661590576
+    ],
+    "upperthigh_r": [
+      -0.11183631420135498,
+      -0.024694614112377167,
+      0.8854968547821045
+    ],
+    "mouth": [
+      5.124502211462101e-11,
+      -0.13982649147510529,
+      1.6474043130874634
+    ],
+    "hips": [
+      0.0,
+      -0.019836321473121643,
+      1.0183088779449463
+    ],
+    "waist": [
+      0.0,
+      0.022952938452363014,
+      1.0850090980529785
+    ],
+    "chest": [
+      0.0,
+      -0.009015324525535107,
+      1.2442491054534912
+    ],
+    "neck": [
+      0.0,
+      -0.000908298185095191,
+      1.5587083101272583
+    ],
+    "head": [
+      0.0,
+      -0.03707602992653847,
+      1.6754300594329834
+    ],
+    "head_top": [
+      0.0,
+      -0.046466100960969925,
+      1.8200000524520874
+    ],
+    "skin_floor": [
+      0.0,
+      0.0,
+      0.04
+    ]
+  },
+  "rig_roles": {
+    "root": "Root",
+    "hips": "pelvis",
+    "pelvis": "pelvis",
+    "spine": "spine_01",
+    "spineMid": "spine_02",
+    "chest": "spine_03",
+    "neck": "neck_01",
+    "head": "head",
+    "jaw": "jaw",
+    "clavicleLeft": "clavicle_l",
+    "clavicle_l": "clavicle_l",
+    "upperArmLeft": "upperarm_l",
+    "upperArm_l": "upperarm_l",
+    "forearmLeft": "lowerarm_l",
+    "forearm_l": "lowerarm_l",
+    "handLeft": "hand_l",
+    "hand_l": "hand_l",
+    "thighLeft": "thigh_l",
+    "thigh_l": "thigh_l",
+    "shinLeft": "calf_l",
+    "shin_l": "calf_l",
+    "footLeft": "foot_l",
+    "foot_l": "foot_l",
+    "toeLeft": "ball_l",
+    "toe_l": "ball_l",
+    "eyeLeft": "eye_l",
+    "eye_l": "eye_l",
+    "upperarmTwistLeft": "upperarm_twist_l",
+    "lowerarmTwistLeft": "lowerarm_twist_l",
+    "thighTwistLeft": "thigh_twist_l",
+    "thumb1Left": "thumb_01_l",
+    "thumb2Left": "thumb_02_l",
+    "thumb3Left": "thumb_03_l",
+    "index1Left": "index_01_l",
+    "index2Left": "index_02_l",
+    "index3Left": "index_03_l",
+    "middle1Left": "middle_01_l",
+    "middle2Left": "middle_02_l",
+    "middle3Left": "middle_03_l",
+    "ring1Left": "ring_01_l",
+    "ring2Left": "ring_02_l",
+    "ring3Left": "ring_03_l",
+    "pinky1Left": "pinky_01_l",
+    "pinky2Left": "pinky_02_l",
+    "pinky3Left": "pinky_03_l",
+    "coatLeft1": "coat_l_01",
+    "coatLeft2": "coat_l_02",
+    "coatLeft3": "coat_l_03",
+    "clavicleRight": "clavicle_r",
+    "clavicle_r": "clavicle_r",
+    "upperArmRight": "upperarm_r",
+    "upperArm_r": "upperarm_r",
+    "forearmRight": "lowerarm_r",
+    "forearm_r": "lowerarm_r",
+    "handRight": "hand_r",
+    "hand_r": "hand_r",
+    "thighRight": "thigh_r",
+    "thigh_r": "thigh_r",
+    "shinRight": "calf_r",
+    "shin_r": "calf_r",
+    "footRight": "foot_r",
+    "foot_r": "foot_r",
+    "toeRight": "ball_r",
+    "toe_r": "ball_r",
+    "eyeRight": "eye_r",
+    "eye_r": "eye_r",
+    "upperarmTwistRight": "upperarm_twist_r",
+    "lowerarmTwistRight": "lowerarm_twist_r",
+    "thighTwistRight": "thigh_twist_r",
+    "thumb1Right": "thumb_01_r",
+    "thumb2Right": "thumb_02_r",
+    "thumb3Right": "thumb_03_r",
+    "index1Right": "index_01_r",
+    "index2Right": "index_02_r",
+    "index3Right": "index_03_r",
+    "middle1Right": "middle_01_r",
+    "middle2Right": "middle_02_r",
+    "middle3Right": "middle_03_r",
+    "ring1Right": "ring_01_r",
+    "ring2Right": "ring_02_r",
+    "ring3Right": "ring_03_r",
+    "pinky1Right": "pinky_01_r",
+    "pinky2Right": "pinky_02_r",
+    "pinky3Right": "pinky_03_r",
+    "coatRight1": "coat_r_01",
+    "coatRight2": "coat_r_02",
+    "coatRight3": "coat_r_03",
+    "hair_l_1": "hair_l_01",
+    "hair_l_2": "hair_l_02",
+    "hair_l_3": "hair_l_03",
+    "hair_r_1": "hair_r_01",
+    "hair_r_2": "hair_r_02",
+    "hair_r_3": "hair_r_03",
+    "hair_back_1": "hair_back_01",
+    "hair_back_2": "hair_back_02",
+    "hair_back_3": "hair_back_03"
+  },
+  "hand_basis": {
+    "coordinateSpace": "character rest, runtime meters +Y up +Z forward",
+    "hands": {
+      "l": {
+        "wrist": [
+          0.4610835313796997,
+          1.1429554224014282,
+          0.18476638197898865
+        ],
+        "normal": [
+          -0.7663502097129822,
+          -0.6403859257698059,
+          -0.051120080053806305
+        ],
+        "forward": [
+          0.44314220547676086,
+          -0.5845622420310974,
+          0.6796411275863647
+        ],
+        "lateral": [
+          0.46511542797088623,
+          -0.49818962812423706,
+          -0.7317613959312439
+        ],
+        "fingerFlex": {
+          "thumb_01_l": {
+            "axisCharacter": [
+              0.6074956655502319,
+              -0.748267650604248,
+              0.2665417790412903
+            ],
+            "axisBlenderBoneLocal": [
+              0.559467613697052,
+              -7.450580596923828e-09,
+              0.8288519382476807
+            ],
+            "positive": "toward palm",
+            "length": 0.029490014538168907
+          },
+          "thumb_02_l": {
+            "axisCharacter": [
+              0.6415132880210876,
+              -0.7586049437522888,
+              -0.11392652243375778
+            ],
+            "axisBlenderBoneLocal": [
+              0.37488463521003723,
+              4.470348358154297e-08,
+              0.9270713329315186
+            ],
+            "positive": "toward palm",
+            "length": 0.034788843244314194
+          },
+          "thumb_03_l": {
+            "axisCharacter": [
+              0.601987361907959,
+              -0.6880519390106201,
+              -0.4052107036113739
+            ],
+            "axisBlenderBoneLocal": [
+              0.3314096927642822,
+              6.891787052154541e-08,
+              0.943486750125885
+            ],
+            "positive": "toward palm",
+            "length": 0.026756703853607178
+          },
+          "index_01_l": {
+            "axisCharacter": [
+              0.5533334612846375,
+              -0.6175534129142761,
+              -0.558972179889679
+            ],
+            "axisBlenderBoneLocal": [
+              0.9683912396430969,
+              -1.1175870895385742e-07,
+              0.24943605065345764
+            ],
+            "positive": "toward palm",
+            "length": 0.024798262864351273,
+            "adductionAxisCharacter": [
+              -0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              -0.2421591430902481,
+              0.2397826910018921,
+              0.9401401281356812
+            ],
+            "adductionAngle": -0.2282809078912646
+          },
+          "index_02_l": {
+            "axisCharacter": [
+              0.5357210636138916,
+              -0.5931210517883301,
+              -0.6010076999664307
+            ],
+            "axisBlenderBoneLocal": [
+              0.9600205421447754,
+              -5.960464477539063e-08,
+              0.279929518699646
+            ],
+            "positive": "toward palm",
+            "length": 0.02214999683201313
+          },
+          "index_03_l": {
+            "axisCharacter": [
+              0.5374230742454529,
+              -0.5954652428627014,
+              -0.5971579551696777
+            ],
+            "axisBlenderBoneLocal": [
+              0.9565566182136536,
+              1.341104507446289e-07,
+              0.29154685139656067
+            ],
+            "positive": "toward palm",
+            "length": 0.02584027871489525
+          },
+          "middle_01_l": {
+            "axisCharacter": [
+              0.4374096393585205,
+              -0.4618540108203888,
+              -0.7715980410575867
+            ],
+            "axisBlenderBoneLocal": [
+              0.982677698135376,
+              1.1920928955078125e-07,
+              0.1853225827217102
+            ],
+            "positive": "toward palm",
+            "length": 0.032469768077135086,
+            "adductionAxisCharacter": [
+              -0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              -0.17749300599098206,
+              0.28759804368019104,
+              0.9411607980728149
+            ],
+            "adductionAngle": 0.060629847668749834
+          },
+          "middle_02_l": {
+            "axisCharacter": [
+              0.467853307723999,
+              -0.5018033981323242,
+              -0.7275345921516418
+            ],
+            "axisBlenderBoneLocal": [
+              0.9904161691665649,
+              -1.4901161193847656e-08,
+              0.13811537623405457
+            ],
+            "positive": "toward palm",
+            "length": 0.026474254205822945
+          },
+          "middle_03_l": {
+            "axisCharacter": [
+              0.44982627034187317,
+              -0.47808754444122314,
+              -0.7543795704841614
+            ],
+            "axisBlenderBoneLocal": [
+              0.9818727970123291,
+              -5.960464477539063e-08,
+              0.18954111635684967
+            ],
+            "positive": "toward palm",
+            "length": 0.025871064513921738
+          },
+          "ring_01_l": {
+            "axisCharacter": [
+              0.3470241129398346,
+              -0.345689058303833,
+              -0.8718218207359314
+            ],
+            "axisBlenderBoneLocal": [
+              0.9846314787864685,
+              -2.9802322387695312e-08,
+              0.17464503645896912
+            ],
+            "positive": "toward palm",
+            "length": 0.028660215437412262,
+            "adductionAxisCharacter": [
+              -0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              -0.16936436295509338,
+              0.2440466284751892,
+              0.954859733581543
+            ],
+            "adductionAngle": 0.23893513636693736
+          },
+          "ring_02_l": {
+            "axisCharacter": [
+              0.38854023814201355,
+              -0.3986515998840332,
+              -0.8307307362556458
+            ],
+            "axisBlenderBoneLocal": [
+              0.9938381910324097,
+              -5.960464477539063e-08,
+              0.11083984375
+            ],
+            "positive": "toward palm",
+            "length": 0.023698722943663597
+          },
+          "ring_03_l": {
+            "axisCharacter": [
+              0.3489837050437927,
+              -0.34817570447921753,
+              -0.8700483441352844
+            ],
+            "axisBlenderBoneLocal": [
+              0.9861494302749634,
+              -8.940696716308594e-08,
+              0.16585883498191833
+            ],
+            "positive": "toward palm",
+            "length": 0.02560517191886902
+          },
+          "pinky_01_l": {
+            "axisCharacter": [
+              0.2770034074783325,
+              -0.2575945258140564,
+              -0.925696611404419
+            ],
+            "axisBlenderBoneLocal": [
+              0.999902069568634,
+              -1.9371509552001953e-07,
+              -0.013985633850097656
+            ],
+            "positive": "toward palm",
+            "length": 0.02056719921529293,
+            "adductionAxisCharacter": [
+              -0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              0.013139814138412476,
+              0.3424947261810303,
+              0.9394276738166809
+            ],
+            "adductionAngle": 0.3637801194224601
+          },
+          "pinky_02_l": {
+            "axisCharacter": [
+              0.31113550066947937,
+              -0.3003597557544708,
+              -0.9016532897949219
+            ],
+            "axisBlenderBoneLocal": [
+              0.9996602535247803,
+              -2.384185791015625e-07,
+              -0.02606302499771118
+            ],
+            "positive": "toward palm",
+            "length": 0.014974858611822128
+          },
+          "pinky_03_l": {
+            "axisCharacter": [
+              0.2944338619709015,
+              -0.2793937921524048,
+              -0.9139189720153809
+            ],
+            "axisBlenderBoneLocal": [
+              0.9992620944976807,
+              -3.427267074584961e-07,
+              -0.03840827941894531
+            ],
+            "positive": "toward palm",
+            "length": 0.018946101889014244
+          }
+        },
+        "thumbOpposition": {
+          "bone": "thumb_01_l",
+          "axisCharacter": [
+            0.3091566562652588,
+            0.7215827703475952,
+            0.6194677948951721
+          ],
+          "axisBlenderBoneLocal": [
+            0.7096019983291626,
+            -8.940696716308594e-08,
+            -0.7046022415161133
+          ],
+          "fistAngle": 0.48
+        }
+      },
+      "r": {
+        "wrist": [
+          -0.4610835313796997,
+          1.1429554224014282,
+          0.18476638197898865
+        ],
+        "normal": [
+          0.7663502097129822,
+          -0.6403859257698059,
+          -0.051120080053806305
+        ],
+        "forward": [
+          -0.44314220547676086,
+          -0.5845622420310974,
+          0.6796411275863647
+        ],
+        "lateral": [
+          0.46511542797088623,
+          0.49818962812423706,
+          0.7317613959312439
+        ],
+        "fingerFlex": {
+          "thumb_01_r": {
+            "axisCharacter": [
+              0.6074956655502319,
+              0.748267650604248,
+              -0.2665417790412903
+            ],
+            "axisBlenderBoneLocal": [
+              0.559467613697052,
+              7.450580596923828e-09,
+              -0.8288519382476807
+            ],
+            "positive": "toward palm",
+            "length": 0.029490014538168907
+          },
+          "thumb_02_r": {
+            "axisCharacter": [
+              0.6415132880210876,
+              0.7586049437522888,
+              0.11392652243375778
+            ],
+            "axisBlenderBoneLocal": [
+              0.37488463521003723,
+              -4.470348358154297e-08,
+              -0.9270713329315186
+            ],
+            "positive": "toward palm",
+            "length": 0.034788843244314194
+          },
+          "thumb_03_r": {
+            "axisCharacter": [
+              0.601987361907959,
+              0.6880519390106201,
+              0.4052107036113739
+            ],
+            "axisBlenderBoneLocal": [
+              0.3314096927642822,
+              -6.891787052154541e-08,
+              -0.943486750125885
+            ],
+            "positive": "toward palm",
+            "length": 0.026756703853607178
+          },
+          "index_01_r": {
+            "axisCharacter": [
+              0.5533334612846375,
+              0.6175534129142761,
+              0.558972179889679
+            ],
+            "axisBlenderBoneLocal": [
+              0.9683912396430969,
+              1.1175870895385742e-07,
+              -0.24943605065345764
+            ],
+            "positive": "toward palm",
+            "length": 0.024798262864351273,
+            "adductionAxisCharacter": [
+              0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              0.2421591430902481,
+              0.2397826910018921,
+              0.9401401281356812
+            ],
+            "adductionAngle": 0.2282809078912646
+          },
+          "index_02_r": {
+            "axisCharacter": [
+              0.5357210636138916,
+              0.5931210517883301,
+              0.6010076999664307
+            ],
+            "axisBlenderBoneLocal": [
+              0.9600205421447754,
+              5.960464477539063e-08,
+              -0.279929518699646
+            ],
+            "positive": "toward palm",
+            "length": 0.02214999683201313
+          },
+          "index_03_r": {
+            "axisCharacter": [
+              0.5374230742454529,
+              0.5954652428627014,
+              0.5971579551696777
+            ],
+            "axisBlenderBoneLocal": [
+              0.9565566182136536,
+              -1.341104507446289e-07,
+              -0.29154685139656067
+            ],
+            "positive": "toward palm",
+            "length": 0.02584027871489525
+          },
+          "middle_01_r": {
+            "axisCharacter": [
+              0.4374096393585205,
+              0.4618540108203888,
+              0.7715980410575867
+            ],
+            "axisBlenderBoneLocal": [
+              0.982677698135376,
+              -1.1920928955078125e-07,
+              -0.1853225827217102
+            ],
+            "positive": "toward palm",
+            "length": 0.032469768077135086,
+            "adductionAxisCharacter": [
+              0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              0.17749300599098206,
+              0.28759804368019104,
+              0.9411607980728149
+            ],
+            "adductionAngle": -0.060629847668749834
+          },
+          "middle_02_r": {
+            "axisCharacter": [
+              0.467853307723999,
+              0.5018033981323242,
+              0.7275345921516418
+            ],
+            "axisBlenderBoneLocal": [
+              0.9904161691665649,
+              1.4901161193847656e-08,
+              -0.13811537623405457
+            ],
+            "positive": "toward palm",
+            "length": 0.026474254205822945
+          },
+          "middle_03_r": {
+            "axisCharacter": [
+              0.44982627034187317,
+              0.47808754444122314,
+              0.7543795704841614
+            ],
+            "axisBlenderBoneLocal": [
+              0.9818727970123291,
+              5.960464477539063e-08,
+              -0.18954111635684967
+            ],
+            "positive": "toward palm",
+            "length": 0.025871064513921738
+          },
+          "ring_01_r": {
+            "axisCharacter": [
+              0.3470241129398346,
+              0.345689058303833,
+              0.8718218207359314
+            ],
+            "axisBlenderBoneLocal": [
+              0.9846314787864685,
+              2.9802322387695312e-08,
+              -0.17464503645896912
+            ],
+            "positive": "toward palm",
+            "length": 0.028660215437412262,
+            "adductionAxisCharacter": [
+              0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              0.16936436295509338,
+              0.2440466284751892,
+              0.954859733581543
+            ],
+            "adductionAngle": -0.23893513636693736
+          },
+          "ring_02_r": {
+            "axisCharacter": [
+              0.38854023814201355,
+              0.3986515998840332,
+              0.8307307362556458
+            ],
+            "axisBlenderBoneLocal": [
+              0.9938381910324097,
+              5.960464477539063e-08,
+              -0.11083984375
+            ],
+            "positive": "toward palm",
+            "length": 0.023698722943663597
+          },
+          "ring_03_r": {
+            "axisCharacter": [
+              0.3489837050437927,
+              0.34817570447921753,
+              0.8700483441352844
+            ],
+            "axisBlenderBoneLocal": [
+              0.9861494302749634,
+              8.940696716308594e-08,
+              -0.16585883498191833
+            ],
+            "positive": "toward palm",
+            "length": 0.02560517191886902
+          },
+          "pinky_01_r": {
+            "axisCharacter": [
+              0.2770034074783325,
+              0.2575945258140564,
+              0.925696611404419
+            ],
+            "axisBlenderBoneLocal": [
+              0.999902069568634,
+              1.9371509552001953e-07,
+              0.013985633850097656
+            ],
+            "positive": "toward palm",
+            "length": 0.02056719921529293,
+            "adductionAxisCharacter": [
+              0.7663502097129822,
+              -0.6403859257698059,
+              -0.051120080053806305
+            ],
+            "adductionAxisBlenderBoneLocal": [
+              -0.013139814138412476,
+              0.3424947261810303,
+              0.9394276738166809
+            ],
+            "adductionAngle": -0.3637801194224601
+          },
+          "pinky_02_r": {
+            "axisCharacter": [
+              0.31113550066947937,
+              0.3003597557544708,
+              0.9016532897949219
+            ],
+            "axisBlenderBoneLocal": [
+              0.9996602535247803,
+              2.384185791015625e-07,
+              0.02606302499771118
+            ],
+            "positive": "toward palm",
+            "length": 0.014974858611822128
+          },
+          "pinky_03_r": {
+            "axisCharacter": [
+              0.2944338619709015,
+              0.2793937921524048,
+              0.9139189720153809
+            ],
+            "axisBlenderBoneLocal": [
+              0.9992620944976807,
+              3.427267074584961e-07,
+              0.03840827941894531
+            ],
+            "positive": "toward palm",
+            "length": 0.018946101889014244
+          }
+        },
+        "thumbOpposition": {
+          "bone": "thumb_01_r",
+          "axisCharacter": [
+            0.3091566562652588,
+            -0.7215827703475952,
+            -0.6194677948951721
+          ],
+          "axisBlenderBoneLocal": [
+            0.7096019983291626,
+            8.940696716308594e-08,
+            0.7046022415161133
+          ],
+          "fistAngle": 0.48
+        }
+      }
+    }
+  },
+  "bones": [
+    "Root",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "index_01_l",
+    "index_02_l",
+    "index_03_l",
+    "middle_01_l",
+    "middle_02_l",
+    "middle_03_l",
+    "pinky_01_l",
+    "pinky_02_l",
+    "pinky_03_l",
+    "ring_01_l",
+    "ring_02_l",
+    "ring_03_l",
+    "thumb_01_l",
+    "thumb_02_l",
+    "thumb_03_l",
+    "lowerarm_twist_l",
+    "upperarm_twist_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "index_01_r",
+    "index_02_r",
+    "index_03_r",
+    "middle_01_r",
+    "middle_02_r",
+    "middle_03_r",
+    "pinky_01_r",
+    "pinky_02_r",
+    "pinky_03_r",
+    "ring_01_r",
+    "ring_02_r",
+    "ring_03_r",
+    "thumb_01_r",
+    "thumb_02_r",
+    "thumb_03_r",
+    "lowerarm_twist_r",
+    "upperarm_twist_r",
+    "neck_01",
+    "head",
+    "jaw",
+    "eye_l",
+    "eye_r",
+    "hair_l_01",
+    "hair_l_02",
+    "hair_l_03",
+    "hair_r_01",
+    "hair_r_02",
+    "hair_r_03",
+    "hair_back_01",
+    "hair_back_02",
+    "hair_back_03",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "thigh_twist_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r",
+    "thigh_twist_r",
+    "coat_l_01",
+    "coat_l_02",
+    "coat_l_03",
+    "coat_r_01",
+    "coat_r_02",
+    "coat_r_03"
+  ],
+  "meshes": [
+    {
+      "name": "A \u00b7 attached fine auburn edge strands",
+      "vertices": 17556,
+      "triangles": 34188
+    },
+    {
+      "name": "A \u00b7 reauthored Ashley May auburn wave cards",
+      "vertices": 45600,
+      "triangles": 66600
+    },
+    {
+      "name": "A_Authored_Body",
+      "vertices": 11266,
+      "triangles": 22488
+    },
+    {
+      "name": "A_Eyeball_l",
+      "vertices": 1106,
+      "triangles": 2208
+    },
+    {
+      "name": "A_Eyeball_r",
+      "vertices": 1106,
+      "triangles": 2208
+    },
+    {
+      "name": "A_Eyebrows",
+      "vertices": 410,
+      "triangles": 640
+    },
+    {
+      "name": "A_Eyeliner",
+      "vertices": 148,
+      "triangles": 144
+    },
+    {
+      "name": "A_footwear_l",
+      "vertices": 144,
+      "triangles": 280
+    },
+    {
+      "name": "A_footwear_r",
+      "vertices": 144,
+      "triangles": 280
+    },
+    {
+      "name": "A_Iris_l",
+      "vertices": 880,
+      "triangles": 1600
+    },
+    {
+      "name": "A_Iris_r",
+      "vertices": 880,
+      "triangles": 1600
+    },
+    {
+      "name": "A_Lashes",
+      "vertices": 1344,
+      "triangles": 2304
+    },
+    {
+      "name": "A_Tailoring_00",
+      "vertices": 9564,
+      "triangles": 19116
+    },
+    {
+      "name": "A_Tailoring_01",
+      "vertices": 1880,
+      "triangles": 3736
+    },
+    {
+      "name": "A_Tailoring_02",
+      "vertices": 2934,
+      "triangles": 5880
+    },
+    {
+      "name": "A_Tailoring_03",
+      "vertices": 4120,
+      "triangles": 8208
+    },
+    {
+      "name": "A_Tailoring_04",
+      "vertices": 1926,
+      "triangles": 3844
+    },
+    {
+      "name": "A_Tailoring_05",
+      "vertices": 10168,
+      "triangles": 20136
+    },
+    {
+      "name": "A_Tailoring_06",
+      "vertices": 656,
+      "triangles": 1308
+    },
+    {
+      "name": "A_Tailoring_07",
+      "vertices": 404,
+      "triangles": 808
+    },
+    {
+      "name": "A_Tailoring_08",
+      "vertices": 1476,
+      "triangles": 2944
+    },
+    {
+      "name": "A_Tailoring_09",
+      "vertices": 2470,
+      "triangles": 4876
+    },
+    {
+      "name": "A_Tailoring_10",
+      "vertices": 300,
+      "triangles": 592
+    },
+    {
+      "name": "A_Tailoring_13",
+      "vertices": 7568,
+      "triangles": 15120
+    },
+    {
+      "name": "A_Teeth",
+      "vertices": 3868,
+      "triangles": 7120
+    },
+    {
+      "name": "A_Tongue",
+      "vertices": 226,
+      "triangles": 448
+    },
+    {
+      "name": "A_Weapon_Ring_L",
+      "vertices": 2551,
+      "triangles": 5038
+    },
+    {
+      "name": "A_Weapon_Ring_R",
+      "vertices": 2551,
+      "triangles": 5038
+    }
+  ],
+  "garment_candidate": {
+    "removed": [
+      "A_footwear_l",
+      "A_footwear_r",
+      "A_Tailoring_00",
+      "A_Tailoring_01",
+      "A_Tailoring_02",
+      "A_Tailoring_03",
+      "A_Tailoring_04",
+      "A_Tailoring_05",
+      "A_Tailoring_06",
+      "A_Tailoring_07",
+      "A_Tailoring_08",
+      "A_Tailoring_11",
+      "A_Weapon_Ring_L",
+      "A_Weapon_Ring_R"
+    ],
+    "body_unchanged": true,
+    "rig_unchanged": true,
+    "tag": "reconstruction-01/iteration-04",
+    "identity_source": "accepted wardrobe09",
+    "wardrobe_sha256": "604c2e7ab668e454e6547d64769edf062fecbe51d5f080c9e6ea144393c908b7"
+  },
+  "fifth_character_craft": {
+    "baseline_sha256": "851d84130cca1cb1fa00f54adc9cc0094f2382992dc686429aefed5120765977",
+    "wardrobe_unchanged": true,
+    "unchanged_meshes": [
+      "A_Eyeball_l",
+      "A_Eyeball_r",
+      "A_footwear_l",
+      "A_footwear_r",
+      "A_Iris_l",
+      "A_Iris_r",
+      "A_Tailoring_00",
+      "A_Tailoring_01",
+      "A_Tailoring_02",
+      "A_Tailoring_03",
+      "A_Tailoring_04",
+      "A_Tailoring_05",
+      "A_Tailoring_06",
+      "A_Tailoring_07",
+      "A_Tailoring_08",
+      "A_Tailoring_09",
+      "A_Tailoring_10",
+      "A_Tailoring_13",
+      "A_Weapon_Ring_L",
+      "A_Weapon_Ring_R"
+    ],
+    "body_below_neck_unchanged": true,
+    "rest_rig_unchanged": true,
+    "face": {
+      "objects": [
+        "A_Authored_Body",
+        "A_Eyebrows",
+        "A_Eyeliner",
+        "A_Lashes",
+        "A_Teeth",
+        "A_Tongue"
+      ],
+      "maximum_sculpt_delta_m": 0.0036703992636976093
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ede2cb"><meta name="description" content="The parade is over. You're still rolling. A tactile 3D adventure through a sunlit port city, inside a discarded giant paper head.">
+<title>After the Parade</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="After the Parade, a 3D rolling adventure"></canvas>
+<div id="loading" class="loading"><div class="smallcaps">Making a little room</div><div class="load-mark"><i></i><i></i><i></i></div><p id="load-message">Unfolding the city…</p></div>
+<main id="menu" class="menu hidden">
+ <div class="hero"><p class="eyebrow">A LITTLE DISASTER IN SIX DISTRICTS</p><h1>AFTER<br><span>THE PARADE</span></h1><p class="tagline">The parade is over.<br>You're still rolling.</p><div class="menu-actions"><button id="start" class="primary">Let it roll</button><button id="continue" class="secondary hidden">Continue the journey</button></div><nav class="text-nav" aria-label="Game menu"><button id="routes-menu">Districts</button><button id="settings-menu">Settings</button><button id="help-menu">How to roll</button></nav><p class="hero-foot">A discarded giant head.<br>A whole city to make room for.</p></div>
+ <div class="title-caption"><span>ROLL. OPEN. MAKE ROOM.</span><p>Head downhill. Pick up people.<br>Get everybody to the last ferry.</p></div>
+</main>
+<div id="hud" class="hud hidden">
+ <div class="route-progress"><div id="progress-fill"></div></div>
+ <div class="chapter"><span id="chapter-number" class="smallcaps">DISTRICT 01 / 06</span><h2 id="chapter-name">The parade yard</h2><div id="objective">Reach the ferry road</div></div>
+ <div class="top-actions"><button id="mute" class="icon-button" title="Toggle sound (M)" aria-label="Mute sound">Sound on</button><button id="pause" class="icon-button" title="Pause (Escape)">Pause</button></div>
+ <div class="ride-stats"><div class="speed"><span id="speed-number">0</span><small>PACE</small></div><div class="mode-info"><strong id="mode-label">ROLLING</strong><span id="ride-clock">0:00</span></div></div>
+ <div class="people-stat"><span id="people-number">0</span><div><strong>ON BOARD</strong><small id="paper-status">Paper holding up</small></div></div>
+ <div id="context-hint" class="context-hint">A / D steer · Hold SPACE to open the shell</div>
+ <div id="toast" class="toast" aria-live="polite"></div>
+ <div id="boarding" class="boarding hidden"><span id="boarding-text">Making room</span><div><i id="boarding-fill"></i></div></div>
+ <div id="touch-controls" class="touch-controls"><div id="steer-pad" class="steer-pad" role="group" aria-label="Drag to steer and control speed"><div class="steer-cross"></div><div id="steer-knob" class="steer-knob"></div><span>STEER</span></div><button id="flare-touch" class="flare-touch"><span>HOLD</span><strong>OPEN</strong></button></div>
+</div>
+<div id="panel-backdrop" class="panel-backdrop hidden"><section id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><button id="close-panel" class="panel-close" aria-label="Close">×</button><p id="panel-kicker" class="smallcaps">AFTER THE PARADE</p><h2 id="panel-title"></h2><div id="panel-content"></div></section></div>
+<div id="chapter-card" class="chapter-card hidden"><p id="card-kicker" class="smallcaps"></p><h2 id="card-title"></h2><p id="card-details"></p><div class="card-actions"><button id="next-chapter" class="primary">Keep rolling</button><button id="replay-chapter" class="secondary">Roll it again</button><button id="return-menu" class="text-button">Main menu</button></div></div>
+<div id="error" class="error hidden" role="alert"><h2>The paper got tangled.</h2><p id="error-message"></p><button onclick="location.reload()" class="primary">Try again</button></div>
+<script type="module">import('./src/main.js').catch(error=>{document.getElementById('loading').classList.add('hidden');document.getElementById('error').classList.remove('hidden');document.getElementById('error-message').textContent=error.message;console.error(error);});</script>
+</body></html>

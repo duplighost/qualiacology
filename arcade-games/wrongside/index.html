@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e7d7bf">
+<title>WRONGSIDE — a game of contact</title><meta name="description" content="Ride the curve. Turn through its wall. Open the machinery with the way you move. Play six tactile chambers or download the whole game as one offline file.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" aria-label="WRONGSIDE game">
+  <canvas id="world" aria-label="The playable ceramic world"></canvas>
+  <div id="qa-badge" hidden>QA · input replay</div>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="loading"><span class="loading-mark"></span><p>Finding the other side.</p></div>
+  <div id="hud" hidden>
+    <div class="chapter-label"><span id="chapter-number">01 / 06</span><strong id="chapter-title">The Lip</strong><span id="contact-state" class="face-state" aria-label="Current contact">INSIDE</span><div class="route-progress" aria-hidden="true"><i id="route-progress-fill"></i></div></div>
+    <div class="hud-right"><span id="run-time" hidden>0.00s</span><button id="mute-button" class="icon-button" aria-label="Mute audio" title="Mute audio"><span id="speaker-icon">♪</span></button><button id="return-button" class="icon-button return-button" aria-label="Return to the last safe curve" title="Return to the last safe curve · R">Return</button><button id="pause-button" class="icon-button" aria-label="Pause game" title="Pause game"><span class="pause-glyph"></span></button></div>
+    <div id="hint" role="status" aria-live="polite"></div>
+  </div>
+  <section id="title-screen" class="screen title-screen" hidden aria-label="Main menu">
+    <div class="title-copy"><p class="eyebrow">A GAME OF CONTACT</p><h1><span>WRONG</span><span>SIDE<span class="title-dot">.</span></span></h1><p class="tagline">Catch the curve. <br>Turn through it. <br>Leave it open.</p>
+      <div class="title-controls" aria-label="Core controls"><span><kbd id="title-move-key">A D</kbd> MOVE</span><span><kbd id="title-turn-key">SPACE</kbd> TURN</span><span><kbd id="title-grip-key">SHIFT</kbd> GRIP</span></div>
+      <div class="title-actions"><button id="start-button" class="primary">Get moving</button><button id="title-chapters" class="text-button">The six chambers</button></div>
+      <div class="title-secondary"><button id="title-settings" class="subtle-button">Controls &amp; settings</button><button id="download-button" class="subtle-button download-button">Download &amp; play offline</button></div>
+    </div><p class="title-footer">ONE FILE. OPEN IT IN YOUR BROWSER. KEEP IT.</p>
+  </section>
+  <section id="pause-screen" class="screen centered" hidden aria-label="Paused">
+    <div class="panel"><p class="eyebrow">TAKE YOUR TIME</p><h2>Held.</h2><p class="panel-copy">Your openings are still here.</p><button id="resume-button" class="primary">Keep moving</button><button id="pause-next" class="primary" hidden>Next chamber</button><button id="pause-return" class="secondary">Return to the last safe curve</button><div class="split"><button id="pause-chapters" class="text-button">Chambers</button><button id="pause-settings" class="text-button">Settings</button></div><div class="pause-bottom"><button id="restart-button" class="subtle-button">Restart this chamber</button><button id="pause-download" class="subtle-button">Download offline copy</button><button id="menu-button" class="subtle-button">Main menu</button></div></div>
+  </section>
+  <section id="settings-screen" class="screen centered" hidden aria-label="Settings">
+    <div class="panel settings-panel"><p class="eyebrow">MAKE YOURSELF COMFORTABLE</p><h2>Feel it.</h2>
+      <label class="setting-row" for="volume">Sound <input id="volume" type="range" min="0" max="1" step=".05" value=".75"></label>
+      <label class="setting-row" for="music-volume">Music <input id="music-volume" type="range" min="0" max="1" step=".05" value=".4"></label>
+      <label class="setting-row" for="quality">Graphics <select id="quality"><option value="auto">Automatic</option><option value="high">Full detail</option><option value="low">Lighter</option></select></label>
+      <label class="setting-row" for="reduced-motion">Gentler camera <input id="reduced-motion" type="checkbox"></label>
+      <label class="setting-row" for="landing-guides">Movement &amp; landing guides <input id="landing-guides" type="checkbox" checked></label>
+      <label class="setting-row" for="show-timer">Show the run timer <input id="show-timer" type="checkbox"></label>
+      <label class="setting-row" for="haptics">Touch / controller feedback <input id="haptics" type="checkbox" checked></label>
+      <label class="setting-row" for="touch-controls">Show touch controls <input id="touch-controls" type="checkbox"></label>
+      <div class="controls-reference"><div><b>A / D</b><span>Ride / steer</span></div><div><b>SPACE</b><span>Turn / catch</span></div><div><b>X / ↑</b><span>Peel away</span></div><div><b>SHIFT / ↓</b><span>Grip / slow</span></div><div><b>R</b><span>Safe return</span></div><div><b>ESC</b><span>Pause</span></div></div>
+      <p class="small-copy">TURN keeps your speed and changes your contact face. GRIP holds a curve and slows you down. PEEL leaves it.</p><p class="small-copy">Controller: stick to move, A to turn, X to peel, B / triggers to grip. Use the D-pad and A in menus; B goes back. Touch controls support both hands.</p><button id="settings-back" class="primary">All set</button>
+    </div>
+  </section>
+  <section id="chapters-screen" class="screen centered" hidden aria-label="Choose a chamber">
+    <div class="panel chapters-panel"><p class="eyebrow">ONE MOVEMENT, SIX WAYS THROUGH</p><h2>The shapes of it.</h2><div id="chapter-list"></div><button id="chapters-back" class="text-button">Back</button></div>
+  </section>
+  <section id="clear-screen" class="screen result-screen" hidden aria-label="Chamber complete">
+    <div class="panel clear-panel result-panel"><p id="clear-eyebrow" class="eyebrow">CHAMBER COMPLETE</p><div class="result-heading"><h2 id="clear-title">Through.</h2><div class="result-time"><strong id="clear-time"></strong><span id="clear-medal"></span></div></div><p id="clear-subtitle" class="panel-copy"></p><p id="clear-record" class="small-copy"></p><button id="next-button" class="primary">The next shape</button><div class="result-options"><button id="clear-dismiss" class="text-button">Keep exploring</button><button id="retry-button" class="text-button">Run it again</button></div><p class="result-key">ENTER / START · NEXT CHAMBER</p></div>
+  </section>
+  <section id="ending-screen" class="screen result-screen" hidden aria-label="Campaign complete">
+    <div class="panel ending-panel result-panel"><p class="eyebrow">WRONGSIDE · COMPLETE</p><h2>You left it open.</h2><p class="panel-copy">Every opening came from the way you moved.</p><p id="ending-stats" class="small-copy"></p><button id="explore-button" class="primary">Keep moving</button><button id="ending-chapters" class="text-button">The chambers are yours</button><p class="credits">Made for Alex. Original adaptive score and material sound.</p></div>
+  </section>
+  <div id="touch" hidden aria-label="Touch controls"><div class="touch-direction"><button data-touch="left" aria-label="Move left">‹</button><button data-touch="right" aria-label="Move right">›</button></div><div class="touch-actions"><button class="touch-small" data-touch="release" aria-label="Peel away from surface">PEEL</button><button class="touch-grip" data-touch="grip" aria-label="Hold grip and slow down">GRIP</button><button class="touch-turn" data-touch="flip" aria-label="Turn through the shell">TURN</button></div></div>
+  <div id="error-screen" class="screen centered" hidden><div class="panel"><p class="eyebrow">A SMALL INTERRUPTION</p><h2>One more try.</h2><p id="error-text" class="panel-copy">The graphics could not start.</p><button id="reload-button" class="primary">Reload the game</button><p class="small-copy">Try reloading in a current browser.</p></div></div>
+  <pre id="diagnostics" hidden aria-label="Game diagnostics"></pre>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

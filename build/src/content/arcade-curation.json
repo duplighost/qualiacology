@@ -199,13 +199,42 @@
     "headliner": "Two fresh ordinary runs showed an opaque white world with only the reticle and occasional edge vignette. The second waited for full load, started by clicking, looked down, moved and fired for a 32.9-second sample; the beat indicator advanced and all required rendering dependencies loaded, but the scene remained unreadable.",
     "pc-binding-of-isaac-clone": "Ordinary movement cannot leave the empty starting room. Player.update() first calls Entity.update(), which clamps coordinates inside the room, then tests for room transitions only outside those same bounds; the required exit conditions cannot be reached from the start room.",
     "hollow-tape": "Two fresh specific runs produced a black world with only the camcorder HUD. Play Tape, a canvas click, the N nightshot toggle, three horizontal turns, walking and an extra wait did not reveal scenery; the second run lasted 19.3 seconds and its tape clock advanced normally.",
-    "night-audit": "The player starts inside a solid map tile at (13,23). Collision rejects the ordinary movement steps needed to get out, including a backward dash. Fresh W/S/A/D, dash, turn and firing tests remained against the same wall while health fell; the initial animation and HUD do not establish a usable game loop."
+    "night-audit": "The player starts inside a solid map tile at (13,23). Collision rejects the ordinary movement steps needed to get out, including a backward dash. Fresh W/S/A/D, dash, turn and firing tests remained against the same wall while health fell; the initial animation and HUD do not establish a usable game loop.",
+    "bogdanoff-sculpture": "A sculpture viewer with orbit, lighting and material controls, a turntable and image export.",
+    "pc-candy-garden": "A procedural garden for generating and exporting phone and desktop wallpapers.",
+    "le-veilleur": "A storm plays around a fishing boat. The controls rotate the camera and zoom.",
+    "glasshouse-nocturne": "An audiovisual scene of rain against an oceanfront glasshouse. You can look around, switch views and listen.",
+    "boon-moots-take-47": "An animated character reel with camera controls. Calling “cut” or resetting replays the take.",
+    "the-night-crossing": "The train follows its route automatically. You can orbit the scene and sound the whistle early.",
+    "the-ball-is-the-body": "Both versions send the same cannonball and chained prisoner through Cell Block A and the Shower Hall. The builds vary the chain physics, touch controls and enemy encounters.",
+    "afterimage-atlas": "An offline generative-film studio. Choose a world, add a song, and direct the camera.",
+    "pc-luma": "A music visualizer that responds to a microphone, an audio track or a gesture.",
+    "last-click": "Every player choice has identical odds throughout the duel. Pulling is mandatory to advance. Spin samples the same set of remaining chambers uniformly and returns the turn to the player. Timing and aim never affect the score.",
+    "velvet-after-midnight-an-endless-uv-garden": "A wallpaper maker with a camera tour, a new-garden button and PNG export.",
+    "please-disturb-an-impossible-private-view": "A gallery sculpture with one reversible transformation. Unfold opens the flower into a city, and Return closes it.",
+    "sunspill-cathedral-of-the-tide": "These SUNSPILL editions start at Sunlit Landing with a sunwheel and a hook. Sea to Sky adds soaring routes and sea lifts. Cathedral of the Tide offers 19 relics to find.",
+    "quantum-flux": "A particle visualizer with six cycling effects. The pointer and optional music change the display.",
+    "pelican-coast": "The cyclist rides a fixed route automatically. You can change the speed, lighting, paint and camera, and ring the bell.",
+    "goodbyes-the-room-that-missed-you": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-the-last-open-tab": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-between-stations": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-the-last-copy": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-room-tone": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-return-value": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-one-light-left-on": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-no-signal": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-deadwax": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-aftertouch": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "goodbyes-after-the-beep": "Grouped with the other public farewell games under A Million Good Goodbyes.",
+    "rift-wake": "Earlier NO MOON editions. The original website route redirects to NO MOON on the main Games page."
   },
   "preferredVersions": {
     "argon-null-protocol": "pc-argon-null-protocol-saved-20261118",
     "borrowed-weight": "october-archive-borrowed-weight-388df9b8f5",
     "spiggot-moonfeel": "pc-history-spiggot-moonfeel-v2-2-36c8be0d-20261118",
-    "pale-crown": "pale-crown-world-20261125"
+    "pale-crown": "pale-crown-world-20261125",
+    "velvet-glitter-slime": "public-20261205-velvet-glitter-slime",
+    "the-last-fast-thing": "october-archive-the-last-fast-thing-2aa3d08f76"
   },
   "omitDescriptions": [
     "A compact standalone game recovered from the November 1 files.",
@@ -2694,8 +2723,22 @@
       "imageKind": "screenshot"
     },
     "velvet-glitter-slime": {
-      "imageUrl": "/assets/arcade/covers/2f22f226f4788e4209625cea.webp",
-      "imageKind": "screenshot"
+      "imageUrl": "/assets/arcade/covers/velvet-glitter-slime-dec2026.webp",
+      "imageKind": "screenshot",
+      "title": "Velvet Garden",
+      "description": "The original Velvet / Glitter Slime, with a touch-first three-dimensional garden to stretch, fold, and wander through.",
+      "controls": [
+        "Drag to pull the slime. Hold a patch briefly, then pull upward to peel it. Two fingers stretch separate patches. Tap the recall icon or press R to gather the pieces."
+      ],
+      "genres": [
+        "Sandbox",
+        "Interactive toy"
+      ],
+      "controlKinds": [
+        "touch",
+        "mouse",
+        "keyboard"
+      ]
     },
     "velvet-knife": {
       "imageUrl": "/assets/arcade/covers/447b2a2852bf3f2b77f9f118.webp",
