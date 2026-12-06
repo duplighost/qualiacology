@@ -160,6 +160,11 @@
 /load-bearing/download  /house-fighter/download  301
 /house-fighter/download  https://github.com/duplighost/qualiacology/releases/download/house-fighter-v1.2.0/HOUSE-FIGHTER-windows.zip  302
 
+# --- FLYING FISH (a Windows download: its zip is on this repo's GitHub release.
+# A new build is a new release and a new tag here) ---
+/flyingfish  /flying-fish/  302
+/flying-fish/download  https://github.com/duplighost/qualiacology/releases/download/flying-fish-v1.0.0/FLYING-FISH-windows.zip  302
+
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
 /murderpop-greatest-hits/download  https://github.com/duplighost/qualiacology/releases/download/murderpop-greatest-hits-v1.0.0/MURDERPOP-GREATEST-HITS-windows.zip  302
