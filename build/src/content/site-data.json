@@ -109,6 +109,21 @@
       "actionLabel": "Download"
     },
     {
+      "slug": "sugar-pull",
+      "title": "SUGAR PULL",
+      "descriptor": "A sugar rabbit, back up the cake before morning",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/sugar-pull-card-v20261206.jpg",
+      "alt": "A small orange sugar rabbit with a teal scarf standing on a moonlit wooden floor among scattered candy sprinkles, looking up at a dining chair and a long banquet table hung with fairy lights, candles burning on it, tall windows of moonlight to the right",
+      "summary": "You are the sugar rabbit off the top of the wedding cake. You fell in the night, and the other one is still up there. Climb back: up a chair, across the dessert table and the chocolate fountain, up the macaron tower and the cake, before morning. Your scarf is taffy. Candy canes swing you, lollipops pull you up. A Windows game.",
+      "metaDescription": "SUGAR PULL is a Windows game by Alexander Duncan Guitar: the sugar rabbit from the top of a wedding cake fell off in the night. Climb back up the dessert table and the cake before morning.",
+      "controls": "Windows download · WASD move · Space jump, three in a row go higher, at a wall kick off it · left click throws the scarf at a candy cane or a lollipop, hold to swing · right click or Shift dives · Esc pause",
+      "actionLabel": "Download",
+      "duration": "Ten minutes or so"
+    },
+    {
       "slug": "flying-fish",
       "title": "FLYING FISH",
       "descriptor": "A flying fish, from dawn to night",

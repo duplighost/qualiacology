@@ -163,6 +163,8 @@
 # --- FLYING FISH (a Windows download: its zip is on this repo's GitHub release.
 # A new build is a new release and a new tag here) ---
 /flyingfish  /flying-fish/  302
+/sugarpull  /sugar-pull/  302
+/sugar-pull/download  https://github.com/duplighost/qualiacology/releases/download/sugar-pull-v1.0.0/SUGAR-PULL-windows.zip  302
 /flying-fish/download  https://github.com/duplighost/qualiacology/releases/download/flying-fish-v1.0.0/FLYING-FISH-windows.zip  302
 
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
