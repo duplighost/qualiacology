@@ -139,7 +139,7 @@
 /chorus  /sidechain/  302
 
 # --- EVERHOUSE ---
-/everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.0/EVERHOUSE-Windows.zip  302
+/everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.1/EVERHOUSE-Windows.zip  302
 
 # --- DEEP HOUSE (a Windows download in two parts, on this repo's GitHub release, made by
 # build/scripts/pack-deep-house.py. A new build is a new release and a new tag in every download line.
