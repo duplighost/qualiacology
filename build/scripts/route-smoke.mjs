@@ -34,6 +34,11 @@ const retiredRoutes = [
   // sends their addresses there; here, with the folders gone, they must stay gone)
   "/in-every-direction/",
   "/no-shore/",
+  // BRITTLE CROWN, taken off 2026-12-11 (Alex: "take down the game brittle crown as well")
+  "/brittle-crown/",
+  "/brittle-crown/index.html",
+  "/brittle-crown/download",
+  "/brittlecrown",
   "/waitup/",
   "/waitup/index.html",
   "/waitup.html",

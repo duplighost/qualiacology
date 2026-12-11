@@ -118,6 +118,20 @@
       "actionLabel": "Download"
     },
     {
+      "slug": "the-red-ones",
+      "title": "THE RED ONES",
+      "descriptor": "A world made of candy, and you have to save it",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/the-red-ones-card-v20261211.jpg",
+      "alt": "A gingerbread courier in a red liquorice scarf, a glowing sugar sword in one hand, stands on the iced edge of a cake and looks out over a town of gingerbread houses at sunset: a tower of stacked golden rings in the square, striped market stalls, a river of red syrup under a biscuit bridge. Behind the town a red castle sits on a mountain of red layer cake, and the mountains beyond it are mint green",
+      "summary": "You are a gingerbread courier with a sugar sword, in a valley made of cake and candy. The Red Ones have it: red glaze poured over the land, the makers in cages, the fruit pressed into syrup up at the castle. Six lands round one town: a cherry orchard, a caramel works, mint mountains, a black forest, a liquorice shipyard, the castle. Each has a Red in it. When one falls, the red comes off its land, a taffy line is strung back to town that you can ride, and you get something to wear, like a candy cape that makes you run faster. There are candy caves, houses to walk through, and little puzzles. They aren’t hard. A Windows game.",
+      "metaDescription": "THE RED ONES is a Windows game by Alexander Duncan Guitar: a gingerbread courier with a sugar sword in a valley made of cake and candy. Six lands round one town, a Red in each, and you have to save it.",
+      "controls": "Windows download · WASD and the mouse · Space jumps, and climbs a ledge if you push into it · Shift sprints · right button rolls, under low things too · left button cuts, hold it for the hard swing · E uses, and rides a taffy line · R eats a preserve · middle button locks on · Tab the tasting box · Esc pause, and the map",
+      "actionLabel": "Download"
+    },
+    {
       "slug": "take-as-directed",
       "title": "TAKE AS DIRECTED",
       "descriptor": "One capsule, from her hand to her head",
@@ -130,36 +144,6 @@
       "metaDescription": "TAKE AS DIRECTED is a Windows game by Alexander Duncan Guitar: you are 20 milligrams of fluoxetine, taken with tap water at 2 a.m., and you have to get to her head.",
       "controls": "Windows download · the mouse looks · WASD steers · hold the left button or Space to gather, let go to burst · Esc pause, the mouse speed and the volume",
       "actionLabel": "Download"
-    },
-    {
-      "slug": "brittle-crown",
-      "title": "BRITTLE CROWN",
-      "descriptor": "A sword game made of candy",
-      "group": "action",
-      "featured": false,
-      "kind": "windows",
-      "image": "/assets/games/brittle-crown-card-v2.jpg",
-      "alt": "A knight in chocolate armour and a red cape on a shortbread road up to the King's palace: a white wedding cake in three tiers with pink swags, a crown of candy-glass crystals on top, and a chocolate bar for a drawbridge, held up by two licorice ropes, under a pink sky",
-      "summary": "You are a knight in chocolate armour, just out of the oven. The King has been eating his kingdom: there are bites out of the hills, the houses, the bridge. Left click cuts, and whatever you cut comes apart where the blade went: cookies, guards, wafer, the licorice ropes that hold his drawbridge up. Cut a scoop of ice cream loose, or the cone it sits on, and it rolls. The giants have something inside. Right click is the shield. Mother Molasses keeps the shortcut. The ropes run off across the land to the Miller and the Jawbreaker. Cut both, and climb the cake. A Windows game.",
-      "metaDescription": "BRITTLE CROWN is a Windows game by Alexander Duncan Guitar: a knight in chocolate armour in a kingdom of cake and candy, where whatever you cut comes apart where the blade went.",
-      "controls": "Windows download · WASD and the mouse · left button cuts, hold it for a heavy cut · right button is the shield; raise it as a blow lands to turn it aside · Shift rolls, hold it to run · Space jump · Q keeps your eyes on one · R eats a bonbon · E rests at an oven · Esc menu, the mouse speed and the text size",
-      "actionLabel": "Download",
-      "duration": "An hour or two"
-    },
-    {
-      "slug": "the-red-ones",
-      "title": "THE RED ONES",
-      "descriptor": "A first-person shooter made of candy",
-      "group": "action",
-      "featured": false,
-      "kind": "windows",
-      "image": "/assets/games/the-red-ones-card-v20261206.jpg",
-      "alt": "A red gummy bear as tall as you, side-on and close, among giant lollipops and sugar-coated gumdrops on a field of sugar, with your rifle, black licorice with a mint stripe, in a red gummy paw at the bottom right",
-      "summary": "You are a red gummy bear. Everything here is candy, and something keeps taking bites out of it. The other red ones come for you: gummy bears, cherry drops, chocolate cherries. They come apart like candy when you shoot them, and the red pieces are the only thing that heals you, so you eat them. There’s a rifle, a gumball gun if you find it, a chocolate bridge, and a big one at the end. A Windows game.",
-      "metaDescription": "THE RED ONES is a Windows game by Alexander Duncan Guitar: a first-person shooter where everything is made of candy. You’re a red gummy bear, and the other red ones come apart like candy when you shoot them.",
-      "controls": "Windows download · WASD and the mouse · left button shoots, right button aims · Space jump, Shift run, Ctrl crouch and slide · R reload, 1 and 2 guns · Esc pause, and the mouse speed",
-      "actionLabel": "Download",
-      "duration": "Fifteen minutes or so"
     },
     {
       "slug": "sugar-pull",
