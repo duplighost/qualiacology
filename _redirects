@@ -175,6 +175,11 @@
 /brittlecrown  /brittle-crown/  302
 /brittle-crown/download  https://github.com/duplighost/qualiacology/releases/download/brittle-crown-v2.1.0/BRITTLE-CROWN-windows.zip  302
 
+# --- TAKE AS DIRECTED (a Windows download: its zip is on this repo's GitHub release.
+# A new build is a new release and a new tag here) ---
+/takeasdirected  /take-as-directed/  302
+/take-as-directed/download  https://github.com/duplighost/qualiacology/releases/download/take-as-directed-v1.0.0/TAKE-AS-DIRECTED-windows.zip  302
+
 # --- MURDERPOP: GREATEST HITS (a Windows download: its zip is on this repo's GitHub release) ---
 /greatest-hits  /murderpop-greatest-hits/  302
 /murderpop-greatest-hits/download  https://github.com/duplighost/qualiacology/releases/download/murderpop-greatest-hits-v1.0.0/MURDERPOP-GREATEST-HITS-windows.zip  302

@@ -56,7 +56,7 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 // download from, not one you play on) also gets its picture, at `<!-- site:shot -->`.
 const dressedPages = [
   ...albums.map((album) => ({ file: join("music", album.slug, "index.html"), current: "music" })),
-  ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "everhouse", "deep-house", "house-fighter", "flying-fish", "sugar-pull", "the-red-ones", "brittle-crown"].map((slug) => ({
+  ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "everhouse", "deep-house", "house-fighter", "flying-fish", "sugar-pull", "the-red-ones", "brittle-crown", "take-as-directed"].map((slug) => ({
     file: join(slug, "index.html"),
     current: "games",
     game: slug,
@@ -536,6 +536,30 @@ function psychopharmacologyPage() {
     )
     .join("");
 
+  // The game about what this page is about (`psych.game` in site-data.json), between the facts and the rules:
+  // its card, its name and its lines. The whole block is one link to the game's own page.
+  const game = psych.game ? games.find((item) => item.slug === psych.game.slug) : null;
+  assert(!psych.game || game, `psych.game names a game that is not in the catalog: ${psych.game?.slug}`);
+  const gameFeature = game
+    ? `
+    <section class="section" aria-labelledby="psych-game-title">
+      <div class="container">
+        <article class="aside-feature aside-feature-game">
+          <div class="aside-feature-media">
+            ${catalogPicture(game, "games", { sizes: slotSizes.beside })}
+          </div>
+          <div class="aside-feature-body">
+            <p class="eyebrow">${escapeHtml(psych.game.eyebrow)}</p>
+            <h2 id="psych-game-title"><a href="${routeForGame(game)}">${escapeHtml(game.title)}</a></h2>
+            ${psych.game.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("\n            ")}
+            <span class="more-link" aria-hidden="true">${escapeHtml(psych.game.action)}</span>
+          </div>
+        </article>
+      </div>
+    </section>
+`
+    : "";
+
   const main = `<main id="main-content">
     <section class="page-head">
       <div class="container">
@@ -552,7 +576,7 @@ function psychopharmacologyPage() {
         </dl>
       </div>
     </section>
-
+${gameFeature}
     <section class="section" id="rules" aria-labelledby="rules-title">
       <div class="container">
         <div class="section-head">
