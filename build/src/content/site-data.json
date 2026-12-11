@@ -17,6 +17,15 @@
     "suno": "https://suno.com/@doopliss"
   },
   "psych": {
+    "game": {
+      "slug": "take-as-directed",
+      "eyebrow": "A game · Windows download",
+      "lines": [
+        "You are 20 milligrams of fluoxetine. She took you with tap water at 2 a.m. Get to her head.",
+        "The liver takes a piece off most of you. Nothing happens every week, until it does."
+      ],
+      "action": "View game"
+    },
     "notice": {
       "eyebrow": "Important",
       "body": "I am not a doctor. I'm an insane person on the internet. We try to help as many people as possible here with questions.",
@@ -106,6 +115,20 @@
       "alt": "A woman in a red skirt holding up a yellow umbrella in a piazza at sunset, festival lights strung between the houses, people stopped in the middle of a dance around her, and the sea standing over the rooftops as one green wave",
       "summary": "One stopped night on a festival island. Your grandmother stopped it one second before the sea landed on it, and she can’t let go. You aren’t stopped, because you’re carrying an umbrella. Under the open umbrella, time runs. A Windows game.",
       "metaDescription": "BRING AN UMBRELLA is a Windows game by Alexander Duncan Guitar: one stopped night on a festival island, and the one person on it who isn’t stopped, because she is carrying an umbrella.",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "take-as-directed",
+      "title": "TAKE AS DIRECTED",
+      "descriptor": "One capsule, from her hand to her head",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/take-as-directed-card-v20261211.jpg",
+      "alt": "A yellow capsule in the dark, one end of it coming apart into a long trail of gold motes",
+      "summary": "You are 20 milligrams of fluoxetine. She took you with tap water at 2 a.m. Get to her head. Down her throat, through the stomach and the gut, the liver that takes a piece off most of you, the heart, up past her ear and through the wall into her brain, to one gap between two cells, where you hold on. Don’t make it, and you’re tomorrow’s dose. A Windows game.",
+      "metaDescription": "TAKE AS DIRECTED is a Windows game by Alexander Duncan Guitar: you are 20 milligrams of fluoxetine, taken with tap water at 2 a.m., and you have to get to her head.",
+      "controls": "Windows download · the mouse looks · WASD steers · hold the left button or Space to gather, let go to burst · Esc pause, the mouse speed and the volume",
       "actionLabel": "Download"
     },
     {

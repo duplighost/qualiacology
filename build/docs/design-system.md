@@ -40,6 +40,7 @@ simple", "dont use words where you don't have to", nothing floaty.
 | `.strip` | homepage | the Psychopharmacology Server, with the live count |
 | `.page-head` | every other generated page | one big title, sometimes a line and buttons |
 | `.work-card` | `/games/` | picture, kicker, title, his summary, facts, his verb |
+| `.aside-feature` | `/music/`, `/psychopharmacology/` | a picture beside a name and a few lines: the one-off on `/music/`, and as `.aside-feature-game` (a game's 16:9 card) the game on the psychopharmacology page |
 | `.leaf …` | hand-written pages | `.album`, `.game-page`, `.lost` (the 404) |
 
 ## Things that bite
