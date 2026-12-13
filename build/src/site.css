@@ -772,6 +772,15 @@ p {
     font-size: clamp(2.6rem, 6.85cqw, 6.1rem);
   }
 
+  .feature[data-catalog-game="the-second-skater"]::before {
+    background-image: linear-gradient(90deg, rgba(9, 9, 11, 0.9), rgba(9, 9, 11, 0.72) 32%, rgba(9, 9, 11, 0.5) 42%, transparent 59%);
+  }
+
+  .feature[data-catalog-game="the-second-skater"] .feature-title {
+    max-width: 5.95em;
+    word-spacing: 0.055em;
+  }
+
   .feature-actions {
     max-width: 38cqw;
     margin-top: clamp(1.1rem, 2.6vw, 2.1rem);
