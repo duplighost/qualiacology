@@ -1414,6 +1414,8 @@ function WORLDLIB(W) {
   function solidAny(g, x, y, z, polar) { const d = densG(g, x, y, z); if (d > 0) return d; return max(d, W.iceDensity(x, y, z, polar, g.iceP)); }
 
   const _pt = new Float32Array(4);
+  // what a patch reef off the island's beaches is made of, and how much of each
+  const PATCH = [['brain', 0.03], ['boulder', 0.025], ['porites', 0.03], ['softcoral', 0.045], ['fan', 0.02], ['anemone', 0.03], ['staghorn', 0.025], ['tubesponge', 0.012]];
   W.buildChunk = function (cx, cy, cz) {
     const g = columnsFor(cx, cz);
     const x0 = cx * CH, y0 = cy * CH, z0 = cz * CH;
@@ -1619,6 +1621,16 @@ function WORLDLIB(W) {
         const M = styleMuls(), mA = M[rgA], mB = M[rgB], kw = clamp(warmR * 1.4, 0, 1);
         total = 0;
         for (let s = 0; s < NS; s++) { if (rates[s] <= 0) continue; rates[s] *= 1 + ((mA[s] * rgW + mB[s] * (1 - rgW)) - 1) * kw; total += rates[s]; }
+      }
+      // round the island, over the warm sand off its beaches: patch reefs, a few coral heads together every few tens of
+      // metres, with fans and soft corals and anemones on them (the reef fish come to them by themselves). (13 Dec 2026:
+      // the swim out from a summer beach was white sand and seagrass for hundreds of metres)
+      if (ISLE && warmR > 0.35 && sand > 0.5 && depth > 2.2 && depth < 28) {
+        const pr = n2(x / 21 + 13.7, z / 21 - 5.1) * 0.75 + n2(x / 6.5, z / 6.5) * 0.35;
+        if (pr > 0.5) {
+          const k = sm(0.5, 0.68, pr) * clamp(warmR, 0, 1);
+          for (const [nm, w] of PATCH) { const si = SPI[nm]; if (si !== undefined) { rates[si] += w * k; total += w * k; } }
+        }
       }
       // places can change planting near them
       for (let k = 0; k < g.places.length; k++) { const p = g.places[k]; if (p.t.plant) { const dx = x - p.x, dz = z - p.z; if (dx * dx + dz * dz < p.r * p.r) total = p.t.plant(p, x, y, z, dx, dz, rates, SPI, sand, ny, sky, W); } }
