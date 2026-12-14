@@ -243,6 +243,18 @@
 /take-as-directed/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/all-eight/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/all-eight/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/youll-grow-into-them/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/formal-wear-for-a-fistfight/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fetch/ending/media/*
   Cache-Control: public, max-age=86400
 
