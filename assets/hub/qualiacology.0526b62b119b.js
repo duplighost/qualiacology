@@ -233,6 +233,26 @@ if (presenceLines.length && "fetch" in window) {
     .catch(() => {});
 }
 
+// And how many members it has: Discord counts them on the server's invite and lets any
+// site read that the same way. The page is built with a round number; the exact one
+// replaces it when it comes, and if it never comes the round one stays.
+const memberCounts = [...document.querySelectorAll("[data-discord-members]")];
+
+if (memberCounts.length && "fetch" in window) {
+  const invite = encodeURIComponent(memberCounts[0].dataset.discordMembers);
+
+  fetch(`https://discord.com/api/v10/invites/${invite}?with_counts=true`, { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((details) => {
+      const members = Number(details?.approximate_member_count);
+      if (!Number.isInteger(members) || members < 1) return;
+      memberCounts.forEach((node) => {
+        node.textContent = members.toLocaleString("en-US");
+      });
+    })
+    .catch(() => {});
+}
+
 document.querySelectorAll("[data-current-year]").forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });

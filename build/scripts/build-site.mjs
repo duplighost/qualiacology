@@ -431,6 +431,12 @@ function discordPresence() {
   return `<p class="discord-presence" data-discord-presence="${escapeHtml(site.discordServer)}"></p>`;
 }
 
+// The invite code at the end of site.discord. Discord counts the server's members on it,
+// and site.js writes that count over the round number the page is built with.
+function discordInvite() {
+  return new URL(site.discord).pathname.split("/").filter(Boolean).pop();
+}
+
 function homepage() {
   const featuredGames = games.filter((item) => item.featured);
   const featuredAlbums = albums.filter((item) => item.featured);
@@ -570,7 +576,7 @@ function psychopharmacologyPage() {
           <a class="button button-outline external-link" href="${escapeHtml(site.chatgptGroup)}" ${external}>ChatGPT group chat</a>
         </div>
         <dl class="fact-row">
-          <div><dt>3,000<span class="fact-plus">+</span></dt><dd>members</dd></div>
+          <div><dt data-discord-members="${escapeHtml(discordInvite())}">3,000<span class="fact-plus">+</span></dt><dd>members</dd></div>
           <div><dt>Saturdays · 4 PM ET</dt><dd>Live voice chats</dd></div>
           <div class="fact-live"><dt class="visually-hidden">In the server now</dt><dd>${discordPresence()}</dd></div>
         </dl>
