@@ -570,7 +570,7 @@ function psychopharmacologyPage() {
           <a class="button button-outline external-link" href="${escapeHtml(site.chatgptGroup)}" ${external}>ChatGPT group chat</a>
         </div>
         <dl class="fact-row">
-          <div><dt>3,000+</dt><dd>members</dd></div>
+          <div><dt>3,000<span class="fact-plus">+</span></dt><dd>members</dd></div>
           <div><dt>Saturdays · 4 PM ET</dt><dd>Live voice chats</dd></div>
           <div class="fact-live"><dt class="visually-hidden">In the server now</dt><dd>${discordPresence()}</dd></div>
         </dl>
