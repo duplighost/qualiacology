@@ -1601,6 +1601,14 @@ p {
   line-height: 1.1;
 }
 
+/* Fraunces Italic's plus leans 16° and is all hairline at opsz 144: beside the figures
+   it read as a smudge. At its own optical size, with the lean undone, it reads as a plus. */
+.fact-plus {
+  display: inline-block;
+  font-variation-settings: normal;
+  transform: skewX(16deg);
+}
+
 .fact-row dd {
   margin: 0.3rem 0 0;
   color: var(--muted);
