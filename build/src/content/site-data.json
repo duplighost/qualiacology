@@ -62,6 +62,48 @@
   },
   "games": [
     {
+      "slug": "all-eight",
+      "title": "ALL EIGHT",
+      "descriptor": "3D platformer",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/all-eight-card-v20261214.jpg",
+      "alt": "A fuzzy orange jumping spider with enormous black eyes looks up from a lily pad. Her little ones are just behind her.",
+      "summary": "You’re a jumping spider. A storm blew all eight of your kids across the glasshouse. Miss a jump and the ones you’ve found will catch you.",
+      "metaDescription": "ALL EIGHT is a 3D platformer for Windows by Alexander Duncan Guitar. Jump between water lilies, ride your own silk and bring your eight kids home.",
+      "controls": "Windows download · WASD move · mouse look · Space jump twice · left mouse button ride silk · right mouse button dive · E call · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "youll-grow-into-them",
+      "title": "YOU’LL GROW INTO THEM",
+      "descriptor": "Turn-based RPG in clay",
+      "group": "worlds",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/youll-grow-into-them-card-v20261214.jpg",
+      "alt": "Pip in a striped jumper and enormous purple boots on the stone bridge at sunset, with a lighthouse across the water.",
+      "summary": "Nell was meant to take you out for your first walk. This morning her boots came home without her. There’s still a little of her in the soles.",
+      "metaDescription": "YOU’LL GROW INTO THEM is a turn-based RPG for Windows by Alexander Duncan Guitar. Follow your sister’s footprints through a world made of clay.",
+      "controls": "Windows download · WASD move · Space jump or guard · X kick · E talk · Q leave a print · Tab bag · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "formal-wear-for-a-fistfight",
+      "title": "FORMAL WEAR FOR A FISTFIGHT",
+      "descriptor": "Character action",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/formal-wear-for-a-fistfight-card-v20261214.jpg",
+      "alt": "Nell in a white and gold tailcoat on a promenade lined with pink trees and theatre lights.",
+      "summary": "“My wife died on Tuesday. They’ve booked her through September.”",
+      "metaDescription": "FORMAL WEAR FOR A FISTFIGHT is a character action game for Windows by Alexander Duncan Guitar. Fight your way to the theatre as Nell and her late wife, Iris.",
+      "controls": "Windows download · WASD move · mouse look · left click cut · right click kick · Space jump · Shift dodge · Q duet · F change lead · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
       "slug": "the-second-skater",
       "title": "THE SECOND SKATER",
       "descriptor": "Ice skating · Christmas Eve, 1996 and 2026",
