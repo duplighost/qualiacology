@@ -62,6 +62,48 @@
   },
   "games": [
     {
+      "slug": "no-dogs-in-hell",
+      "title": "NO DOGS IN HELL",
+      "descriptor": "First-person shooter",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/no-dogs-in-hell-card-v20261215.jpg",
+      "alt": "Otis tilts his head beside a sign that reads “NO DOGS please” at the foot of the Ferris wheel.",
+      "summary": "“Good evening, miss. Welcome to Farewell Pier! I’m afraid you’ll have to die alone. That dog has a pulse.”",
+      "metaDescription": "NO DOGS IN HELL is a first-person shooter for Windows by Alexander Duncan Guitar. Get Otis across Farewell Pier and onto the boat home before dawn.",
+      "controls": "Windows download · WASD move · mouse look · Space jump twice · Shift dash · Ctrl slide · left click fire · right click leash · E pet or call Otis · F throw ball · Tab route · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "half-past-cat",
+      "title": "HALF PAST CAT",
+      "descriptor": "3D platformer",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/half-past-cat-card-v20261215.jpg",
+      "alt": "A black kitten in a peaked cap stands on a brass star in front of a blue clock. A little gold bird hovers by its ear.",
+      "summary": "Two paw prints by the pond. One cat short. Wind back the clock and stand next to yourself.",
+      "metaDescription": "HALF PAST CAT is a 3D platformer for Windows by Alexander Duncan Guitar. Wind back time and work with a copy of yourself to bring six birds home to Clock Square.",
+      "controls": "Windows download · WASD move · mouse look · Space jump twice · left mouse button throw · right click dash or pull · E wind back · F interact · Tab music roll · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
+      "slug": "sold-separately",
+      "title": "SOLD SEPARATELY",
+      "descriptor": "First-person action",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/sold-separately-card-v20261215.jpg",
+      "alt": "A red thread joins a stuffed fox’s paw to a white rabbit on the prize counter. The sign says WIN THE PAIR.",
+      "summary": "The sign said WIN THE PAIR. You’re the fox. They took the rabbit.",
+      "metaDescription": "SOLD SEPARATELY is a first-person action game for Windows by Alexander Duncan Guitar. Get three rides running at Mothlight Park and bring Pip the rabbit home.",
+      "controls": "Windows download · WASD move · mouse look · left mouse button pin · right click pull · Space jump · Shift dash · E use or ride · Tab map · Esc pause",
+      "actionLabel": "Download"
+    },
+    {
       "slug": "all-eight",
       "title": "ALL EIGHT",
       "descriptor": "3D platformer",

@@ -243,6 +243,15 @@
 /take-as-directed/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/no-dogs-in-hell/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/half-past-cat/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sold-separately/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /all-eight/trailer/*
   Cache-Control: public, max-age=31536000, immutable
 
