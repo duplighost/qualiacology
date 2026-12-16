@@ -62,6 +62,20 @@
   },
   "games": [
     {
+      "slug": "last-one-down",
+      "title": "LAST ONE DOWN",
+      "descriptor": "Skateboarding",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/last-one-down-card-v20261216.jpg",
+      "alt": "Saffron flips her board on West Pier, her red jacket open and a flock of gulls just underneath her.",
+      "summary": "“I leave at eight tomorrow. I packed my board last night. Jo came round this morning and unpacked it.”",
+      "metaDescription": "LAST ONE DOWN is a skateboarding game for Windows by Alexander Duncan Guitar. Pick up your seven friends on the way to Star Hill and race them back to the pier.",
+      "controls": "Windows download · W push · A and D steer · S brake · Space ollie · E grind · J flip · K grab · R retry · Esc pause · controller supported",
+      "actionLabel": "Download"
+    },
+    {
       "slug": "no-dogs-in-hell",
       "title": "NO DOGS IN HELL",
       "descriptor": "First-person shooter",
