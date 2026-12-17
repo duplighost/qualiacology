@@ -13,7 +13,7 @@ an earlier deploy in the Netlify UI.
    people made keep their own words. On 28 Nov 2026, of the site's own copy: "Most of
    my website was written by AI. So if something sounds too meta, it probably isn't
    something I want."
-3. **The hub pages are generated.** `index.html`, `games/`, `arcade/`, `music/`,
+3. **The hub pages are generated.** `index.html`, `games/`, `music/`,
    `psychopharmacology/` and `sitemap.xml` come from `build/`; never edit them directly.
    Everything else at root (game folders, `music/<slug>/`, `_redirects`, `_headers`,
    `404.html`) is static and hand-edited. The build also dresses the album pages, the

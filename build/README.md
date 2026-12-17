@@ -1,6 +1,6 @@
 # Qualiacology build tooling
 
-Generates the hub pages (the homepage, `/games/`, `/arcade/`, `/music/`,
+Generates the hub pages (the homepage, `/games/`, `/music/`,
 `/psychopharmacology/`), their fingerprinted `assets/hub/` CSS and JS, and `sitemap.xml`,
 writing them into the repo root in place. It also dresses the hand-written pages (albums,
 the pages of games you download, `404.html`) with the site's header, footer and
