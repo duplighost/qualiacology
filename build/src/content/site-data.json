@@ -3,7 +3,7 @@
     "name": "Qualiacology",
     "owner": "Alexander Duncan Guitar",
     "origin": "https://qualiacology.com",
-    "role": "Psychopharmacology researcher, NAMI co-facilitator, and the artist behind Doopliss.",
+    "role": "Psychopharmacology researcher, NAMI co-facilitator, and the artist behind Qualiacology (formerly Doopliss).",
     "thesis": "Studying what it feels like to be alive",
     "thesisDeck": "Psychopharmacology, browser worlds, music, and a 3,000-person community built to learn, help, and connect.",
     "description": "Psychopharmacology, strange little browser games, murder pop, and a 3,000-person community built to learn, help, and connect. By Alexander Duncan Guitar.",
@@ -15,6 +15,12 @@
     "youtube": "https://www.youtube.com/@Alexander_Duncan",
     "tiktok": "https://www.tiktok.com/@duplighost",
     "suno": "https://suno.com/@doopliss"
+  },
+  "artist": {
+    "name": "Qualiacology",
+    "suno": "https://suno.com/@qualiacology",
+    "tiktok": "https://www.tiktok.com/@qualiacology",
+    "youtube": "https://www.youtube.com/@qualiacology"
   },
   "psych": {
     "game": {
@@ -840,6 +846,22 @@
   ],
   "albums": [
     {
+      "slug": "handfull",
+      "title": "HANDFULL",
+      "featured": true,
+      "image": "/assets/albums/handfull.jpg",
+      "alt": "HANDFULL album cover. A red glove squeezing a handful of buttercream cake against cobalt blue.",
+      "summary": "HANDFULL by Qualiacology. Twelve songs, 33:33. Explicit lyrics.",
+      "tags": [
+        "hyperpop",
+        "murder-pop",
+        "pop-punk"
+      ],
+      "tracks": 12,
+      "listen": "https://suno.com/album/0f3ba23c-26d2-476e-b44a-10c5462ee0fc",
+      "youtube": "https://www.youtube.com/watch?v=Uul2gnstbMc"
+    },
+    {
       "slug": "whoever-you-are",
       "title": "Whoever You Are",
       "featured": true,
@@ -872,7 +894,7 @@
     {
       "slug": "you-are-here",
       "title": "You Are Here",
-      "featured": true,
+      "featured": false,
       "image": "/assets/albums/you-are-here.jpg",
       "alt": "You Are Here album cover",
       "summary": "Pop-punk, hyperpop, and a spoken-word opener nobody asked for. Eight tracks about people who only figure out where they were standing once they’ve already left.",

@@ -19,7 +19,7 @@ const rootArgument = process.argv.find((a) => a.startsWith("--root="))?.slice(7)
 const outputRoot = rootArgument ? resolve(projectRoot, rootArgument) : resolve(projectRoot, "..");
 const sourceRoot = join(projectRoot, "src");
 const data = JSON.parse(readFileSync(join(sourceRoot, "content", "site-data.json"), "utf8"));
-const { site, games, albums, psych } = data;
+const { site, artist, games, albums, psych } = data;
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -472,7 +472,7 @@ function homepage() {
     <section class="section" id="music" aria-labelledby="music-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="music-title">Doopliss</h2>
+          <h2 id="music-title">${escapeHtml(artist.name)}</h2>
           <a class="more-link" href="/music/">All music</a>
         </div>
         <ul class="cover-list home-covers" data-featured-albums="${featuredAlbums.length}">
@@ -659,11 +659,11 @@ function gamesPage() {
 }
 
 function musicPage() {
-  const description = `${albums.length} Doopliss releases. Bright, catchy, upbeat melodies with psychologically dark, emotionally raw lyrics.`;
+  const description = `${albums.length} releases by ${artist.name} and Doopliss. Bright, catchy, upbeat melodies with psychologically dark, emotionally raw lyrics.`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Doopliss Music | Qualiacology",
+    name: "Music | Qualiacology",
     url: `${site.origin}/music/`,
     description,
     mainEntity: {
@@ -685,12 +685,12 @@ function musicPage() {
   const main = `<main id="main-content">
     <section class="page-head">
       <div class="container">
-        <h1>Doopliss</h1>
+        <h1>${escapeHtml(artist.name)}</h1>
         <p class="page-deck">Bright, catchy, upbeat melodies with psychologically dark, emotionally raw lyrics — murder pop on purpose.</p>
         <div class="button-row">
-          <a class="button button-gold external-link" href="${escapeHtml(site.suno)}" ${external}>Follow on Suno</a>
-          <a class="button button-outline external-link" href="${escapeHtml(site.tiktok)}" ${external}>TikTok</a>
-          <a class="button button-outline external-link" href="${escapeHtml(site.youtube)}" ${external}>YouTube</a>
+          <a class="button button-gold external-link" href="${escapeHtml(artist.suno)}" ${external}>Follow on Suno</a>
+          <a class="button button-outline external-link" href="${escapeHtml(artist.tiktok)}" ${external}>TikTok</a>
+          <a class="button button-outline external-link" href="${escapeHtml(artist.youtube)}" ${external}>YouTube</a>
         </div>
       </div>
     </section>
@@ -725,7 +725,7 @@ function musicPage() {
 
   return page({
     current: "music",
-    title: "Doopliss Music | Qualiacology",
+    title: "Music | Qualiacology",
     description,
     path: "/music/",
     schema,
