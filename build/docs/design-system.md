@@ -31,7 +31,7 @@ simple", "dont use words where you don't have to", nothing floaty.
 
 | piece | where | notes |
 |---|---|---|
-| header, phone menu | every page | `header()` in `build-site.mjs`. Order: Games, Music, Psychopharmacology, Arcade, Connect, Discord. Connect is `#connect`, the footer of whatever page you are on |
+| header, phone menu | every page | `header()` in `build-site.mjs`. Order: Games, Music, Psychopharmacology, Connect, Discord. Connect is `#connect`, the footer of whatever page you are on |
 | footer | every page | `footer()`. It *is* the Connect section |
 | `.masthead` | homepage | the thesis and the line about him |
 | `.feature` | homepage | the first `featured` game, on its wide banner |

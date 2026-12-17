@@ -15,6 +15,11 @@
 # --- unified hub indexes ---
 /records /music/ 301!
 
+# Retired Arcade index. Leave /arcade/repairs/ and /arcade-games/ alone.
+/arcade              /games/  301!
+/arcade/             /games/  301!
+/arcade/index.html   /games/  301!
+
 # --- little toys ---
 /fly     /glide/            302
 /luma    /   302

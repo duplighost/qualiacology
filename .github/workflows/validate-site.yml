@@ -55,12 +55,10 @@ jobs:
           generated_status="$(git status --porcelain -- \
             index.html \
             games/index.html \
-            arcade/index.html \
             music/index.html \
             psychopharmacology/index.html \
             sitemap.xml \
             assets/hub \
-            assets/arcade/catalog.*.json \
             404.html \
             music \
             murderpop-greatest-hits/index.html \
