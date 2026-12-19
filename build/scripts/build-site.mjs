@@ -149,7 +149,7 @@ const navItems = [
   ["#connect", "Connect", "connect"],
 ];
 
-function header(current) {
+function header(current, { audio = false } = {}) {
   const currentAttr = (key) => (key === current ? ' aria-current="page"' : "");
   return `
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -163,7 +163,10 @@ function header(current) {
         ${navItems.map(([href, label, key]) => `<a class="nav-link" href="${href}"${currentAttr(key)}>${label}</a>`).join("\n        ")}
         <a class="button button-outline button-small external-link" href="${escapeHtml(site.discord)}" ${external}>Discord</a>
       </nav>
-      <button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="site-menu">Menu<span class="menu-icon" aria-hidden="true"></span></button>
+      ${audio ? `<button class="audio-toggle" type="button" data-audio-toggle data-audio-src="/assets/audio/jelly-strobe-instrumental-v280.mp3" aria-pressed="false">
+        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-audio-label>Sound off</span>
+      </button>
+      ` : ""}<button class="menu-button" type="button" data-menu-open aria-expanded="false" aria-controls="site-menu">Menu<span class="menu-icon" aria-hidden="true"></span></button>
     </div>
   </header>
   <dialog class="mobile-dialog" id="site-menu" data-menu-dialog aria-label="Menu">
@@ -184,14 +187,14 @@ function header(current) {
   </dialog>`;
 }
 
-function footer({ audio = true } = {}) {
+function footer() {
   const links = [
     [`mailto:${escapeHtml(site.email)}`, "Email", false],
     [escapeHtml(site.instagram), "Instagram", true],
     [escapeHtml(site.discord), "Discord", true],
-    [escapeHtml(site.suno), "Suno", true],
-    [escapeHtml(site.tiktok), "TikTok", true],
-    [escapeHtml(site.youtube), "YouTube", true],
+    [escapeHtml(artist.suno), "Suno", true],
+    [escapeHtml(artist.tiktok), "TikTok", true],
+    [escapeHtml(artist.youtube), "YouTube", true],
   ];
   return `
   <footer class="site-footer" id="connect">
@@ -199,7 +202,7 @@ function footer({ audio = true } = {}) {
       <div class="footer-top">
         <div class="footer-intro">
           <h2>Connect</h2>
-          <p>Best way to reach me: email, Instagram DMs, or jump into the Discord.</p>
+          <p>Email me, DM me on Instagram or come hang out on Discord.</p>
         </div>
         <nav class="footer-links" aria-label="Social and contact links">
           ${links.map(([href, label, out]) => `<a${out ? ' class="external-link"' : ""} href="${href}"${out ? ` ${external}` : ""}>${label}</a>`).join("\n          ")}
@@ -213,10 +216,7 @@ function footer({ audio = true } = {}) {
         <p>${escapeHtml(site.owner)}</p>
       </div>
     </div>
-  </footer>${audio ? `
-  <button class="audio-toggle" type="button" data-audio-toggle data-audio-src="/assets/audio/jelly-strobe-instrumental-v280.mp3" aria-pressed="false">
-    <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-audio-label>Sound off</span>
-  </button>` : ""}`;
+  </footer>`;
 }
 
 function fontPreloads() {
@@ -260,7 +260,7 @@ function page({ current, title, description, path, schema, main, bodyClass = "",
 <head>${head({ title, description, path, schema, preloadImage })}
 </head>
 <body class="${bodyClass}" data-page="${current}" data-game-count="${games.length}" data-album-count="${albums.length}">
-${header(current)}
+${header(current, { audio: true })}
 ${main}
 ${footer()}
 </body>
@@ -280,7 +280,7 @@ const slotSizes = {
 };
 const cardSizes = {
   games: slotSizes.third,
-  albums: "(min-width: 2125px) 403px, (min-width: 1500px) calc(11.3vw + 168px), (min-width: 992px) 22vw, (min-width: 768px) 30vw, 45vw",
+  albums: "(min-width: 2125px) 403px, (min-width: 1500px) calc(11.3vw + 168px), (min-width: 992px) 22vw, 32vw",
   homeAlbums: "(min-width: 2125px) 545px, (min-width: 1500px) calc(15.2vw + 228px), (min-width: 768px) 30vw, 44vw",
 };
 
@@ -336,11 +336,11 @@ function spreadLetters(text) {
   return [...text].map((letter) => (letter === " " ? '<i class="gap"></i>' : `<i>${escapeHtml(letter)}</i>`)).join("");
 }
 
-// What a card says about a game that is not a page you play: his own words for it.
+// Keep the device in the same spot on every card.
 function gameFacts(game) {
   return [
+    game.kind === "windows" ? "Windows" : game.touch ? "Browser · Touch or desktop" : "Desktop browser",
     game.duration,
-    game.kind === "windows" ? (game.unreleased ? "For Windows" : "Windows download") : "",
     game.unreleased ? "Not out yet" : "",
   ].filter(Boolean);
 }
@@ -355,7 +355,8 @@ function featureBlock(game) {
           <p class="eyebrow feature-eyebrow">Featured game</p>
           <h2 class="feature-title">
             <a href="${routeForGame(game)}"><span class="feature-name">${escapeHtml(name)}</span>${line ? `<span class="visually-hidden">: ${escapeHtml(line)}</span><span class="feature-line" aria-hidden="true">${spreadLetters(line)}</span>` : ""}</a>
-          </h2>
+          </h2>${game.featureLine ? `
+          <p class="feature-summary">${escapeHtml(game.featureLine)}</p>` : ""}
           <p class="feature-actions">
             <span class="button button-gold button-arrow" aria-hidden="true">View game</span>${note ? `
             <span class="feature-note">${escapeHtml(note)}</span>` : ""}
@@ -370,42 +371,60 @@ function bannerCard(game) {
                 ${bannerPicture(game, { sizes: slotSizes.half })}
               </div>
               <h3 class="banner-title"><a href="${routeForGame(game)}">${escapeHtml(game.title)}</a><span class="arrow" aria-hidden="true"></span></h3>
+              <p class="card-summary">${escapeHtml(game.summary)}</p>
             </article>
           </li>`;
 }
 
 function gameCard(game, index, { eager = false } = {}) {
-  // Controls stay on each game's own page. Play times and "Windows download" are
-  // here because they help you choose.
   const facts = gameFacts(game);
-  return `<li data-filter-kind="${escapeHtml(game.group)}" data-catalog-game="${escapeHtml(game.slug)}">
+  const platforms = game.kind === "windows" ? "windows" : game.touch ? "browser touch" : "browser";
+  return `<li data-filter-kind="${escapeHtml(game.group)}" data-platforms="${platforms}" data-catalog-game="${escapeHtml(game.slug)}">
     <article class="work-card">
       <div class="card-media">
         ${catalogPicture(game, "games", { eager })}
       </div>
       <div class="card-body">
         <p class="card-kicker">${escapeHtml(game.descriptor)}</p>
-        <h3 class="card-title">${escapeHtml(game.title)}</h3>
+        <h2 class="card-title">${escapeHtml(game.title)}</h2>
         <p class="card-summary">${escapeHtml(game.summary)}</p>
-${facts.length ? `        <p class="card-meta">${facts.map(escapeHtml).join(" · ")}</p>
-` : ""}        <a class="card-action" href="${routeForGame(game)}">${escapeHtml(game.actionLabel)}<span class="visually-hidden">: ${escapeHtml(game.title)}</span></a>
+        <div class="card-foot">
+          <a class="card-action" href="${routeForGame(game)}">${escapeHtml(game.actionLabel)}<span class="visually-hidden">: ${escapeHtml(game.title)}</span></a>
+          <p class="card-meta">${facts.map(escapeHtml).join(" · ")}</p>
+        </div>
       </div>
     </article>
   </li>`;
 }
 
+// Read the track names from the album page so search follows the published list.
+function trackNames(album) {
+  const html = readFileSync(join(outputRoot, "music", album.slug, "index.html"), "utf8");
+  const list = html.match(/<ol class="tracks">([\s\S]*?)<\/ol>/)?.[1] || "";
+  return [...list.matchAll(/<li id="(track-\d+)">([\s\S]*?)<\/li>/g)].flatMap(([, id, row]) => {
+    const title = row.match(/<strong>([\s\S]*?)<\/strong>/)?.[1];
+    if (!title) return [];
+    const name = title.replace(/<span class="visually-hidden">.*?<\/span>|<[^>]*>/g, "").replaceAll("&amp;", "&");
+    return [[id, name]];
+  });
+}
+
 function coverCard(album, { eager = false, sizes = cardSizes.albums, detail = false } = {}) {
-  // One album's own tag already says "28 tracks deep"; don't count them twice.
-  const tagsCountTracks = album.tags.some((tag) => /\btracks\b/i.test(tag));
-  const facts = [...album.tags, ...(album.tracks && !tagsCountTracks ? [`${album.tracks} tracks`] : [])];
-  return `<li data-catalog-album="${escapeHtml(album.slug)}">
+  const facts = [album.tracks && `${album.tracks} tracks`, album.duration].filter(Boolean);
+  const url = album.youtube || album.listen;
+  const service = url.includes("youtube.com") ? "YouTube" : "Suno";
+  return `<li data-catalog-album="${escapeHtml(album.slug)}"${detail ? ` data-tracks="${escapeHtml(JSON.stringify(trackNames(album)))}"` : ""}>
     <article class="cover-card">
       <div class="cover-media">
         ${catalogPicture(album, "albums", { eager, sizes })}
       </div>
       <h3 class="cover-title"><a href="${routeForAlbum(album)}">${escapeHtml(album.title)}</a></h3>${detail ? `
-      <p class="card-meta">${facts.map(escapeHtml).join(" · ")}</p>
-      <a class="cover-listen external-link" href="${escapeHtml(album.listen)}" ${external}>Listen<span class="visually-hidden"> to ${escapeHtml(album.title)}</span></a>` : ""}
+      <p class="card-summary">${escapeHtml(album.summary)}</p>
+      <p class="track-match" hidden></p>
+      <div class="card-foot">
+        <a class="cover-listen external-link" href="${escapeHtml(url)}" ${external}>${service}<span class="visually-hidden"> · Listen to ${escapeHtml(album.title)}</span></a>
+        <p class="card-meta">${facts.map(escapeHtml).join(" · ")}</p>
+      </div>` : ""}
     </article>
   </li>`;
 }
@@ -441,7 +460,7 @@ function homepage() {
         name: site.owner,
         url: `${site.origin}/`,
         jobTitle: "Psychopharmacology researcher, musician, and game creator",
-        sameAs: [site.instagram, site.youtube, site.tiktok, site.suno],
+        sameAs: [site.instagram, artist.youtube, artist.tiktok, artist.suno],
       },
     ],
   };
@@ -472,7 +491,7 @@ function homepage() {
     <section class="section" id="music" aria-labelledby="music-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="music-title">${escapeHtml(artist.name)}</h2>
+          <h2 id="music-title">Music</h2>
           <a class="more-link" href="/music/">All music</a>
         </div>
         <ul class="cover-list home-covers" data-featured-albums="${featuredAlbums.length}">
@@ -489,7 +508,7 @@ function homepage() {
             <p>We study medication, help people, and chill with friends.</p>
             ${discordPresence()}
           </div>
-          <a class="button button-outline button-arrow" href="/psychopharmacology/">Explore the community</a>
+          <a class="button button-outline button-arrow" href="/psychopharmacology/">About the server</a>
         </div>
       </div>
     </section>
@@ -602,8 +621,22 @@ ${gameFeature}
   });
 }
 
+function catalogSearch(label) {
+  return `<label class="catalog-search">
+            <span class="visually-hidden">${label}</span>
+            <input type="search" data-search placeholder="${label}" autocomplete="off" maxlength="100" spellcheck="false">
+          </label>`;
+}
+
+function emptyResults(label) {
+  return `<div class="empty-results" hidden>
+          <p>No ${label} found.</p>
+          <button type="button" class="button button-outline" data-reset>Show all ${label}</button>
+        </div>`;
+}
+
 function gamesPage() {
-  const description = `${games.length} games by ${site.owner}. Most run in the browser; a few are Windows downloads.`;
+  const description = `${games.length} games by ${site.owner}. Play in your browser or download a game for Windows.`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -624,8 +657,17 @@ function gamesPage() {
 
   const main = `<main id="main-content">
     <section class="page-head">
-      <div class="container">
+      <div class="container catalog-heading">
         <h1>Games</h1>
+        <div class="catalog-tools">
+          ${catalogSearch("Find a game")}
+          <select aria-label="Platform" data-platform>
+            <option value="all">All platforms</option>
+            <option value="browser">Browser</option>
+            <option value="touch">Touch controls</option>
+            <option value="windows">Windows</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -644,6 +686,7 @@ function gamesPage() {
         <ul class="catalog-grid" data-game-catalog="${games.length}">
           ${games.map((item, index) => gameCard(item, index, { eager: index < 3 })).join("\n")}
         </ul>
+        ${emptyResults("games")}
       </div>
     </section>
   </main>`;
@@ -659,7 +702,7 @@ function gamesPage() {
 }
 
 function musicPage() {
-  const description = `${albums.length} releases by ${artist.name} and Doopliss. Bright, catchy, upbeat melodies with psychologically dark, emotionally raw lyrics.`;
+  const description = `${albums.length} albums by ${artist.name} and Doopliss. Listen to the songs and watch the videos for HANDFULL.`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -684,9 +727,11 @@ function musicPage() {
 
   const main = `<main id="main-content">
     <section class="page-head">
-      <div class="container">
-        <h1>${escapeHtml(artist.name)}</h1>
-        <p class="page-deck">Bright, catchy, upbeat melodies with psychologically dark, emotionally raw lyrics — murder pop on purpose.</p>
+      <div class="container catalog-heading">
+        <div>
+          <h1>${escapeHtml(artist.name)}</h1>
+          <p class="page-deck">I make murder pop. If you’re going to play one of my songs at your wedding, please listen to the whole thing first.</p>
+        </div>
         <div class="button-row">
           <a class="button button-gold external-link" href="${escapeHtml(artist.suno)}" ${external}>Follow on Suno</a>
           <a class="button button-outline external-link" href="${escapeHtml(artist.tiktok)}" ${external}>TikTok</a>
@@ -697,12 +742,15 @@ function musicPage() {
 
     <section class="section" aria-labelledby="music-catalog-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head music-heading">
           <h2 id="music-catalog-title">Albums</h2>
+          ${catalogSearch("Find an album or song")}
+          <span class="visually-hidden" data-filter-status role="status"></span>
         </div>
         <ul class="cover-list album-grid" data-album-catalog="${albums.length}">
           ${albums.map((item, index) => coverCard(item, { eager: index < 4, detail: true })).join("\n")}
         </ul>
+        ${emptyResults("albums")}
       </div>
     </section>
 
@@ -713,10 +761,10 @@ function musicPage() {
             <img src="${escapeHtml(versioned("/assets/og/instead-of-the-goodbye-1200x630.jpg"))}" width="1200" height="630" alt="" loading="lazy" decoding="async">
           </div>
           <div class="aside-feature-body">
-            <p class="eyebrow">One-off</p>
+            <p class="eyebrow">Oswegatchie Hills · August 1 · 5:54</p>
             <h2 id="goodbye-title"><a href="/instead-of-the-goodbye/">Instead of the Goodbye</a></h2>
-            <p>A walk dictated into a phone with no bars. Every message was written to someone who couldn't receive it yet. Recorded from a field recording, Oswegatchie Hills, August 1st — 5:54, with the photographs.</p>
-            <span class="more-link" aria-hidden="true">Keep walking</span>
+            <p>I walked a mile talking into a phone with no signal. Here are the pictures, the messages I couldn’t send and the song that came out of it.</p>
+            <span class="more-link" aria-hidden="true">Take the walk</span>
           </div>
         </article>
       </div>
@@ -771,7 +819,7 @@ function dress({ file, current, game: slug }) {
   <link rel="stylesheet" href="${builtAssets.css}">
   <script src="${builtAssets.js}" defer></script>`,
     header: header(current),
-    footer: footer({ audio: false }),
+    footer: footer(),
   };
   if (slug) {
     const game = games.find((item) => item.slug === slug);
