@@ -9,8 +9,9 @@ an earlier deploy in the Netlify UI.
 1. **`main` is production.** Branch, PR, merge, open the live URL. Alex's "ship it" is
    merge approval: once he has said it, merge as soon as CI is green and run nothing else
    first. Without it, stop at the open PR.
-2. **All copy is Alex's voice.** Reuse his lines; never invent taglines. Games other
-   people made keep their own words. On 28 Nov 2026, of the site's own copy: "Most of
+2. **Descriptions.** Keep Alex’s own writing and other creators’ words intact. For the
+   rest, Alex wants people to want to play the game or hear the album. There’s no
+   formula for how to do that. On 28 Nov 2026, of the site's own copy: "Most of
    my website was written by AI. So if something sounds too meta, it probably isn't
    something I want."
 3. **The hub pages are generated.** `index.html`, `games/`, `music/`,

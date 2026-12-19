@@ -36,20 +36,18 @@ simple", "dont use words where you don't have to", nothing floaty.
 | `.masthead` | homepage | the thesis and the line about him |
 | `.feature` | homepage | the first `featured` game, on its wide banner |
 | `.banner-card` | homepage | the other two featured games |
-| `.cover-card` | homepage, `/music/` | album covers; `/music/` adds tags and Listen |
+| `.cover-card` | homepage, `/music/` | album covers, with descriptions, track counts, listening links and song search on `/music/` |
 | `.strip` | homepage | the Psychopharmacology Server, with the live count |
 | `.page-head` | every other generated page | one big title, sometimes a line and buttons |
-| `.work-card` | `/games/` | picture, kicker, title, his summary, facts, his verb |
+| `.work-card` | `/games/` | picture, genre, title, description, platform, length when known, and a link to the game |
 | `.aside-feature` | `/music/`, `/psychopharmacology/` | a picture beside a name and a few lines: the one-off on `/music/`, and as `.aside-feature-game` (a game's 16:9 card) the game on the psychopharmacology page |
 | `.leaf …` | hand-written pages | `.album`, `.game-page`, `.lost` (the 404) |
 
 ## Things that bite
 
-- **A block that is one link.** The feature, a banner card, a cover, a game card and the
-  one-off on `/music/` each hold exactly one `<a>`, stretched over the block with
-  `::after` (`::before` on `.card-action`). Don't add a second link inside without
-  lifting it (`position: relative; z-index: 2`, as `.cover-listen` does). Keyboard focus
-  is shown on the whole block with `:has()`.
+- The main link stretches over its card with `::after` (`::before` on
+  `.card-action`). The listening and search links sit above it on
+  `.cover-listen` and `.track-match`. Keyboard focus uses `:has()`.
 - **The feature's name is sized off the feature** (`cqw`), so the name ends where the
   picture's subject begins at every width. If you change the feature's padding or the
   name's size, look at 800, 1100 and 1440 wide.
@@ -89,9 +87,3 @@ taken from `site-data.json`). A page missing a marker fails the build by name. C
 rejects a dressed page that is stale, the same way it rejects a stale hub page.
 
 Game pages you *play* on are not dressed: nothing of the site sits over a game.
-
-## Copy
-
-All of it is Alex's voice (AGENTS.md, rule 2). The redesign cut what sounded like a
-site describing itself. Don't bring that register back: no "doorways", "shelves" or
-"worlds", no notes about how the page was made.

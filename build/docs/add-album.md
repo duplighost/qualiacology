@@ -1,4 +1,4 @@
-# Adding an album (Doopliss release)
+# Adding an album
 
 Read this only when adding a music release. Same shape as adding a game,
 with these differences:
@@ -11,17 +11,17 @@ with these differences:
    supported). Pipeline traps in `images.md` apply.
 
 2. **Catalog entry** in `site-data.json` `albums`: slug, title, `featured`,
-   image, alt (`"<Title> album cover"`), summary, tags, tracks (or `null`),
-   `listen` (Suno), optional `youtube`. Keep copy in Alex's voice — his
-   YouTube upload's description (the `shortDescription` in the watch-page
-   HTML) usually has his own blurb + a timestamped tracklist to reuse
-   verbatim.
+   image, alt, summary, tracks (or `null`), `listen` (Suno), optional `duration`
+   and `youtube`. Alex’s upload description may include his own writing
+   and timestamps. Suno and YouTube sometimes have different tracklists.
 
 3. **Detail page** `music/<slug>/index.html` — copy `music/summer-people/`
    and swap content. Leave the `<!-- site:head -->`, `<!-- site:header -->`
    and `<!-- site:footer -->` markers where they are: the build fills them
-   (and fails, naming the page, if one is missing). The per-track `<em>` one-liners are Alex's voice; if you
-   don't have his, list titles only, don't invent them. Note the validator
+   (and fails, naming the page, if one is missing). Song search reads the
+   title in `<strong>` and jumps to the row’s `id="track-01"` in the
+   `<ol class="tracks">` list. Use the corresponding number for each song.
+   Note the validator
    walks EVERY .html under root, so this page needs a
    `<meta name="description">` ending in `.`/`!`/`?`.
 

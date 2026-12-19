@@ -24,7 +24,7 @@ touching site.css/site.js/templates.
    - Run axe over the game itself — `npm run qa` only covers the four hub
      pages. Watch for unreachable keyboard scroll areas and
      `user-scalable=no` (zoom-blocking; removed from THROWN for this reason).
-   - Its text is the contributor's voice — do not edit it (iron rule 2).
+   - Keep the contributor's own words.
 
 3. **Card art** — full pipeline, specs, and traps in `images.md`. Short form:
    master `assets/games/<slug>-card-clean.webp` (or .jpg) at 1280×720, plus
@@ -33,18 +33,16 @@ touching site.css/site.js/templates.
    `... audit`. SVG cards skip the catalog set.
 
 4. **Catalog entry** in `build/src/content/site-data.json`: slug, title,
-   descriptor, `group` (one of `action` / `horror` / `worlds`), summary
-   (Alex's voice!), metaDescription, image, alt, controls, actionLabel,
-   optional duration/secondary.
-   - **`controls` is not rendered on the card** (2026-08-27, Alex's explicit
-     yes). Keep supplying it — it is true data and game pages use it — but do
-     not "fix" its absence from the shelf, and do not restore the `/games/`
-     intro clause naming controls. `duration` DOES still render and is the
-     only thing in `.card-meta`.
+   descriptor, `group` (one of `action` / `horror` / `worlds`), summary,
+   metaDescription, image, alt, controls, actionLabel, optional duration/secondary.
+   - `.card-meta` shows the platform and optional duration. Keep the control
+     instructions in `controls`. Add `"touch": true` to a browser game when
+     it supports touch input so the platform filter can find it.
    - `featured: true` only by swapping — exactly 3 games are featured, and
      which ones is Alex's call. Featured order = games array order: the first
      is the big one at the top of the homepage, the other two are the banners
-     under it. A featured game needs a wide banner (`images.md`).
+     under it. A featured game needs a wide banner (`images.md`). The first
+     game can use `featureLine` for a shorter description on the banner.
    - A game you download, not play on a page: `"kind": "windows"` (its card
      and the homepage say "Windows download"). One that isn't out:
      `"unreleased": true` as well ("For Windows · Not out yet"). Its own page

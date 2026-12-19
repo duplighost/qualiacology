@@ -57,12 +57,25 @@ if (menuButton && menuDialog) {
   });
 }
 
-const filterButtons = [...document.querySelectorAll("[data-filter]")];
-const filterItems = [...document.querySelectorAll("[data-filter-kind]")];
-const filterStatus = document.querySelector("[data-filter-status]");
+const search = document.querySelector("[data-search]");
 
-if (filterButtons.length && filterItems.length) {
-  const allowed = new Set(filterButtons.map((button) => button.dataset.filter));
+if (search) {
+  const filterButtons = [...document.querySelectorAll("[data-filter]")];
+  const platform = document.querySelector("[data-platform]");
+  const filterStatus = document.querySelector("[data-filter-status]");
+  const empty = document.querySelector(".empty-results");
+  const allowed = new Set(["all", ...filterButtons.map((button) => button.dataset.filter)]);
+  const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[’']/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const items = [...document.querySelectorAll("[data-filter-kind], [data-tracks]")].map((item) => ({
+    item,
+    title: normalize(item.querySelector(".card-title, .cover-title").textContent),
+    description: normalize(item.querySelector(".card-summary").textContent + " " + (item.querySelector(".card-kicker")?.textContent || "")),
+    tracks: JSON.parse(item.dataset.tracks || "[]").map(([id, name]) => ({
+      name, text: normalize(name), url: item.querySelector(".cover-title a").getAttribute("href") + "#" + id,
+    })),
+  }));
+  let category = "all";
 
   // Where the reader was standing BEFORE the browser's own focus-scroll moved them.
   // Clicking a filter focuses it, and because .filter-shell is position: sticky the
@@ -74,6 +87,11 @@ if (filterButtons.length && filterItems.length) {
 
   const applyFilter = (filter, updateUrl = true) => {
     const nextFilter = allowed.has(filter) ? filter : "all";
+    category = nextFilter;
+    const device = platform?.value || "all";
+    const query = normalize(search.value);
+    const words = query.split(" ");
+    const matches = (value) => words.every((word) => value.includes(word));
     const rail = document.querySelector(".filter-shell");
     let visible = 0;
 
@@ -92,13 +110,30 @@ if (filterButtons.length && filterItems.length) {
     // whether the page happens to stay tall enough to keep the rail stuck.
     const grid = document.querySelector(".catalog-grid");
 
-    filterItems.forEach((item) => {
-      const show = nextFilter === "all" || item.dataset.filterKind === nextFilter;
+    items.forEach(({ item, title, description, tracks }) => {
+      const matchingTracks = query ? tracks.filter((track) => matches(track.text)) : [];
+      const hint = item.querySelector(".track-match");
+      if (hint) {
+        hint.hidden = query.length < 2 || !matchingTracks.length;
+        hint.replaceChildren();
+        if (!hint.hidden) {
+          for (const track of matchingTracks.slice(0, 3)) {
+            const link = document.createElement("a");
+            link.href = track.url;
+            link.textContent = track.name;
+            hint.append(link);
+          }
+        }
+      }
+      const show = (nextFilter === "all" || item.dataset.filterKind === nextFilter)
+        && (device === "all" || item.dataset.platforms.split(" ").includes(device))
+        && (matches(title) || matchingTracks.length > 0 || (platform !== null && matches(description)));
       item.hidden = !show;
       if (show) visible += 1;
     });
+    empty.hidden = visible > 0;
 
-    if (grid && restoreTo !== null) {
+    if (grid && visible && restoreTo !== null) {
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       if (restoreTo <= maxScroll) {
         // Nothing forced the reader to move, so put them back exactly where they were.
@@ -116,14 +151,17 @@ if (filterButtons.length && filterItems.length) {
       }
     }
 
-    if (filterStatus) {
-      filterStatus.textContent = `Showing ${visible} ${visible === 1 ? "game" : "games"}.`;
-    }
+    const noun = platform ? "game" : "album";
+    filterStatus.textContent = `Showing ${visible} ${noun}${visible === 1 ? "" : "s"}.`;
 
     if (updateUrl && window.history?.replaceState) {
       const url = new URL(window.location.href);
       if (nextFilter === "all") url.searchParams.delete("filter");
       else url.searchParams.set("filter", nextFilter);
+      if (device === "all") url.searchParams.delete("platform");
+      else url.searchParams.set("platform", device);
+      if (search.value.trim()) url.searchParams.set("q", search.value.trim());
+      else url.searchParams.delete("q");
       history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     }
   };
@@ -153,8 +191,86 @@ if (filterButtons.length && filterItems.length) {
     if (event.animationName === "settle") grid?.classList.remove("is-filtering");
   });
 
-  const initial = new URLSearchParams(window.location.search).get("filter") || "all";
-  applyFilter(initial, false);
+  const params = new URLSearchParams(window.location.search);
+  search.value = params.get("q") || "";
+  if (platform) {
+    platform.value = params.get("platform") || "all";
+    if (!platform.value) platform.value = "all";
+  }
+  const refresh = () => {
+    restoreTo = null;
+    applyFilter(category);
+  };
+  search.addEventListener("input", refresh);
+  platform?.addEventListener("change", refresh);
+  empty.querySelector("[data-reset]").addEventListener("click", () => {
+    if (platform) platform.value = "all";
+    search.value = "";
+    category = "all";
+    refresh();
+    search.focus();
+  });
+  applyFilter(params.get("filter"), false);
+}
+
+// The stills are regular links, including when a visitor opens one in another tab.
+const stills = [...document.querySelectorAll(".game-stills a, .shot-link")];
+if (stills.length && typeof HTMLDialogElement !== "undefined") {
+  const viewer = document.createElement("dialog");
+  viewer.className = "still-viewer";
+  viewer.setAttribute("aria-label", "Gameplay screenshots");
+  viewer.innerHTML = `<div class="viewer-bar">
+    <button type="button" data-close>Close</button>
+    <span role="status"></span>
+    <button type="button" data-prev>Previous</button>
+    <button type="button" data-next>Next</button>
+  </div>
+  <img alt="">`;
+  document.body.append(viewer);
+  const picture = viewer.querySelector("img");
+  let index = 0;
+  function showStill(i) {
+    index = (i + stills.length) % stills.length;
+    const link = stills[index];
+    picture.src = link.href;
+    picture.alt = link.querySelector("img")?.alt || "Gameplay screenshot";
+    viewer.querySelector("[role=status]").textContent = `${index + 1} / ${stills.length}`;
+  }
+  stills.forEach((link, i) => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      showStill(i);
+      viewer.showModal();
+    });
+  });
+  viewer.querySelector("[data-close]").onclick = () => viewer.close();
+  viewer.querySelector("[data-prev]").onclick = () => showStill(index - 1);
+  viewer.querySelector("[data-next]").onclick = () => showStill(index + 1);
+  if (stills.length === 1) {
+    viewer.querySelectorAll("[data-prev], [data-next], [role=status]").forEach((node) => node.hidden = true);
+  } else {
+    let start;
+    picture.addEventListener("pointerdown", (event) => {
+      start = event.pointerType === "touch" && event.isPrimary ? event : null;
+    });
+    picture.addEventListener("pointercancel", () => { start = null; });
+    picture.addEventListener("pointerup", (event) => {
+      if (!start || start.pointerId !== event.pointerId) return;
+      const dx = event.clientX - start.clientX;
+      const dy = event.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(45, 2 * Math.abs(dy))) showStill(index + (dx < 0 ? 1 : -1));
+    });
+  }
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showStill(index - 1);
+    if (event.key === "ArrowRight") showStill(index + 1);
+  });
 }
 
 const audioButton = document.querySelector("[data-audio-toggle]");
