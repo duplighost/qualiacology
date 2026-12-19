@@ -732,8 +732,8 @@ function musicPage() {
           <h1>${escapeHtml(artist.name)}</h1>
           <p class="page-deck">I make murder pop. If you’re going to play one of my songs at your wedding, please listen to the whole thing first.</p>
         </div>
-        <div class="button-row">
-          <a class="button button-gold external-link" href="${escapeHtml(artist.suno)}" ${external}>Follow on Suno</a>
+        <div class="button-row music-links">
+          <a class="button button-gold external-link" href="${escapeHtml(artist.suno)}" ${external}><span><span class="follow-label">Follow on </span>Suno</span></a>
           <a class="button button-outline external-link" href="${escapeHtml(artist.tiktok)}" ${external}>TikTok</a>
           <a class="button button-outline external-link" href="${escapeHtml(artist.youtube)}" ${external}>YouTube</a>
         </div>

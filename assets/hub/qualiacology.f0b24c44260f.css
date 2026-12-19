@@ -1553,6 +1553,24 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
   }
 }
 
+@media (max-width: 30rem) {
+  .catalog-heading .music-links {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .music-links .follow-label {
+    display: none;
+  }
+
+  .music-links .button {
+    padding-inline: 0.15rem;
+    gap: 0.4rem;
+    font-size: clamp(0.86rem, 4vw, 1rem);
+  }
+}
+
 /* ---------- /games/ ---------- */
 
 .catalog {
