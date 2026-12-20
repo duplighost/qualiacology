@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>There and back · The Red Ones | Qualiacology</title>
+<meta name="description" content="A trip through The Red Ones in pictures. The twenty records from the courier’s cottage are here too. Includes the ending.">
+<meta property="og:title" content="The Red Ones · There and back">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://qualiacology.com/assets/og/the-red-ones-og-v20261211.jpg">
+<meta property="og:description" content="A trip through The Red Ones in pictures, with all twenty records from the courier’s cottage. Includes the ending.">
+<meta property="og:url" content="https://qualiacology.com/the-red-ones/there-and-back/">
+<link rel="canonical" href="https://qualiacology.com/the-red-ones/there-and-back/">
+<link rel="stylesheet" href="post-v20261220.css">
+<link rel="preload" as="image" href="photos-v20261220/01.webp">
+</head>
+<body>
+<noscript>This route needs JavaScript. <a href="/the-red-ones/">Return to The Red Ones</a></noscript>
+
+<header><div class="word">THE RED ONES</div><h1>There and back</h1><div class="music">
+<button id="listen" type="button" aria-pressed="false" title="Listen to the score">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 6V18M8 9 20 6M8 6 20 3V15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/><ellipse cx="5.5" cy="18.5" rx="4" ry="3.4" fill="currentColor"/><ellipse cx="17.5" cy="15.5" rx="4" ry="3.4" fill="currentColor"/></svg>
+<span>Music off</span></button>
+<label class="choice"><select id="record" aria-label="Music selection"><option value="-1">Follow map</option></select></label>
+<input type="range" min="0" max="100" value="39" id="gain" aria-label="Music volume" title="Volume">
+</div><a href="/the-red-ones/">Back to the game</a></header>
+<main>
+<nav class="chapters" aria-label="Journey by chapter"></nav>
+<div class="spread">
+<div class="chart" role="group" aria-label="Map of the valley">
+<svg viewBox="0 0 2000 1800" aria-hidden="true"><path id="ink"/><path id="route"/><path id="fresh"/><path id="travel"/></svg>
+<div id="pins"></div><div id="locator" class="pin" aria-hidden="true"></div>
+<div class="scale" style="width:10%">200 m</div><span id="mapPlace"></span><div class="north">N</div>
+</div>
+<figure>
+<div class="phototop"><span id="place" class="label"></span><span id="number" class="counter"></span></div>
+<button class="photo" aria-label="Enlarge photograph" aria-describedby="subject"><img id="shot" width="1600" height="900" alt=""></button>
+<figcaption class="caption"><h2 id="subject"></h2><div class="pair"><button id="prev" title="Previous photograph (←)" aria-label="Previous photograph"><svg viewBox="0 0 24 24" class="arrow"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button id="next" title="Next photograph (→)" aria-label="Next photograph"><svg viewBox="0 0 24 24" class="arrow"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></figcaption>
+</figure>
+</div>
+<div class="control">
+<button id="play" aria-pressed="false" aria-label="Play route" title="Play route (Space)"><span class="triangle"></span></button>
+<output id="clock" class="time"></output>
+<input id="scrub" type="range" min="0" step=".01" aria-label="Position in journey">
+<span id="end" class="time"></span>
+<button id="speed" title="Change playback speed" aria-label="Change playback speed">8×</button>
+</div>
+</main>
+<footer><span>One trip through the Windows game with scripted controls. Includes the ending.</span><span>Pick a stamp or drag the playhead. Use ← and → for photos.</span></footer>
+<dialog><img alt=""><form method="dialog"><span></span><button>Close</button></form></dialog>
+<script src="trip-v20261220.js"></script>
+<script src="post-v20261220.js"></script>
+</body>
+</html>
