@@ -98,30 +98,69 @@
             <source type="image/webp" srcset="/sold-separately/stills/swan-v20261215.webp">
             <img src="/sold-separately/stills/swan-v20261215.jpg" width="640" height="360" alt="A black swan with a glowing heart rises from the lake beside the Ferris wheel at dusk." loading="lazy" decoding="async">
           </picture></a></li>
+          <li><a href="/sold-separately/stills/sewing-room-large-v20261220.webp" aria-label="Enlarge image. Reed aims the pin gun at a torn photograph of the woman who made the two toys."><picture>
+            <source type="image/webp" srcset="/sold-separately/stills/sewing-room-v20261220.webp">
+            <img src="/sold-separately/stills/sewing-room-v20261220.jpg" width="640" height="360" alt="Reed aims the pin gun at a torn photograph of the woman who made the two toys." loading="lazy" decoding="async">
+          </picture></a></li>
+          <li><a href="/sold-separately/stills/midnight-large-v20261220.webp" aria-label="Enlarge image. A clock with brass Roman numerals towers over a miniature city inside the book."><picture>
+            <source type="image/webp" srcset="/sold-separately/stills/midnight-v20261220.webp">
+            <img src="/sold-separately/stills/midnight-v20261220.jpg" width="640" height="360" alt="A clock with brass Roman numerals towers over a miniature city inside the book." loading="lazy" decoding="async">
+          </picture></a></li>
+          <li><a href="/sold-separately/stills/two-at-sea-large-v20261220.webp" aria-label="Enlarge image. Two blue whales breach beside a ship on a sea of printed waves."><picture>
+            <source type="image/webp" srcset="/sold-separately/stills/two-at-sea-v20261220.webp">
+            <img src="/sold-separately/stills/two-at-sea-v20261220.jpg" width="640" height="360" alt="Two blue whales breach beside a ship on a sea of printed waves." loading="lazy" decoding="async">
+          </picture></a></li>
         </ul>
       </div>
       <div class="game-info">
         <div class="game-intro">
           <p class="game-summary">The sign said WIN THE PAIR. You’re the fox. They took the rabbit.</p>
           <p class="game-story">Somewhere in Mothlight Park is a stuffed rabbit named Pip. Get three rides running to find him. You can shoot pins into the walls, pull them back out and ride the thread across the park.</p>
+          <p class="game-story">Already rode the big wheel with Pip? Take him back to the prize booth. There’s a whole sewing room behind that curtain.</p>
         </div>
         <div class="game-get">
           <div class="game-actions">
             <a class="button button-gold" href="/sold-separately/download">Download for Windows</a>
+            <a class="trailer-link" href="#trailer">Watch trailer · 1:18</a>
           </div>
-          <p class="game-size">64-bit Windows · 804 MB ZIP · 946 MB unpacked</p>
+          <p class="game-size">v2.0.0 · 64-bit Windows · 967 MB ZIP · 1.11 GB unpacked</p>
           <div class="game-notes">
             <p>Choose <strong>Extract All</strong>, then open <strong>SoldSeparately.exe</strong> in the extracted folder.</p>
             <p class="requirements">Requires DirectX 12 with Shader Model 6.</p>
             <details>
-              <summary>Controls</summary>
-              <p>Move with WASD and look with the mouse. Hold the left mouse button to place pins. Right click to pull them out or hold to ride a pin in the floor or wall.</p>
-              <p>Space jumps or launches you off the thread. Shift dashes. E uses a ride. Hold Tab for the park map. Esc pauses.</p>
+              <summary>Keyboard and mouse</summary>
+              <p>Move with WASD and aim with the mouse. Space jumps. Shift dashes. Press E to use something or get on a ride. Hold Tab for the map.</p>
+              <p>Hold the left mouse button to shoot pins. Right-click to pull them out. Hold the right mouse button to ride a pin in the floor or a wall. Space launches you off the thread.</p>
+              <p>Plant two pins a few steps apart and right-click to stretch a spring between them. You can also right-click just before a shot hits to send it back.</p>
+              <p>Once you’re together, press F to send Pip and F again to follow him.</p>
+              <p>C takes out the camera. Turn the mouse wheel to zoom. Left-click to take a picture, right-click to turn the lens or press R for the six-second timer.</p>
+              <p>Press Esc to change keys, see your photographs or switch between three saved games.</p>
+            </details>
+            <details>
+              <summary>Xbox controller</summary>
+              <p>Move with the left stick and aim with the right. RT shoots pins. Tap LT to pull or hold it to ride. Jump with LB or A and dash with RB or B. X uses things. Y sends Pip. Press Y again to follow.</p>
+              <p>Hold View for the map. Press up on the D-pad for the camera, left or right to zoom and down to set the timer. RT takes the picture. LT turns the lens.</p>
+              <p>Press Menu to pause. Choose Controls, then Stick settings to adjust the aim or swap the sticks.</p>
             </details>
           </div>
         </div>
       </div>
     </div>
+    <section class="game-trailer" aria-label="Trailer">
+      <video id="trailer" controls playsinline preload="none" width="1920" height="1080" aria-label="Sold Separately trailer" poster="/sold-separately/trailer/curtain-v20261220.webp">
+        <source src="/sold-separately/trailer/sold-separately-av1-v20261220.mp4" type='video/mp4; codecs="av01.0.09M.08, mp4a.40.2"'>
+        <source src="/sold-separately/trailer/sold-separately-v20261220.mp4" type="video/mp4">
+        <track kind="captions" src="/sold-separately/trailer/en-v20261220.vtt" srclang="en" label="English">
+        <a href="/sold-separately/trailer/sold-separately-v20261220.mp4">Watch the trailer</a>
+      </video>
+      <script>
+        document.querySelector('.trailer-link').addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+          const movie = document.getElementById('trailer')
+          movie.play().catch(() => movie.focus({preventScroll: true}))
+        })
+      </script>
+    </section>
   </main>
   <!-- site:footer -->
   <footer class="site-footer" id="connect">

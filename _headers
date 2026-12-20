@@ -258,6 +258,9 @@
 /half-past-cat/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/sold-separately/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /sold-separately/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
