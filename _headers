@@ -249,6 +249,9 @@
 /last-one-down/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/no-dogs-in-hell/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /no-dogs-in-hell/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
