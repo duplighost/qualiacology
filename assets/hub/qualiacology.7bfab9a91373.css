@@ -822,6 +822,41 @@ p {
   }
 }
 
+/* Keep the title in the dark beside Iris at both banner proportions. */
+.feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-title {
+  max-width: 7.85em;
+  font-size: min(11vw, 4.9rem);
+  line-height: .96;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"]::before {
+    background-image: linear-gradient(90deg, rgba(9, 9, 11, .9), rgba(9, 9, 11, .74) 28%, rgba(9, 9, 11, .46) 37%, transparent 53%);
+  }
+
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-title {
+    font-size: min(5cqw, 5.5rem);
+  }
+
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-summary {
+    max-width: 37cqw;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 60rem) {
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-summary {
+    white-space: pre-line;
+  }
+}
+
+@media (min-width: 70rem) {
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-title {
+    font-size: min(5.85cqw, 5.8rem);
+  }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .feature-media img,
   .banner-media img,
@@ -2714,6 +2749,7 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
 }
 
 /* Banner focus, written by the build from site-data.json. */
+[data-banner="formal-wear-for-a-fistfight"] img { object-position: 100% 50%; }
 [data-banner="the-second-skater"] img { object-position: 100% 50%; }
 [data-banner="house-fighter"] img { object-position: 100% 50%; }
 [data-banner="deep-house"] img { object-position: 100% 50%; }
