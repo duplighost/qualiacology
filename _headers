@@ -243,6 +243,9 @@
 /take-as-directed/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/wave-back/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /last-one-down/trailer/*
   Cache-Control: public, max-age=31536000, immutable
 

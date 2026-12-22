@@ -65,6 +65,21 @@
   },
   "games": [
     {
+      "slug": "wave-back",
+      "title": "WAVE BACK",
+      "descriptor": "Being a wave",
+      "group": "worlds",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/wave-back-card-v20261222.jpg",
+      "alt": "A girl in a yellow coat sits in a red boat, high in the air over the sea. Under her, a hand in an old work glove reaches up out of a wave.",
+      "summary": "Her dad waved goodbye. She didn’t wave back. You’re the wave. Catch her ferry and carry her home the long way round.",
+      "metaDescription": "Her dad waved goodbye. She didn’t wave back. You’re the wave. Catch her ferry and carry her home the long way round.",
+      "controls": "Windows download · mouse and WASD steer · hold Space to sink, let go to throw her up, hold it again as she lands to catch her · left click breaks through things · right click and move the mouse to wave · Esc pause",
+      "actionLabel": "View game",
+      "duration": "About 20 minutes"
+    },
+    {
       "slug": "last-one-down",
       "title": "LAST ONE DOWN",
       "descriptor": "Skateboarding",
