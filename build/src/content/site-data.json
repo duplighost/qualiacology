@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "many-happy-returns",
+      "title": "MANY HAPPY RETURNS",
+      "descriptor": "First-person shooter",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/many-happy-returns-card-v20261222.jpg",
+      "alt": "Hotel porters in waistcoats run at you across a chequered lobby, past a Christmas tree. They’re all wearing the same paper mask of a smiling woman. You’re holding a silver pistol in both hands, and it’s nearly touching the closest one.",
+      "summary": "“He gave me this gun, you know. He can have it back. One at a time.” Ruth’s daughter is in Otto’s hotel. Ruth’s going up to get her.",
+      "metaDescription": "“He gave me this gun, you know. He can have it back. One at a time.” Ruth’s daughter is in Otto’s hotel. Ruth’s going up to get her.",
+      "controls": "Windows download · WASD move · mouse look · left click shoot · right click aim · R reload · Shift run · Ctrl slide · Space climb over things · F kick · E take a gun · 1, 2 or the wheel swap guns · Esc pause",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "wave-back",
       "title": "WAVE BACK",
       "descriptor": "Being a wave",

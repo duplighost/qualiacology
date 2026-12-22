@@ -56,7 +56,7 @@ const dressedPages = [
   ...albums.map((album) => ({ file: join("music", album.slug, "index.html"), current: "music" })),
   ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "everhouse", "deep-house", "house-fighter", "flying-fish", "sugar-pull", "the-red-ones", "take-as-directed", "the-second-skater",
     "all-eight", "youll-grow-into-them", "formal-wear-for-a-fistfight",
-    "no-dogs-in-hell", "half-past-cat", "sold-separately", "last-one-down", "wave-back"].map((slug) => ({
+    "no-dogs-in-hell", "half-past-cat", "sold-separately", "last-one-down", "wave-back", "many-happy-returns"].map((slug) => ({
     file: join(slug, "index.html"),
     current: "games",
     game: slug,
