@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "you-should-eat",
+      "title": "YOU SHOULD EAT",
+      "descriptor": "Being an owl",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/you-should-eat-card-v20261222.jpg",
+      "alt": "A snowy owl on a power pole looks across a moonlit snowfield at a red cabin with one lit window. YOU SHOULD EAT is written in the snow in little tracks, and a vole is finishing the last letter.",
+      "summary": "You’re a snowy owl. There’s one lit window for miles, and whoever’s in there has been stuck on the same song all night. Bring them a vole.",
+      "metaDescription": "You’re a snowy owl. There’s one lit window for miles, and whoever’s in there has been stuck on the same song all night. Bring them a vole.",
+      "controls": "Desktop only · move the mouse to fly · hold the mouse button or Space to drop, let go before the ground to pull out of it, hold again while you’re low to skim the snow · right click or H to hoot · WASD also flies · M mute · F full screen",
+      "actionLabel": "Fly",
+      "duration": "A few minutes"
+    },
+    {
       "slug": "many-happy-returns",
       "title": "MANY HAPPY RETURNS",
       "descriptor": "First-person shooter",
