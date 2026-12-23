@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "protect-yourself-at-all-times",
+      "title": "PROTECT YOURSELF AT ALL TIMES",
+      "descriptor": "Shadowboxing",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/protect-yourself-at-all-times-card-v20261223.jpg",
+      "alt": "The shadows of two boxers on a painted brick gym wall, lit warm on one side and cold on the other. One has just landed a jab and the other is rocking back from it. PROTECT YOURSELF AT ALL TIMES is painted along the top of the wall, over a row of stencilled keys and little boxers.",
+      "summary": "You’re shadowboxing. Your shadow starts hitting back.",
+      "metaDescription": "You’re shadowboxing. Your shadow starts hitting back.",
+      "controls": "Desktop only · sound on · left click jabs, right click throws the cross (or J and K) · W cover up · S duck · A and D step back and in · a punch from a duck goes to the body · M mute · F full screen · P pause",
+      "actionLabel": "Pull the cord",
+      "duration": "10 to 15 minutes"
+    },
+    {
       "slug": "let-yourself-in",
       "title": "LET YOURSELF IN",
       "descriptor": "Walkable house",
