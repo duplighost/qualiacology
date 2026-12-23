@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<title>TOUCH AND GO | Qualiacology</title>
+<meta name="description" content="You can’t move, except your thumbs. TOUCH AND GO is a brawler for a phone held sideways: touch something and she’s there, kicking it, on the beat of the song. Eight nights, and then one that doesn’t stop.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://qualiacology.com/touch-and-go/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TOUCH AND GO | Qualiacology">
+<meta property="og:description" content="You can’t move, except your thumbs. TOUCH AND GO is a brawler for a phone held sideways: touch something and she’s there, kicking it, on the beat of the song. Eight nights, and then one that doesn’t stop.">
+<meta property="og:url" content="https://qualiacology.com/touch-and-go/">
+<meta property="og:image" content="https://qualiacology.com/assets/games/touch-and-go-card-v20261223.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A woman in a yellow coat, standing on the roof of a taxi in the rain, kicks a sheep in a hi-vis vest in the face.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOUCH AND GO | Qualiacology">
+<meta name="twitter:description" content="You can’t move, except your thumbs. TOUCH AND GO is a brawler for a phone held sideways: touch something and she’s there, kicking it, on the beat of the song. Eight nights, and then one that doesn’t stop.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/games/touch-and-go-card-v20261223.jpg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face { font-family: "Archivo Black"; src: url(assets/fonts/archivo-black-latin.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk-latin-v22.woff2) format("woff2"); font-weight: 300 700; font-display: block; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+/* while it's coming: a print, breathing */
+#w { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity .5s; } #w svg { width: 74px; animation: w 1.5s ease-in-out infinite; } @keyframes w { 0%, 100% { opacity: .25; transform: scale(.94) } 50% { opacity: .8; transform: none } } .here #w { opacity: 0; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+</style>
+
+</head>
+<body><canvas id="c"></canvas><div id="w"><svg viewBox="0 0 60 60" fill="none" stroke="#e2a32a" stroke-width="2.6" stroke-linecap="round"><path d="M30 27c2 0 4 2 4 5s-2 7-5 8M24 34c-1-6 2-12 7-12s9 5 8 11c-1 7-5 12-10 14M18 38c-3-11 2-22 13-22 9 0 15 8 14 18-1 8-5 14-11 18M12 40C8 24 15 10 30 10c13 0 21 10 21 22 0 9-4 16-9 21"/></svg></div><script type="module" src="game.js"></script></body>
+</html>

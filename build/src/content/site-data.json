@@ -65,6 +65,19 @@
   },
   "games": [
     {
+      "slug": "touch-and-go",
+      "touch": true,
+      "title": "TOUCH AND GO",
+      "descriptor": "Phone brawler",
+      "group": "action",
+      "image": "/assets/games/touch-and-go-card-v20261223.jpg",
+      "alt": "A woman in a yellow coat, standing on the roof of a taxi in the rain, kicks a sheep in a hi-vis vest in the face.",
+      "summary": "You got hit by a bus. You can’t move, except your thumbs. Your ex is still your emergency contact, so she’s in your head now, and she goes wherever you touch.",
+      "metaDescription": "You can’t move, except your thumbs. TOUCH AND GO is a brawler for a phone held sideways: touch something and she’s there, kicking it, on the beat of the song. Eight nights, and then one that doesn’t stop.",
+      "controls": "phone held sideways, two thumbs · tap to kick · flick to send them that way · slide through a row · hold to grab one and spin · touch your heart rate to pause · a mouse works, but it’s a phone game",
+      "actionLabel": "Play TOUCH AND GO"
+    },
+    {
       "slug": "surprise-me",
       "title": "SURPRISE ME",
       "descriptor": "Music box",
