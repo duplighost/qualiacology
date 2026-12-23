@@ -20,6 +20,9 @@
 /arcade/             /games/  301!
 /arcade/index.html   /games/  301!
 
+# --- FOLD HERE ---
+/fold    /fold-here/        302
+
 # --- little toys ---
 /fly     /glide/            302
 /luma    /   302
