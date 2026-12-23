@@ -65,6 +65,19 @@
   },
   "games": [
     {
+      "slug": "fold-here",
+      "touch": true,
+      "title": "FOLD HERE",
+      "descriptor": "Inkblot test",
+      "group": "action",
+      "image": "/assets/games/fold-here-card-v20261223.jpg",
+      "alt": "A red drop of ink on a sheet of paper aims a dotted line through a huddle of black ink blots with white eyes. Pale red brush strokes and grey splats from earlier cuts cover the page.",
+      "summary": "You’re a drop of red ink, and the black keeps coming through the page. Touch, and time holds still. Let go, and you go straight through them. When one gets you, the page is folded in half. What you see in it is your business.",
+      "metaDescription": "FOLD HERE is a one-thumb phone game on a sheet of paper: touch to stop time, drag to aim, let go to dash a drop of red ink through the black blots and off the edges of the page. When one gets you, the page is folded into an inkblot of the whole run.",
+      "controls": "phone held upright, one thumb · touch anywhere and time holds still · drag to aim, let go to dash · the line bounces off the edges of the page · a dash that cuts nothing halves the × · a mouse works too",
+      "actionLabel": "Play FOLD HERE"
+    },
+    {
       "slug": "deadlift",
       "touch": true,
       "title": "DEADLIFT",
