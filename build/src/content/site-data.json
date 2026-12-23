@@ -65,6 +65,21 @@
   },
   "games": [
     {
+      "slug": "home-before-dark",
+      "title": "HOME BEFORE DARK",
+      "descriptor": "Racing",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/home-before-dark-card-v20261223.jpg",
+      "alt": "A white seventies racing car with orange stripes and DOT 77 on the number plate comes out through a glass case and down a street lined with people cheering. There’s glass and bits of brass in the air, and the sun’s low at the end of the road.",
+      "summary": "Ray’s seventy-seven, and his car’s been in a glass case since 1977. He needs to be home before dark. Go west fast enough and the sun stays up.",
+      "metaDescription": "“You go west fast enough and it never gets dark.” Ray’s seventy-seven, his car’s been in a glass case since 1977, and he needs to be home before dark.",
+      "controls": "Windows download · W go · S brake · A and D steer · Space handbrake · E horn · C change where you sit · Q look back · R back on the road · Esc pause · Controller supported",
+      "actionLabel": "View game",
+      "duration": "About 50 minutes"
+    },
+    {
       "slug": "touch-and-go",
       "touch": true,
       "title": "TOUCH AND GO",
