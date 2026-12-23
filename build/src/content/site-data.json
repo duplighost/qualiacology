@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "you-break-it-you-bought-it",
+      "title": "YOU BREAK IT, YOU BOUGHT IT",
+      "descriptor": "A bull in a china shop",
+      "group": "worlds",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/you-break-it-you-bought-it-card-v20261223.jpg",
+      "alt": "A black bull nose to nose with a life-size white porcelain elephant in an old china shop. There’s a white cat at its feet, and a sign on a stand: Si lo rompe, lo paga. You break it, you bought it.",
+      "summary": "You’re a bull. You’ve just left the last bullfight the city will ever have, and the first open door was a china shop.",
+      "metaDescription": "You’re a bull. You’ve just left the last bullfight the city will ever have, and the first open door was a china shop. What you break stays broken.",
+      "controls": "Windows download · WASD walk · mouse look · hold the right button to be small · hold the left button and let go to charge · Esc pause",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "protect-yourself-at-all-times",
       "title": "PROTECT YOURSELF AT ALL TIMES",
       "descriptor": "Shadowboxing",
