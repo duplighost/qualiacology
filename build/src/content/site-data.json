@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "surprise-me",
+      "title": "SURPRISE ME",
+      "descriptor": "Music box",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/surprise-me-card-v20261222.jpg",
+      "alt": "A jack-in-the-box bursts out of a red toy box with both arms in the air and colored paper flying. SURPRISE ME is painted on the box, and wooden toys line the shelves behind it.",
+      "summary": "You’re a jack-in-the-box. You only ever see her when she’s surprised.",
+      "metaDescription": "You’re a jack-in-the-box. You only ever see her when she’s surprised.",
+      "controls": "Desktop only · sound on · hold the mouse button or Space to squeeze the spring, let go to jump · move the mouse to look around · M mute · F full screen",
+      "actionLabel": "Turn the crank",
+      "duration": "About 5 minutes"
+    },
+    {
       "slug": "you-should-eat",
       "title": "YOU SHOULD EAT",
       "descriptor": "Being an owl",
