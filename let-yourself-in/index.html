@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LET YOURSELF IN | Qualiacology</title>
+<meta name="description" content="It takes about fifteen seconds to walk all the way around this house. Then you go inside. Walk around it yourself, or get shown around.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="canonical" href="https://qualiacology.com/let-yourself-in/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LET YOURSELF IN | Qualiacology">
+<meta property="og:description" content="It takes about fifteen seconds to walk all the way around this house. Then you go inside. Walk around it yourself, or get shown around.">
+<meta property="og:url" content="https://qualiacology.com/let-yourself-in/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/let-yourself-in-og-v20261223.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small wooden house at night under a daytime sky, with a street lamp lit beside it. Somebody in a long dark coat stands on the lawn looking at it, and the head on their shoulders is the same house.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LET YOURSELF IN | Qualiacology">
+<meta name="twitter:description" content="It takes about fifteen seconds to walk all the way around this house. Then you go inside. Walk around it yourself, or get shown around.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/let-yourself-in-og-v20261223.jpg">
+<meta name="twitter:image:alt" content="A small wooden house at night under a daytime sky, with a street lamp lit beside it. Somebody in a long dark coat stands on the lawn looking at it, and the head on their shoulders is the same house.">
+<style>
+html,body{height:100%;margin:0;background:#000;overflow:hidden;color:#efe7d6;font:16px/1.5 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+#view{display:block;width:100%;height:100%;outline:none}
+#words{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(255,250,238,.62);box-shadow:0 0 3px rgba(0,0,0,.7);transition:width .14s,height .14s,margin .14s,background .14s,box-shadow .14s;opacity:0;pointer-events:none}
+#dot.on{width:20px;height:20px;margin:-10px 0 0 -10px;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,250,238,.92),0 0 0 1px rgba(0,0,0,.35),inset 0 0 0 3px rgba(0,0,0,.25)}
+.play #dot{opacity:1}.play #dot.off{opacity:0}
+.sheet{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.title #title,.pause #menu{opacity:1;visibility:visible}
+#title{padding-bottom:7vh;background:linear-gradient(transparent 55%,rgba(0,0,0,.62))}
+#menu{justify-content:center;background:rgba(0,0,0,.66);transition:opacity .15s,visibility .15s}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-size:19px;color:#f6efdf;background:rgba(12,14,18,.62);border:1px solid rgba(246,239,223,.55);padding:11px 24px 12px;border-radius:2px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button:hover,button:focus-visible{background:#f6efdf;color:#14161a;border-color:#f6efdf;outline:none}
+button.small{font-size:15px;padding:6px 14px 7px}
+.keys{margin:22px 24px 0;font-size:14.5px;color:rgba(239,231,214,.86);text-align:center;text-shadow:0 1px 3px #000}
+.keys b{font-weight:normal;color:#fff}
+.panel{width:min(400px,86vw);display:flex;flex-direction:column;gap:12px}
+.panel label{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:14px;font-size:16px}
+.panel input[type=range]{width:100%;accent-color:#efe7d6}
+.panel input[type=checkbox]{width:18px;height:18px;accent-color:#efe7d6;justify-self:start}
+.thanks{margin-top:8px;font-size:13px;line-height:1.55;color:rgba(239,231,214,.66)}
+.thanks a{color:inherit}
+#say{position:fixed;left:0;right:0;bottom:5vh;text-align:center;font-size:16px;text-shadow:0 1px 4px #000,0 0 14px #000;opacity:0;transition:opacity .5s;pointer-events:none}
+#say.on{opacity:1}
+#load{position:fixed;left:50%;bottom:9vh;width:180px;margin-left:-90px;height:2px;background:rgba(239,231,214,.18);transition:opacity .6s}
+#bar{height:100%;background:rgba(239,231,214,.8);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
+.title #load{bottom:3.2vh}.play #load,.pause #load{bottom:3.2vh;opacity:.45}.all #load{opacity:0!important}
+#sorry{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:30px}
+.no #sorry{display:flex}.no #load{display:none}
+.play{cursor:none}
+</style>
+<script>window.__v='9bc5bb8b68';</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<canvas id="words"></canvas>
+<div id="dot"></div>
+<div id="load"><div id="bar"></div></div>
+<div id="say" role="status"></div>
+<div id="title" class="sheet">
+  <div class="row"><button id="walk">Walk around it yourself</button><button id="show">Get shown around</button></div>
+  <p class="keys"><b>W A S D</b> walk &nbsp; <b>mouse</b> look &nbsp; <b>E</b> or <b>click</b> use &nbsp; <b>Shift</b> run &nbsp; <b>Space</b> jump &nbsp; <b>C</b> crouch &nbsp; <b>Esc</b> menu &nbsp; <b>F</b> full screen</p>
+</div>
+<div id="menu" class="sheet">
+  <div class="panel">
+    <button id="on">Carry on</button>
+    <button id="swap">Get shown around</button>
+    <label>Mouse <input type="range" id="sens" min=".25" max="3" step=".05"></label>
+    <label>Up is down <input type="checkbox" id="inv"></label>
+    <label>Width of view <input type="range" id="fov" min="58" max="96" step="1"></label>
+    <label>Sound <input type="range" id="vol" min="0" max="1.4" step=".02"></label>
+    <div class="row"><button id="again" class="small">Start again</button><button class="small full">Full screen</button></div>
+    <p class="thanks">Furniture, cloth, bark and sky from <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Piano: Salamander Grand by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), trimmed. Some recordings from the Sonniss GDC bundles. Drawn with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.</p>
+  </div>
+</div>
+<div id="sorry"><p>This needs a browser with WebGL 2 and a graphics card it is allowed to use.</p></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

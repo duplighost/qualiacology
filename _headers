@@ -34,6 +34,12 @@
 /black-lacquer/index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/let-yourself-in/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/let-yourself-in/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /black-lacquer/assets/*
   Cache-Control: public, max-age=31536000, immutable
 

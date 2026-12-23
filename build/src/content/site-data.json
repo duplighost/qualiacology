@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "let-yourself-in",
+      "title": "LET YOURSELF IN",
+      "descriptor": "Walkable house",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/let-yourself-in-card-v20261223.jpg",
+      "alt": "A small wooden house at night under a daytime sky, with a street lamp lit beside it. Somebody in a long dark coat stands on the lawn looking at it, and the head on their shoulders is the same house.",
+      "summary": "It takes about fifteen seconds to walk all the way around this house. Then you go inside.",
+      "metaDescription": "It takes about fifteen seconds to walk all the way around this house. Then you go inside. Walk around it yourself, or get shown around.",
+      "controls": "Desktop only · sound on · W A S D walk · mouse look · E or click use · Shift run · Space jump · C crouch · T get shown around · Esc menu · M mute · F full screen",
+      "actionLabel": "Go inside",
+      "duration": "About 10 minutes"
+    },
+    {
       "slug": "fold-here",
       "touch": true,
       "title": "FOLD HERE",

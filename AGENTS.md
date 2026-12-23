@@ -65,6 +65,7 @@ site copy as below. Retired folders are in `C:\Archive\Projects` (made again on 
 | site folder | how the site copy is made (run inside the game's folder in `C:\Projects`) |
 |---|---|
 | olly-olly | `node tools/build-site-copy.mjs`; never hand-edit the site copy |
+| let-yourself-in | the game is in `C:\Projects\the-house` (the folder keeps its first name). Run `node tools/build-site-copy.mjs <this repo>` there; never hand-edit the site copy. It also copies the card and the link preview |
 | arc, thrown | `node build-site-copy.mjs`; never hand-edit the site copy |
 | curfew | `node build-site-copy.mjs`; never hand-edit |
 | winterline | `node tools/build-site-copy.mjs`; never hand-edit |
