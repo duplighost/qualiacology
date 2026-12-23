@@ -295,3 +295,7 @@
 
 # SURPRISE ME
 /jack  /surprise-me/  302
+
+# DEADLIFT
+/elevator  /deadlift/  302
+/lift  /deadlift/  302

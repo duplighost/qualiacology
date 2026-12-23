@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "deadlift",
+      "touch": true,
+      "title": "DEADLIFT",
+      "descriptor": "Running an elevator",
+      "group": "action",
+      "image": "/assets/games/deadlift-card-v20261223.jpg",
+      "alt": "A cutaway of a very tall building. In a red elevator: a bellhop, a dog, a nun, a man the size of a piano and a man with a goose. Next door, a hot dog, a magician and a chicken wait in a green lobby. Heaven is upstairs. A viking and a clown are downstairs.",
+      "summary": "You run the elevator between Heaven and Hell. Everybody has a ticket. But you can feel how heavy they are, and some of the tickets are wrong.",
+      "metaDescription": "You run the elevator between Heaven and Hell. One thumb, up and down. Everybody has a ticket. But you can feel how heavy they are, and some of the tickets are wrong.",
+      "controls": "phone held upright, one thumb · drag or flick the elevator up and down · tap somebody to put them off here · hold it still between floors and they talk · works with no signal, if you’re in an actual elevator · mouse, wheel or arrow keys too",
+      "actionLabel": "Going up?",
+      "duration": "About an hour"
+    },
+    {
       "slug": "home-before-dark",
       "title": "HOME BEFORE DARK",
       "descriptor": "Racing",
