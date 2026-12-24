@@ -190,10 +190,10 @@
 # --- HOME BEFORE DARK (four zips that unpack into one folder, because a release file must be under 2 GB;
 # Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in all four lines) ---
 /homebeforedark  /home-before-dark/  302
-/home-before-dark/download  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.0.1/HOME-BEFORE-DARK-windows-1-of-4.zip  302
-/home-before-dark/download-2  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.0.1/HOME-BEFORE-DARK-windows-2-of-4.zip  302
-/home-before-dark/download-3  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.0.1/HOME-BEFORE-DARK-windows-3-of-4.zip  302
-/home-before-dark/download-4  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.0.1/HOME-BEFORE-DARK-windows-4-of-4.zip  302
+/home-before-dark/download  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.1.0/HOME-BEFORE-DARK-windows-1-of-4.zip  302
+/home-before-dark/download-2  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.1.0/HOME-BEFORE-DARK-windows-2-of-4.zip  302
+/home-before-dark/download-3  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.1.0/HOME-BEFORE-DARK-windows-3-of-4.zip  302
+/home-before-dark/download-4  https://github.com/duplighost/qualiacology/releases/download/home-before-dark-v1.1.0/HOME-BEFORE-DARK-windows-4-of-4.zip  302
 
 # --- MANY HAPPY RETURNS (two zips that unpack into one folder, because a release file must be under 2 GB;
 # Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in both lines) ---
