@@ -1,0 +1,562 @@
+{
+ "1": {
+  "bpm": 160,
+  "key": 62,
+  "segs": {
+   "calm1": {
+    "file": "d1_calm1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "calm"
+   },
+   "calm2": {
+    "file": "d1_calm2.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d1_run1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d1_run2.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d1_run3.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d1_fight1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "fight"
+   },
+   "fight2": {
+    "file": "d1_fight2.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d1_big.ogg",
+    "strides": 128,
+    "secs": 48.0,
+    "state": "big"
+   },
+   "hush": {
+    "file": "d1_hush.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d1_won.ogg",
+    "strides": 8,
+    "secs": 3.0,
+    "state": "sting"
+   }
+  }
+ },
+ "2": {
+  "bpm": 152,
+  "key": 63,
+  "segs": {
+   "calm1": {
+    "file": "d2_calm1.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "calm"
+   },
+   "gerald": {
+    "file": "d2_gerald.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d2_run1.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d2_run2.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d2_run3.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d2_fight1.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "fight"
+   },
+   "fight2": {
+    "file": "d2_fight2.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d2_big.ogg",
+    "strides": 128,
+    "secs": 50.5263,
+    "state": "big"
+   },
+   "fed": {
+    "file": "d2_fed.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "special"
+   },
+   "hush": {
+    "file": "d2_hush.ogg",
+    "strides": 64,
+    "secs": 25.2632,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d2_won.ogg",
+    "strides": 8,
+    "secs": 3.1579,
+    "state": "sting"
+   }
+  }
+ },
+ "3": {
+  "bpm": 104,
+  "key": 64,
+  "segs": {
+   "run1": {
+    "file": "d3_run1.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d3_run2.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d3_run3.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d3_fight1.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d3_big.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "big"
+   },
+   "alone": {
+    "file": "d3_alone.ogg",
+    "strides": 32,
+    "secs": 26.6667,
+    "state": "special"
+   },
+   "hush": {
+    "file": "d3_hush.ogg",
+    "strides": 32,
+    "secs": 18.4615,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d3_won.ogg",
+    "strides": 8,
+    "secs": 4.6154,
+    "state": "sting"
+   }
+  }
+ },
+ "4": {
+  "bpm": 168,
+  "key": 65,
+  "segs": {
+   "calm1": {
+    "file": "d4_calm1.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d4_run1.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d4_run2.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d4_run3.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d4_fight1.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "fight"
+   },
+   "fight2": {
+    "file": "d4_fight2.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d4_big.ogg",
+    "strides": 128,
+    "secs": 45.7143,
+    "state": "big"
+   },
+   "moon": {
+    "file": "d4_moon.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "special"
+   },
+   "hush": {
+    "file": "d4_hush.ogg",
+    "strides": 64,
+    "secs": 22.8571,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d4_won.ogg",
+    "strides": 8,
+    "secs": 2.8571,
+    "state": "sting"
+   }
+  }
+ },
+ "5": {
+  "bpm": 164,
+  "key": 67,
+  "segs": {
+   "calm1": {
+    "file": "d5_calm1.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d5_run1.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d5_run2.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d5_run3.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d5_fight1.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d5_big.ogg",
+    "strides": 128,
+    "secs": 46.8293,
+    "state": "big"
+   },
+   "hush": {
+    "file": "d5_hush.ogg",
+    "strides": 64,
+    "secs": 23.4146,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d5_won.ogg",
+    "strides": 8,
+    "secs": 2.9268,
+    "state": "sting"
+   }
+  }
+ },
+ "6": {
+  "bpm": 160,
+  "key": 57,
+  "segs": {
+   "calm1": {
+    "file": "d6_calm1.ogg",
+    "strides": 64,
+    "secs": 31.4754,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d6_run1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d6_run2.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d6_fight1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d6_big.ogg",
+    "strides": 128,
+    "secs": 48.0,
+    "state": "big"
+   },
+   "josie": {
+    "file": "d6_josie.ogg",
+    "strides": 48,
+    "secs": 40.0,
+    "state": "special"
+   },
+   "hush": {
+    "file": "d6_hush.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d6_won.ogg",
+    "strides": 8,
+    "secs": 3.0,
+    "state": "sting"
+   }
+  }
+ },
+ "7": {
+  "bpm": 156,
+  "key": 58,
+  "segs": {
+   "calm1": {
+    "file": "d7_calm1.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "calm"
+   },
+   "run1": {
+    "file": "d7_run1.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d7_run2.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d7_run3.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "run"
+   },
+   "fight1": {
+    "file": "d7_fight1.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "fight"
+   },
+   "fight2": {
+    "file": "d7_fight2.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "fight"
+   },
+   "big": {
+    "file": "d7_big.ogg",
+    "strides": 128,
+    "secs": 49.2308,
+    "state": "big"
+   },
+   "hold": {
+    "file": "d7_hold.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "special",
+    "then": "big"
+   },
+   "hush": {
+    "file": "d7_hush.ogg",
+    "strides": 64,
+    "secs": 24.6154,
+    "state": "hush"
+   },
+   "won": {
+    "file": "d7_won.ogg",
+    "strides": 8,
+    "secs": 3.0769,
+    "state": "sting"
+   }
+  }
+ },
+ "8": {
+  "bpm": 66,
+  "key": 59,
+  "segs": {
+   "waltz1": {
+    "file": "d8_waltz1.ogg",
+    "strides": 48,
+    "secs": 43.6364,
+    "state": "calm"
+   },
+   "waltz2": {
+    "file": "d8_waltz2.ogg",
+    "strides": 48,
+    "secs": 43.6364,
+    "state": "run"
+   },
+   "alone": {
+    "file": "d8_alone.ogg",
+    "strides": 48,
+    "secs": 43.6364,
+    "state": "special"
+   },
+   "waltz3": {
+    "file": "d8_waltz3.ogg",
+    "strides": 48,
+    "secs": 43.6364,
+    "state": "big"
+   },
+   "hush": {
+    "file": "d8_hush.ogg",
+    "strides": 32,
+    "secs": 29.0909,
+    "state": "hush"
+   }
+  }
+ },
+ "9": {
+  "bpm": 60,
+  "key": 61,
+  "segs": {
+   "fog1": {
+    "file": "d9_fog1.ogg",
+    "strides": 24,
+    "secs": 24.0,
+    "state": "calm"
+   },
+   "fog2": {
+    "file": "d9_fog2.ogg",
+    "strides": 24,
+    "secs": 24.0,
+    "state": "calm"
+   },
+   "fog3": {
+    "file": "d9_fog3.ogg",
+    "strides": 24,
+    "secs": 24.0,
+    "state": "calm"
+   },
+   "answer": {
+    "file": "d9_answer.ogg",
+    "strides": 16,
+    "secs": 16.0,
+    "state": "special"
+   }
+  }
+ },
+ "10": {
+  "bpm": 160,
+  "key": 62,
+  "segs": {
+   "dawn": {
+    "file": "d10_dawn.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "calm",
+    "then": "run1"
+   },
+   "run1": {
+    "file": "d10_run1.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "run2": {
+    "file": "d10_run2.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "run3": {
+    "file": "d10_run3.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "run"
+   },
+   "big": {
+    "file": "d10_big.ogg",
+    "strides": 128,
+    "secs": 48.0,
+    "state": "big"
+   },
+   "home": {
+    "file": "d10_home.ogg",
+    "strides": 232,
+    "secs": 87.0,
+    "state": "special"
+   },
+   "hush": {
+    "file": "d10_hush.ogg",
+    "strides": 64,
+    "secs": 24.0,
+    "state": "hush"
+   }
+  }
+ },
+ "11": {
+  "bpm": 76,
+  "key": 62,
+  "segs": {
+   "who": {
+    "file": "d11_who.ogg",
+    "strides": 24,
+    "secs": 18.9474,
+    "state": "special"
+   }
+  }
+ }
+}

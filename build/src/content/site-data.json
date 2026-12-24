@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "night-mare",
+      "title": "NIGHT MARE",
+      "descriptor": "Being a nightmare",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/night-mare-card-v20261224.jpg",
+      "alt": "A herd of black horses with stars in their coats leaps across the face of an enormous full moon. The one in front’s got a small child in a patchwork quilt on her back, holding a flashlight.",
+      "summary": "You’re the horse under the bed. You’re supposed to be scaring her. She’s five, and she wants a ride.",
+      "metaDescription": "You’re the horse under the bed. You’re supposed to be scaring her. She’s five, and she wants a ride.",
+      "controls": "Desktop only · Chrome or Edge · sound on · WASD gallop · mouse looks, and she points where you look · Space leap · Shift charge · Q whinny · click sends a horse at it · hold right click to hold your horses, let go and they stampede · Esc pause",
+      "actionLabel": "Look under the bed",
+      "duration": "About 45 minutes"
+    },
+    {
       "slug": "not-a-drop",
       "touch": true,
       "title": "NOT A DROP",
