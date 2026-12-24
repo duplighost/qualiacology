@@ -43,6 +43,12 @@
 /black-lacquer/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/night-mare/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/night-mare/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /deadlift/index.html
   Cache-Control: public, max-age=0, must-revalidate
 

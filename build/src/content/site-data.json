@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "night-mare",
+      "title": "NIGHT MARE",
+      "descriptor": "Being a nightmare",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/night-mare-card-v20261224.jpg",
+      "alt": "A child’s bedroom at night, seen from very low down. A small child in a patchwork quilt rides a horse at a wall of alphabet blocks that spells WINIFRED, and a herd of horses made of night sky runs with them. The moon’s in the window.",
+      "summary": "You’re the horse under the bed. You’re supposed to be scaring her. She’s five, and she wants a ride.",
+      "metaDescription": "You’re the horse under the bed. You’re supposed to be scaring her. She’s five, and she wants a ride.",
+      "controls": "Desktop only · Chrome or Edge · sound on · WASD gallop · mouse looks, and she points where you look · Space leap · Shift charge · Q whinny · click sends a horse at it · hold right click to hold your horses, let go and they stampede · Esc pause",
+      "actionLabel": "Look under the bed",
+      "duration": "About 45 minutes"
+    },
+    {
       "slug": "not-a-drop",
       "touch": true,
       "title": "NOT A DROP",

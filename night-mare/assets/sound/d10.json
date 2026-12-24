@@ -1,0 +1,6 @@
+{
+ "wind_hill": {"loop":"wind_hill.ogg","g":1},
+ "dawn_birds": {"loop":"dawn_birds.ogg","g":1},
+ "cloth_climb": {"at":[[0.1,2.416],[2.62,2.3824],[5.1,2.3566]],"g":1},
+ "lamp_click": {"at":[[7.56,0.0841],[7.74,0.0854],[7.92,0.0754]],"g":1}
+}
