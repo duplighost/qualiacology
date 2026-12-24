@@ -65,6 +65,19 @@
   },
   "games": [
     {
+      "slug": "not-a-drop",
+      "touch": true,
+      "title": "NOT A DROP",
+      "descriptor": "Rain dragon",
+      "group": "action",
+      "image": "/assets/games/not-a-drop-card-clean.webp",
+      "alt": "A long white dragon with gold antlers bends down to a paper boat. The river curls over its back.",
+      "summary": "The river dried up. Some kid made you a paper boat anyway. You’re the river.",
+      "metaDescription": "You’re a white rain dragon. Catch the things that stole your water in a loop of your own tail. A one-thumb game in six chapters.",
+      "controls": "phone held upright · drag to fly · swipe through fire · circle a mask and cross your tail · a mouse works too",
+      "actionLabel": "Play NOT A DROP"
+    },
+    {
       "slug": "you-break-it-you-bought-it",
       "title": "YOU BREAK IT, YOU BOUGHT IT",
       "descriptor": "A bull in a china shop",

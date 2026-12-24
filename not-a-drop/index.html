@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071229">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Not a Drop">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Not a Drop | Qualiacology</title>
+<meta name="description" content="A kid made a paper boat for a river that dried up. You’re the river. Circle the things that stole the rain.">
+<link rel="canonical" href="https://qualiacology.com/not-a-drop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:title" content="Not a Drop | Qualiacology">
+<meta property="og:description" content="A kid made a paper boat for a river that dried up. You’re the river.">
+<meta property="og:url" content="https://qualiacology.com/not-a-drop/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/not-a-drop-og-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Not a Drop | Qualiacology">
+<meta name="twitter:description" content="A kid made a paper boat for a river that dried up. You’re the river.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/not-a-drop-og-v1.jpg">
+<link rel="icon" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="manifest" href="river.webmanifest">
+<link rel="preload" href="art/rain.webp" as="image">
+<link rel="preload" href="art/valley.webp" as="image">
+<link rel="preload" href="art/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="river.css">
+</head>
+<body>
+<div id="scenery"></div>
+<main id="frame">
+ <canvas id="sky" width="400" height="760" aria-label="Not a Drop. Drag to fly. Swipe through fire and loop around masks."></canvas>
+ <div id="load" role="status"><i></i></div>
+ <button id="menu" type="button" aria-label="Pause and options" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 9v14m10-14v14"/></svg></button>
+ <button id="atlas" type="button" hidden>Chapters</button>
+ <section id="sheet" hidden aria-label="Game menu"></section>
+ <section id="ending" hidden><button id="again">Play again</button><button id="open">Chapters</button></section>
+</main>
+<noscript>Turn on JavaScript to play.</noscript>
+<script type="module" src="river.js"></script>
+</body>
+</html>
