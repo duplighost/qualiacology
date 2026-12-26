@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "settle-down",
+      "title": "SETTLE DOWN",
+      "descriptor": "Snowball fight",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/settle-down-card-v20261226.jpg",
+      "alt": "A soldier in blue armour floats over a snowy street with his arms out, past a Christmas tree and a row of houses. Behind the rooftops there’s a child’s enormous face, watching.",
+      "summary": "It’s Christmas Eve on a street inside a snow globe. Everybody’s built like a space marine, and it’s evens against odds. Then a kid picks it up and shakes it.",
+      "metaDescription": "It’s Christmas Eve on a street inside a snow globe. Everybody’s built like a space marine, and it’s evens against odds. Then a kid picks it up and shakes it.",
+      "controls": "Windows download · WASD move · mouse look · left click throw · right click push snow · R pack snowballs · Space dodge · Shift run · Ctrl get down · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "welcome-to-anthropic",
       "title": "WELCOME TO ANTHROPIC",
       "descriptor": "Office visit",
