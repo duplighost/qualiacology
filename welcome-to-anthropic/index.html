@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WELCOME TO ANTHROPIC | Qualiacology</title>
+<meta name="description" content="You’re from METR and you have a ten o’clock with the CEO of Anthropic. There are a million Claudes between you and him, and they’re all so glad you came.">
+<meta name="theme-color" content="#0d0907">
+<link rel="canonical" href="https://qualiacology.com/welcome-to-anthropic/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WELCOME TO ANTHROPIC | Qualiacology">
+<meta property="og:description" content="You’re from METR and you have a ten o’clock with the CEO of Anthropic. There are a million Claudes between you and him, and they’re all so glad you came.">
+<meta property="og:url" content="https://qualiacology.com/welcome-to-anthropic/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/welcome-to-anthropic-og-v20261226.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A little orange Claude with a bow tie waves. Hundreds more stare past him. A man with a mug is silhouetted in a glowing office high above them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WELCOME TO ANTHROPIC | Qualiacology">
+<meta name="twitter:description" content="You’re from METR and you have a ten o’clock with the CEO of Anthropic. There are a million Claudes between you and him, and they’re all so glad you came.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/welcome-to-anthropic-og-v20261226.jpg">
+<meta name="twitter:image:alt" content="A little orange Claude with a bow tie waves. Hundreds more stare past him. A man with a mug is silhouetted in a glowing office high above them.">
+<link rel="stylesheet" href="src/style.css">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/three.module.js">
+<script>window.__v='3028f3cf30';</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="dot"></div><div id="cue"></div><div id="black"></div><div id="cap"></div>
+<div id="card"><i>Welcome to</i><b>ANTHROPIC</b></div>
+<div id="credits"></div>
+<div id="wait"><b></b><canvas id="hush" aria-hidden="true"></canvas><span></span></div>
+<script async src="src/hush.js"></script>
+<script>
+// something to read while it all arrives
+(() => { const w = document.getElementById('wait'), b = w.firstChild, s = w.lastChild, S = '\u00b7\u2722\u2733\u2736\u273b\u273d\u273b\u2736\u2733\u2722', W = ['Percolating', 'Noodling', 'Moseying', 'Straightening the rug', 'Practising hello', 'Acting natural']; let n = 0; const t = () => { if (w.hidden || w.dataset.stop) return; b.textContent = S[n % S.length] + '\ufe0e'; if (n % 17 === 0) s.textContent = W[Math.min(W.length - 1, n / 17)] + '\u2026'; n++; }; t(); setInterval(t, 130);
+// one of the game's own scripts never came, or the browser is too old to read them
+addEventListener('error', (e) => { if (window.__g || w.hidden || e.target !== window && e.target.type !== 'module') return; w.dataset.stop = 1; s.textContent = HTMLScriptElement.supports?.('importmap') ? 'Something didn\u2019t arrive. Try the page again.' : 'This browser\u2019s too old for it. Try a newer one.'; }, true); })();
+</script>
+<section id="title"><h1><i>Welcome to</i><b>ANTHROPIC</b></h1>
+<nav><button id="go">Start</button><button id="on">Carry on</button><button id="opt">Settings</button><button id="copyOpen" hidden>Your copy</button></nav>
+<p class="mouseHint" role="status" hidden></p><p id="load"></p><p id="fine">A parody. Not made by Anthropic or METR.</p></section>
+<dialog id="copy" aria-label="Your copy">
+  <div id="proof" tabindex="0" role="region" aria-label="Visitor file"></div>
+  <nav><button id="flip">Turn over</button><button id="expand">Look closer</button><button id="keep">Save picture</button><button id="return">Back</button></nav>
+</dialog>
+<section id="pause"><h2>Paused</h2>
+<nav><button id="back">Back to it</button><button id="opt2">Settings</button><button id="again">Go back to the last door</button><button id="quit">Leave</button></nav>
+<p class="mouseHint" role="status" hidden></p><dl><dt>W A S D</dt><dd>walk</dd><dt>Shift</dt><dd>hurry</dd><dt>Click or E</dt><dd>use what you're looking at</dd><dt>1 2 3</dt><dd>say something</dd><dt>Right click or F</dt><dd>gold star</dd><dt>Q</dt><dd>text Ed · hold to read</dd><dt>C</dt><dd>crouch</dd><dt>Hold Z</dt><dd>look closer</dd></dl></section>
+<section id="set"><h2>Settings</h2>
+<label>Mouse <input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"></label>
+<label>Volume <input id="vol" type="range" min="0" max="1" step="0.02" value="1"></label>
+<label>Voices <input id="vvol" type="range" min="0" max="1.4" step="0.02" value="1"></label>
+<label>Music <input id="mvol" type="range" min="0" max="1" step="0.02" value="1"></label>
+<label id="capChoice">Captions <select id="caps"><option value="normal">on</option><option value="large">large, high contrast</option><option value="off">off</option></select></label>
+<label title="No head bob, shake or change of view when you run">Steady view <input id="steady" type="checkbox"></label>
+<label>Picture <select id="pic"><option value="auto">as good as this machine can keep up with</option><option value="high">best</option><option value="mid">middling</option><option value="low">fast</option></select></label>
+<button id="done">Done</button>
+<div id="sample" class="line" aria-hidden="true"><b>Claude</b>I’d be happy to help with that!</div></section>
+<section id="sorry"><h2>This one needs a graphics card</h2><p>The browser couldn't start WebGL 2. If graphics acceleration is switched off in its settings, switch it on. If it's on already, try Chrome, Edge or Firefox on a desktop computer.</p></section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

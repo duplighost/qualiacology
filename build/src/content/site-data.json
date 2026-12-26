@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "welcome-to-anthropic",
+      "title": "WELCOME TO ANTHROPIC",
+      "descriptor": "Office visit",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/welcome-to-anthropic-card-v20261226.jpg",
+      "alt": "A little orange Claude with a bow tie waves. Hundreds more stare past him. A man with a mug is silhouetted in a glowing office high above them.",
+      "summary": "You’re from METR and you have a ten o’clock with the CEO of Anthropic. There are a million Claudes between you and him, and they’re all so glad you came.",
+      "metaDescription": "You’re from METR and you have a ten o’clock with the CEO of Anthropic. There are a million Claudes between you and him, and they’re all so glad you came.",
+      "controls": "Desktop only · sound on · W A S D walk · mouse look · click or E use · 1 2 3 speak · right click or F gold star · Q text Ed · hold Q to read · C crouch · hold Z look closer · Shift hurry · Esc menu",
+      "actionLabel": "Knock",
+      "duration": "About 40 minutes"
+    },
+    {
       "slug": "night-mare",
       "title": "NIGHT MARE",
       "descriptor": "Being a nightmare",
