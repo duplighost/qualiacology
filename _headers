@@ -277,6 +277,9 @@
 /take-as-directed/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/settle-down/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /home-before-dark/stills/*
   Cache-Control: public, max-age=31536000, immutable
 

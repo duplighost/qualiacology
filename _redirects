@@ -187,6 +187,13 @@
 /thesecondskater  /the-second-skater/  302
 /the-second-skater/download  https://github.com/duplighost/qualiacology/releases/download/the-second-skater-v1.0.0/THE-SECOND-SKATER-windows.zip  302
 
+# --- SETTLE DOWN (three zips that unpack into one folder, because a release file must be under 2 GB;
+# Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in all three lines) ---
+/settledown  /settle-down/  302
+/settle-down/download  https://github.com/duplighost/qualiacology/releases/download/settle-down-v1.0.0/SETTLE-DOWN-windows-1-of-3.zip  302
+/settle-down/download-2  https://github.com/duplighost/qualiacology/releases/download/settle-down-v1.0.0/SETTLE-DOWN-windows-2-of-3.zip  302
+/settle-down/download-3  https://github.com/duplighost/qualiacology/releases/download/settle-down-v1.0.0/SETTLE-DOWN-windows-3-of-3.zip  302
+
 # --- HOME BEFORE DARK (four zips that unpack into one folder, because a release file must be under 2 GB;
 # Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in all four lines) ---
 /homebeforedark  /home-before-dark/  302
