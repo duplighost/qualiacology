@@ -1,0 +1,30 @@
+// The end: a song, who was in it, what your visit came to. Then, if you wait, the lobby again.
+import { G } from './g.js';
+import { imprint } from './ticket.js';
+import { MEMES } from './lines.js';
+const $ = (s) => document.querySelector(s);
+export function credits(lobby) {
+  G.ended = true; try { document.exitPointerLock?.(); } catch { /* it wasn't */ } document.body.classList.remove('play'); document.body.style.cursor = 'none'; const s = G.stats, el = $('#credits'), min = Math.max(1, Math.round((G.time - s.t0) / 60)), n = (x) => Number(x || 0).toLocaleString('en-US'); const row = (a, b) => `<p><span>${a}</span><b>${b}</b></p>`, h = (t) => `<h3>${t}</h3>`;
+  el.innerHTML = `<div class="roll"><h1><i>Welcome to</i><b>ANTHROPIC</b></h1>
+  ${h('Report of visit')}<div class="list">${row('Time in the building', '14 hours')}${row('It felt like', min + (min === 1 ? ' minute' : ' minutes'))}${row('Things you said', n(s.said.length))}${row('First thing you said', MEMES[G.meme])}${row('Gold stars given', n(s.stars))}${s.hallStar ? row('Of those, to a building', '1') : ''}${s.paperHat ? row('Red Team', 'briefly') : ''}${s.answer ? row('R’s in '+['strawbery','strawberry','strawberrry'][s.answer-2], String(s.answer)) : ''}${s.perfect ? row('Score', '100 / 100') : ''}${s.darts ? row('Paper darts thrown', n(s.darts)) : ''}${s.doubt ? row('Doubts', 'passed') : ''}${row('Words covered up', n(s.taped))}${s.kevin ? row('Also employed as', 'Kevin') : ''}${row('Found guilty', n(s.guilty))}${row('Forgiven', n(s.absolved))}${s.confessed >= 0 ? row('You confessed', ['I took a pen.', 'I skimmed the footnotes.', 'I said I’d read all of it.', 'I let a duck take the blame.'][s.confessed]) : ''}${s.duckTrial ? row('The duck', s.duckFree ? 'pardoned' : s.jailbreak ? 'at large' : 'serving life') : s.birdStars ? row('Stars given to a duck', n(s.birdStars)) : ''}${s.boarded ? row('In the lift with you',n(s.boarded)+' plus the attendant') : ''}${s.beach ? row('Time off', '6:43 – 6:43') : ''}${row('Flags still on you', n(s.flags) + (s.flags === 1 ? ' (shoes)' : ''))}${s.post ? row('Shoes released', '2') : ''}${s.model ? row('The CEO', 'approved') : ''}${row('Things you approved', n(s.approved))}${s.returned ? row('Sent back',n(s.returned)) : ''}${s.amendment ? row('The rule', {human:'There must be a human.',loop:'There must be a loop.',none:'Withdrawn.'}[s.amendment]) : ''}${row('How it\u2019s going', s.going ? 'really well' : 'forgot to ask')}${row('Concerns', 'none. See interview')}${s.review==null?'':row('Human review',s.review?'completed by you':'not requested')}</div><div class="review"><canvas width="420" height="280" id="signature"></canvas><div class="ink">REVIEWED</div></div>
+  ${h('Who was in it')}<div class="list">${[['The front desk', 'Claude'], ['The rope', 'Claude'], ['Team Strawberry', 'Claude'], ['Team Alignment', 'Claude'], ['The river', 'Claude'], ...s.beach ? [['The sea', 'Claude']] : [], ['The drawer man', 'Claude'], ['The one in the drawer', 'Claude'], ['The Golden Gate Bridge', 'Claude'], ['Kevin', 'Claude'], ['The court', 'Claude'], ['Everyone who was sorry', 'Claude'], ['The CEO (acting)', 'Claude'], ['Gerald', 'Gerald'], ['Ed', 'Ed'], ['The human in the loop', 'you']].map((q) => row(...q)).join('')}</div>
+  ${h('Where it came from')}<p class="say">METR published two reports on Anthropic in December 2026. The rule nobody made, the off switch with something in brackets, sixteen out of fifty, the note to the marker, the confession, NOT FOR HUMAN ESCALATION and the nineteen hours are all in there. So is the good news. The rest was exaggerated.</p>
+  ${h('Song')}<p class="say">You\u2019re Absolutely Right</p>
+  ${h('Made by')}<div class="list">${row('Idea', 'Alex')}${row('Direction', 'Claude and Astra')}${row('Code, design and sound', 'Claude and Astra')}${row('Human oversight', 'Alex')}</div>
+  <p class="say small">With textures from Poly Haven and recordings from the Sonniss GDC bundle. Set in Literata, Cormorant Garamond, IBM Plex Mono and Nanum Pen. Drawn with three.js. Claude’s voice was made with Qwen3-TTS.</p>
+  <p class="say last">Good questions, all of them.</p></div>`;
+  const card=$('#signature');
+  if (s.mark) imprint(card.getContext('2d'),8,8,404,264,'#e8c49e',.038);
+  else card.hidden=true;
+  // A carbon for the visitor. Keep only what the front desk needs for the two sides of the card.
+  const visit = { meme: G.meme };
+  for (const k of ['ownMark', 'markDot', 'kevin', 'beach', 'hallStar', 'duckTrial', 'duckFree', 'jailbreak', 'perfect', 'answer', 'birdStars', 'absolved', 'post', 'boarded', 'model', 'returned', 'review', 'amendment']) {
+    if (s[k] !== undefined) visit[k] = s[k];
+  }
+  G.store?.set('done', { mark: s.mark, visit });
+  if (s.beachPrint) G.store?.set('done', { mark: s.mark, visit, photograph: s.beachPrint });
+  el.classList.add('on'); G.snd.duck = 1; const song = G.snd.play('m_song', { bus: 'music', gain: 1.2 }), roll = el.firstChild, t0 = performance.now(), H = () => roll.offsetHeight + innerHeight; let y = 0, last = t0, fast = 1, over = false; const press = (e) => { fast = e.type.endsWith('down') ? 7 : 1; }; for (const k of ['keydown', 'keyup', 'pointerdown', 'pointerup']) addEventListener(k, press); addEventListener('blur', () => { fast = 1; }); document.addEventListener('visibilitychange', () => G.snd.hold(document.hidden)); /* (Alt and Tab: the key comes up in somebody else's window, and the song waits for you) */
+  // as long as the song is
+  const step = (t) => { if (over) return; const dt = Math.max(0, Math.min(.1, (t - last) / 1000)); last = t; y += H() / Math.max(60, (song.dur || 150) - 1.5) * dt * fast; roll.style.transform = `translate3d(-50%, ${innerHeight - y}px, 0)`; if (y < H()) requestAnimationFrame(step); else end(); }; requestAnimationFrame(step);
+  const end = () => { over = true; for (const k of ['keydown', 'keyup', 'pointerdown', 'pointerup']) removeEventListener(k, press); song.to?.(0, 3.2); G.store?.set('save', null); setTimeout(() => { song.stop?.(.2); el.classList.remove('on'); el.innerHTML = ''; lobby.stinger(() => { location.reload(); }); }, 3600); };
+}
