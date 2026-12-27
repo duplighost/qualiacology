@@ -280,6 +280,9 @@
 /settle-down/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/settle-down/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /home-before-dark/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
