@@ -5466,8 +5466,8 @@ export class Forest {
       // of a 58-candela lantern, and at that range a green-dominant albedo does
       // not read as lit leaves — it clips the green channel by itself and comes
       // back as neon mint. A near-neutral albedo blows out to pale grey-green,
-      // which is what a torch on wet leaves actually looks like, and it costs a
-      // colourblind player nothing because the read was never the hue.
+      // which is what a torch on wet leaves actually looks like, and it costs
+      // nothing because the read was never the hue.
       const S = 128;
       const cv = document.createElement('canvas');
       cv.width = cv.height = S;
@@ -6093,7 +6093,7 @@ export class Forest {
     // Alex, after playing the brightened lines: "those swingy things need to
     // be lit up more to see them better." Reflected value depends on what
     // light reaches the rope; emissive is the read that survives the canopy.
-    // Value only — the colourblind law — and the ROAD stays brighter than the
+    // Value only, and the ROAD stays brighter than the
     // pocket secrets so the hierarchy holds.
     if ('emissive' in ropeMat) {
       // FOURTH brightness ask ("the hanging things in the forest should be

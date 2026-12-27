@@ -1,6 +1,6 @@
 // THE NEGATIVE: on every "reverse psychology" the set and THE DOCTOR flip to a photographic negative. It's a material
 // uniform on the arena, the stage pieces and the figurine (never a full-frame post negative: YOU, the telegraphs, the
-// projectiles and the HUD keep their true colours, and pink stays pink for a red-green colourblind eye).
+// projectiles and the HUD keep their true colours, and pink stays pink).
 // The inverse attack's holes stay true on the floor: inside them it's the real dark lacquer.
 // The same injection carries a dimmer for the set (blackouts that don't touch YOU or her telegraphs).
 import * as THREE from 'three';

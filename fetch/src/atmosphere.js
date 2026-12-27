@@ -827,11 +827,11 @@ function buildForestDress(game, track, own, tickers) {
   track(branches, branchMatrices.length);
 
   const fernGeo = makeFernGeometry();
-  // Was a glowing cyan understory. Two problems: Alex is colourblind, so a read
-  // carried by hue is no read at all — and self-lit flat triangles in an unlit
+  // Was a glowing cyan understory. Two problems: a read
+  // carried by hue alone is no read at all — and self-lit flat triangles in an unlit
   // forest look like teal paper cutouts hanging in the dark. Now they are dark
   // foliage that reads by silhouette and by how the skull's light crosses them,
-  // which is the read that survives for him.
+  // which is the read that survives.
   const fernMat = own(new THREE.MeshLambertMaterial({
     color: 0x2b3329,
     emissive: 0x080d09,
@@ -1817,9 +1817,7 @@ function buildCaveDress(game, track, own, tickers) {
 
   // This was a wayfinding read carried by HUE — bright cyan mica against grey
   // rock, and the authored comment said out loud that it was meant to become a
-  // spatial memory. (The note that used to sit here said Alex is colourblind. He
-  // is NOT, and he said so directly on 2026-08-18; the law it was reaching for
-  // stands on its own and is older than the mistake — this is a black cave lit
+  // spatial memory. (This is a black cave lit
   // by one carried skull, so hue is the channel the game itself destroys.)
   // Same idea, legal channel — the crystals GROW and BRIGHTEN the closer you get
   // to the way out, so the read is "these are getting bigger, I am going the

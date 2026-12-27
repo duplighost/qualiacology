@@ -325,7 +325,7 @@ export function paintPattern(name, ctx, w, h, rng, pal) {
 // One large, faint "hero" motif baked into the floor centre so each biome reads as
 // itself — consistent within a biome, distinct across them. Mapped by family; the
 // biome's own palette differentiates members of a family. Kept low-alpha so it never
-// competes with enemies/bullets (the player is colourblind — signals stay shape-first).
+// competes with enemies/bullets (signals stay shape-first).
 const SIGNATURE_OF = {
   verdigris: 'bloom', blacksungarden: 'bloom',
   fen: 'tide',

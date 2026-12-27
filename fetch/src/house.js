@@ -3347,8 +3347,8 @@ function basementAct(game) {
   // ACTUAL FIRE. Alex: "This thing in the basement has a puzzle that is
   // supposed to turn it on with fire. it never shows the fire" -- and he was
   // right, literally: the firebox held a black cavity and a flat ember slab,
-  // and the only thing that ever changed was that slab's COLOUR. He is
-  // colourblind, so a hue ramp on a motionless box is not a state he can read
+  // and the only thing that ever changed was that slab's COLOUR. A
+  // hue ramp on a motionless box is not a state anybody can read
   // at all; it stayed a black rectangle in his screenshot, captioned "after
   // the puzzle, fire should be here".
   //
@@ -3999,7 +3999,7 @@ function buildCrawlCounterweightSecret(game, B) {
 
   // Behind the shutter: not a reward icon, but an authored reason to have
   // looked. A small dog died curled around the ball it was never allowed to
-  // fetch. Bone/value contrast and silhouette carry it in Alex's color vision.
+  // fetch. Bone/value contrast and silhouette carry it.
   const remains = new THREE.Group();
   remains.name = 'crawl-secret-remains';
   remains.position.set(-11.38, B + 0.5, -7.74);    // west of the opaque shutter, on the hidden stone shelf
