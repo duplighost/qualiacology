@@ -15,6 +15,9 @@
 *.ico binary
 *.mp3 binary
 *.mp4 binary
+scratch/**/*.ogg binary
+scratch/**/*.m4a binary
+scratch/*.pdf binary
 *.woff binary
 *.woff2 binary
 *.ttf binary
