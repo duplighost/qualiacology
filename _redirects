@@ -187,6 +187,10 @@
 /thesecondskater  /the-second-skater/  302
 /the-second-skater/download  https://github.com/duplighost/qualiacology/releases/download/the-second-skater-v1.0.0/THE-SECOND-SKATER-windows.zip  302
 
+# --- SECOND TRACKS ---
+/secondtracks  /second-tracks/  302
+/second-tracks/download  https://github.com/duplighost/qualiacology/releases/download/second-tracks-v1.0.0/SECOND-TRACKS-windows.zip  302
+
 # --- SETTLE DOWN (three zips that unpack into one folder, because a release file must be under 2 GB;
 # Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in all three lines) ---
 /settledown  /settle-down/  302

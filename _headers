@@ -325,6 +325,12 @@
 /formal-wear-for-a-fistfight/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/second-tracks/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/second-tracks/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fetch/ending/media/*
   Cache-Control: public, max-age=86400
 
