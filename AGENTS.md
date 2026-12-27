@@ -81,6 +81,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | bring-an-umbrella | `Still` | comes from `Release\Website`, never `Release\Windows`. Zip it from here: `build/scripts/pack-bring-an-umbrella.py` |
 | deadlift | none | clone `duplighost/best-game-we-ve-made-for-phone` |
 | deep-house | | zip it from here: `build/scripts/pack-deep-house.py`. `FourthSitter` is the old game |
+| drop-it | `GOTY-3D-PLATFORMER-DIRECTED-BY-GPT` | |
 | everhouse | | `tools\build.ps1 -Shipping` makes the zip |
 | fetch | | no script: copy `src/`, keep the `index.html` here. Its repo is public |
 | formal-wear-for-a-fistfight | `sexy-bayonetta-like-directed-by-gpt` | |
