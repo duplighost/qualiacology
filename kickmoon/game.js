@@ -26815,9 +26815,8 @@ roughnessFactor = mix(roughnessFactor, .97, vKbBiome.y * .85);`);
       ];
       caveCrystals.forEach(spec => addSpec(...spec));
       // ONE rock material for every breakable. The old build split them into
-      // two colours that meant nothing mechanically — and the player this is
-      // made for is colourblind, so it was a distinction that cost him
-      // attention and paid him nothing. Meaning now lives in SHAPE: a rock
+      // two colours that meant nothing mechanically, a distinction that cost
+      // the player attention and paid nothing. Meaning now lives in SHAPE: a rock
       // carrying a reward wears a crystal spur you can see from any angle and
       // in any palette.
       this.breakableMeshes = [];
@@ -45009,7 +45008,7 @@ roughnessFactor = mix(roughnessFactor, .97, vKbBiome.y * .85);`);
         leashLive && !world.gate.active && !world.gate.leash.visible,
         { leashLive, gateActive: world.gate.active });
 
-      // Two rock colours that meant nothing, to a colourblind player. Meaning
+      // Two rock colours that meant nothing. Meaning
       // now lives in shape: one material, and reward rocks wear a spur.
       const rockMaterials = new Set(world.breakables.map(item => item.mesh.material.uuid));
       const rockGeometries = new Set(world.breakables.map(item => item.mesh.geometry.uuid));

@@ -25,7 +25,7 @@
 //      down a crack and collects dirt. Sockets, sutures, the temporal line,
 //      the tooth line and every carved margin darken exactly where a real
 //      skull darkens, for free.
-//   2. Value-only aging. Alex is colourblind: every read here — sockets,
+//   2. Value-only aging. Every read here — sockets,
 //      staining, crevices — is carried by BRIGHTNESS, never by hue.
 //
 // Contract: buildSkullMesh(boneMaterial) -> { root, jaw, jawMount, sockets,
@@ -596,8 +596,8 @@ export function buildSkullMesh(boneMaterial) {
   // The growing tissue was LIGHTER and glossier than the bone it grows on, and
   // it sat inside the viewmodel key: measured, the stage-3 patches peaked at
   // 0.96 luminance in a graveyard frame whose world averaged 0.032. On screen
-  // that is not tissue, it is a stripe of orange paint across the cranium — and
-  // to a colourblind player it is only ever "a bright wrong thing".
+  // that is not tissue, it is a stripe of orange paint across the cranium:
+  // "a bright wrong thing".
   //
   // Wet tissue on dry bone is DARKER than the bone. Value carries the read now,
   // hue carries none of it, and the rougher surfaces stop throwing the specular
@@ -675,7 +675,7 @@ export function buildSkullMesh(boneMaterial) {
       const ao = shellAO(D.x, D.y, D.z, r, 0.055);
       const sut = sutureMask(D.x, D.y, D.z);
       // blotching at two scales: broad patches where it lay against the earth,
-      // then fine mottle. Value only — the colourblind law makes brightness the
+      // then fine mottle. Value only: brightness is the
       // only channel that is allowed to carry a read.
       let val = 1 - 0.22 * mottle(P.x, P.y, P.z);
       val *= 1 - 0.34 * clamp(0.5 + 0.9 * Math.sin(13 * P.x + 9 * P.y - 11 * P.z + 0.9)

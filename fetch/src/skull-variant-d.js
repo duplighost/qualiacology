@@ -9,7 +9,7 @@
 // a healed dent in the right rear crown with a crack wandering across it,
 // the left cheek arch snapped clean (marrow showing), one tooth missing,
 // one chipped. All of the wrongness lives in silhouette and value, not hue —
-// it must read in near-darkness, at held size, by a colorblind designer.
+// it must read in near-darkness, at held size.
 //
 // buildSkullMesh(boneMaterial) -> { root, jaw, jawMount, sockets, eyeL, eyeR, stageSets }
 import * as THREE from 'three';

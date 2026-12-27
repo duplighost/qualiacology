@@ -2,7 +2,7 @@
 // Combat is on the floor plane (x, z); height is only for looks. Each projectile is a billboard
 // drawn as a shape (orb, heart, petal, shard, ring, note, kiss) with a glow, plus a dot on the floor
 // under it so you can read where it is from above. PINK = soft and round, catch it. WHITE = sharp,
-// dodge it. GOLD = yours. Shape and brightness say it too, not only hue (Alex is slightly colourblind).
+// dodge it. GOLD = yours. Shape and brightness say it too, not only hue.
 import * as THREE from 'three';
 import { FXK } from '../engine/post.js';
 

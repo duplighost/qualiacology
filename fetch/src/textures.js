@@ -3,7 +3,7 @@
 // All maps go through util.canvasTexture, which sets NoColorSpace: canvas values
 // are read as LINEAR albedo (no sRGB decode crushing the darks), so colors here
 // are authored a notch brighter than their final lit read would suggest.
-// The player is colorblind: readability comes from VALUE and pattern, never hue.
+// Readability comes from VALUE and pattern, never hue.
 // Value hierarchy: headstone/bone pale > ceiling > walls > floors > metal.
 import * as THREE from 'three';
 import { canvasTexture, RNG, speckle, TAU } from './util.js';
