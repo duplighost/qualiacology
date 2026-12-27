@@ -78,6 +78,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 |---|---|---|
 | al-dente | | no script: copy `src/`, keep the `index.html` here |
 | all-eight | `3D-PLATFORMER-DIRECTED-BY-GPT` | |
+| both-ends | `GAME-DIRECTED-BY-ASTRA-6.3` | `node tools/build-site-copy.mjs <site>` includes the film and record player |
 | bring-an-umbrella | `Still` | comes from `Release\Website`, never `Release\Windows`. Zip it from here: `build/scripts/pack-bring-an-umbrella.py` |
 | deadlift | none | clone `duplighost/best-game-we-ve-made-for-phone` |
 | deep-house | | zip it from here: `build/scripts/pack-deep-house.py`. `FourthSitter` is the old game |
