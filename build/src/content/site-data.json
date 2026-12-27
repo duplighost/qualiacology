@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "second-tracks",
+      "title": "SECOND TRACKS",
+      "descriptor": "Snowboarding horror",
+      "group": "horror",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/second-tracks-card-v20261226.jpg",
+      "alt": "A snowboarder in an orange jacket at the edge of a steep white ridge. Far below, the mountain runs down to a blue lake.",
+      "summary": "You slow down to let the guy behind you pass. He slows down too.",
+      "metaDescription": "You slow down to let the guy behind you pass. He slows down too. A third-person snowboarding game for Windows.",
+      "controls": "Windows download · A and D carve · W tuck · S brake · Space jump · E edge · Q look back · P photo mode · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "settle-down",
       "title": "SETTLE DOWN",
       "descriptor": "Snowball fight",
