@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "no-net",
+      "title": "NO NET",
+      "descriptor": "3D platformer",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/no-net-card-clean.jpg",
+      "alt": "Fig, a black kitten in a red scarf, and Wish, a little gold star with wings, fly over the heads of a cheering circus crowd.",
+      "summary": "“Fig! We’ve lost eight cars. We HAD eight cars.”",
+      "metaDescription": "A kitten and a star swing from planet to planet after the missing cars of a circus train. NO NET is a 3D platformer for Windows.",
+      "controls": "Windows download · WASD move · Mouse look · Space jump · Hold left click to swing · Release to fly · Shift dash · E ride a wire · Q whistle · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "scratch",
       "title": "SCRATCH",
       "descriptor": "Pool hall brawler",
