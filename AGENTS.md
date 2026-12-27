@@ -12,8 +12,8 @@ in the Netlify UI.
 2. **Words and pictures.** Leave Alex's own alone, and other creators' words too. The rest
    should make people want to play the game or hear the album. There's no formula for that.
    Alex, 28 Nov 2026: "Most of my website was written by AI. So if something sounds too meta,
-   it probably isn't something I want." Don't give away the story of DEADLIFT, NIGHT MARE,
-   MANY HAPPY RETURNS, HOME BEFORE DARK or YOU BREAK IT, YOU BOUGHT IT.
+   it probably isn't something I want." On the public pages, don't give away the story of
+   DEADLIFT, NIGHT MARE, MANY HAPPY RETURNS, HOME BEFORE DARK or YOU BREAK IT, YOU BOUGHT IT.
 3. **The build makes some pages.** `index.html`, `games/`, `music/`, `psychopharmacology/`
    and `sitemap.xml` come from `build/`: never edit them directly. Everything else is edited
    by hand: game folders, `music/<slug>/`, `_redirects`, `_headers`, `404.html`. The build
