@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BOTH ENDS | Qualiacology</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071824">
+<meta name="description" content="Dad dances the dragon every New Year to keep the sea out of town. This year his daughters took over. They both made the head.">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://qualiacology.com/both-ends/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BOTH ENDS | Qualiacology">
+<meta property="og:url" content="https://qualiacology.com/both-ends/">
+<meta property="og:description" content="Dad dances the dragon every New Year to keep the sea out of town. This year his daughters took over. They both made the head.">
+<meta property="og:image" content="https://qualiacology.com/assets/games/both-ends-card-clean.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BOTH ENDS | Qualiacology">
+<meta name="twitter:description" content="Dad dances the dragon every New Year to keep the sea out of town. This year his daughters took over. They both made the head.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/games/both-ends-card-clean.webp">
+<link rel="preload" href="assets/type/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script id="overture">
+// Start decoding the first sounds while the game itself is downloading.
+// No output device, sound or permission is needed for this.
+document.currentScript.ready=(async()=>{
+   const c=new OfflineAudioContext(2,1,48000);
+   const file=await fetch('assets/sound/strike.ogg',{priority:'high'});
+   return file.ok?c.decodeAudioData(await file.arrayBuffer()):null
+})().catch(()=>null)
+</script>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main id="app" aria-label="BOTH ENDS">
+ <canvas id="game" aria-label="A dragon dance over the harbor" aria-describedby="controls"></canvas>
+ <canvas id="ink" aria-hidden="true"></canvas>
+ <div id="loading"><img src="assets/both-ends.svg" alt="BOTH ENDS"><div></div></div>
+ <section id="cover" hidden>
+   <h1><img src="assets/both-ends.svg" alt="BOTH ENDS"></h1>
+   <div id="begin">
+     <button id="pull" class="brush">Pull tight</button>
+     <div id="menuStrip"><button id="book">The dance</button><i></i><button id="tune">Options</button><i id="tideDot" hidden></i><button id="tide" hidden>High tide</button><i id="nightDot" hidden></i><button id="night" hidden>Opening night</button></div>
+   </div>
+ </section>
+ <div id="corners" hidden>
+  <button id="mute" aria-label="Mute sound" title="Sound (M)"><svg viewBox="0 0 32 32"><path d="M4 13h5l7-6v18l-7-6H4Z" fill="currentColor" stroke-width="1.4"/><path class="on" d="M20 12q4 4 0 8m4-11q7 7 0 14"/><path class="off" d="m21 13 6 6m0-6-6 6"/></svg></button>
+  <button id="full" aria-label="Fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 32 32"><path d="M6 12V6h6m8 0h6v6m0 8v6h-6m-8 0H6v-6"/></svg></button>
+ </div>
+ <div class="sr" id="controls">Point to fly, or steer with WASD, the arrow keys or a gamepad. Left click, Space or A to pull tight. Right click, Shift or B to switch ends. Escape or Menu to pause and open options.</div>
+ <div id="srMessage" class="sr" role="status"></div>
+ <section id="after" aria-label="Both Ends" hidden>
+   <div class="fin"><i></i>Both Ends<i></i></div>
+   <button id="keyCase" aria-label="Pick up the keys" tabindex="-1" hidden></button>
+   <div id="afterActions">
+     <small id="afterNote"></small>
+     <div>
+       <button id="savePrint">Keep the photo</button><i></i>
+       <button id="saveRoom">Keep both frames</button><i></i>
+       <button id="againBook">The crossing</button><i></i>
+       <button id="spare">Cut a spare</button><i></i>
+       <button id="readAlbum">Dad’s album</button><i></i>
+       <button id="againTitle">Title screen</button>
+     </div>
+   </div>
+ </section>
+ <div id="modal" hidden><section id="page" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+ <noscript>BOTH ENDS needs JavaScript and WebGL 2 in a desktop browser.</noscript>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>

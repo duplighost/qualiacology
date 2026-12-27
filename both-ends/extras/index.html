@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOTH ENDS · Film &amp; records | Qualiacology</title>
+<meta name="description" content="Watch the film, put on a record or take Both Ends home.">
+<meta name="theme-color" content="#071524">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="canonical" href="https://qualiacology.com/both-ends/extras/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BOTH ENDS · Film &amp; records | Qualiacology">
+<meta property="og:url" content="https://qualiacology.com/both-ends/extras/">
+<meta property="og:description" content="A two-minute film, four records and a turntable.">
+<meta property="og:image" content="https://qualiacology.com/both-ends/extras/still.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="house.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="../" aria-label="Both Ends, the game"><img alt="Both Ends" width="800" height="184" src="../assets/both-ends.svg"></a>
+ <nav aria-label="Both Ends"><a href="#film">Film</a><a href="#records">Records</a><a href="#downloads">Downloads</a></nav>
+ <div class="lead"><a href="../">Play Both Ends</a></div>
+</header>
+<main>
+ <section id="film" aria-label="Both Ends trailer">
+ <h1 style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden">Both Ends · Film</h1>
+ <div class="screen">
+ <video id="picture" controls playsinline preload="none" poster="still.webp" width="1920" height="1080" aria-label="Both Ends, captioned trailer" src="trailer.mp4"><track kind="captions" src="trailer.vtt" srclang="en" label="English with sounds"></video>
+ <button id="roll" type="button" aria-label="Play the trailer"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M16 6v44l36-22z"/></svg></button>
+ </div>
+ <div class="bar">
+   <small>1:58  ·  60 fps  ·  English captions</small>
+   <div><a href="trailer.vtt" download="Both Ends - Trailer.vtt">Captions</a><a href="trailer.mp4" download="Both Ends - Trailer.mp4">Save in HD</a><a href="../film">Save in 4K</a></div>
+ </div>
+</section>
+ <section id="records" hidden aria-label="Record player">
+  <div class="booth">
+   <div class="machine">
+    <canvas width="1600" height="1600" id="deck" aria-hidden="true"></canvas>
+    <div class="buttons">
+     <button type="button" id="prev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 32 32"><path d="M6 6h4v20H6zm5 10L26 6v20z"/></svg></button>
+     <button type="button" id="toggle" aria-label="Play" title="Play"><svg viewBox="0 0 32 32"><path class="start" d="M8 4v24l20-12z"/><path class="stop" d="M7 5h7v22H7zm11 0h7v22h-7z"/></svg></button>
+     <button type="button" id="next" aria-label="Next track" title="Next track"><svg viewBox="0 0 32 32"><path d="M22 6h4v20h-4zm-1 10L6 6v20z"/></svg></button>
+    </div>
+    <div id="dial"><i></i><input aria-label="Volume" type="range" id="volume" min="0" max="100" value="72" step="1"></div>
+    <div id="cue" hidden></div>
+   </div>
+   <div class="below">
+    <div><b id="now" aria-live="polite"></b><time id="elapsed"></time></div>
+    <input type="range" aria-label="Position in song" id="time" value="0" min="0" max="1000" step=".1">
+    <p class="instructions" id="hint">Drop the needle anywhere on the record.</p>
+   </div>
+  </div>
+  <div class="sleeve">
+   <div id="covers" role="group" aria-label="Select a record"><button type="button" title="The Night Market" aria-label="Record 1, The Night Market"><img loading="lazy" width="1440" height="1440" src="jackets/face0.webp" data-flip="jackets/flip0.webp" alt="The Night Market"></button>
+<button type="button" title="May I?" aria-label="Record 2, May I?"><img loading="lazy" width="1440" height="1440" src="jackets/face1.webp" data-flip="jackets/flip1.webp" alt="May I?"></button>
+<button type="button" title="House Lights" aria-label="Record 3, House Lights"><img loading="lazy" width="1440" height="1440" src="jackets/face2.webp" data-flip="jackets/flip2.webp" alt="House Lights"></button>
+<button type="button" title="A Short Shower" aria-label="Record 4, A Short Shower"><img loading="lazy" width="1440" height="1440" src="jackets/face3.webp" data-flip="jackets/flip3.webp" alt="A Short Shower"></button></div>
+   <div class="paper">
+    <div class="info"><h1 id="album"></h1><button id="open" title="Open sleeve" aria-label="Open sleeve"><svg viewBox="0 0 32 32"><path d="M3 6h18v21H3zm18-3 8 3v21h-8M6 10h12m-12 5h10M6 20h11" fill="none" stroke="currentColor" stroke-width="2.3"/></svg><span>Sleeve</span></button></div>
+    <div class="sides"><button id="a"></button><button id="b"></button></div>
+    <ol id="list"></ol>
+    <div class="tail"><button id="flip"><svg viewBox="0 0 32 32"><path d="M6 11c8-10 21-3 21 5M6 4v8h8m12 9c-8 10-21 3-21-5m21 12v-8h-8" fill="none" stroke="currentColor" stroke-width="2.75"/></svg>Flip record</button><span id="total"></span></div>
+   </div>
+  </div>
+ </section>
+ <section id="downloads" hidden aria-label="Downloads">
+ <h1 style="position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden">Both Ends · Downloads</h1>
+ <div><img loading="lazy" width="1440" height="1440" src="jackets/box.webp" alt="Kit and May in their dragon masks"></div>
+ <div>
+   <article>
+     <h2>Both Ends</h2>
+     <p>Unzip it and open Both Ends.html in a desktop browser. To bring your save with you, take a return ticket from Options.</p>
+     <a href="../download">Offline game (ZIP)</a>
+   </article>
+   <article>
+     <h2>Original Soundtrack</h2>
+     <p>Four records, 65 tracks and a turntable. Two hours and 22 minutes. Unzip the album and open Turntable.html, or put the songs in your own player.</p>
+     <a href="../mp3">MP3 · 320 kbps</a><a href="../flac">FLAC · Lossless</a><a href="../sleeves">Sleeves (PDF)</a>
+   </article>
+   <article>
+     <h2>Prints</h2>
+     <p>Kit, May, the night market, the shop and all 42 window seats.</p>
+     <a href="../prints">Picture pack (ZIP)</a>
+   </article>
+ </div>
+</section>
+ <dialog id="reader" aria-label="Record sleeve">
+   <form method="dialog"><button class="dismiss" aria-label="Close sleeve" title="Close">×</button></form>
+   <button id="spread" aria-label="Turn sleeve"><img id="sleeveArt" alt=""></button>
+   <div><button id="turn">Turn over</button><a href="../sleeves">All sleeves (PDF)</a></div>
+ </dialog>
+</main>
+<footer><span>Qualiacology</span><span>Original music and voices made with Sound</span></footer>
+<audio id="music" preload="none"></audio>
+<script src="turntable.js"></script>
+</body>
+</html>

@@ -193,6 +193,15 @@
 /thesecondskater  /the-second-skater/  302
 /the-second-skater/download  https://github.com/duplighost/qualiacology/releases/download/the-second-skater-v1.0.0/THE-SECOND-SKATER-windows.zip  302
 
+# --- BOTH ENDS ---
+/bothends  /both-ends/  302
+/both-ends/download  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-offline.zip  302
+/both-ends/film  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-trailer-4K.mp4  302
+/both-ends/mp3  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-mp3.zip  302
+/both-ends/flac  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-flac.zip  302
+/both-ends/sleeves  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-Record-Sleeves.pdf  302
+/both-ends/prints  https://github.com/duplighost/qualiacology/releases/download/both-ends-v1.0.0/Both-Ends-Prints.zip  302
+
 # --- NO NET ---
 /nonet  /no-net/  302
 /no-net/download  https://github.com/duplighost/qualiacology/releases/download/no-net-v1.0.0/NO-NET-windows.zip  302

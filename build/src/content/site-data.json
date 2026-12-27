@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "both-ends",
+      "title": "BOTH ENDS",
+      "descriptor": "Dragon dance",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/both-ends-card-clean.webp",
+      "alt": "Two dragon heads, one red and one white, come nose to nose above a night market full of lanterns.",
+      "summary": "Dad dances the dragon every New Year to keep the sea out of town. This year his daughters took over. They both made the head.",
+      "metaDescription": "Two sisters made the head of the same dragon. Steer either end, tie loops and pull the silk tight. Play BOTH ENDS in your desktop browser.",
+      "controls": "Desktop · Mouse or WASD to steer · Left click or Space to pull tight · Right click or Shift to trade ends · Esc to pause · Controller supported",
+      "actionLabel": "Play",
+      "secondary": { "label": "Film & records", "href": "/both-ends/extras/" }
+    },
+    {
       "slug": "no-net",
       "title": "NO NET",
       "descriptor": "3D platformer",
