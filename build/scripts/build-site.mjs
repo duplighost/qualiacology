@@ -378,6 +378,9 @@ function bannerCard(game) {
 
 function gameCard(game, index, { eager = false } = {}) {
   const facts = gameFacts(game);
+  const secondary = game.secondary
+    ? `<a class="cover-listen" href="${escapeHtml(game.secondary.href)}">${escapeHtml(game.secondary.label)}<span class="visually-hidden"> for ${escapeHtml(game.title)}</span></a>`
+    : "";
   const platforms = game.kind === "windows" ? "windows" : game.touch ? "browser touch" : "browser";
   return `<li data-filter-kind="${escapeHtml(game.group)}" data-platforms="${platforms}" data-catalog-game="${escapeHtml(game.slug)}">
     <article class="work-card">
@@ -389,7 +392,7 @@ function gameCard(game, index, { eager = false } = {}) {
         <h2 class="card-title">${escapeHtml(game.title)}</h2>
         <p class="card-summary">${escapeHtml(game.summary)}</p>
         <div class="card-foot">
-          <a class="card-action" href="${routeForGame(game)}">${escapeHtml(game.actionLabel)}<span class="visually-hidden">: ${escapeHtml(game.title)}</span></a>
+          <a class="card-action" href="${routeForGame(game)}">${escapeHtml(game.actionLabel)}<span class="visually-hidden">: ${escapeHtml(game.title)}</span></a>${secondary}
           <p class="card-meta">${facts.map(escapeHtml).join(" · ")}</p>
         </div>
       </div>
@@ -788,6 +791,8 @@ function sitemap() {
     ["/games/", "0.9"],
     ["/music/", "0.9"],
     ...games.map((game) => [routeForGame(game), "0.8"]),
+    ...games.filter((game) => game.secondary).map((game) => [game.secondary.href, "0.7"]),
+    ["/scratch/out-of-shot/", "0.7"],
     ...albums.map((album) => [routeForAlbum(album), "0.7"]),
     ["/spooky/", "0.8"],
     ["/instead-of-the-goodbye/", "0.7"],

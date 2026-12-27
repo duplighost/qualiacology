@@ -23,6 +23,12 @@
 # --- FOLD HERE ---
 /fold    /fold-here/        302
 
+# --- SCRATCH ---
+/scratch-pool  /scratch/              302
+/scratch-pool/ /scratch/              302
+/eight-last    /scratch/eight-last.pdf  302
+/out-of-shot   /scratch/out-of-shot/   302
+
 # --- little toys ---
 /fly     /glide/            302
 /luma    /   302

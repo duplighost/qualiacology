@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "scratch",
+      "title": "SCRATCH",
+      "descriptor": "Pool hall brawler",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/scratch-card-clean.jpg",
+      "alt": "A white cat breaks through a wooden rack, scattering pool balls. A shark in a suit dives for cover.",
+      "summary": "You bet eight of your nine lives on a bank shot. The shark’s already named his.",
+      "metaDescription": "You bet eight of your nine lives on a bank shot. The shark’s already named his. Play SCRATCH in your browser.",
+      "controls": "Desktop · Hold left click to slow time and aim · Release to shoot · Right click to brake · Esc for the menu · Controller supported",
+      "actionLabel": "Play",
+      "secondary": { "label": "Films & extras", "href": "/scratch/extras/" }
+    },
+    {
       "slug": "second-tracks",
       "title": "SECOND TRACKS",
       "descriptor": "Snowboarding horror",
