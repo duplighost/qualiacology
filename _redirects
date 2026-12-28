@@ -165,6 +165,10 @@
 /the-fourth-sitter/*  /deep-house/  301!
 /the-fourth-sitter  /deep-house/  301!
 
+# --- DROP IT! ---
+/dropit  /drop-it/  302
+/drop-it/download  https://github.com/duplighost/qualiacology/releases/download/drop-it-v1.0.0/DROP-IT-windows.zip  302
+
 # --- HOUSE FIGHTER, LOAD BEARING until 3 Dec 2026 (a Windows download: its zip is on this repo's GitHub release.
 # A new build is a new release and a new tag here) ---
 /housefighter  /house-fighter/  302

@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "drop-it",
+      "title": "DROP IT!",
+      "descriptor": "3D platformer",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/drop-it-card-clean.webp",
+      "alt": "Miso stands in the garden with the sun in her mouth. Behind her, Ida has both hands in the air.",
+      "summary": "Every morning Ida throws the sun up. This morning her dog caught it. You’re the dog.",
+      "metaDescription": "Every morning Ida throws the sun up. This morning her dog caught it. You’re the dog. DROP IT! is a 3D platformer for Windows.",
+      "controls": "Windows download · WASD move · Mouse look · Space jump twice · Left click throw · Right click bark · Shift roll or dig · C sniff · M sundials · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "both-ends",
       "title": "BOTH ENDS",
       "descriptor": "Dragon dance",
