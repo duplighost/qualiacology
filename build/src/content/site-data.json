@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "act-surprised",
+      "title": "ACT SURPRISED",
+      "descriptor": "Surprise party",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/act-surprised-card-v20261229.jpg",
+      "alt": "Dot holds up a group chat called NOBODY TELL DOT in a dark living room. Behind her, people are hiding badly: under a lampshade, in a box, in the curtain, outside the window and in the Christmas tree. The banner above them says ACT SURPRISED.",
+      "summary": "It’s your birthday. They forgot to take you out of the group chat. Everyone you know is hiding in your dark apartment, and one of them is a lamp.",
+      "metaDescription": "It’s your birthday. They forgot to take you out of the group chat. Everyone you know is hiding in your dark apartment, and one of them is a lamp.",
+      "controls": "Desktop only · sound on · WASD to walk · mouse to look · E or click to do things · Space to talk to yourself · M mute · F full screen",
+      "actionLabel": "Go home",
+      "duration": "About 10 minutes"
+    },
+    {
       "slug": "drop-it",
       "title": "DROP IT!",
       "descriptor": "3D platformer",
