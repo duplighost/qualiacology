@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "priced-to-move",
+      "title": "PRICED TO MOVE",
+      "descriptor": "First-person survival horror",
+      "group": "horror",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/priced-to-move-card-clean.jpg",
+      "alt": "A man in a bloody checked shirt reaches for Jo in front of the SOLD sign at 14 Wick. Her shotgun is up.",
+      "summary": "I got outbid on this house by $65,000. They’re eating the Realtor in the driveway. I’m going to take another look.",
+      "metaDescription": "I got outbid on this house by $65,000. They’re eating the Realtor in the driveway. I’m going to take another look.",
+      "controls": "Windows download · WASD move · mouse look · left click fire · right click aim · Space jump · F kick · E use · hold E carry · R reload · Q grapple · Tab skills · M map · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "act-surprised",
       "title": "ACT SURPRISED",
       "descriptor": "Surprise party",
