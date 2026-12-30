@@ -214,6 +214,11 @@
 /secondtracks  /second-tracks/  302
 /second-tracks/download  https://github.com/duplighost/qualiacology/releases/download/second-tracks-v2.1.0/SECOND-TRACKS-windows.zip  302
 
+# --- PRICED TO MOVE (extract both zips into the same folder) ---
+/pricedtomove  /priced-to-move/  302
+/priced-to-move/download  https://github.com/duplighost/qualiacology/releases/download/priced-to-move-v1.0.0/PRICED-TO-MOVE-windows-1-of-2.zip  302
+/priced-to-move/download-2  https://github.com/duplighost/qualiacology/releases/download/priced-to-move-v1.0.0/PRICED-TO-MOVE-windows-2-of-2.zip  302
+
 # --- SETTLE DOWN (three zips that unpack into one folder, because a release file must be under 2 GB;
 # Tools/site_zip.py in the game's project makes them. A new build is a new release and a new tag in all three lines) ---
 /settledown  /settle-down/  302

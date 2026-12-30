@@ -97,6 +97,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | many-happy-returns | `FPS-DIRECTED-BY-OPUS-5-6` | |
 | nightlash | `NIGHTLASH-PC-Source` | no script: copy `dist/index.html`, keep the `<head>` here. The notes and zip beside it come from `NIGHTLASH-PC` |
 | no-dogs-in-hell | `The Ultimate FPS Game` | |
+| priced-to-move | `PRICED TO MOVE` | `py -3 Tools/site_zip.py Release/<version>` makes both ZIPs and verifies the combined game folder. |
 | no-net | `BEST-DIRECTED-BY-GPT` | `Studio\pack.ps1` builds `Release`. Zip its contents inside one `NO NET` folder. |
 | pasta | | one card on the games page for this, `spaghetti`, `spaghetti-sunshine` and `al-dente`. Each keeps its own address and saves |
 | protect-yourself-at-all-times | `the-ultimate-surprise` | |
