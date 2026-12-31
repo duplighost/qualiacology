@@ -832,7 +832,7 @@ p {
 
 @media (min-width: 48rem) {
   .feature[data-catalog-game="formal-wear-for-a-fistfight"]::before {
-    background-image: linear-gradient(90deg, rgba(9, 9, 11, .9), rgba(9, 9, 11, .74) 28%, rgba(9, 9, 11, .46) 37%, transparent 53%);
+    background-image: linear-gradient(80deg, rgba(9, 9, 11, .9), rgba(9, 9, 11, .75) 29%, rgba(9, 9, 11, .66) 42%, transparent 55%);
   }
 
   .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-title {
@@ -852,6 +852,10 @@ p {
 }
 
 @media (min-width: 70rem) {
+  .feature[data-catalog-game="formal-wear-for-a-fistfight"]::before {
+    background-image: linear-gradient(90deg, rgba(9, 9, 11, .9), rgba(9, 9, 11, .74) 28%, rgba(9, 9, 11, .46) 37%, transparent 53%);
+  }
+
   .feature[data-catalog-game="formal-wear-for-a-fistfight"] .feature-title {
     font-size: min(5.85cqw, 5.8rem);
   }
