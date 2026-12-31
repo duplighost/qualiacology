@@ -6,9 +6,17 @@ in the Netlify UI.
 
 ## Rules
 
-1. **Nothing goes live without Alex's "ship it".** Work on a branch and stop at the open pull
-   request. Once he has said it, merge as soon as CI is green, run nothing else first, and
-   open the live page.
+1. **Nothing goes live until Alex has asked for it. He doesn't have to say "ship it".** Any
+   words that plainly mean he wants it on the site count, such as telling you to publish it
+   or put it up, and so does asking up front, like "then ship it when you're done" in a
+   first prompt. Once he has asked, don't wait for the exact words and don't ask him again:
+   merge as soon as CI is green, run nothing else first, and open the live page. If he
+   hasn't asked, it doesn't go live: work on a branch and stop at the open pull request.
+   Alex, 30 Dec 2026: "often i basically tell AI to do it using different language. And then
+   they wait for the exact words or ask me another question." And: "i don't want it to be
+   the default, because sometimes ai has done it when i haven't asked." The rule is here
+   because "when i wanted it on my website, AI would start running a million checks again
+   that would take forever."
 2. **Words and pictures.** Leave Alex's own alone, and other creators' words too. The rest
    should make people want to play the game or hear the album. There's no formula for that.
    Alex, 28 Nov 2026: "Most of my website was written by AI. So if something sounds too meta,
@@ -37,7 +45,7 @@ node build/scripts/static-server.mjs --root=. --port=4173
 # no preflight, no QA sweep, no new tests.
 git add <what you changed> && git commit -m "<GAME>: <what changed>"
 git push -u origin <branch> && gh pr create --fill
-# on "ship it": gh pr merge --squash --delete-branch
+# once he has asked for it to go live: gh pr merge --squash --delete-branch
 # then open https://qualiacology.com/<game>/?cb=1 and see it start
 ```
 
