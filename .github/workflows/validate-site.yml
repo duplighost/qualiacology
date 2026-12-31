@@ -42,12 +42,6 @@ jobs:
       - name: Smoke-test every public route
         run: npm run smoke
 
-      - name: Verify SKYSHARD authored-world layout
-        run: npm run qa:skyshard-world
-
-      - name: Verify SKYSHARD progression contracts
-        run: npm run qa:skyshard-progression
-
       - name: Require generated files to be current
         working-directory: .
         shell: bash
@@ -63,8 +57,7 @@ jobs:
             music \
             murderpop-greatest-hits/index.html \
             bring-an-umbrella/index.html \
-            sill/index.html \
-            everhouse/index.html)"
+            sill/index.html)"
           if [[ -n "$generated_status" ]]; then
             printf '%s\n' "$generated_status"
             echo "Generated or dressed pages are not current. Run npm run build and commit the result."

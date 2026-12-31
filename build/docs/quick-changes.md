@@ -18,10 +18,10 @@ game/album has its own guide.
     (fingerprinted into `assets/hub/` by the build). Touching these requires
     `design-system.md` first.
 - **Static (edited directly, untouched by the build):** per-game folders at
-  root (`no-moon/`, `rally/`, `fetch/`, …).
+  root (`arc/`, `fetch/`, …).
 - **Hand-written, dressed by the build:** albums under `music/<slug>/`, the
   pages of games you download (`murderpop-greatest-hits/`, `bring-an-umbrella/`,
-  `sill/`, `everhouse/`, `deep-house/`) and `404.html`. Their words are yours to edit; the
+  `sill/`, `deep-house/`) and `404.html`. Their words are yours to edit; the
   header, footer and stylesheet between the `<!-- site:… -->` markers are
   written by the build, so run it afterwards.
 - **Hand-maintained (easy to forget):** `_redirects` (short links + guards)

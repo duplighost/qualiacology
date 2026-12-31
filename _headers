@@ -1,15 +1,3 @@
-/no-moon/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/no-moon/no-moon-sw.js
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/no-moon-sw.js
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/clear.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
 /_headers
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
@@ -46,12 +34,6 @@
 /let-yourself-in/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/act-surprised/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/act-surprised/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /black-lacquer/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -61,35 +43,9 @@
 /night-mare/js/*
   Cache-Control: public, max-age=31536000, immutable
 
-/deadlift/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/deadlift/sw.js
-  Cache-Control: no-cache
-
-/deadlift/manifest.webmanifest
-  Content-Type: application/manifest+json; charset=UTF-8
-  Cache-Control: public, max-age=0, must-revalidate
-
-/deadlift/rooms/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/deadlift/audio/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /assets/site.webmanifest
   Content-Type: application/manifest+json; charset=UTF-8
   Cache-Control: public, max-age=0, must-revalidate
-
-/assets/no-moon/no-moon.webmanifest
-  Content-Type: application/manifest+json; charset=UTF-8
-  Cache-Control: public, max-age=0, must-revalidate
-
-/no-moon/
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/no-moon/*
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
 /assets/og/*
   Cache-Control: public, max-age=31536000, immutable
@@ -129,45 +85,6 @@
 
 /fetch/vendor/*
   Cache-Control: public, max-age=31536000, immutable
-
-/glide/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/glide/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/rocket-shoes/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/rocket-shoes/src/*
-  Cache-Control: public, max-age=0, must-revalidate
-
-/rocket-shoes/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/skyshard/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/skyshard/src/*
-  Cache-Control: public, max-age=0, must-revalidate
-
-/skyshard/vendor/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/skyshard/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/behind-you/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/behind-you/vendor/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/rally/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/rally/js/*
-  Cache-Control: public, max-age=0, must-revalidate
 
 /instead-of-the-goodbye/index.html
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
@@ -234,25 +151,6 @@
 
 /kickmoon/favicon.svg
   Cache-Control: public, max-age=3600, must-revalidate
-
-# --- VIGIL ---
-/vigil/
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/vigil/index.html
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
-
-/vigil/styles.css
-  Cache-Control: public, max-age=0, must-revalidate
-
-/vigil/src/*
-  Cache-Control: public, max-age=0, must-revalidate
-
-/vigil/vendor/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/vigil/assets/*
-  Cache-Control: public, max-age=31536000, immutable
 
 # --- WINTERLINE ---
 /winterline/

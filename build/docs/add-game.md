@@ -11,7 +11,7 @@ touching site.css/site.js/templates.
    `<title>Game Name | Qualiacology</title>`, canonical + OG/Twitter meta
    (reuse the card image as `og:image`) and the site favicon. No link home:
    on 28 Oct 2026 Alex had it taken off every game, opening screens too, so
-   nothing of the site sits over a game. Model: `behind-you/index.html`.
+   nothing of the site sits over a game. Model: `arc/index.html`.
 
 2b. **If the game came from somewhere else**, it will assume its old host.
    Everything on this site is self-contained and offline-capable, so before
