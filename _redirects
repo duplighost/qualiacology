@@ -210,6 +210,19 @@
 /nonet  /no-net/  302
 /no-net/download  https://github.com/duplighost/qualiacology/releases/download/no-net-v1.0.0/NO-NET-windows.zip  302
 
+# --- SEE YOU AT NOON ---
+/noon  /see-you-at-noon/  302
+/seeyouatnoon  /see-you-at-noon/  302
+/see-you-at-noon/download  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-1-of-8.zip  302
+/see-you-at-noon/download-2  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-2-of-8.zip  302
+/see-you-at-noon/download-3  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-3-of-8.zip  302
+/see-you-at-noon/download-4  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-4-of-8.zip  302
+/see-you-at-noon/download-5  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-5-of-8.zip  302
+/see-you-at-noon/download-6  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-6-of-8.zip  302
+/see-you-at-noon/download-7  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-7-of-8.zip  302
+/see-you-at-noon/download-8  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/SEE-YOU-AT-NOON-windows-8-of-8.zip  302
+/see-you-at-noon/get  https://github.com/duplighost/qualiacology/releases/download/see-you-at-noon-v1.0.0/Get-See-You-at-Noon.exe  302
+
 # --- SECOND TRACKS ---
 /secondtracks  /second-tracks/  302
 /second-tracks/download  https://github.com/duplighost/qualiacology/releases/download/second-tracks-v2.1.0/SECOND-TRACKS-windows.zip  302

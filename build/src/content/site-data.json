@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "see-you-at-noon",
+      "title": "SEE YOU AT NOON",
+      "descriptor": "Open world FPS RPG",
+      "group": "worlds",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/see-you-at-noon-card-v20261230.jpg",
+      "alt": "Odd reaches out as she falls between green fields and an upside-down plateau. A great wheel hangs between the two countries.",
+      "summary": "There’s another country where the sky should be. Yours has been at war with it for sixty years. You’ve been talking to one of them for ten.",
+      "metaDescription": "An open world shooter for Windows. Jump, turn your coat over in the air and fall into the country above you. Take the car.",
+      "controls": "Windows download · WASD move · Space jump, again to turn over · E use · Left click shoot · T whistle · M map · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "priced-to-move",
       "title": "PRICED TO MOVE",
       "descriptor": "First-person survival horror",

@@ -18,6 +18,7 @@
 scratch/**/*.ogg binary
 scratch/**/*.m4a binary
 scratch/*.pdf binary
+see-you-at-noon/*.pdf binary
 *.woff binary
 *.woff2 binary
 *.ttf binary
