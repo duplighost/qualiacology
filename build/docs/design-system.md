@@ -70,7 +70,7 @@ simple", "dont use words where you don't have to", nothing floaty.
 ## The pages the build dresses
 
 Album pages (`music/<slug>/index.html`), the pages of games you download
-(`murderpop-greatest-hits/`, `bring-an-umbrella/`, `sill/`, `everhouse/`) and
+(`murderpop-greatest-hits/`, `bring-an-umbrella/`, `sill/`, `deep-house/`) and
 `404.html` are written by hand, but the build puts the site's own parts into them,
 between these markers:
 

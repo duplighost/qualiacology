@@ -1,14 +1,6 @@
 /nightslash  /nightlash/  302
 /nightslash/  /nightlash/  302
-/no-moon /no-moon/index.html 301!
-/no-moon.html /no-moon/index.html 301!
 
-/rift-wake /no-moon/ 301!
-/rift-wake.html /no-moon/ 301!
-/rift-wake/* /no-moon/ 301!
-
-/game /no-moon/ 302
-/play /no-moon/ 302
 /doopliss.html /doopliss/ 301!
 /psychopharmacology.html /psychopharmacology/ 301!
 
@@ -20,9 +12,6 @@
 /arcade/             /games/  301!
 /arcade/index.html   /games/  301!
 
-# --- FOLD HERE ---
-/fold    /fold-here/        302
-
 # --- SCRATCH ---
 /scratch-pool  /scratch/              302
 /scratch-pool/ /scratch/              302
@@ -30,7 +19,6 @@
 /out-of-shot   /scratch/out-of-shot/   302
 
 # --- little toys ---
-/fly     /glide/            302
 /luma    /   302
 /visualizer /  302
 
@@ -42,30 +30,11 @@
 /luma/*         /   302
 /banana/*       /   302
 
-# --- Rocket Shoes ---
-/rocket-shoes.html  /rocket-shoes/            301!
-/rocketshoes        /rocket-shoes/            302
-/rockets            /rocket-shoes/            302
-/moon-boots         /rocket-shoes/            302
-
-# --- Behind You ---
-/behind-you.html   /behind-you/             301!
-/behindyou         /behind-you/             302
-/chased            /behind-you/             302
-
-# --- Rally ---
-/rally.html    /rally/             301!
-/tennis        /rally/             302
-/duel          /rally/             302
-
 # --- Instead of the Goodbye (a walk, August 1st) ---
 /instead-of-the-goodbye.html /instead-of-the-goodbye/            301!
 /goodbye                     /instead-of-the-goodbye/            302
 /the-walk                    /instead-of-the-goodbye/            302
 /oswegatchie                 /instead-of-the-goodbye/            302
-
-# --- boss codex ---
-/codex          /no-moon/codex/           302
 
 # --- build tooling & agent docs: versioned in the repo, not served publicly ---
 /build/*        /404.html                 404!
@@ -90,14 +59,6 @@
 /fetch.html  /fetch/  301!
 /skull       /fetch/  302
 
-# --- VIGIL ---
-/vigil.html  /vigil/  301!
-/watch       /vigil/  302
-
-# --- THROWN ---
-/thrown.html  /thrown/  301!
-/hands        /thrown/  302
-
 # --- ARC ---
 /arc.html   /arc/  301!
 /throw      /arc/  302
@@ -109,7 +70,6 @@
 /winterline.html  /winterline/  301!
 /winter           /winterline/  302
 /december         /winterline/  302
-/tide             /tideglass/  302
 
 /olly             /olly-olly/  302
 
@@ -151,9 +111,6 @@
 /last-chorus  /sidechain/  301!
 /last-chorus.html  /sidechain/  301!
 /chorus  /sidechain/  302
-
-# --- EVERHOUSE ---
-/everhouse/download  https://github.com/duplighost/qualiacology/releases/download/everhouse-v1.0.0/EVERHOUSE-Windows.zip  302
 
 # --- DEEP HOUSE (a Windows download in two parts, on this repo's GitHub release, made by
 # build/scripts/pack-deep-house.py. A new build is a new release and a new tag in every download line.
@@ -299,10 +256,6 @@
 /fledgling  /sill/  302
 /sill/download  https://github.com/duplighost/qualiacology/releases/download/sill-v1.0.0/SILL-windows.zip  302
 
-# --- THE WAY I CAME ---
-/the-way-i-came.html  /the-way-i-came/  301!
-/salmon  /the-way-i-came/  302
-/upriver  /the-way-i-came/  302
 /star  /starstruck/  302
 
 # --- SPAGHETTI ---
@@ -346,23 +299,15 @@
 /bring-an-umbrella/download  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.3/BRING-AN-UMBRELLA-windows-1-of-2.zip  302
 /bring-an-umbrella/download-2  https://github.com/duplighost/qualiacology/releases/download/bring-an-umbrella-v1.0.3/BRING-AN-UMBRELLA-windows-2-of-2.zip  302
 
-# LONGCASE
-/spider  /longcase/  302
-
 # YOU SHOULD EAT
 /owl  /you-should-eat/  302
 
 # SURPRISE ME
 /jack  /surprise-me/  302
 
-# ACT SURPRISED
-/surprised  /act-surprised/  302
-
-# DEADLIFT
+# NIGHT MARE
 /nightmare  /night-mare/  302
 /under-the-bed  /night-mare/  302
-/elevator  /deadlift/  302
-/lift  /deadlift/  302
 
 # LET YOURSELF IN
 /house  /let-yourself-in/  302

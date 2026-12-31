@@ -21,7 +21,7 @@ in the Netlify UI.
    should make people want to play the game or hear the album. There's no formula for that.
    Alex, 28 Nov 2026: "Most of my website was written by AI. So if something sounds too meta,
    it probably isn't something I want."
-   On the public pages for DEADLIFT, NIGHT MARE, MANY HAPPY RETURNS, HOME BEFORE DARK and
+   On the public pages for NIGHT MARE, MANY HAPPY RETURNS, HOME BEFORE DARK and
    YOU BREAK IT, YOU BOUGHT IT, leave the story for players to discover. Answer Alex's
    questions about the games directly, including twists and endings.
 3. **The build makes some pages.** `index.html`, `games/`, `music/`, `psychopharmacology/`
@@ -88,10 +88,8 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | all-eight | `3D-PLATFORMER-DIRECTED-BY-GPT` | |
 | both-ends | `GAME-DIRECTED-BY-ASTRA-6.3` | `node tools/build-site-copy.mjs <site>` includes the film and record player |
 | bring-an-umbrella | `Still` | comes from `Release\Website`, never `Release\Windows`. Zip it from here: `build/scripts/pack-bring-an-umbrella.py` |
-| deadlift | none | clone `duplighost/best-game-we-ve-made-for-phone` |
 | deep-house | | zip it from here: `build/scripts/pack-deep-house.py`. `FourthSitter` is the old game |
 | drop-it | `GOTY-3D-PLATFORMER-DIRECTED-BY-GPT` | |
-| everhouse | | `tools\build.ps1 -Shipping` makes the zip |
 | fetch | | no script: copy `src/`, keep the `index.html` here. Its repo is public |
 | formal-wear-for-a-fistfight | `sexy-bayonetta-like-directed-by-gpt` | |
 | grand-ruin | | `npm run build:site`, then copy `dist/site` to `arcade-games/grand-ruin/` |
@@ -109,14 +107,12 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | no-net | `BEST-DIRECTED-BY-GPT` | `Studio\pack.ps1` builds `Release`. Zip its contents inside one `NO NET` folder. |
 | pasta | | one card on the games page for this, `spaghetti`, `spaghetti-sunshine` and `al-dente`. Each keeps its own address and saves |
 | protect-yourself-at-all-times | `the-ultimate-surprise` | |
-| rally, rocket-shoes | | no script: plain copies. The one here can be the newer one, so compare dates first |
 | spooky | none | repeats five games' lines from `site-data.json`: change both |
 | take-as-directed | `DIRECTED-BY-CLAUDE` | also on the psychopharmacology page: `psych.game` in `site-data.json` |
 | the-red-ones | `Sugarwake` | |
 | the-second-skater | `DIRECTED-BY-GPT` | `piano/` is its `Release\For June - The Piano.html` with the site's title and link preview |
 | thoroughbred-liars | | the copy here is the newer one: never copy over it. Its source is on its ChatGPT Site |
 | threshold | | kept off the games page on purpose |
-| touch-and-go | `magnum-opus-mobile-action` | |
 | wave-back | `DIRECTED-BY-OPUS-5-6` | |
 | you-break-it-you-bought-it | `beautiful` | |
 | youll-grow-into-them | `clay-paper-mario-like-directed-by-gpt` | |
