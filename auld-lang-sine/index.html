@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AULD LANG SINE | Qualiacology</title>
+<meta name="description" content="It’s three minutes to midnight and the whole town has let its wishes go. Every shell you fire is a note. Land it on the beat, beside a lantern, and that wish becomes a star.">
+<meta name="theme-color" content="#020308">
+<link rel="canonical" href="https://qualiacology.com/auld-lang-sine/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AULD LANG SINE | Qualiacology">
+<meta property="og:description" content="It’s three minutes to midnight and the whole town has let its wishes go. Every shell you fire is a note. Land it on the beat, beside a lantern, and that wish becomes a star.">
+<meta property="og:url" content="https://qualiacology.com/auld-lang-sine/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/auld-lang-sine-og-v20270101.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Paper lanterns rise over a snowy harbor town at night while gold, magenta and blue fireworks burst among line-drawn constellations. Two lanterns streak upward like comets, and the words Auld Lang Sine glow on the water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AULD LANG SINE | Qualiacology">
+<meta name="twitter:description" content="It’s three minutes to midnight and the whole town has let its wishes go. Every shell you fire is a note. Land it on the beat, beside a lantern, and that wish becomes a star.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/auld-lang-sine-og-v20270101.jpg">
+<meta name="twitter:image:alt" content="Paper lanterns rise over a snowy harbor town at night while gold, magenta and blue fireworks burst among line-drawn constellations. Two lanterns streak upward like comets, and the words Auld Lang Sine glow on the water.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#020308;overflow:hidden;color:#f4e6cf;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{z-index:1}
+body.playing #hud{cursor:none}
+#ov{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:35vh 6vw 0;transition:opacity .9s ease;pointer-events:none;
+  background:linear-gradient(rgba(3,4,12,0) 0,rgba(3,4,12,.1) 30%,rgba(3,4,12,.74) 52%,rgba(3,4,12,.8) 100%)}
+#ov.hide{opacity:0}
+#ov.hide button{pointer-events:none}
+#ov.results{padding-top:44vh;background:linear-gradient(rgba(3,4,12,0) 0,rgba(3,4,12,0) 36%,rgba(3,4,12,.78) 58%,rgba(3,4,12,.84) 100%)}
+#ov.results h1{font-size:clamp(30px,4.6vw,72px)}
+h1{font-weight:400;font-size:clamp(44px,8.2vw,128px);letter-spacing:.02em;margin:0;line-height:1;text-shadow:0 0 38px rgba(255,190,110,.55),0 0 4px rgba(255,236,200,.9)}
+h1 i{font-style:italic;color:#ffd58a}
+#sub{margin:2vh 0 0;font-size:clamp(15px,1.7vw,24px);font-style:italic;color:#e6d5bb;max-width:36em;line-height:1.45}
+#clockline{margin-top:2.2vh;font-size:clamp(14px,1.4vw,20px);color:#ffd9a0;letter-spacing:.03em;min-height:1.5em;font-variant-numeric:tabular-nums;max-width:44em;line-height:1.5}
+.btns{margin-top:2.8vh;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-size:clamp(16px,1.6vw,23px);color:#1a1006;background:linear-gradient(#ffe2a6,#f5b352);border:0;border-radius:999px;padding:.7em 1.7em;cursor:pointer;box-shadow:0 0 28px rgba(255,180,80,.45);letter-spacing:.03em;pointer-events:auto}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:rgba(3,4,12,.5);color:#f1dcb9;box-shadow:inset 0 0 0 1px rgba(241,220,185,.5)}
+#how{margin-top:2.8vh;font-size:clamp(12px,1.1vw,16px);color:#c4b499;line-height:1.75;max-width:48em}
+#how b{color:#f4e2c2;font-weight:400}
+#skyline{margin-top:1.4vh;font-size:clamp(12px,1.05vw,15px);color:#9fb0d8;font-style:italic;min-height:1.4em}
+#back{position:fixed;z-index:3;left:50%;bottom:4vh;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="ov">
+  <h1>Auld Lang <i>Sine</i></h1>
+  <p id="sub">Carry the town’s wishes into the sky before the year runs out.</p>
+  <div id="clockline"></div>
+  <div class="btns"><button id="go">Light the fuse</button><button id="go2" class="ghost" hidden>Don’t wait — play now</button></div>
+  <div id="how"><b>Click the sky</b> to send up a shell. It lands a beat later, so lead your target.<br>Burst it <b>beside a lantern</b> to carry that wish up to its star. Higher bursts are bigger.<br>Click <b>on the beat</b>, as the ring closes, and the shell costs nothing.<br><b>Right-click</b> or <b>Space</b> grand willow · <b>Esc</b> pause · <b>M</b> mute · <b>F</b> fullscreen</div>
+  <div id="skyline"></div>
+</div>
+<button id="back" class="ghost" hidden>Back</button>
+<script src="src/data.js"></script>
+<script src="src/game.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/gfx.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
