@@ -65,6 +65,19 @@
   },
   "games": [
     {
+      "slug": "i-was-asleep",
+      "title": "I WAS ASLEEP",
+      "descriptor": "Garden adventure",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/i-was-asleep-card-clean.webp",
+      "alt": "A goldfish leaps out of a red matchbox marked “Goodbye, Frank” in a spray of water and daisy petals.",
+      "summary": "They buried you in the garden. You’re a goldfish. You were asleep.",
+      "metaDescription": "They buried you in the garden. You’re a goldfish. You were asleep.",
+      "controls": "Hold the left mouse button or use WASD to swim · Click or press Space to kick · Hold the right mouse button or X and release to throw a Frank · E to interact · Esc for controls · Gamepad supported",
+      "actionLabel": "Wake up"
+    },
+    {
       "slug": "look-behind-you",
       "touch": true,
       "title": "LOOK BEHIND YOU",
