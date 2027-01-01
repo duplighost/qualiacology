@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "auld-lang-sine",
+      "title": "AULD LANG SINE",
+      "descriptor": "Rhythm fireworks",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/auld-lang-sine-card-v20270101.jpg",
+      "alt": "Paper lanterns rise over a snowy harbor town at night while gold, magenta and blue fireworks burst among line-drawn constellations. Two lanterns streak upward like comets, and the words Auld Lang Sine glow on the water.",
+      "summary": "It’s three minutes to midnight and the whole town has let its wishes go. Every shell you fire is a note. Land it on the beat, beside a lantern, and that wish becomes a star.",
+      "metaDescription": "It’s three minutes to midnight and the whole town has let its wishes go. Every shell you fire is a note. Land it on the beat, beside a lantern, and that wish becomes a star.",
+      "controls": "Desktop · click the sky to send up a shell · click on the beat and it costs nothing · right-click or Space for the grand willow · Esc pause · M mute · F full screen",
+      "actionLabel": "Ring it in",
+      "duration": "About 5 minutes"
+    },
+    {
       "slug": "bang-on",
       "title": "BANG ON",
       "descriptor": "Musical walk",
