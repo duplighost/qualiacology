@@ -274,9 +274,13 @@ if (stills.length && typeof HTMLDialogElement !== "undefined") {
 }
 
 const audioButton = document.querySelector("[data-audio-toggle]");
+let setTrailerMute = () => {};
 
 if (audioButton) {
   let audio;
+  setTrailerMute = (muted) => {
+    if (audio) audio.muted = muted;
+  };
   let playing = false;
   const label = audioButton.querySelector("[data-audio-label]");
 
@@ -318,6 +322,52 @@ if (audioButton) {
   });
 
   renderAudioState();
+}
+
+// Keep the video a normal link until someone asks to watch it here.
+const trailer = document.querySelector("[data-feature-trailer]");
+if (trailer && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+  trailer.setAttribute("aria-haspopup", "dialog");
+  trailer.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault();
+    const viewer = document.createElement("dialog");
+    viewer.className = "still-viewer trailer-viewer";
+    viewer.setAttribute("aria-label", trailer.dataset.featureTrailer + " trailer");
+    viewer.innerHTML = `<div class="viewer-bar">
+      <a>Open video</a>
+      <button type="button">Close</button>
+    </div>
+    <video controls playsinline preload="none">
+      <track kind="captions" srclang="en" label="English">
+    </video>`;
+    const video = viewer.querySelector("video");
+    video.setAttribute("aria-label", viewer.getAttribute("aria-label"));
+    video.poster = trailer.dataset.poster;
+    video.querySelector("track").src = trailer.dataset.captions;
+    video.src = trailer.href;
+    viewer.querySelector("a").href = trailer.href;
+    const close = () => viewer.close();
+    viewer.querySelector("button").onclick = close;
+    viewer.addEventListener("click", (e) => {
+      if (e.target === viewer) close();
+    });
+    setTrailerMute(true);
+    viewer.addEventListener("close", () => {
+      window.removeEventListener("pagehide", close);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      viewer.remove();
+      setTrailerMute(false);
+      trailer.focus({ preventScroll: true });
+    });
+    window.addEventListener("pagehide", close);
+    document.body.append(viewer);
+    viewer.showModal();
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {}); // The viewer still has native controls and the direct link.
+  });
 }
 
 // The Discord, live: how many people are in the server right now, from its public widget.
