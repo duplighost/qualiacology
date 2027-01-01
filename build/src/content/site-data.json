@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "bang-on",
+      "title": "BANG ON",
+      "descriptor": "Musical walk",
+      "group": "worlds",
+      "featured": false,
+      "image": "/assets/games/bang-on-card-v20261231.jpg",
+      "alt": "A crowd in bobble hats follows you down a pier at night. Behind them is a snowy harbor town, and over its rooftops the words BANG ON are going off in gold fireworks between a violet burst and a green one.",
+      "summary": "Everybody says Hal’s fireworks are out of time. They’re not. You’re just standing in the wrong place.",
+      "metaDescription": "Everybody says Hal’s fireworks are out of time. They’re not. You’re just standing in the wrong place.",
+      "controls": "Desktop only · headphones help · WASD to walk · move the mouse to look · Shift to run · hold Space to hum along · E to take the lamp · M mute · F full screen",
+      "actionLabel": "Go and listen",
+      "duration": "About 10 minutes"
+    },
+    {
       "slug": "watch-this",
       "title": "WATCH THIS",
       "descriptor": "Pyrotechnic 3D action",
