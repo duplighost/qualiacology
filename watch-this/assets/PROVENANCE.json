@@ -100,27 +100,6 @@
       "url": "https://polyhaven.com/license"
     },
     {
-      "destination": "assets/textures/plaster_diff.webp",
-      "source_pack": "hidden_alley.zip",
-      "member": "textures/grey_plaster_diff_1k.jpg",
-      "license": "CC0 1.0 (Poly Haven)",
-      "url": "https://polyhaven.com/license"
-    },
-    {
-      "destination": "assets/textures/wood_plank_diff.webp",
-      "source_pack": "hidden_alley.zip",
-      "member": "textures/old_wood_floor_diff_1k.jpg",
-      "license": "CC0 1.0 (Poly Haven)",
-      "url": "https://polyhaven.com/license"
-    },
-    {
-      "destination": "assets/textures/roof_diff.webp",
-      "source_pack": "the_shed.zip",
-      "member": "the_shed/textures/ph_greenhouse_roof_diff.png",
-      "license": "CC0 1.0 (Poly Haven)",
-      "url": "https://polyhaven.com/license"
-    },
-    {
       "destination": "assets/models/nature/pine_trees.glb",
       "source_pack": "ultimate-stylized-nature-glb.zip",
       "member": "Pine Trees.glb",
@@ -252,6 +231,97 @@
       "member": "Sonniss.com-GDC2026-GameAudioBundle/Epic Stock Media - Anime Game/EXPLDsgn_Explosion Small Blast Enemy Death Crunchy Boom Cartoon Noisy Crash Impact Delay 03_ESM_AG.wav",
       "license": "Sonniss #GameAudioGDC Bundle License v2.0",
       "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "assets/models/chars/Rogue.glb",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/models/chars/Rogue_Hooded.glb",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Characters/gltf/Rogue_Hooded.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/models/chars/Ranger.glb",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Characters/gltf/Ranger.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/models/chars/Mage.glb",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Characters/gltf/Mage.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/models/chars/Knight.glb",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Characters/gltf/Knight.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/textures/char_lou.webp",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Textures/rogue_texture.png",
+      "license": "CC0 1.0 (KayKit, custom Lou palette)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/textures/char_quietude.webp",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Textures/rogue_texture.png",
+      "license": "CC0 1.0 (KayKit, custom Quietude palette)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/textures/char_warden.webp",
+      "source_pack": "kaykit-adventurers-free.zip",
+      "member": "KayKit_Adventurers_2.0_FREE/Textures/knight_texture.png",
+      "license": "CC0 1.0 (KayKit, custom Foam-Warden palette)",
+      "url": "https://kaylousberg.itch.io/kaykit-adventurers"
+    },
+    {
+      "destination": "assets/models/anims/Rig_Medium_MovementBasic.glb",
+      "source_pack": "KayKit_Character_Animations_1.1.zip",
+      "member": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-animations"
+    },
+    {
+      "destination": "assets/models/anims/Rig_Medium_MovementAdvanced.glb",
+      "source_pack": "KayKit_Character_Animations_1.1.zip",
+      "member": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementAdvanced.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-animations"
+    },
+    {
+      "destination": "assets/models/anims/Rig_Medium_CombatMelee.glb",
+      "source_pack": "KayKit_Character_Animations_1.1.zip",
+      "member": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatMelee.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-animations"
+    },
+    {
+      "destination": "assets/models/anims/Rig_Medium_General.glb",
+      "source_pack": "KayKit_Character_Animations_1.1.zip",
+      "member": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_General.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-animations"
+    },
+    {
+      "destination": "assets/models/anims/Rig_Medium_CombatRanged.glb",
+      "source_pack": "KayKit_Character_Animations_1.1.zip",
+      "member": "KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_CombatRanged.glb",
+      "license": "CC0 1.0 (KayKit)",
+      "url": "https://kaylousberg.itch.io/kaykit-animations"
     }
   ]
 }
