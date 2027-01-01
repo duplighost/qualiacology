@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOOK BEHIND YOU | Qualiacology</title>
+<meta name="description" content="You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.">
+<link rel="canonical" href="https://qualiacology.com/look-behind-you/">
+<meta property="og:site_name" content="Qualiacology">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LOOK BEHIND YOU | Qualiacology">
+<meta property="og:description" content="You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.">
+<meta property="og:url" content="https://qualiacology.com/look-behind-you/">
+<meta property="og:image" content="https://qualiacology.com/assets/og/look-behind-you-og-v20270101.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Over the barrel of a steel gun: a bald corpse head screams with fire in its throat, a horned bone dragon made of ribcages crosses in front of a huge bloodshot eye in the sky, and hills of stone columns glow orange and green at the cracks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LOOK BEHIND YOU | Qualiacology">
+<meta name="twitter:description" content="You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.">
+<meta name="twitter:image" content="https://qualiacology.com/assets/og/look-behind-you-og-v20270101.jpg">
+<meta name="twitter:image:alt" content="Over the barrel of a steel gun: a bald corpse head screams with fire in its throat, a horned bone dragon made of ribcages crosses in front of a huge bloodshot eye in the sky, and hills of stone columns glow orange and green at the cracks.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><rect width='64' height='64' rx='12' fill='%2305070a'/><path d='M6 33Q32 10 58 33Q32 52 6 33Z' fill='%23dfe9f2'/><circle cx='32' cy='32' r='11' fill='%23ff4a12'/><ellipse cx='32' cy='32' rx='3' ry='9' fill='%2305070a'/></svg>">
+<link rel="stylesheet" href="style.css?v=a0d48f2f87">
+</head>
+<body data-state="load">
+<h1 class="sr">Look Behind You</h1>
+<canvas id="c" aria-label="Look Behind You, a first-person game"></canvas>
+<div id="ui">
+  <p id="load"><i></i></p>
+  <section id="title">
+    <div class="how">
+      <p>You never stop shooting.<br>One touch kills you.<br>Your shadow points away<br>from what&rsquo;s coming.</p>
+      <ul class="keys desk"><li><b>Mouse</b> aim</li><li><b>WASD</b> move</li><li><b>Space</b> look behind you</li></ul>
+      <ul class="keys thumb"><li><b>Left thumb</b> move</li><li><b>Right thumb</b> aim</li><li><b>Tap right</b> look behind you</li></ul>
+      <p class="go"><span class="desk">Click</span><span class="thumb">Tap</span> to turn around</p>
+      <p class="small"><span id="record"></span><span>Headphones on</span></p>
+    </div>
+  </section>
+  <section id="hud"><div id="time" aria-hidden="true"></div><div id="dot"></div><button id="stop" aria-label="Pause"><i></i><i></i></button></section>
+  <section id="over"><div id="last"></div><p id="best"></p><p class="go"><span class="desk">Click</span><span class="thumb">Tap</span> to go again</p></section>
+  <section id="pause"><div class="box"><p class="big">Paused</p><label>Look speed<input id="look" type="range" min="0.25" max="3" step="0.05"></label><label>Volume<input id="vol" type="range" min="0" max="1" step="0.02"></label><button id="go">Keep going</button></div></section>
+</div>
+<script>window.LBY_V="?v=69c15b9b59"</script>
+<script defer src="game.js?v=ae32c72942"></script>
+</body>
+</html>

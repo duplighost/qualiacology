@@ -65,6 +65,21 @@
   },
   "games": [
     {
+      "slug": "look-behind-you",
+      "touch": true,
+      "title": "LOOK BEHIND YOU",
+      "descriptor": "Survival horror shooter",
+      "group": "horror",
+      "featured": false,
+      "image": "/assets/games/look-behind-you-card-v20270101.jpg",
+      "alt": "Over the barrel of a steel gun: a bald corpse head screams with fire in its throat, a horned bone dragon made of ribcages crosses in front of a huge bloodshot eye in the sky, and hills of stone columns glow orange and green at the cracks.",
+      "summary": "You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.",
+      "metaDescription": "You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.",
+      "controls": "Mouse + WASD · Space to look behind you · you’re always shooting · phone upright or sideways: left thumb moves, right thumb aims, tap the right side to look behind you",
+      "actionLabel": "Turn around",
+      "duration": "As long as you last"
+    },
+    {
       "slug": "on-the-other-hand",
       "title": "ON THE OTHER HAND",
       "descriptor": "First-person action adventure",
