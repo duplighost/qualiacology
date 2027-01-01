@@ -83,14 +83,25 @@
       "title": "LOOK BEHIND YOU",
       "descriptor": "Survival horror shooter",
       "group": "horror",
-      "featured": false,
-      "image": "/assets/games/look-behind-you-card-v20270101.jpg",
-      "alt": "Over the barrel of a steel gun: a bald corpse head screams with fire in its throat, a horned bone dragon made of ribcages crosses in front of a huge bloodshot eye in the sky, and hills of stone columns glow orange and green at the cracks.",
+      "featured": true,
+      "image": "/assets/games/look-behind-you-card-v20270101a.jpg",
+      "alt": "A brass rotary pistol fires into the green jaws of a bone dragon. A floating head and the enormous eye in the clouds watch from beyond the barrel.",
       "summary": "You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.",
       "metaDescription": "You never stop shooting and one touch kills you. They come from everywhere. Listen for them, watch your shadow, and climb what you kill.",
       "controls": "Mouse + WASD · Space to look behind you · you’re always shooting · phone upright or sideways: left thumb moves, right thumb aims, tap the right side to look behind you",
       "actionLabel": "Turn around",
-      "duration": "As long as you last"
+      "duration": "As long as you last",
+      "banner": "/assets/banners/look-behind-you-banner-v20270101a.jpg",
+      "bannerAlt": "A man fires into the dark. A giant screaming head burns inches behind his ear.",
+      "bannerFocus": 59,
+      "bannerTallFocus": 72,
+      "featureLine": "One touch kills you.",
+      "trailer": {
+        "src": "/assets/trailers/look-behind-you-v20270101.mp4",
+        "poster": "/assets/trailers/look-behind-you-poster-v20270101.webp",
+        "captions": "/assets/trailers/look-behind-you-en-v20270101.vtt",
+        "duration": "0:39"
+      }
     },
     {
       "slug": "on-the-other-hand",
@@ -576,7 +587,7 @@
       "title": "DEEP HOUSE",
       "descriptor": "Third-person horror shooter",
       "group": "horror",
-      "featured": true,
+      "featured": false,
       "kind": "windows",
       "image": "/assets/games/deep-house-card-v20261204.jpg",
       "banner": "/assets/banners/deep-house-banner-v20261204.jpg",

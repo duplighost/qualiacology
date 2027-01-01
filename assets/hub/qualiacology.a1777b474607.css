@@ -2504,6 +2504,7 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
 }
 
 .game-actions .trailer-link,
+.feature-actions .trailer-link,
 .shot-link {
   display: inline-flex;
   align-items: center;
@@ -2512,6 +2513,34 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
   font-weight: 600;
   text-decoration: none;
   gap: 0.55rem;
+}
+
+/* The title link covers the banner. Keep the film independently clickable. */
+.feature-actions .trailer-link {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px var(--ink);
+}
+
+.feature-actions .trailer-link:hover {
+  color: var(--text);
+}
+
+.trailer-runtime {
+  color: var(--text-soft);
+  font-size: .86em;
+  font-weight: 500;
+}
+
+@media (max-width: 25rem), (min-width: 48rem) and (max-width: 62rem) {
+  .trailer-runtime {
+    display: none;
+  }
+
+  .feature-actions:has(.trailer-link) {
+    gap: .75rem;
+  }
 }
 
 .trailer-link::before {
@@ -2626,6 +2655,23 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
 .viewer-bar [role="status"] {
   margin-right: auto;
   font-size: 0.9rem;
+}
+
+.trailer-viewer {
+  width: min(94vw, 120rem, calc((94dvh - 4rem) * 16 / 9));
+}
+
+.trailer-viewer video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+
+.trailer-viewer .viewer-bar a {
+  margin-right: auto;
+  color: var(--text-soft);
+  font-size: .9rem;
 }
 
 .still-viewer img {
@@ -2753,6 +2799,7 @@ html:not(.js) :is(.catalog-search, .catalog-tools, .filter-shell, .audio-toggle)
 }
 
 /* Banner focus, written by the build from site-data.json. */
+[data-banner="look-behind-you"] img { object-position: 59% 50%; }
 [data-banner="formal-wear-for-a-fistfight"] img { object-position: 78% 50%; }
 [data-banner="the-second-skater"] img { object-position: 100% 50%; }
 [data-banner="house-fighter"] img { object-position: 100% 50%; }

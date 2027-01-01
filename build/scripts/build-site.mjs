@@ -346,6 +346,7 @@ function gameFacts(game) {
 }
 
 function featureBlock(game) {
+  const trailer = game.trailer;
   const [name, line] = splitTitle(game.title);
   const note = game.unreleased ? "Not out yet" : game.kind === "windows" ? "Windows download" : "";
   return `<article class="feature" data-catalog-game="${escapeHtml(game.slug)}">
@@ -358,7 +359,8 @@ function featureBlock(game) {
           </h2>${game.featureLine ? `
           <p class="feature-summary">${escapeHtml(game.featureLine)}</p>` : ""}
           <p class="feature-actions">
-            <span class="button button-gold button-arrow" aria-hidden="true">View game</span>${note ? `
+            <span class="button button-gold button-arrow" aria-hidden="true">${game.kind === "windows" || game.unreleased ? "View game" : "Play game"}</span>${trailer ? `
+            <a class="trailer-link" href="${escapeHtml(trailer.src)}" data-feature-trailer="${escapeHtml(game.title)}" data-poster="${escapeHtml(trailer.poster)}" data-captions="${escapeHtml(trailer.captions)}">Watch trailer <span class="trailer-runtime">${escapeHtml(trailer.duration)}</span></a>` : ""}${note ? `
             <span class="feature-note">${escapeHtml(note)}</span>` : ""}
           </p>
         </article>`;
