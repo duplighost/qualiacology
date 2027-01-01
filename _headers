@@ -181,6 +181,9 @@
 /take-as-directed/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/on-the-other-hand/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /priced-to-move/stills/*
   Cache-Control: public, max-age=31536000, immutable
 

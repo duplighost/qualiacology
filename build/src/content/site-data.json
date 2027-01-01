@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "on-the-other-hand",
+      "title": "ON THE OTHER HAND",
+      "descriptor": "First-person action adventure",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/on-the-other-hand-card-v20270101.jpg",
+      "alt": "Standing in the palm of a giant stone hand, its joints banded with gold. Between its fingers, far off, hangs the head of a statue with gold on its crown.",
+      "summary": "The plane’s gone. A stone hand the size of a house caught me. It can’t see, so it goes where I look.",
+      "metaDescription": "The plane’s gone. A stone hand the size of a house caught me. It can’t see, so it goes where I look.",
+      "controls": "Windows download · mouse look · hold right click and let go: it throws you · right click in the air: it catches you · left click: it hits what you’re looking at · WASD and Space on foot · Esc pause",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "auld-lang-sine",
       "title": "AULD LANG SINE",
       "descriptor": "Rhythm fireworks",
