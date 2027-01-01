@@ -271,3 +271,9 @@
 
 /tinbound/index.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/look-behind-you/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/look-behind-you/assets/*
+  Cache-Control: public, max-age=31536000, immutable

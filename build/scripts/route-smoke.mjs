@@ -190,9 +190,8 @@ const retiredRoutes = [
   "/eaten-path.html",
   "/eaten",
   "/path",
-  // Games and their old shortcuts removed on 31 December 2026.
+  // Games and their old shortcuts removed on 31 December 2026. (behind-you came back as look-behind-you the next day: its old address goes there.)
   ...[
-    "behind-you",
     "glide",
     "tideglass",
     "rally",
