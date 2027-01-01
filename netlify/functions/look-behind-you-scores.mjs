@@ -2295,6 +2295,18 @@ var getDeployStoreRegion = (clientOptions, context) => {
   }
   return REGION_AUTO;
 };
+var getDeployStore = (input = {}, options) => {
+  const context = getEnvironmentContext();
+  const mergedOptions = typeof input === "string" ? { ...options, name: input } : input;
+  const deployID = mergedOptions.deployID ?? context.deployID;
+  if (!deployID) {
+    throw new MissingBlobsEnvironmentError(["deployID"]);
+  }
+  const clientOptions = getClientOptions(mergedOptions, context);
+  clientOptions.region = getDeployStoreRegion(clientOptions, context);
+  const client = new Client(clientOptions);
+  return new Store({ client, deployID, name: mergedOptions.name });
+};
 var getStore = (input, options) => {
   if (typeof input === "string") {
     const contextOverride = options?.siteID && options?.token ? { siteID: options?.siteID, token: options?.token } : void 0;
@@ -2446,7 +2458,7 @@ async function handle(req, S, now = Date.now()) {
 // server/scores.mjs
 var secret = null;
 var shelf = (context) => {
-  const s = getStore({ name: "look-behind-you-scores" + (context.deploy?.context === "production" ? "" : "-preview"), consistency: "strong" });
+  const where = { name: "look-behind-you-scores", consistency: "strong" }, s = context.deploy?.context === "production" ? getStore(where) : getDeployStore(where);
   return {
     list: async (prefix) => (await s.list({ prefix })).blobs.map((b) => b.key),
     put: (k) => s.set(k, "1"),
