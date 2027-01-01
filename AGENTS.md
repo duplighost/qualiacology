@@ -105,6 +105,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | no-dogs-in-hell | `The Ultimate FPS Game` | |
 | priced-to-move | `PRICED TO MOVE` | `py -3 Tools/site_zip.py Release/<version>` makes both ZIPs and verifies the combined game folder. |
 | no-net | `BEST-DIRECTED-BY-GPT` | `Studio\pack.ps1` builds `Release`. Zip its contents inside one `NO NET` folder. |
+| on-the-other-hand | `Fable-5-2-BEST-GAME-EVER-MADE` | `bash Tools/pack.sh`, then `py -3 Tools/site_zip.py <folder>` makes the zip (one `ON THE OTHER HAND` folder) |
 | pasta | | one card on the games page for this, `spaghetti`, `spaghetti-sunshine` and `al-dente`. Each keeps its own address and saves |
 | protect-yourself-at-all-times | `the-ultimate-surprise` | |
 | spooky | none | repeats five games' lines from `site-data.json`: change both |

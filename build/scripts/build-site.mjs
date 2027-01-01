@@ -55,7 +55,7 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 const dressedPages = [
   ...albums.map((album) => ({ file: join("music", album.slug, "index.html"), current: "music" })),
   ...["murderpop-greatest-hits", "bring-an-umbrella", "sill", "deep-house", "house-fighter", "flying-fish", "sugar-pull", "the-red-ones", "take-as-directed", "the-second-skater",
-    "all-eight", "youll-grow-into-them", "formal-wear-for-a-fistfight",
+    "all-eight", "youll-grow-into-them", "formal-wear-for-a-fistfight", "on-the-other-hand",
     "no-dogs-in-hell", "half-past-cat", "sold-separately", "last-one-down", "wave-back", "many-happy-returns", "home-before-dark", "you-break-it-you-bought-it", "settle-down", "second-tracks", "no-net", "drop-it", "priced-to-move", "see-you-at-noon"].map((slug) => ({
     file: join(slug, "index.html"),
     current: "games",
