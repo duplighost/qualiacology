@@ -99,6 +99,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | kickmoon | | no script: copy `game/`, keep the `index.html` here |
 | last-one-down | `The Ultimate Skateboarding Game` | raise `ProjectVersion` in `Config\DefaultGame.ini` first |
 | let-yourself-in | `the-house` | |
+| look-behind-you | | its `build-site-copy.mjs` also writes `netlify/functions/look-behind-you-scores.mjs`, which keeps its shared top 10 |
 | loose-end | `LOOSE-END-PC` | no script: copy over the files that are here |
 | many-happy-returns | `FPS-DIRECTED-BY-OPUS-5-6` | |
 | nightlash | `NIGHTLASH-PC-Source` | no script: copy `dist/index.html`, keep the `<head>` here. The notes and zip beside it come from `NIGHTLASH-PC` |

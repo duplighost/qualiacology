@@ -340,3 +340,6 @@
 
 # I WAS ASLEEP
 /frank  /i-was-asleep/  302
+
+# The server's own code (netlify/functions) isn't a page
+/netlify/*  /404.html  404!
