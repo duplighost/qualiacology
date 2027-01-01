@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101c2b">
+  <meta name="description" content="Gravity has checked out. Six suites are still occupied. Swap your way through a falling grand hotel in AFTER YOU, an original aerial action adventure.">
+  <link rel="canonical" href="https://qualiacology.com/after-you/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AFTER YOU — A courtesy in freefall">
+  <meta property="og:description" content="Gravity has checked out. Six suites are still occupied. An original aerial action adventure.">
+  <meta property="og:url" content="https://qualiacology.com/after-you/">
+  <meta property="og:image" content="https://qualiacology.com/assets/og/after-you-og-v1.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AFTER YOU — A courtesy in freefall">
+  <meta name="twitter:description" content="Gravity has checked out. Six suites are still occupied.">
+  <meta name="twitter:image" content="https://qualiacology.com/assets/og/after-you-og-v1.jpg">
+  <title>AFTER YOU | Qualiacology</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="AFTER YOU game world. Use WASD to move, Space to jump, E to swap, and Escape to pause."></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+  <div id="damage" aria-hidden="true"></div>
+
+  <div id="loading" role="status" aria-live="polite">
+    <div class="loading-mark" aria-hidden="true">A<span>Y</span></div>
+    <p class="eyebrow">Preparing your room</p>
+    <div class="loading-track" aria-hidden="true"><span></span></div>
+    <p class="loading-note">It appears to be somewhere above us.</p>
+  </div>
+
+  <main id="menu" class="screen menu-screen" aria-label="Main menu">
+    <div class="menu-rule" aria-hidden="true"></div>
+    <div class="menu-content">
+      <p class="eyebrow menu-eyebrow"><span class="star-mark" aria-hidden="true">✦</span> Please enjoy your stay</p>
+      <h1><span>AFTER</span><span class="title-second">YOU<span class="title-period">.</span></span></h1>
+      <p class="tagline">A courtesy in freefall.</p>
+      <div class="menu-description">
+        <p>Gravity has checked out.<br>Six suites are still occupied.</p>
+        <p class="menu-aside">Management considers this a staffing issue.</p>
+      </div>
+      <div class="menu-actions">
+        <button id="continue" class="button button-primary" hidden>Continue</button>
+        <button id="start" class="button button-primary">Check in</button>
+        <button id="howto" class="button button-quiet">How to play</button>
+      </div>
+      <label class="sound-choice"><input id="menuSound" type="checkbox" checked><span class="check-visual" aria-hidden="true"></span><span>Music &amp; sound</span></label>
+    </div>
+    <aside class="menu-stamp" aria-label="Guest notice">
+      <span class="stamp-line"></span>
+      <p class="eyebrow">Guest notice</p>
+      <p>In the event of freefall,<br>kindly exchange places.</p>
+      <span class="stamp-number" aria-hidden="true">∞</span>
+    </aside>
+    <footer class="menu-footer"><span>An original aerial adventure</span><span class="desktop-hint">Keyboard + mouse · Touch</span></footer>
+  </main>
+
+  <section id="hud" class="hud" hidden aria-label="Game status">
+    <header class="hud-top">
+      <div class="mission-panel">
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <p id="chapter" class="eyebrow">The sunset terraces</p>
+        <p id="objective" class="objective">Reach the first occupied suite.</p>
+      </div>
+      <div class="numbers-panel">
+        <div class="suites-count"><span class="suite-icon" aria-hidden="true"></span><div><span class="number-label">Suites safe</span><strong id="rooms">0 / 6</strong></div></div>
+        <div class="score-count"><span class="number-label">Courtesy points</span><strong id="score">0</strong></div>
+      </div>
+    </header>
+    <div class="hud-bottom">
+      <div class="vitals-panel">
+        <span class="number-label">Composure</span>
+        <div id="health" role="img" aria-label="Three health remaining"><span class="health-pip full"></span><span class="health-pip full"></span><span class="health-pip full"></span></div>
+      </div>
+      <div class="chain-panel"><strong id="chain"></strong><span id="chainLabel"></span></div>
+      <div class="controls-strip desktop-controls" aria-label="Quick controls">
+        <span><kbd>WASD</kbd> move</span><span><kbd>Space</kbd> jump</span><span><kbd>E</kbd> swap</span><span><kbd>Q</kbd> focus</span><span><kbd>Esc</kbd> pause</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="reticle" aria-hidden="true"><span></span><i></i></div>
+  <div id="targetLabel" class="target-label" hidden></div>
+
+  <section id="dialogue" class="dialogue" hidden aria-live="polite" aria-atomic="true">
+    <div class="dialogue-glyph" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div><p id="speaker" class="eyebrow">Guest services</p><p id="line">The hotel is falling. Your room rate remains unchanged.</p></div>
+  </section>
+
+  <section id="toast" class="toast" hidden role="status" aria-live="polite">
+    <span class="toast-symbol" aria-hidden="true">✦</span>
+    <div><h2 id="toastTitle">A small courtesy</h2><p id="toastBody">Your next leap is ready.</p></div>
+  </section>
+
+  <section id="pause" class="screen modal-screen" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="modal-panel pause-panel">
+      <p class="eyebrow">Do not disturb</p>
+      <h2 id="pauseTitle">Take your time.</h2>
+      <p class="modal-subtitle">The hotel can wait a moment.</p>
+      <div class="pause-actions">
+        <button id="resume" class="button button-primary">Return to the fall</button>
+        <button id="restart" class="button button-secondary">Restart adventure</button>
+      </div>
+      <div class="settings-list" aria-label="Game settings">
+        <button id="soundToggle" class="setting-button" aria-pressed="true"><span>Music &amp; sound</span><span class="setting-value">On</span></button>
+        <button id="motionToggle" class="setting-button" aria-pressed="true"><span>Camera motion</span><span class="setting-value">On</span></button>
+        <button id="qualityToggle" class="setting-button" aria-pressed="true"><span>Visual detail</span><span class="setting-value">High</span></button>
+      </div>
+      <p class="modal-footnote"><kbd>Esc</kbd> resume · <kbd>R</kbd> return to checkpoint · <kbd>P</kbd> photo mode</p>
+    </div>
+  </section>
+
+  <section id="help" class="screen modal-screen" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-panel help-panel">
+      <header class="help-heading"><div><p class="eyebrow">A brief orientation</p><h2 id="helpTitle">After you.</h2></div><button id="helpClose" class="button button-quiet" aria-label="Close how to play">Close</button></header>
+      <p class="help-lead">Look at something <span class="gold-text">gold</span>. Exchange places. Try to make that someone else’s problem.</p>
+      <div class="help-principles">
+        <div><span class="principle-mark gold-mark" aria-hidden="true"></span><h3>Swap your way up</h3><p>Gold targets, security attendants and incoming projectiles can all trade places with you. Every swap restores your jumps and dash.</p></div>
+        <div><span class="principle-mark cyan-mark" aria-hidden="true"></span><h3>Bring everyone home</h3><p>Touch the six glowing cyan suites to rescue their guests. Reach the roof and confront Management.</p></div>
+        <div><span class="principle-mark coral-mark" aria-hidden="true"></span><h3>Keep your composure</h3><p>Hold focus to slow the fall and choose your next move. Swap incoming attacks. Management’s core is vulnerable when it opens.</p></div>
+      </div>
+      <div class="help-controls" aria-label="Keyboard and mouse controls">
+        <div><span>Move</span><kbd>W A S D</kbd></div>
+        <div><span>Look</span><kbd>Mouse</kbd></div>
+        <div><span>Jump / double jump</span><kbd>Space</kbd></div>
+        <div><span>Swap</span><kbd>E / Left click</kbd></div>
+        <div><span>Hold focus</span><kbd>Q / Right click</kbd></div>
+        <div><span>Dash</span><kbd>Shift</kbd></div>
+        <div><span>Cycle targets</span><kbd>Tab</kbd></div>
+        <div><span>Return to checkpoint</span><kbd>R</kbd></div>
+        <div><span>Pause</span><kbd>Esc</kbd></div>
+        <div><span>Photo mode / mute</span><kbd>P / M</kbd></div>
+      </div>
+      <p class="help-footer">You can move before you feel ready. That is rather the point.</p>
+    </div>
+  </section>
+
+  <section id="end" class="screen end-screen" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="end-content">
+      <p class="eyebrow"><span class="star-mark" aria-hidden="true">✦</span> Your stay is complete</p>
+      <h2 id="endTitle">Everyone<br>gets home.</h2>
+      <p class="end-subtitle">A little courtesy. An unreasonable amount of altitude.</p>
+      <div id="endStats" class="end-stats" aria-label="Adventure results"></div>
+      <div class="end-actions"><button id="explore" class="button button-primary">Stay a little longer</button><button id="replay" class="button button-secondary">One more stay</button></div>
+      <p class="end-note">Thank you for playing AFTER YOU.</p>
+    </div>
+  </section>
+
+  <div id="photoNotice" class="photo-notice" hidden><span>Photo mode</span><span>Move the mouse to frame your shot · <kbd>P</kbd> return</span></div>
+
+  <div id="touch-controls" class="touch-controls" hidden aria-label="Touch controls">
+    <div id="joystick" class="joystick" aria-label="Drag to move"><div id="thumb" class="joystick-thumb"></div></div>
+    <div class="touch-look-label" aria-hidden="true">Drag to look</div>
+    <div class="touch-actions">
+      <button data-action="focus" class="touch-button touch-focus" aria-label="Hold to slow time">Focus</button>
+      <button data-action="dash" class="touch-button touch-dash" aria-label="Dash">Dash</button>
+      <button data-action="jump" class="touch-button touch-jump" aria-label="Jump or double jump">Jump</button>
+      <button data-action="swap" class="touch-button touch-swap" aria-label="Swap with selected target">Swap</button>
+    </div>
+  </div>
+
+  <noscript><div class="noscript"><h1>AFTER YOU</h1><p>This game needs JavaScript to run. Enable it, then reload to check in.</p></div></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

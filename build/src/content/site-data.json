@@ -65,6 +65,19 @@
   },
   "games": [
     {
+      "slug": "after-you",
+      "title": "AFTER YOU",
+      "descriptor": "Aerial action platformer",
+      "group": "action",
+      "featured": false,
+      "image": "/assets/games/after-you-card-clean.jpg",
+      "alt": "Illustration of an orange-scarfed concierge reaching for a gold service drone between floating Art Deco hotel islands at sunset, beside the title AFTER YOU.",
+      "summary": "Gravity has checked out. Swap places with drones, enemies and incoming fire to evacuate a floating hotel before Management brings it down.",
+      "metaDescription": "Gravity has checked out. Swap places with drones, enemies and incoming fire to evacuate a floating hotel before Management brings it down. Play AFTER YOU in your browser.",
+      "controls": "Desktop · WASD move · Mouse look · Space jump · E swap · Shift dash · Q focus",
+      "actionLabel": "Play"
+    },
+    {
       "slug": "see-you-at-noon",
       "title": "SEE YOU AT NOON",
       "descriptor": "Open world FPS RPG",
