@@ -2464,5 +2464,13 @@ var shelf = (context) => {
   };
 };
 var scores_default = (req, context) => handle(req, shelf(context));
-export default scores_default;
+// One job, on this one preview: take my own two test names off the list the old previews shared. Never merged.
+export default async (req, context) => {
+  if (context.deploy?.context !== "production" && new URL(req.url).searchParams.has("sweep")) {
+    const old = getStore({ name: "look-behind-you-scores-preview", consistency: "strong" }), mine = ["CLAUDE", "CLAUDE PHONE"], gone = [], left = [];
+    for (const { key: k } of (await old.list({ prefix: "s/" })).blobs) { const name = decodeURIComponent(k.split("/")[4] || ""); if (mine.includes(name)) { await old.delete(k); gone.push(name); } else left.push(name); }
+    return Response.json({ gone, left });
+  }
+  return scores_default(req, context);
+};
 export const config = {"path":"/api/look-behind-you/scores","method":["GET","POST"],"rateLimit":{"windowLimit":60,"windowSize":60,"aggregateBy":["ip","domain"]}};
