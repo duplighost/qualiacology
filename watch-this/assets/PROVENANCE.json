@@ -1,0 +1,257 @@
+{
+  "project": "WATCH THIS",
+  "entries": [
+    {
+      "destination": "assets/fonts/archivo-black-latin.woff2",
+      "source_pack": "Qualiacology self-hosted OFL fonts",
+      "member": "archivo-black-latin.woff2",
+      "license": "SIL OFL 1.1",
+      "url": "https://scripts.sil.org/OFL"
+    },
+    {
+      "destination": "assets/fonts/space-grotesk-latin-v22.woff2",
+      "source_pack": "Qualiacology self-hosted OFL fonts",
+      "member": "space-grotesk-latin-v22.woff2",
+      "license": "SIL OFL 1.1",
+      "url": "https://scripts.sil.org/OFL"
+    },
+    {
+      "destination": "assets/fonts/fraunces-italic-latin.woff2",
+      "source_pack": "Qualiacology self-hosted OFL fonts",
+      "member": "fraunces-italic-latin.woff2",
+      "license": "SIL OFL 1.1",
+      "url": "https://scripts.sil.org/OFL"
+    },
+    {
+      "destination": "assets/textures/brick_diff.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/brick_wall_006_diff_2k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/brick_disp.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/brick_wall_006_disp_2k.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/wood_barrel_diff.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/Barrel_02_diff_1k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/wood_barrel_rough.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/Barrel_02_roughness_1k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/cliff_diff.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/coastal_cliff_02_diff_2k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/basalt_diff.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/coast_rocks_05_diff_4k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/stone_ground_diff.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/dirt_floor_diff_4k.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/stone_ground_rough.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/dirt_floor_rough_4k.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/boulder_diff.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/boulder_01_diff.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/boulder_nor.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/boulder_01_nor_gl.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/boulder_rough.webp",
+      "source_pack": "verdant_trail.zip",
+      "member": "textures/boulder_01_rough.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/plaster_diff.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/grey_plaster_diff_1k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/wood_plank_diff.webp",
+      "source_pack": "hidden_alley.zip",
+      "member": "textures/old_wood_floor_diff_1k.jpg",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/textures/roof_diff.webp",
+      "source_pack": "the_shed.zip",
+      "member": "the_shed/textures/ph_greenhouse_roof_diff.png",
+      "license": "CC0 1.0 (Poly Haven)",
+      "url": "https://polyhaven.com/license"
+    },
+    {
+      "destination": "assets/models/nature/pine_trees.glb",
+      "source_pack": "ultimate-stylized-nature-glb.zip",
+      "member": "Pine Trees.glb",
+      "license": "CC0 1.0 (Quaternius)",
+      "url": "https://quaternius.com/packs/ultimatestylizednature.html"
+    },
+    {
+      "destination": "assets/models/nature/palm_trees.glb",
+      "source_pack": "ultimate-stylized-nature-glb.zip",
+      "member": "Palm Trees.glb",
+      "license": "CC0 1.0 (Quaternius)",
+      "url": "https://quaternius.com/packs/ultimatestylizednature.html"
+    },
+    {
+      "destination": "assets/models/nature/bushes.glb",
+      "source_pack": "ultimate-stylized-nature-glb.zip",
+      "member": "Bushes.glb",
+      "license": "CC0 1.0 (Quaternius)",
+      "url": "https://quaternius.com/packs/ultimatestylizednature.html"
+    },
+    {
+      "destination": "assets/models/nature/rocks.glb",
+      "source_pack": "ultimate-stylized-nature-glb.zip",
+      "member": "Rocks.glb",
+      "license": "CC0 1.0 (Quaternius)",
+      "url": "https://quaternius.com/packs/ultimatestylizednature.html"
+    },
+    {
+      "destination": "scratch/raw_audio/fireworks_whistle.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Ivo Vicic - Fireworks FX/02 Fireworks_ explosions_dense_whistles.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/fireworks_multi.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Ivo Vicic - Fireworks FX/13 Fireworks_powerful explosions_multiples in a row_near.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/fireworks_distant.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Sonic Bat - Fireworks Ambience/SBfa_Distant Fireworks 005.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/church_bell.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Ivo Vicic - Church Bells/04 Church Bells, Near Distance, In Church Tower-3 Different Bell 02.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/ocean_waves.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Just Sound Effects - Rocky Coast of Norway/WATRWave_Soft Waves Cliffs_JSE_RCoN_Stereo.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/sword_cut.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/metal_hit.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/swing_whoosh.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/glass_whoosh.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/fire_whoosh.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/electric_impact.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/colossal_impact.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Cinematic Sound Design - Colossal Impacts/Impact Cut Sweep.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/debris_whoosh.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Cinematic Sound Design - Colossal Impacts/Woosh Debris.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/horn_braam.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "destination": "scratch/raw_audio/explosion_small.wav",
+      "source_pack": "Sonniss-GDC-2026-Game-Audio-Bundle.zip",
+      "member": "Sonniss.com-GDC2026-GameAudioBundle/Epic Stock Media - Anime Game/EXPLDsgn_Explosion Small Blast Enemy Death Crunchy Boom Cartoon Noisy Crash Impact Delay 03_ESM_AG.wav",
+      "license": "Sonniss #GameAudioGDC Bundle License v2.0",
+      "url": "https://sonniss.com/gdc-bundle-license/"
+    }
+  ]
+}
