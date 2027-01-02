@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "maximum-jerk",
+      "title": "MAXIMUM JERK",
+      "descriptor": "Third-person shooter",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/maximum-jerk-card-v100.webp",
+      "alt": "MAXIMUM JERK. In an orange pressure suit, Cal fires a grappling line toward a city above the blue coast of Plumb.",
+      "summary": "My best man missed the wedding. He was on a flight I was supposed to be on. Six months later, I’ve found his ship.",
+      "metaDescription": "A third-person shooter for Windows. Swing, fly and ride the recoil of your gun across Plumb to bring your best friend home.",
+      "controls": "Windows download · WASD move · Space jump, hold to fly · Right click reel in, release to fly · Left click fire · Shift dive · E use · Tab flight chart · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "quiet-hours",
       "title": "QUIET HOURS",
       "descriptor": "Third-person action",
