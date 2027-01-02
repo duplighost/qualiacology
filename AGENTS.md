@@ -109,6 +109,7 @@ such folder, the copy here is the only one: edit it here. Never copy from
 | on-the-other-hand | `Fable-5-2-BEST-GAME-EVER-MADE` | `bash Tools/pack.sh`, then `py -3 Tools/site_zip.py <folder>` makes the zip (one `ON THE OTHER HAND` folder) |
 | pasta | | one card on the games page for this, `spaghetti`, `spaghetti-sunshine` and `al-dente`. Each keeps its own address and saves |
 | protect-yourself-at-all-times | `the-ultimate-surprise` | |
+| quiet-hours | `OPUS-5-6-BEST-GAME-EVER-MADE` | `bash Tools/pack.sh Shipping`, then `py -3 Tools/site_zip.py <version> <folder>` makes both ZIPs and checks them. |
 | spooky | none | repeats five games' lines from `site-data.json`: change both |
 | take-as-directed | `DIRECTED-BY-CLAUDE` | also on the psychopharmacology page: `psych.game` in `site-data.json` |
 | the-red-ones | `Sugarwake` | |

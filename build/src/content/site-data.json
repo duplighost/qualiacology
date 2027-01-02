@@ -65,6 +65,20 @@
   },
   "games": [
     {
+      "slug": "quiet-hours",
+      "title": "QUIET HOURS",
+      "descriptor": "Third-person action",
+      "group": "action",
+      "featured": false,
+      "kind": "windows",
+      "image": "/assets/games/quiet-hours-card-v20270101.jpg",
+      "alt": "A grizzly holds one claw to his lips beside a sign that says QUIET HOURS, 10 PM to 7 AM, this means everybody. There are pines growing out of the road behind him.",
+      "summary": "They built three hundred houses on top of his forest while he was asleep. He’d like to go back to sleep. His shotgun shoots trees.",
+      "metaDescription": "They built three hundred houses on top of his forest while he was asleep. He’d like to go back to sleep. His shotgun shoots trees.",
+      "controls": "Windows download · WASD run · Mouse look · Left click shoots a tree, hold for a taller one · Space jump, again in the air for a tree under you · Right click swat, grab, swing · Shift shoulder · Ctrl belly flop · Hold Q to shush · E use · Esc pause · Controller supported",
+      "actionLabel": "View game"
+    },
+    {
       "slug": "i-was-asleep",
       "title": "I WAS ASLEEP",
       "descriptor": "Garden adventure",

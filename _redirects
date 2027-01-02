@@ -184,6 +184,11 @@
 /secondtracks  /second-tracks/  302
 /second-tracks/download  https://github.com/duplighost/qualiacology/releases/download/second-tracks-v4.0.0/SECOND-TRACKS-windows.zip  302
 
+# --- QUIET HOURS (extract both zips into the same folder; Tools/site_zip.py in the game's project makes them) ---
+/quiethours  /quiet-hours/  302
+/quiet-hours/download  https://github.com/duplighost/qualiacology/releases/download/quiet-hours-v1.0.0/QUIET-HOURS-windows-1-of-2.zip  302
+/quiet-hours/download-2  https://github.com/duplighost/qualiacology/releases/download/quiet-hours-v1.0.0/QUIET-HOURS-windows-2-of-2.zip  302
+
 # --- PRICED TO MOVE (extract both zips into the same folder) ---
 /otherhand  /on-the-other-hand/  302
 /ontheotherhand  /on-the-other-hand/  302
