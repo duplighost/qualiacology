@@ -184,6 +184,12 @@
 /on-the-other-hand/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
+/quiet-hours/stills/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/quiet-hours/trailer/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /priced-to-move/stills/*
   Cache-Control: public, max-age=31536000, immutable
 
